@@ -6,18 +6,24 @@ from django import forms
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.forms import AdminPasswordChangeForm
 from django.contrib import admin
-from .forms import UserCreationForm, UserChangeForm
+from .forms import AdminUserCreationForm, UserChangeForm
 
 from .models import UserPassCode, Organization, User, UserToken
 
 
 class UserCustomAdmin(UserAdmin):
     form = UserChangeForm
-    add_form = UserCreationForm
+    add_form = AdminUserCreationForm
     change_password_form = AdminPasswordChangeForm
     list_display = ('email', 'username', 'date_joined', 'last_login', 'is_staff', "is_moderator")
     search_fields = ('email', 'username')
     readonly_fields = ('date_joined', 'last_login')
+
+    # The default UserAdmin.add_fieldsets omit fields required by our form
+    # (organization), which made the "Add user" page fail silently.
+    add_fieldsets = (
+        (None, {"classes": ("wide",), "fields": ("username", "password1", "password2", "organization")}),
+    )
 
     fieldsets = (
         (None, {"fields": ("username", "password")}),

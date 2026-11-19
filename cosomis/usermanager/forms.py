@@ -200,6 +200,24 @@ class UserCreationForm(forms.ModelForm):
         return user
 
 
+class AdminUserCreationForm(UserCreationForm):
+    """
+    Django admin "Add user" form: email + password, organization optional.
+    The login email is stored in both ``username`` and ``email``, so check
+    that it is not already used as an email by another account.
+    """
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["organization"].required = False
+
+    def clean_username(self):
+        email = UserModel.objects.normalize_email(self.cleaned_data.get("username", ""))
+        if UserModel.objects.filter(email__iexact=email).exists():
+            raise ValidationError(_("A user with this email already exists."), code="duplicate_email")
+        return email
+
+
 class UserChangeForm(forms.ModelForm):
     password = ReadOnlyPasswordHashField(
         label=_("Password"),

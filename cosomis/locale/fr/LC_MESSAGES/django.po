@@ -5077,3 +5077,7 @@ msgstr "Le mot de passe a été changé avec succès."
 
 #~ msgid "Part"
 #~ msgstr "Partie"
+
+#: usermanager/forms.py
+msgid "A user with this email already exists."
+msgstr "Un utilisateur avec cet e-mail existe déjà."
