@@ -3,6 +3,16 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (removed-code registry)
+
+### Added
+
+- `docs/code-supprime.md`: registry of code removed on purpose (files, URL
+  names, other elements) with the reason and the commit, so a merge from
+  another branch does not bring it back.
+- `cosomis/tests/test_removed_code.py`: fails if a file or URL name of the
+  registry exists again.
+
 ## [Unreleased] — 2026-11-28 (deployment guide)
 
 ### Added
