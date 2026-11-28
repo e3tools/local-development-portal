@@ -1,0 +1,4 @@
+{% extends "layouts/base_error.html" %}{% load i18n %}
+{% block title %}400{% endblock %}{% block code %}400{% endblock %}
+{% block heading %}{% translate "Bad request" %}{% endblock %}
+{% block message %}{% translate "The server could not understand the request. Check the address or try again." %}{% endblock %}
