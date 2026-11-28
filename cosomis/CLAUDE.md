@@ -197,7 +197,8 @@ actions out of their reach server-side, not just in the template.
 exceptions:
 
 - **Mapbox** (`MAPBOX_ACCESS_TOKEN`) — maps fall back gracefully if blank.
-- **CouchDB** (`NO_SQL_*`) — only hit by some NoSQL views.
+- **CouchDB** (`NO_SQL_*`) — the facilitators' app data, read by the Benin
+  sync commands and the new-needs pipeline through `no_sql_client.py`.
 - **S3** (`S3_*`) — `DEFAULT_FILE_STORAGE` is S3-backed; locally uploads
   will fail. Most flows don't touch uploads.
 - **Mixpanel** (`MIXPANEL_*`) — `Error tracking event: Mixpanel error: $token,

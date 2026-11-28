@@ -3,6 +3,19 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (CouchDB code)
+
+### Changed
+
+- `no_sql_client.py` is no longer flagged as legacy: it is the live CouchDB
+  client of the Benin sync commands and the new-needs pipeline.
+
+### Removed
+
+- `cdd_client.py` (no caller) and the five CouchDB / former-MIS facilitator
+  functions of `cosomis/utils.py` (never called, one referenced a model that
+  no longer exists). `cosomis/utils.py` keeps the template helper only.
+
 ## [Unreleased] — 2026-11-28 (management commands)
 
 ### Removed
