@@ -55,3 +55,18 @@ ENV/
 collected_static/
 
 db.sqlite3
+
+# Data files used as input/output of one-off import scripts, and the docs:
+# not needed to run the app. To run an import in
+# production, mount the folder holding the files (see docs/deploiement-prod.md).
+*.xlsx
+*.xls
+*.csv
+/*.json
+images_realisation_*
+Benin_localities_shp
+final_matching*
+new_*matching*
+*arbitrage*.json
+docs/
+*.md
