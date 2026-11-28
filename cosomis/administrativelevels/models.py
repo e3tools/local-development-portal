@@ -229,21 +229,27 @@ class AdministrativeLevel(BaseModel):
         return self.geographicalunit_set.get_queryset()
 
     def get_villages_coordinates(self):
-        coordinates = list()
+        """A village: its own {name, id, coordinates} (or [] without coordinates).
+        Any other level: the list of its descendant villages that have
+        coordinates. One query per tree level, then one for the villages."""
         if self.is_village():
             if self.longitude is not None and self.latitude is not None:
-                return {
-                    "name": self.name,
-                    "id": self.id,
-                    "coordinates": [float(self.longitude), float(self.latitude)]
-                }
-        for child in self.children.all():
-            if child.is_village():
-                if child.longitude is not None and child.latitude is not None:
-                    coordinates.append(child.get_villages_coordinates())
-            else:
-                coordinates += child.get_villages_coordinates()
-        return coordinates
+                return {"name": self.name, "id": self.id,
+                        "coordinates": [float(self.longitude), float(self.latitude)]}
+            return []
+        level_ids, frontier = [], [self.id]
+        while frontier:
+            frontier = list(AdministrativeLevel.objects.filter(parent_id__in=frontier).values_list("id", flat=True))
+            level_ids += frontier
+        villages = (
+            AdministrativeLevel.objects.filter(id__in=level_ids)
+            .filter(AdministrativeLevel.type_filter_q(AdministrativeLevel.VILLAGE))
+            .exclude(longitude=None).exclude(latitude=None)
+            .order_by("name").values("id", "name", "longitude", "latitude")
+        )
+        return [{"name": v["name"], "id": v["id"], "coordinates": [float(v["longitude"]), float(v["latitude"])]}
+                for v in villages]
+
 
 class AdministrativeLevelAlias(models.Model):
     administrative_level = models.ForeignKey(
