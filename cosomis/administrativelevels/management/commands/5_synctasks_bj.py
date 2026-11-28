@@ -90,7 +90,7 @@ def update_or_create_task(document):
 
 
 class Command(BaseCommand):
-    help = 'Description of your command'
+    help = 'Sync the planning cycle of each village (phases, activities, tasks and their status) from the facilitators CouchDB databases'
 
     def check_for_valid_facilitator(self, facilitator):
         db = self.nsc.get_db(facilitator).get_query_result({

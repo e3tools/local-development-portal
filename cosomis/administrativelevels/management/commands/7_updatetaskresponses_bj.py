@@ -60,7 +60,7 @@ def update_task_responses(document):
 
 
 class Command(BaseCommand):
-    help = 'Description of your command'
+    help = 'Update the form responses of the planning tasks from the facilitators CouchDB databases'
 
     def check_for_valid_facilitator(self, facilitator):
         db = self.nsc.get_db(facilitator).get_query_result({
