@@ -47,6 +47,8 @@ git branch -d benin/<type>-<sujet>                      # la branche de tâche p
 3. **Vérifier que rien de ce qui a été supprimé ne revient** : le registre `docs/code-supprime.md` liste le code retiré volontairement, et le test `cosomis/tests/test_removed_code.py` échoue si l'un de ces fichiers réapparaît.
 4. Tests, puis fusion dans `benin-main` comme une tâche normale.
 
+**Fichiers découpés sur `benin-main`.** `administrativelevels/views.py` est devenu le paquet `administrativelevels/views/` (un module par thème : `search`, `profiles`, `priorities`, `projects`, `attachments`). Si la branche source modifie encore l'ancien `views.py`, git signale un conflit « modified/deleted » : ne pas recréer le fichier (`git rm administrativelevels/views.py`), reporter la modification à la main dans le module qui contient la vue concernée (`git show <commit> -- cosomis/administrativelevels/views.py` pour voir le changement), et exporter toute nouvelle vue dans `views/__init__.py`.
+
 ## Code hérité
 
 Certains éléments viennent du déploiement togolais ou d'anciennes versions (synchronisation CouchDB, commandes de gestion numérotées `1_…` à `10_…`, anciens tableaux de bord). Ils ne sont supprimés qu'après arbitrage, et sont signalés comme « hérité » dans le code. Ce qui est supprimé est consigné dans `docs/code-supprime.md`.
