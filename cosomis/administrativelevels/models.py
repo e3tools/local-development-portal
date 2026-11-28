@@ -41,10 +41,10 @@ class AdministrativeLevel(BaseModel):
 
     TYPE = (  # Keep this order, is important for the gallery
         (VILLAGE, _('Village')),
-        (CANTON, _('Canton')),
+        (CANTON, _('Arrondissement')),
         (COMMUNE, _('Commune')),
-        (PREFECTURE, _('Prefecture')),
-        (REGION, _('Region'))
+        (PREFECTURE, _('Department')),
+        (REGION, _('Country'))
     )
 
     # Different country datasets store the same logical level under different
@@ -164,8 +164,17 @@ class AdministrativeLevel(BaseModel):
         labels = []
         cur = root
         seen = set()
+        type_labels = dict(cls.TYPE)
         while cur and cur.id not in seen:
-            labels.append((cur.type or "").strip().capitalize())
+            # A type matching a known level gets that level's translated label
+            # ("country" -> "Pays" in French); unknown types are shown as stored.
+            canonical = next(
+                (c for c in type_labels if cls.matches_type(cur.type, c)), None
+            )
+            labels.append(
+                type_labels[canonical] if canonical
+                else (cur.type or "").strip().capitalize()
+            )
             seen.add(cur.id)
             cur = cur.children.first()
         return labels
@@ -180,7 +189,7 @@ class AdministrativeLevel(BaseModel):
         than five levels.
         """
         fallback = (
-            _("Region"), _("Prefecture"), _("Commune"), _("Canton"), _("Village"),
+            _("Country"), _("Department"), _("Commune"), _("Arrondissement"), _("Village"),
         )
         keys = ("region", "prefecture", "commune", "canton", "village")
         labels = cls.get_hierarchy_labels() or []
@@ -253,7 +262,7 @@ class AdministrativeLevelAlias(models.Model):
 
 class GeographicalUnit(BaseModel):
     canton = models.ForeignKey('AdministrativeLevel', null=True, blank=True, on_delete=models.CASCADE, verbose_name=_("Administrative level"))
-    attributed_number_in_canton = models.IntegerField(verbose_name=_("Attributed number in canton"))
+    attributed_number_in_canton = models.IntegerField(verbose_name=_("Attributed number in arrondissement"))
     unique_code = models.CharField(max_length=100, unique=True, verbose_name=_("Unique code"))
     description = models.TextField(null=True, blank=True, verbose_name=_("Description"))
 

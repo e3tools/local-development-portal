@@ -319,7 +319,7 @@ class DashboardSubprojectsSectorsAndStepsListView(DashboardSubprojectsMixin, AJA
     def summary_subprojects_by_sectors_and_steps(self, all_subprojects, characters_length):
         datas = {
             _("N°"): {},
-            _("Region"): {},
+            _("Department"): {},
             _("Sites"): {},
             _("Structures"): {},
             _("Companies"): {},
@@ -337,12 +337,12 @@ class DashboardSubprojectsSectorsAndStepsListView(DashboardSubprojectsMixin, AJA
             canton = None
             try:
                 canton = subproject.get_canton()
-                datas[_("Region")][count] = canton.parent.parent.parent.name if canton else "-"
+                datas[_("Department")][count] = canton.parent.parent.name if canton else "-"
             except:
-                datas[_("Region")][count] = "-"
+                datas[_("Department")][count] = "-"
             
             village = subproject.get_village()
-            datas[_("Sites")][count] = village.name if village and village != "CCD" else (f'{canton.name} ({_("Canton")})' if village == "CCD" and canton else "-")
+            datas[_("Sites")][count] = village.name if village and village != "CCD" else (f'{canton.name} ({_("Arrondissement")})' if village == "CCD" and canton else "-")
 
             datas[_("Structures")][count] = (
                 subproject.full_title_of_approved_subproject \
@@ -365,7 +365,7 @@ class DashboardSubprojectsSectorsAndStepsListView(DashboardSubprojectsMixin, AJA
         # All sum
         columns_skip = [
             _("N°"),
-            _("Region"),
+            _("Department"),
             _("Sites"),
             _("Structures"),
             _("Companies"),

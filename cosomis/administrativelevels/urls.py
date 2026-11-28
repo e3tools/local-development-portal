@@ -1,5 +1,6 @@
 from django.conf.urls import include
 from django.urls import path
+from django.views.generic import RedirectView
 
 from administrativelevels import views
 from administrativelevels.views import CommunePrioritiesPartialView
@@ -21,12 +22,18 @@ urlpatterns = [
          name='attachment_download_by_id'),
 
     path('village/<int:pk>/', views.AdministrativeLevelDetailView.as_view(), name='village_detail'),
-    path('canton/<int:pk>/', views.CantonDetailView.as_view(), name='canton_detail'),
-    path('canton/<int:pk>/planning-summary/', views.CantonPlanningSummaryView.as_view(), name='canton_planning_summary'),
-    path('canton/<int:pk>/map/', views.CantonMapView.as_view(), name='canton_map'),
+    path('arrondissement/<int:pk>/', views.CantonDetailView.as_view(), name='canton_detail'),
+    path('arrondissement/<int:pk>/planning-summary/', views.CantonPlanningSummaryView.as_view(), name='canton_planning_summary'),
+    path('arrondissement/<int:pk>/map/', views.CantonMapView.as_view(), name='canton_map'),
     path('commune/<int:pk>/', views.CommuneDetailView.as_view(), name='commune_detail'),
     path('commune/<int:pk>/priorities-partial/', CommunePrioritiesPartialView.as_view(), name='commune_priorities_partial'),
-    path('canton/<int:pk>/priorities-partial/', views.CantonPrioritiesPartialView.as_view(), name='canton_priorities_partial'),
+    path('arrondissement/<int:pk>/priorities-partial/', views.CantonPrioritiesPartialView.as_view(), name='canton_priorities_partial'),
+    # Old `canton/` URLs (Togo vocabulary) redirect to their `arrondissement/`
+    # equivalent, so bookmarks and shared links keep working.
+    path('canton/<int:pk>/', RedirectView.as_view(pattern_name='administrativelevels:canton_detail', permanent=True, query_string=True)),
+    path('canton/<int:pk>/planning-summary/', RedirectView.as_view(pattern_name='administrativelevels:canton_planning_summary', permanent=True, query_string=True)),
+    path('canton/<int:pk>/map/', RedirectView.as_view(pattern_name='administrativelevels:canton_map', permanent=True, query_string=True)),
+    path('canton/<int:pk>/priorities-partial/', RedirectView.as_view(pattern_name='administrativelevels:canton_priorities_partial', permanent=True, query_string=True)),
     path('region/<int:pk>/', views.AdministrativeLevelDetailView.as_view(), name='region_detail'),
     path('prefecture/<int:pk>/', views.AdministrativeLevelDetailView.as_view(), name='prefecture_detail'),
 

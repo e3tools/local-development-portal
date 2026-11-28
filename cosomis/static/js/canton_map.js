@@ -390,7 +390,7 @@
         const strings = window.MAP_STRINGS || {};
 
         if (!subprojects || subprojects.length === 0) {
-            list.innerHTML = '<p class="text-muted p-2"><small>' + (strings.noInvestmentsFound || "No investments found in this canton.") + '</small></p>';
+            list.innerHTML = '<p class="text-muted p-2"><small>' + (strings.noInvestmentsFound || "No investments found in this arrondissement.") + '</small></p>';
             return;
         }
 

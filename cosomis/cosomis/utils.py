@@ -56,7 +56,7 @@ def delete_administrative_levels_who_are_not_attribute_to_facilitator():
     ads = AdministrativeLevel.objects.all()
 
     print("Village")
-    for ad in ads.filter(type="Village"):
+    for ad in ads.filter(AdministrativeLevel.type_filter_q(AdministrativeLevel.VILLAGE)):
         if str(ad.id) not in facilitators_village_liste:
             ad.delete()
 

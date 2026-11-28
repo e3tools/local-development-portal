@@ -193,15 +193,15 @@ class VillageSearchForm(forms.Form):
     region = forms.ModelChoiceField(
         queryset=AdministrativeLevel.objects.filter(parent__isnull=True),
         required=False,
-        empty_label=_("All regions"),
-        label=_("Region"),
+        empty_label=_("All countries"),
+        label=_("Country"),
     )
     # The remaining levels are populated dynamically by the cascading AJAX in
     # the template (parent_id-based), so the initial queryset is empty by design.
     prefecture = forms.ModelChoiceField(
         queryset=AdministrativeLevel.objects.none(),
         required=False,
-        label=_("Prefecture"),
+        label=_("Department"),
     )
     commune = forms.ModelChoiceField(
         queryset=AdministrativeLevel.objects.none(),
@@ -211,7 +211,7 @@ class VillageSearchForm(forms.Form):
     canton = forms.ModelChoiceField(
         queryset=AdministrativeLevel.objects.none(),
         required=False,
-        label=_("Canton"),
+        label=_("Arrondissement"),
     )
 
     def __init__(self, *args, hierarchy_labels=None, single_region=None, **kwargs):

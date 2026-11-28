@@ -290,11 +290,11 @@ class IndexListView(
 
     # Badge label, querystring key and canonical level of each admin filter
     ADM_LEVEL_BADGES = (
-        ("Regions", "region-filter", AdministrativeLevel.REGION),
-        ("Prefectures", "prefecture-filter", AdministrativeLevel.PREFECTURE),
-        ("Communes", "commune-filter", AdministrativeLevel.COMMUNE),
-        ("Cantons", "canton-filter", AdministrativeLevel.CANTON),
-        ("Villages", "village-filter", AdministrativeLevel.VILLAGE),
+        (_("Countries"), "region-filter", AdministrativeLevel.REGION),
+        (_("Departments"), "prefecture-filter", AdministrativeLevel.PREFECTURE),
+        (_("Communes"), "commune-filter", AdministrativeLevel.COMMUNE),
+        (_("Arrondissements"), "canton-filter", AdministrativeLevel.CANTON),
+        (_("Villages"), "village-filter", AdministrativeLevel.VILLAGE),
     )
 
     def _names_badge(self, queryset, key):
@@ -313,14 +313,14 @@ class IndexListView(
                 continue
             names = self._names_badge(level_qs, key)
             if names:
-                resp[label] = names
+                resp[str(label)] = names
         for label, key, queryset in (
             ("Categories", "category-filter", Category.objects.all()),
             ("Sectors", "sector-filter", Sector.objects.all()),
         ):
             names = self._names_badge(queryset, key)
             if names:
-                resp[label] = names
+                resp[str(label)] = names
 
         for key, value in self.request.GET.items():
             if key == "subpopulation-filter":
@@ -741,33 +741,40 @@ class ModeratorPackageReviewView(
             )
         return kwargs
 
+    SUBPOPULATION_FIELDS = (
+        "endorsed_by_youth",
+        "endorsed_by_women",
+        "endorsed_by_agriculturist",
+        "endorsed_by_pastoralist",
+    )
+
     def get_filters_context(self):
         kwargs = dict()
         adm_queryset = AdministrativeLevel.objects.all()
-        kwargs["regions"] = adm_queryset.filter(type=AdministrativeLevel.REGION)
+        kwargs["regions"] = adm_queryset.filter(AdministrativeLevel.type_filter_q(AdministrativeLevel.REGION))
 
-        kwargs["prefectures"] = adm_queryset.filter(type=AdministrativeLevel.PREFECTURE)
+        kwargs["prefectures"] = adm_queryset.filter(AdministrativeLevel.type_filter_q(AdministrativeLevel.PREFECTURE))
         if "region-filter" in self.request.GET:
             kwargs["prefectures"] = kwargs["prefectures"].filter(
                 parent__id=self.request.GET["region-filter"]
             )
 
-        kwargs["communes"] = adm_queryset.filter(type=AdministrativeLevel.COMMUNE)
+        kwargs["communes"] = adm_queryset.filter(AdministrativeLevel.type_filter_q(AdministrativeLevel.COMMUNE))
         if "prefecture-filter" in self.request.GET:
             kwargs["communes"] = kwargs["communes"].filter(
                 parent__id=self.request.GET["prefecture-filter"]
             )
 
-        kwargs["cantons"] = adm_queryset.filter(type=AdministrativeLevel.CANTON)
+        kwargs["cantons"] = adm_queryset.filter(AdministrativeLevel.type_filter_q(AdministrativeLevel.CANTON))
         if "commune-filter" in self.request.GET:
             kwargs["cantons"] = kwargs["cantons"].filter(
                 parent__id=self.request.GET["commune-filter"]
             )
 
-        kwargs["villages"] = adm_queryset.filter(type=AdministrativeLevel.VILLAGE)
-        if "cantons-filter" in self.request.GET:
+        kwargs["villages"] = adm_queryset.filter(AdministrativeLevel.type_filter_q(AdministrativeLevel.VILLAGE))
+        if "canton-filter" in self.request.GET:
             kwargs["villages"] = kwargs["villages"].filter(
-                parent__id=self.request.GET["cantons-filter"]
+                parent__id=self.request.GET["canton-filter"]
             )
 
         kwargs["query_strings"] = self.get_query_strings_context()
@@ -790,27 +797,31 @@ class ModeratorPackageReviewView(
         resp = dict()
         for key, value in self.request.GET.items():
             if key == "region-filter":
-                resp["Regions"] = ", ".join(
+                resp[str(_("Countries"))] = ", ".join(
                     AdministrativeLevel.objects.filter(
-                        id__in=[int(value)], type=AdministrativeLevel.REGION
+                        AdministrativeLevel.type_filter_q(AdministrativeLevel.REGION),
+                        id__in=[int(value)],
                     ).values_list("name", flat=True)
                 )
             if key == "prefecture-filter":
-                resp["Prefectures"] = ", ".join(
+                resp[str(_("Departments"))] = ", ".join(
                     AdministrativeLevel.objects.filter(
-                        id__in=[int(value)], type=AdministrativeLevel.PREFECTURE
+                        AdministrativeLevel.type_filter_q(AdministrativeLevel.PREFECTURE),
+                        id__in=[int(value)],
                     ).values_list("name", flat=True)
                 )
             if key == "commune-filter":
-                resp["Communes"] = ", ".join(
+                resp[str(_("Communes"))] = ", ".join(
                     AdministrativeLevel.objects.filter(
-                        id__in=[int(value)], type=AdministrativeLevel.COMMUNE
+                        AdministrativeLevel.type_filter_q(AdministrativeLevel.COMMUNE),
+                        id__in=[int(value)],
                     ).values_list("name", flat=True)
                 )
             if key == "village-filter":
-                resp["Villages"] = ", ".join(
+                resp[str(_("Villages"))] = ", ".join(
                     AdministrativeLevel.objects.filter(
-                        id__in=[int(value)], type=AdministrativeLevel.VILLAGE
+                        AdministrativeLevel.type_filter_q(AdministrativeLevel.VILLAGE),
+                        id__in=[int(value)],
                     ).values_list("name", flat=True)
                 )
 
@@ -836,61 +847,58 @@ class ModeratorPackageReviewView(
             "region-filter"
         ] not in ["", None]:
             queryset = queryset.filter(
-                administrative_level__parent__parent__parent__parent__id=self.request.GET[
+                AdministrativeLevel.type_filter_q(AdministrativeLevel.REGION, field="investment__administrative_level__parent__parent__parent__parent__type"),
+                investment__administrative_level__parent__parent__parent__parent__id=self.request.GET[
                     "region-filter"
                 ],
-                administrative_level__parent__parent__parent__parent__type=AdministrativeLevel.REGION,
             )
         if "prefecture-filter" in self.request.GET and self.request.GET[
             "prefecture-filter"
         ] not in ["", None]:
             queryset = queryset.filter(
-                administrative_level__parent__parent__parent__id=self.request.GET[
+                AdministrativeLevel.type_filter_q(AdministrativeLevel.PREFECTURE, field="investment__administrative_level__parent__parent__parent__type"),
+                investment__administrative_level__parent__parent__parent__id=self.request.GET[
                     "prefecture-filter"
                 ],
-                administrative_level__parent__parent__parent__type=AdministrativeLevel.PREFECTURE,
             )
         if "commune-filter" in self.request.GET and self.request.GET[
             "commune-filter"
         ] not in ["", None]:
             queryset = queryset.filter(
-                administrative_level__parent__parent__id=self.request.GET[
+                AdministrativeLevel.type_filter_q(AdministrativeLevel.COMMUNE, field="investment__administrative_level__parent__parent__type"),
+                investment__administrative_level__parent__parent__id=self.request.GET[
                     "commune-filter"
                 ],
-                administrative_level__parent__parent__type=AdministrativeLevel.COMMUNE,
             )
         if "canton-filter" in self.request.GET and self.request.GET[
             "canton-filter"
         ] not in ["", None]:
             queryset = queryset.filter(
-                administrative_level__parent__id=self.request.GET["canton-filter"],
-                administrative_level__parent__type=AdministrativeLevel.CANTON,
+                AdministrativeLevel.type_filter_q(AdministrativeLevel.CANTON, field="investment__administrative_level__parent__type"),
+                investment__administrative_level__parent__id=self.request.GET["canton-filter"],
             )
         if "village-filter" in self.request.GET and self.request.GET[
             "village-filter"
         ] not in ["", None]:
             queryset = queryset.filter(
-                administrative_level__id=self.request.GET["village-filter"],
-                administrative_level__type=AdministrativeLevel.VILLAGE,
+                AdministrativeLevel.type_filter_q(AdministrativeLevel.VILLAGE, field="investment__administrative_level__type"),
+                investment__administrative_level__id=self.request.GET["village-filter"],
             )
 
         if "sector-filter" in self.request.GET and self.request.GET[
             "sector-filter"
         ] not in ["", None]:
-            queryset = queryset.filter(sector__id=self.request.GET["sector-filter"])
+            queryset = queryset.filter(investment__sector__id=self.request.GET["sector-filter"])
         if "category-filter" in self.request.GET and self.request.GET[
             "category-filter"
         ] not in ["", None]:
             queryset = queryset.filter(
-                sector__category__id=self.request.GET["category-filter"]
+                investment__sector__category__id=self.request.GET["category-filter"]
             )
 
-        if "subpopulation-filter" in self.request.GET and self.request.GET[
-            "subpopulation-filter"
-        ] not in ["", None]:
-            queryset = queryset.filter(
-                **{self.request.GET["subpopulation-filter"]: True}
-            )
+        subpopulation = self.request.GET.get("subpopulation-filter")
+        if subpopulation in self.SUBPOPULATION_FIELDS:
+            queryset = queryset.filter(**{f"investment__{subpopulation}": True})
 
         return {"package_investments": queryset}
 

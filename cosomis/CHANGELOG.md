@@ -3,6 +3,37 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (Benin level vocabulary)
+
+### Changed
+
+- **Benin vocabulary everywhere in the UI**: "Canton" → "Arrondissement",
+  "Prefecture" → "Department" (Département), and the root level ("Region") →
+  "Country" (Pays). Source strings and the French catalog are updated; the
+  internal names (`CANTON`, `CantonDetailView`, `canton-filter`…) are unchanged.
+- The arrondissement profile moves to `/administrative-levels/arrondissement/<id>/`
+  (and its `planning-summary/`, `map/`, `priorities-partial/` sub-pages); the
+  old `canton/<id>/…` URLs redirect permanently, query string included.
+- `AdministrativeLevel.get_hierarchy_labels()` returns the translated level
+  name when a stored type matches a known level ("country" → "Pays").
+- Filter badges on the investments pages are translated.
+- Migration `0036_level_labels_benin` (choice/verbose labels only, no schema change).
+
+### Fixed
+
+- Package, cart and project tables showed the arrondissement under
+  "Commune", the commune under "Prefecture" and the department under
+  "Region": columns are now Village / Arrondissement / Commune / Department.
+- Moderator package review: the level dropdowns were empty and the level,
+  sector and category filters raised an error (they queried fields that
+  don't exist on `PackageFundedInvestment`, and literal Togo type names).
+  They now go through the investment and `type_filter_q`; the village
+  dropdown follows the selected arrondissement; the sub-population filter
+  only accepts the four known fields. Its "Region" column showed the country.
+- Legacy dashboards (`dashboard/forms.py`, waves and sub-projects tables)
+  filtered on literal Togo type names and showed the country where the
+  department was expected.
+
 ## [Unreleased] — 2026-10-29 (category review page)
 
 ### Added

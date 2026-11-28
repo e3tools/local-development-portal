@@ -388,12 +388,12 @@
 <script type="text/javascript">
     $("#id_region").select2({
         language: '{{ current_language }}',
-        placeholder: "{{ form.region.label|default:_('Region') }}",
+        placeholder: "{{ form.region.label|default:_('Country') }}",
         allowClear: true,
         width: 'inherit'
     });
     $("#id_prefecture").select2({
-        placeholder: "{{ form.prefecture.label|default:_('Prefecture') }}",
+        placeholder: "{{ form.prefecture.label|default:_('Department') }}",
         language: '{{ current_language }}',
         allowClear: true,
         width: 'inherit'
@@ -405,7 +405,7 @@
         width: 'inherit'
     });
     $("#id_canton").select2({
-        placeholder: "{{ form.canton.label|default:_('Canton') }}",
+        placeholder: "{{ form.canton.label|default:_('Arrondissement') }}",
         language: '{{ current_language }}',
         allowClear: true,
         width: 'inherit'

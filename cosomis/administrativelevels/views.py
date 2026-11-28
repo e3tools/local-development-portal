@@ -179,7 +179,7 @@ class AdministrativeLevelSearchListView(PageMixin, LoginRequiredApproveRequiredM
         ctx["hierarchy_labels"] = hierarchy_labels
         ctx["leaf_label"] = hierarchy_labels[-1] if hierarchy_labels else _("Village")
         ctx["parent_of_leaf_label"] = (
-            hierarchy_labels[-2] if len(hierarchy_labels) >= 2 else _("Canton")
+            hierarchy_labels[-2] if len(hierarchy_labels) >= 2 else _("Arrondissement")
         )
         return ctx
 

@@ -468,18 +468,19 @@ class AdmLevelFilterTest(FiltersBaseTest):
         badges = response.context["query_strings"]
         split = lambda value: set(value.split(", "))
         self.assertEqual(split(badges["Communes"]), {"Commune 1", "Commune 3"})
-        self.assertEqual(badges["Cantons"], "Arr 2")
+        self.assertEqual(badges["Arrondissements"], "Arr 2")
         self.assertEqual(split(badges["Categories"]), {"Infrastructure", "Health"})
         self.assertEqual(split(badges["Sectors"]), {"Water", "Clinic"})
 
     def test_single_root_badge_is_hidden(self):
         badges = self._get_page("?region-filter=%d" % self.country.id).context["query_strings"]
-        self.assertNotIn("Regions", badges)
+        # Badge labels are translated; the test URL uses the default language (fr).
+        self.assertNotIn("Pays", badges)
 
     def test_root_badge_is_shown_when_there_are_several_roots(self):
         AdministrativeLevel.objects.create(name="Togo", type="Region")
         badges = self._get_page("?region-filter=%d" % self.country.id).context["query_strings"]
-        self.assertEqual(badges["Regions"], "Bénin")
+        self.assertEqual(badges["Pays"], "Bénin")
 
     def test_post_keeps_every_selected_commune(self):
         self._login()

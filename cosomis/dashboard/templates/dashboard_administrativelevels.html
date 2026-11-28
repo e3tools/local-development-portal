@@ -314,11 +314,11 @@
 {% block select2 %}
     <script type="text/javascript">
         $("#id_region").select2({
-            placeholder: "{% translate 'Region' %}",
+            placeholder: "{% translate 'Country' %}",
             allowClear: true
         });
         $("#id_prefecture").select2({
-            placeholder: "{% translate 'Prefecture' %}",
+            placeholder: "{% translate 'Department' %}",
             allowClear: true,
         });
         $("#id_commune").select2({
@@ -326,7 +326,7 @@
             allowClear: true,
         });
          $("#id_canton").select2({
-            placeholder: "{% translate 'Canton' %}",
+            placeholder: "{% translate 'Arrondissement' %}",
             allowClear: true,
         });
          $("#id_village").select2({

@@ -63,7 +63,7 @@ class DashboardAdministrativeLevelMixin:
         administrative_levels_ids = list(set(administrative_levels_ids))
         administrative_levels = AdministrativeLevel.objects.filter(id__in=administrative_levels_ids)
         if administrative_level_type == "All":
-            administrative_levels = AdministrativeLevel.objects.filter(type="Region")
+            administrative_levels = AdministrativeLevel.objects.filter(AdministrativeLevel.type_filter_q(AdministrativeLevel.REGION))
         elif ald_filter_ids and administrative_level_type != "All":
             administrative_levels = AdministrativeLevel.objects.filter(parent__id__in=ald_filter_ids)
         elif administrative_level_type:
@@ -90,7 +90,7 @@ class DashboardWaveListView(DashboardAdministrativeLevelMixin, AJAXRequestMixin,
     def summary_administrative_level_waves(self, all_administrative_levels_waves, project_id=1):
         datas = {
             _("Wave"): {},
-            _("Cantons covered"): {},
+            _("Arrondissements covered"): {},
             _("Number of villages"): {},
             _("Number of geographic intervention units"): {},
             _("CVD"): {},
@@ -113,7 +113,7 @@ class DashboardWaveListView(DashboardAdministrativeLevelMixin, AJAXRequestMixin,
             
             cantons = []
             for adl_wave in administrative_levels_waves:
-                if adl_wave.administrative_level and adl_wave.administrative_level.type == "Canton":
+                if adl_wave.administrative_level and adl_wave.administrative_level.is_canton():
                     cantons.append(adl_wave.administrative_level)
 
             cantons_ids = []
@@ -133,11 +133,9 @@ class DashboardWaveListView(DashboardAdministrativeLevelMixin, AJAXRequestMixin,
 
             _d_cantons = {}
             for c in cantons:
-                if c.parent and c.parent.parent and c.parent.parent.parent:
-                    if _d_cantons.get(c.parent.parent.parent.name):
-                        _d_cantons[c.parent.parent.parent.name].append(c)
-                    else:
-                        _d_cantons[c.parent.parent.parent.name] = [c]
+                # arrondissement -> commune -> département
+                if c.parent and c.parent.parent:
+                    _d_cantons.setdefault(c.parent.parent.name, []).append(c)
 
             cantons_covered_str = ""
             len_d_cantons = len(_d_cantons)
@@ -145,12 +143,12 @@ class DashboardWaveListView(DashboardAdministrativeLevelMixin, AJAXRequestMixin,
             for region_name, _cantons in _d_cantons.items():
                 len_cantons = len(_cantons)
                 total_cantons += len_cantons
-                cantons_covered_str += f'{_("%(len_cantons)s cantons in the %(region_name)s region") % {"region_name": region_name, "len_cantons": len_cantons}} ({", ".join([c.name for c in _cantons])})'
+                cantons_covered_str += f'{_("%(len_cantons)s arrondissements in the %(region_name)s department") % {"region_name": region_name, "len_cantons": len_cantons}} ({", ".join([c.name for c in _cantons])})'
                 c += 1
                 if len_d_cantons != c:
                     cantons_covered_str += "\\n"
 
-            datas[_("Cantons covered")][count] = cantons_covered_str
+            datas[_("Arrondissements covered")][count] = cantons_covered_str
 
             datas[_("Number of villages")][count] = len(villages_ids)
             datas[_("Number of geographic intervention units")][count] = nbr_geographical_unit
@@ -171,9 +169,9 @@ class DashboardWaveListView(DashboardAdministrativeLevelMixin, AJAXRequestMixin,
 
         # All sum
         datas[_("Wave")][count] = _("Total")
-        datas[_("Cantons covered")][count] = total_cantons
+        datas[_("Arrondissements covered")][count] = total_cantons
 
-        columns_skip = [_("Wave"), _("Cantons covered")]
+        columns_skip = [_("Wave"), _("Arrondissements covered")]
         for k_data in datas.keys():
             _sum = 0
             if k_data not in columns_skip:
@@ -310,7 +308,7 @@ class DashboardSummaryAdministrativeLevelNumberListView(DashboardAdministrativeL
         }
         
         lines = AdministrativeLevel.objects.filter(
-            Q(parent__id__in=ald_filter_ids) if ald_filter_ids else Q(type="Region")
+            Q(parent__id__in=ald_filter_ids) if ald_filter_ids else AdministrativeLevel.type_filter_q(AdministrativeLevel.REGION)
         )
         
         columns = get_children_types_administrativelevels(administrative_level_type)
@@ -389,7 +387,7 @@ class DashboardSummaryAdministrativeLevelAllocationListView(DashboardAdministrat
 
     def summary_administrative_level_allocation(self, adl_ids, project_id=1):
         datas = {
-            _("Cantons"): {},
+            _("Arrondissements"): {},
             _("Component"): {},
             _("Allocation") + " FCFA": {},
             _("Total estimate for subprojects") + " FCFA": {},
@@ -412,7 +410,7 @@ class DashboardSummaryAdministrativeLevelAllocationListView(DashboardAdministrat
         for line in lines:
             _ids = ([line.administrative_level.id] + get_administrative_level_ids_descendants(line.administrative_level.id, None, []))
             for component in components:
-                datas[_("Cantons")][count] = line.administrative_level.name
+                datas[_("Arrondissements")][count] = line.administrative_level.name
                 datas[_("Component")][count] = component.name
 
                 try:
@@ -465,7 +463,7 @@ class DashboardSummaryAdministrativeLevelAllocationListView(DashboardAdministrat
         # All sum
         c = 0
         for component in components:
-            datas[_("Cantons")][count+c] = _("Total")
+            datas[_("Arrondissements")][count+c] = _("Total")
             datas[_("Component")][count+c] = component.name
             amount__sum = AdministrativeLevelAllocation.objects.filter(
                         cvd=None,
@@ -497,7 +495,7 @@ class DashboardSummaryAdministrativeLevelAllocationListView(DashboardAdministrat
             
             c += 1
             
-        datas[ _("Cantons")][count+c] = _("Total")
+        datas[ _("Arrondissements")][count+c] = _("Total")
         datas[ _("Component")][count+c] = _("All")
         datas[_("Allocation") + " FCFA"][count+c] = AdministrativeLevelAllocation.objects.filter(
                         cvd=None
@@ -521,7 +519,7 @@ class DashboardSummaryAdministrativeLevelAllocationListView(DashboardAdministrat
         datas[_("Exact amount spent on subprojects") + " FCFA"][count+c] = 0     
         datas[_("Remaining amount") + " FCFA"][count+c] = 0   
 
-        # columns_skip = [ _("Cantons")]
+        # columns_skip = [ _("Arrondissements")]
         # for k_data in datas.keys():
         #     _sum = 0
         #     if k_data not in columns_skip:

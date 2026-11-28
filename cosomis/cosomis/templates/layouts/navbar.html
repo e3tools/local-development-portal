@@ -31,7 +31,7 @@
             </li>
             <li class="nav-item shadow-sm bg-light rounded pt-2" style="margin-left: 25px; padding-left: 15px; padding-right: 15px;">
                 <a class="font-weight-bold" style="color: #599cf7 !important;">
-                    {% if administrativelevel_profile.type == "Village" %}
+                    {% if administrativelevel_profile.is_village %}
                     {{ administrativelevel_profile.name }}
                     {% if administrativelevel_profile.cvd and administrativelevel_profile.cvd.get_villages|length > 1 %}
                     ({{ administrativelevel_profile.cvd }}:

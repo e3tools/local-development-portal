@@ -138,9 +138,9 @@
                                 <div class="row">
                                     <div class="col-4">
                                         <div class="form-group">
-                                            <label for="region-select-id">{% translate 'Region' %}</label>
-                                            <select class="form-control" name="region-filter" empty-option="{% translate 'Region' %}" style="width: 100%;" id="region-select-id">
-                                                <option selected value="">{% translate 'Region' %}</option>
+                                            <label for="region-select-id">{% translate 'Country' %}</label>
+                                            <select class="form-control" name="region-filter" empty-option="{% translate 'Country' %}" style="width: 100%;" id="region-select-id">
+                                                <option selected value="">{% translate 'Country' %}</option>
                                                 {% for region in regions %}
                                                     {% if 'region-filter' in query_strings_raw %}
                                                         {% if query_strings_raw|get_item:'region-filter' == region.id %}
@@ -197,9 +197,9 @@
                                 <div class="row">
                                     <div class="col-4">
                                         <div class="form-group">
-                                            <label for="prefecture-select-id">{% translate 'Prefecture' %}</label>
-                                            <select class="form-control" name="prefecture-filter" id="prefecture-select-id" empty-option="{% translate 'Prefecture' %}" style="width: 100%;" {% if not 'commune-filter' in query_strings_raw %}disabled{% endif %}>
-                                                <option selected value="">{% translate 'Prefecture' %}</option>
+                                            <label for="prefecture-select-id">{% translate 'Department' %}</label>
+                                            <select class="form-control" name="prefecture-filter" id="prefecture-select-id" empty-option="{% translate 'Department' %}" style="width: 100%;" {% if not 'commune-filter' in query_strings_raw %}disabled{% endif %}>
+                                                <option selected value="">{% translate 'Department' %}</option>
                                                 {% for prefecture in prefectures %}
                                                     {% if 'prefecture-filter' in query_strings_raw %}
                                                         {% if query_strings_raw|get_item:'prefecture-filter' == prefecture.id %}
@@ -216,9 +216,9 @@
                                     </div>
                                     <div class="col-4">
                                         <div class="form-group">
-                                            <label for="canton-select-id">{% translate 'Canton' %}</label>
-                                            <select class="form-control" name="canton-filter" id="canton-select-id" empty-option="{% translate 'Canton' %}" style="width: 100%;" {% if not 'commune-filter' in query_strings_raw %}disabled{% endif %}>
-                                                <option selected value="">{% translate 'Canton' %}</option>
+                                            <label for="canton-select-id">{% translate 'Arrondissement' %}</label>
+                                            <select class="form-control" name="canton-filter" id="canton-select-id" empty-option="{% translate 'Arrondissement' %}" style="width: 100%;" {% if not 'commune-filter' in query_strings_raw %}disabled{% endif %}>
+                                                <option selected value="">{% translate 'Arrondissement' %}</option>
                                                 {% for canton in cantons %}
                                                     {% if 'canton-filter' in query_strings_raw %}
                                                         {% if query_strings_raw|get_item:'canton-filter' == canton.id %}
@@ -290,19 +290,19 @@
                                         <div class="custom-control custom-switch">
                                             <input checked class="custom-control-input column-switch"
                                                    data-column="5" id="customSwitchCommunity" type="checkbox">
-                                            <label class="custom-control-label" for="customSwitchCommunity">{% translate 'Commune' %}</label>
+                                            <label class="custom-control-label" for="customSwitchCommunity">{% translate 'Arrondissement' %}</label>
                                         </div>
                                         <div class="custom-control custom-switch">
                                             <input checked class="custom-control-input column-switch"
                                                    data-column="6" id="customSwitchPrefecture" type="checkbox">
-                                            <label class="custom-control-label" for="customSwitchPrefecture">{% translate 'Prefecture' %}</label>
+                                            <label class="custom-control-label" for="customSwitchPrefecture">{% translate 'Commune' %}</label>
                                         </div>
                                     </div>
                                     <div class="col-4">
                                         <div class="custom-control custom-switch">
                                             <input checked class="custom-control-input column-switch"
                                                    data-column="7" id="customSwitchRegion" type="checkbox">
-                                            <label class="custom-control-label" for="customSwitchRegion">{% translate 'Region' %}</label>
+                                            <label class="custom-control-label" for="customSwitchRegion">{% translate 'Department' %}</label>
                                         </div>
                                         <div class="custom-control custom-switch">
                                             <input checked class="custom-control-input column-switch"
@@ -399,9 +399,9 @@
                                 <th data-priority="3" class="align-middle">{% translate 'Subproject type' %}</th>
                                 <th data-priority="4" class="align-middle">{% translate 'Estimate cost' %}</th>
                                 <th data-priority="5" class="align-middle">{% translate 'Village' %}</th>
-                                <th data-priority="6" class="align-middle">{% translate 'Commune' %}</th>
-                                <th data-priority="7" class="align-middle">{% translate 'Prefecture' %}</th>
-                                <th data-priority="8" class="align-middle">{% translate 'Region' %}</th>
+                                <th data-priority="6" class="align-middle">{% translate 'Arrondissement' %}</th>
+                                <th data-priority="7" class="align-middle">{% translate 'Commune' %}</th>
+                                <th data-priority="8" class="align-middle">{% translate 'Department' %}</th>
                                 <th data-priority="11" class="align-middle">{% translate 'Status' %}</th>
 {#                                <th data-priority="12" class="align-middle">{% translate 'Reason' %}</th>#}
                                 <th data-priority="13" class="align-middle"></th>
@@ -424,9 +424,9 @@
                                 {{ package_investment.investment.estimated_cost }} FCFA
                             </td>
                             <td>{{ package_investment.investment.administrative_level.name }}</td>
+                            <td>{{ package_investment.investment.administrative_level.parent.name }}</td>
                             <td>{{ package_investment.investment.administrative_level.parent.parent.name }}</td>
                             <td>{{ package_investment.investment.administrative_level.parent.parent.parent.name }}</td>
-                            <td>{{ package_investment.investment.administrative_level.parent.parent.parent.parent.name }}</td>
 {#                            <td>{{ package_investment.investment.ranking }}</td>#}
 {#                            <td>#}
 {#                                {% if package_investment.investment.endorsed_by_youth %}#}
