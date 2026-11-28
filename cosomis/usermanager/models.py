@@ -179,6 +179,10 @@ class ValidationCode(BaseModel):
 # Default token lifetime: 3 years
 TOKEN_LIFETIME = settings.SIMPLE_JWT['ACCESS_TOKEN_LIFETIME'] if settings.SIMPLE_JWT and 'ACCESS_TOKEN_LIFETIME' in settings.SIMPLE_JWT else timedelta(days=365*3)
 
+def default_token_expiry():
+    return timezone.now() + TOKEN_LIFETIME
+
+
 class UserToken(BaseModel):
     """
     Stocke les jetons d'accès pour un service API tiers, liés à un utilisateur.
@@ -190,14 +194,16 @@ class UserToken(BaseModel):
     
     refresh_token = models.TextField(
         null=True, blank=True,
-        default=timezone.now() + TOKEN_LIFETIME,
         verbose_name="Jeton de Rafraîchissement",
         help_text="Permet d'obtenir un nouveau jeton d'accès sans reconnexion."
     )
     
     service_name = models.CharField(max_length=100,default='External_API',verbose_name="Nom du Service Tiers")
     
-    expires_at = models.DateTimeField(default=timezone.now() + TOKEN_LIFETIME)
+    # A callable, evaluated for each new token (a fixed date computed when the
+    # module was imported made every token share one expiry and produced a
+    # new migration on every makemigrations).
+    expires_at = models.DateTimeField(default=default_token_expiry)
 
 
     def __str__(self):

@@ -3,6 +3,18 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (UserToken defaults)
+
+### Fixed
+
+- `UserToken.expires_at` defaulted to a date computed once at import time:
+  every token created by the same process shared one expiry, and
+  `makemigrations` proposed a new usermanager migration every time. It now
+  uses a callable (`default_token_expiry`).
+- `UserToken.refresh_token` (a text field never written by the code)
+  defaulted to a date; the default is removed and migration
+  `usermanager.0013_usertoken_defaults` clears the dates stored there.
+
 ## [Unreleased] — 2026-11-28 (partner structure: organizations, focal point, projects)
 
 ### Added
