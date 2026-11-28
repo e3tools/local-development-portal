@@ -3,6 +3,28 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (profile pages: SQL queries)
+
+### Performance
+
+Measured on the local Benin data (queries / response time):
+
+| Page | Before | After |
+|---|---|---|
+| Country | 1,197 q / 719 ms | 41 q / 180 ms |
+| Department | 401 q / 398 ms | 39 q / 109 ms |
+| Commune | 108 q / 140 ms | 31 q / 136 ms |
+
+- The generic profile view walked every descendant recursively (one query
+  per node) to build `children_services_infrastructures`, which no template
+  displays: the walk, its two templates and the `InfrastructurePercentage`
+  filter are removed (listed in `docs/code-supprime.md`).
+- `AdministrativeLevel.get_villages_coordinates()` uses one query per tree
+  level plus one for the villages, instead of one per node.
+- Commune "Villages" tab: the arrondissement of each village is loaded with
+  the villages (`select_related`); villages are sorted by arrondissement,
+  then name.
+
 ## [Unreleased] — 2026-11-28 (removed-code registry)
 
 ### Added

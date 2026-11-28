@@ -16,6 +16,8 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | `administrativelevels/templates/commune/tabs/priorities.html` | Idem | 6240e16c |
 | `administrativelevels/tests/test_canton_priorities_partial_view.py` | Testait la vue partielle supprimée | 6240e16c |
 | `administrativelevels/tests/test_commune_priorities_partial_view.py` | Idem | 6240e16c |
+| `administrativelevels/templates/administrative_level/detail/tabs/service_infrastructure.html` | Inclus nulle part (l'onglet « Infrastructure » du village affiche « Bientôt disponible ») | benin/perf-profils-requetes |
+| `administrativelevels/templates/administrative_level/detail/tabs/upper_service_infrastructure.html` | Inclus nulle part ; son calcul récursif coûtait ~1 000 requêtes sur la page pays | benin/perf-profils-requetes |
 
 ## Routes (noms d'URL)
 
@@ -30,5 +32,6 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | Élément | Raison | Supprimé dans |
 |---|---|---|
 | Vues `CartView`, `PackageDetailView`, `InvestorApprovesListView`, `ModeratorApprovalsListView`, `ModeratorPackageReviewView` ; formulaires `InvestmentsForm`, `PackageApprovalForm`, `UserApprovalForm` | Remplacés par le panier partenaire, les positionnements et la gestion des partenaires (les anciennes URL redirigent) | e2ed6a2f |
+| Méthode `AdministrativeLevelDetailView.__get_upper_services_infrastructure` et filtre de gabarit `InfrastructurePercentage` | Ne servaient qu'au gabarit `upper_service_infrastructure.html`, inclus nulle part | benin/perf-profils-requetes |
 | Mixins `CommunePrioritiesMixin`, `CantonPrioritiesMixin` | Remplacés par `administrativelevels/locality_priorities.py` | 6240e16c |
 | Signal d'e-mail « bienvenue » à chaque création d'utilisateur ; signal d'e-mail de statut de package | Remplacés par les e-mails explicites de `usermanager/emails.py` | e2ed6a2f |

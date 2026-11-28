@@ -646,11 +646,6 @@ def project_status_color(raw_status):
         return "badge-success"
     return ""
 
-@register.filter(name="InfrastructurePercentage")
-def get_infrastructure_percentage(infrastructure_dict, total_ids):
-    return len(infrastructure_dict["ids_true"]) * 100 / len(total_ids)
-
-
 @register.filter(name="zip")
 def zip_lists(a, b):
     return zip_longest(a, b, fillvalue={'name': '', 'id': 0})

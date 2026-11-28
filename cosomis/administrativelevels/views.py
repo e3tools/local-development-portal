@@ -225,11 +225,6 @@ class AdministrativeLevelDetailView(PageMixin, LoginRequiredApproveRequiredMixin
 
         context["context_object_name"] = admin_level.type.lower()
 
-        if admin_level.children.all():
-            context['children_services_infrastructures'], context[
-                'children_services_infrastructures_total_ids'] = self.__get_upper_services_infrastructure(admin_level)
-            context['children_services_infrastructures_total_ids'] = list(
-                set(context['children_services_infrastructures_total_ids']))
 
         context['phases'] = self._get_planning_cycle()
         context['development_plan'] = self._get_development_plan(context['phases'])
@@ -446,43 +441,6 @@ class AdministrativeLevelDetailView(PageMixin, LoginRequiredApproveRequiredMixin
                     ).first()
         return None
 
-    def __get_upper_services_infrastructure(self, parent):
-        children = parent.children.all()
-        final_resp = dict()
-        final_total_ids = list()
-        for child in children:
-            grandchildren = child.children.all()
-            if grandchildren:
-                base_resp, total_ids = self.__get_upper_services_infrastructure(child)
-            else:
-                base_resp = child.infrastructure
-                if base_resp is not None:
-                    for key, value in base_resp.items():
-                        for k, v in base_resp[key].items():
-                            if base_resp[key][k]:
-                                base_resp[key][k] = {'ids_true': [child.id]}
-                            else:
-                                base_resp[key][k] = {'ids_true': []}
-                            total_ids = [child.id]
-                else:
-                    final_total_ids += [child.id]
-                    logger.debug("Village without infrastructure: %s", child.id)
-
-            if base_resp is not None:
-                for key, value in base_resp.items():
-                    if key in final_resp:
-                        for i, v in base_resp[key].items():
-                            if i in final_resp[key]:
-                                final_resp[key][i]['ids_true'] += base_resp[key][i]['ids_true']
-                            else:
-                                final_resp[key][i] = base_resp.key.i
-                            final_total_ids += total_ids
-                    else:
-                        final_resp[key] = base_resp[key]
-                        final_total_ids += total_ids
-
-        return final_resp, final_total_ids
-
 
 class AdministrativeLevelInfrastructureDistributionDetailView(
     PageMixin, LoginRequiredApproveRequiredMixin, TemplateView
@@ -600,7 +558,7 @@ class CommuneDetailView(PageMixin, LoginRequiredApproveRequiredMixin, DetailView
 
         context["villages"] = AdministrativeLevel.objects.filter(
             parent__parent=admin_level
-        ).annotate(
+        ).select_related("parent").order_by("parent__name", "name").annotate(
             total_estimated_cost=Coalesce(
                 Sum('investments__estimated_cost'), 0
             ),
