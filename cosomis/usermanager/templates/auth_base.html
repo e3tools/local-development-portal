@@ -1,0 +1,46 @@
+{% load static i18n %}
+{% comment %}Shared shell of the signed-out / not-yet-approved pages (sign-up, pending approval).{% endcomment %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'fr' }}">
+<head>
+    <meta charset="utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicon-16x16.png' %}">
+    <title>{% block title %}{{ PROGRAM_NAME }}{% endblock %}</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback"/>
+    <link rel="stylesheet" href="{% static 'AdminLTE/plugins/fontawesome-free/css/all.min.css' %}"/>
+    <link rel="stylesheet" href="{% static 'AdminLTE/plugins/select2/css/select2.min.css' %}"/>
+    <link rel="stylesheet" href="{% static 'AdminLTE/dist/css/adminlte.css' %}"/>
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}"/>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="hold-transition login-page">
+{% if OTHER_LANGUAGES %}
+    <nav class="main-header navbar navbar-expand">
+        <ul class="navbar-nav ml-auto">
+            {% include 'layouts/language_dropdown.html' %}
+        </ul>
+    </nav>
+{% endif %}
+<div class="login-box {% block box_class %}{% endblock %}">
+    <div class="login-logo">
+        <p class="structure_name">{{ PROGRAM_NAME }}</p>
+    </div>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %}" role="alert">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+</div>
+<script src="{% static 'AdminLTE/plugins/jquery/jquery.min.js' %}"></script>
+<script src="{% static 'AdminLTE/plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'AdminLTE/dist/js/adminlte.js' %}"></script>
+<script src="{% static 'js/setLanguajeDjangoTranslation.js' %}"></script>
+<script src="{% static 'js/disableOnSubmit.js' %}"></script>
+{% block javascript %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,25 @@
+digraph parcours {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.5, ranksep=0.32, bgcolor="white", pad=0.3];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, width=3.8, margin="0.2,0.10"];
+  edge  [color="#6b7280", arrowsize=0.8];
+
+  // Partner steps: green · administrator: grey · programme team: orange
+  n1 [label="1. Le partenaire s'inscrit\n(il choisit son organisation ou en propose une)", fillcolor="#e8f5ec", color="#009639"];
+  n2 [label="2. L'administrateur valide le compte\n(et l'organisation proposée)", fillcolor="#f3f4f6", color="#4b5563"];
+  n3 [label="3. Le partenaire consulte les besoins, les profils,\nle tableau de bord, la galerie ; il exporte en Excel", fillcolor="#e8f5ec", color="#009639"];
+  n4 [label="4. Il ajoute des besoins à son panier\n(et, s'il le veut, le projet ou la source de financement)", fillcolor="#e8f5ec", color="#009639"];
+  n5 [label="5. Il soumet son panier : c'est un positionnement", fillcolor="#e8f5ec", color="#009639"];
+  n6 [label="6. L'administrateur accepte ou refuse\nchaque besoin du positionnement", fillcolor="#f3f4f6", color="#4b5563"];
+  n7 [label="7. Le partenaire voit la réponse, besoin par besoin", fillcolor="#e8f5ec", color="#009639"];
+  n8 [label="8. Le financement réel des sous-projets reste suivi\npar l'équipe du programme (hors espace partenaire)", fillcolor="#fff7e6", color="#b45309"];
+  n1 -> n2 -> n3 -> n4 -> n5 -> n6 -> n7;
+  n6 -> n8 [style=dashed];
+
+  subgraph cluster_legend { label="Légende"; fontsize=10; color="#e5e7eb"; style=rounded;
+    node [width=1.4, fontsize=9, margin="0.1,0.05"];
+    l1 [label="Partenaire", fillcolor="#e8f5ec", color="#009639"];
+    l2 [label="Administrateur", fillcolor="#f3f4f6", color="#4b5563"];
+    l3 [label="Équipe du programme", fillcolor="#fff7e6", color="#b45309"];
+    l1 -> l2 -> l3 [style=invis];
+  }
+}

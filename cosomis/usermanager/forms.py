@@ -7,6 +7,7 @@ from django.contrib.auth.hashers import UNUSABLE_PASSWORD_PREFIX, identify_hashe
 from django import forms
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy
 
 from usermanager.models import Organization
 
@@ -243,3 +244,106 @@ class UserChangeForm(forms.ModelForm):
             user_permissions.queryset = user_permissions.queryset.select_related(
                 "content_type"
             )
+
+
+class PartnerSignupForm(forms.ModelForm):
+    """Partner access request: identity, password and an organization picked
+    from the approved list, or a new one proposed for review."""
+
+    email = forms.EmailField(label=gettext_lazy("Email"), widget=forms.EmailInput(attrs={"autocomplete": "email"}))
+    password1 = forms.CharField(
+        label=gettext_lazy("Password"), strip=False,
+        widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
+        help_text=password_validation.password_validators_help_text_html(),
+    )
+    password2 = forms.CharField(
+        label=gettext_lazy("Password confirmation"), strip=False,
+        widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
+    )
+    organization = forms.ModelChoiceField(
+        label=gettext_lazy("Organization"), required=False,
+        queryset=Organization.objects.none(),
+        empty_label=gettext_lazy("Choose your organization"),
+    )
+    new_organization_name = forms.CharField(
+        label=gettext_lazy("My organization is not in the list: its name"), required=False, max_length=255,
+    )
+    new_organization_description = forms.CharField(
+        label=gettext_lazy("Short description of the organization"), required=False,
+        widget=forms.Textarea(attrs={"rows": 2}),
+    )
+
+    class Meta:
+        model = UserModel
+        fields = ("first_name", "last_name")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["organization"].queryset = Organization.objects.approved()
+        self.fields["first_name"].required = True
+        self.fields["last_name"].required = True
+
+    def clean_email(self):
+        email = UserModel.objects.normalize_email(self.cleaned_data["email"]).lower()
+        if UserModel.objects.filter(email__iexact=email).exists() or \
+                UserModel.objects.filter(username__iexact=email).exists():
+            raise ValidationError(gettext("A user with this email already exists."), code="duplicate_email")
+        return email
+
+    def clean_new_organization_name(self):
+        return " ".join(self.cleaned_data.get("new_organization_name", "").split())
+
+    def clean(self):
+        cleaned = super().clean()
+        p1, p2 = cleaned.get("password1"), cleaned.get("password2")
+        if p1 and p2 and p1 != p2:
+            self.add_error("password2", ValidationError(gettext("The two password fields didn’t match.")))
+        organization, new_name = cleaned.get("organization"), cleaned.get("new_organization_name")
+        if organization and new_name:
+            self.add_error("new_organization_name", gettext(
+                "Choose an organization from the list or propose a new one, not both."))
+        elif not organization and not new_name:
+            self.add_error("organization", gettext(
+                "Choose your organization, or propose it if it is not in the list."))
+        elif new_name:
+            existing = Organization.objects.filter(name__iexact=new_name).first()
+            if existing and existing.status == Organization.APPROVED:
+                self.add_error("new_organization_name", gettext(
+                    "This organization is already in the list: choose it above."))
+        return cleaned
+
+    def _post_clean(self):
+        super()._post_clean()
+        password = self.cleaned_data.get("password2")
+        if password:
+            self.instance.email = self.cleaned_data.get("email", "")
+            try:
+                password_validation.validate_password(password, self.instance)
+            except ValidationError as error:
+                self.add_error("password2", error)
+
+    def save(self, commit=True):
+        from usermanager.roles import PARTNER_GROUP
+        from django.contrib.auth.models import Group
+
+        user = super().save(commit=False)
+        user.email = user.username = self.cleaned_data["email"]
+        user.set_password(self.cleaned_data["password1"])
+        user.is_approved = None
+        if not commit:
+            return user
+        user.save()
+        organization = self.cleaned_data.get("organization")
+        if not organization:
+            name = self.cleaned_data["new_organization_name"]
+            organization = Organization.objects.filter(
+                name__iexact=name, status=Organization.PENDING).first() or Organization.objects.create(
+                name=name,
+                description=self.cleaned_data.get("new_organization_description") or None,
+                status=Organization.PENDING,
+                submitted_by=user,
+            )
+        user.organization = organization
+        user.save(update_fields=["organization"])
+        user.groups.add(Group.objects.get_or_create(name=PARTNER_GROUP)[0])
+        return user

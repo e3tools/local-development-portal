@@ -1,0 +1,6 @@
+<script>
+	// Filter selects submit their form on change (select2 fires jQuery events).
+	$(function () {
+		$('select.auto-submit').on('change', function () { this.form.submit(); });
+	});
+</script>

@@ -1,0 +1,7 @@
+{% extends 'email/partner_base.html' %}{% load i18n %}
+{% block body %}
+<p>{% blocktranslate %}Hello {{ user_name }},{% endblocktranslate %}</p>
+<p>{% translate 'We have received your request for partner access to the platform.' %}</p>
+{% if organization %}<p>{% translate 'Organization' %} : <strong>{{ organization.name }}</strong>{% if organization.status == 'pending' %} ({% translate 'new, pending review' %}){% endif %}</p>{% endif %}
+<p>{% translate 'The programme team will review it and you will receive an email with the decision.' %}</p>
+{% endblock %}

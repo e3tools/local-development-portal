@@ -141,9 +141,10 @@ _NAV_SECTIONS = [
         'match': ('administrativelevels:attachments',),
     },
     {
-        'label': gettext_lazy('User'),
+        'label': gettext_lazy('My profile'),
         'url': 'investments:profile',
-        'match': ('investments:profile',),
+        'match': ('investments:profile', 'usermanager:account_password_change',
+                  'usermanager:account_password_change_done'),
     },
     {
         'label': gettext_lazy('Category review'),
@@ -239,6 +240,11 @@ def get_group_high(user):
     """
     if user.is_superuser:
         return gettext_lazy("Principal Administrator").__str__()
+    if getattr(user, "is_partner", False):
+        label = gettext_lazy("Partner").__str__()
+        if user.is_focal_point:
+            label = "{} · {}".format(label, gettext_lazy("Focal point"))
+        return label
 
     if user.groups.filter(name="Admin").exists():
         return gettext_lazy("Administrator").__str__()

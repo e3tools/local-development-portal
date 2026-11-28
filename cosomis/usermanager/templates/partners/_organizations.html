@@ -1,0 +1,49 @@
+{% load i18n %}
+<div class="card">
+	<div class="card-header"><h2 class="h6 font-weight-bold mb-0">{% translate 'Add an organization' %}</h2></div>
+	<div class="card-body">
+		<form method="post" class="form-row align-items-end">{% csrf_token %}
+			<input type="hidden" name="tab" value="organizations"><input type="hidden" name="action" value="save_organization">
+			<div class="col-12 col-md-4 form-group mb-2"><label class="small font-weight-bold" for="new-org-name">{% translate 'Name' %}</label><input class="form-control form-control-sm" id="new-org-name" name="name" required maxlength="255"></div>
+			<div class="col-12 col-md-4 form-group mb-2"><label class="small font-weight-bold" for="new-org-description">{% translate 'Description' %}</label><input class="form-control form-control-sm" id="new-org-description" name="description"></div>
+			<div class="col-12 col-md-3 form-group mb-2"><label class="small font-weight-bold" for="new-org-projects">{% translate 'Existing projects to attach' %}</label>
+				<select class="form-control form-control-sm" id="new-org-projects" name="projects" multiple>
+					{% for project in unattached_projects %}<option value="{{ project.id }}">{{ project.name }}</option>{% endfor %}
+				</select></div>
+			<div class="col-12 col-md-1 form-group mb-2"><button type="submit" class="btn btn-sm btn-primary btn-block">{% translate 'Add' %}</button></div>
+		</form>
+	</div>
+</div>
+<div class="card">
+	<div class="card-body p-0 table-responsive">
+		<table class="table mb-0">
+			<thead><tr><th>{% translate 'Name' %}</th><th>{% translate 'Description' %}</th><th class="text-center">{% translate 'Members' %}</th><th>{% translate 'Projects and funding sources' %}</th><th><span class="sr-only">{% translate 'Actions' %}</span></th></tr></thead>
+			<tbody>
+			{% for organization in organizations %}
+				<tr>
+					<td colspan="2">
+						<form method="post" class="form-row">{% csrf_token %}
+							<input type="hidden" name="tab" value="organizations"><input type="hidden" name="action" value="save_organization"><input type="hidden" name="organization" value="{{ organization.id }}">
+							<div class="col-5"><label class="sr-only" for="org-name-{{ organization.id }}">{% translate 'Name' %}</label><input class="form-control form-control-sm" id="org-name-{{ organization.id }}" name="name" value="{{ organization.name }}" required></div>
+							<div class="col-5"><label class="sr-only" for="org-description-{{ organization.id }}">{% translate 'Description' %}</label><input class="form-control form-control-sm" id="org-description-{{ organization.id }}" name="description" value="{{ organization.description|default:'' }}"></div>
+							<div class="col-2"><button type="submit" class="btn btn-sm btn-outline-primary">{% translate 'Save' %}</button></div>
+						</form>
+					</td>
+					<td class="text-center">{{ organization.members }}</td>
+					<td class="small">{% for project in organization.projects.all %}{{ project.name }}{% if project.status == 'pending' %} <span class="badge badge-warning">{% translate 'pending' %}</span>{% endif %}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
+					<td class="text-right">
+						{% if not organization.members and not organization.project_count %}
+							<form method="post">{% csrf_token %}
+								<input type="hidden" name="tab" value="organizations"><input type="hidden" name="organization" value="{{ organization.id }}">
+								<button type="submit" name="action" value="delete_organization" class="btn btn-sm btn-link text-danger" onclick="return confirm('{% translate 'Delete this organization?' %}');">{% translate 'Delete' %}</button>
+							</form>
+						{% endif %}
+					</td>
+				</tr>
+			{% empty %}
+				<tr><td colspan="5" class="text-center text-muted py-4">{% translate 'No organization yet: add the first one above.' %}</td></tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>

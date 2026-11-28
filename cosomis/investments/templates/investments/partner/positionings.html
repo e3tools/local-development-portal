@@ -1,0 +1,39 @@
+{% extends 'layouts/base.html' %}
+{% load i18n humanize %}
+{% block content %}
+<div class="container-fluid">
+	{% if not positionings %}
+		{% translate 'No positioning yet' as empty_title %}
+		{% translate 'Submit your cart to position yourself on the needs you are interested in.' as empty_message %}
+		{% url 'investments:partner_cart' as cart_url %}
+		{% translate 'Go to my cart' as cta %}
+		{% include 'common/empty_state.html' with title=empty_title message=empty_message icon='fas fa-hand-holding-heart' cta_url=cart_url cta_label=cta %}
+	{% else %}
+		<div class="card">
+			<div class="card-body p-0 table-responsive">
+				<table class="table table-hover mb-0">
+					<thead><tr>
+						<th>{% translate 'Submitted at' %}</th>
+						<th class="text-right">{% translate 'Needs' %}</th>
+						<th class="text-right">{% translate 'Estimated cost' %}</th>
+						<th>{% translate 'Status' %}</th>
+						<th><span class="sr-only">{% translate 'Actions' %}</span></th>
+					</tr></thead>
+					<tbody>
+					{% for package in positionings %}
+						<tr>
+							<td>{{ package.submitted_at|default:package.updated_date|date:"d/m/Y H:i" }}
+								{% if package.id in unread_ids %}<span class="badge badge-warning ml-1">{% translate 'New answer' %}</span>{% endif %}</td>
+							<td class="text-right">{{ package.needs|intcomma }}</td>
+							<td class="text-right text-nowrap">{{ package.cost|default:0|intcomma }} FCFA</td>
+							<td>{% include 'investments/partner/_status_badge.html' %}</td>
+							<td class="text-right"><a href="{% url 'investments:partner_positioning_detail' package.id %}" class="btn btn-sm btn-outline-primary">{% translate 'Details' %}</a></td>
+						</tr>
+					{% endfor %}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	{% endif %}
+</div>
+{% endblock %}

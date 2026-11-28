@@ -53,7 +53,7 @@
                         <p>{% translate "Dashboard" %}</p>
                     </a>
                 </li>
-                {% if not request.user.is_moderator %}
+                {% if not request.user.is_moderator and not request.user.is_partner %}
                 <li class="nav-item">
                     <a href="{% url 'administrativelevels:project-create' %}"
                        class="nav-link {% nav_active 'administrativelevels:project-create' %}">
@@ -76,16 +76,55 @@
                         <p>{% translate "Gallery" %}</p>
                     </a>
                 </li>
-                {% if not request.user.is_moderator %}
+                {% if request.user.is_partner %}
+                <li class="nav-item">
+                    <a href="{% url 'investments:partner_cart' %}"
+                       class="nav-link {% nav_active 'investments:partner_cart' %}">
+                        <i class="nav-icon fa fa-shopping-cart"></i>
+                        <p>{% translate "My cart" %}</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'investments:partner_positionings' %}"
+                       class="nav-link {% nav_active 'investments:partner_positionings' %}">
+                        <i class="nav-icon fa fa-hand-holding-heart"></i>
+                        <p>{% translate "My positionings" %}</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'investments:partner_organization' %}"
+                       class="nav-link {% nav_active 'investments:partner_organization' %}">
+                        <i class="nav-icon fa fa-building"></i>
+                        <p>{% translate "My organization" %}</p>
+                    </a>
+                </li>
+                {% endif %}
                  <li class="nav-item">
                     <a href="{% url 'investments:profile' %}"
                        class="nav-link {% nav_active 'investments:profile' %}">
                         <i class="nav-icon fa fa-user"></i>
-                        <p>{% translate "User" %}</p>
+                        <p>{% translate "My profile" %}</p>
+                    </a>
+                </li>
+
+                {% if not request.user.is_partner %}
+                 <li class="nav-item">
+                    <a href="{% url 'investments:staff_positionings' %}"
+                       class="nav-link {% nav_active 'investments:staff_positionings' %}">
+                        <i class="nav-icon fa fa-handshake"></i>
+                        <p>{% translate "Partner positionings" %}</p>
                     </a>
                 </li>
                 {% endif %}
-
+                {% if request.user.can_moderate %}
+                 <li class="nav-item">
+                    <a href="{% url 'usermanager:partners' %}"
+                       class="nav-link {% nav_active 'usermanager:partners' %}">
+                        <i class="nav-icon fa fa-users-cog"></i>
+                        <p>{% translate "Partner management" %}</p>
+                    </a>
+                </li>
+                {% endif %}
                 {% if request.user.is_staff %}
                  <li class="nav-item">
                     <a href="{% url 'investments:category_review' %}"

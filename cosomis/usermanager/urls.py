@@ -1,7 +1,8 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path, reverse_lazy
 from django.conf.urls import include
-from .views import SignupView, EmailVerificationView
+from .views import SignupView, EmailVerificationView, PendingApprovalView
+from .views_partners import PartnerManagementView
 
 from usermanager.forms import EmailAuthenticationForm, PassCodeAuthenticationForm
 from usermanager import views_change_password
@@ -14,6 +15,13 @@ urlpatterns = [
         template_name='login.html',
         redirect_authenticated_user=True), name='login'),
     path('register/', SignupView.as_view(), name='signup'),
+    path('pending/', PendingApprovalView.as_view(), name='pending'),
+    path('partners/', PartnerManagementView.as_view(), name='partners'),
+    path('account/password/', auth_views.PasswordChangeView.as_view(
+        template_name='account_password_change.html',
+        success_url=reverse_lazy('usermanager:account_password_change_done')), name='account_password_change'),
+    path('account/password/done/', auth_views.PasswordChangeDoneView.as_view(
+        template_name='account_password_change_done.html'), name='account_password_change_done'),
     path('pass-code-login/', auth_views.LoginView.as_view(
         authentication_form=PassCodeAuthenticationForm,
         template_name='login.html',

@@ -1,0 +1,100 @@
+{% extends 'layouts/base.html' %}
+{% load i18n bootstrap4 humanize %}
+{% block content %}
+<div class="container-fluid">
+	{% if not organization %}
+		{% translate 'You are not linked to an organization' as empty_title %}
+		{% translate 'Contact the programme team so they link your account to your organization.' as empty_message %}
+		{% include 'common/empty_state.html' with title=empty_title message=empty_message icon='fas fa-building' %}
+	{% else %}
+		<div class="card card-body">
+			<h2 class="h5 font-weight-bold mb-1">{{ organization.name }}
+				{% if organization.status == 'pending' %}<span class="badge badge-warning">{% translate 'new, pending review' %}</span>{% endif %}</h2>
+			{% if organization.description %}<p class="text-muted mb-0">{{ organization.description }}</p>{% endif %}
+		</div>
+
+		<div class="row">
+			<div class="col-12 col-xl-4">
+				<div class="card">
+					<div class="card-header"><h3 class="h6 font-weight-bold mb-0">{% translate 'Members' %}</h3></div>
+					<ul class="list-group list-group-flush">
+						{% for member in members %}
+							<li class="list-group-item">
+								<strong>{{ member.get_full_name|default:member.email }}</strong>
+								{% if member.is_focal_point %}<span class="badge badge-warning ml-1">{% translate 'Focal point' %}</span>{% endif %}
+								{% if member == user %}<span class="badge badge-light ml-1">{% translate 'you' %}</span>{% endif %}
+								<div class="small text-muted">{{ member.job_title|default:"" }}</div>
+							</li>
+						{% endfor %}
+					</ul>
+					<div class="card-footer small text-muted">{% translate 'The focal point is the person the programme team calls to check the information of the organization. It is set by the programme team.' %}</div>
+				</div>
+			</div>
+			<div class="col-12 col-xl-8">
+				<div class="card">
+					<div class="card-header"><h3 class="h6 font-weight-bold mb-0">{% translate 'Projects and funding sources' %}</h3></div>
+					<div class="card-body p-0 table-responsive">
+						<table class="table table-sm mb-0">
+							<thead><tr><th>{% translate 'Name' %}</th><th>{% translate 'Type' %}</th><th class="text-right">{% translate 'Amount' %}</th><th>{% translate 'Donor / implementing partners' %}</th><th>{% translate 'Proposed by' %}</th></tr></thead>
+							<tbody>
+							{% for project in projects %}
+								<tr><td>{{ project.name }}</td><td>{% include 'investments/partner/_project_badge.html' %}</td>
+									<td class="text-right text-nowrap">{% if project.total_amount %}{{ project.total_amount|intcomma }} FCFA{% else %}—{% endif %}</td>
+									<td class="small">{{ project.implementation_partner|default:"—" }}</td>
+									<td class="small">{% if project.submitted_by %}{{ project.submitted_by.get_full_name|default:project.submitted_by.email }}{% else %}—{% endif %}</td></tr>
+							{% empty %}
+								<tr><td colspan="5" class="text-center text-muted py-3">{% translate 'No project or funding source yet.' %}</td></tr>
+							{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				</div>
+				{% if organization.status == 'approved' %}
+				<div class="card">
+					<div class="card-header"><h3 class="h6 font-weight-bold mb-0">{% translate 'Propose a project or a funding source' %}</h3></div>
+					<div class="card-body">
+						<p class="small text-muted">{% translate 'Once proposed, you can already attach it to the needs of your cart; the programme team reviews it.' %}</p>
+						<form method="post" novalidate>
+							{% csrf_token %}
+							{% bootstrap_field form.kind %}
+							{% bootstrap_field form.name %}
+							{% bootstrap_field form.description %}
+							<div class="form-row">
+								<div class="col-12 col-md-4">{% bootstrap_field form.total_amount %}</div>
+								<div class="col-6 col-md-4">{% bootstrap_field form.start_date %}</div>
+								<div class="col-6 col-md-4">{% bootstrap_field form.end_date %}</div>
+							</div>
+							<div class="form-row">
+								<div class="col-12 col-md-6">{% bootstrap_field form.implementation_partner %}</div>
+								<div class="col-12 col-md-6">{% bootstrap_field form.source_of_financing %}</div>
+							</div>
+							{% bootstrap_field form.sectors %}
+							<button type="submit" class="btn btn-primary">{% translate 'Propose' %}</button>
+						</form>
+					</div>
+				</div>
+				{% endif %}
+			</div>
+		</div>
+
+		<div class="card">
+			<div class="card-header"><h3 class="h6 font-weight-bold mb-0">{% translate 'Positionings of my colleagues' %}</h3></div>
+			<div class="card-body p-0 table-responsive">
+				<table class="table table-sm mb-0">
+					<thead><tr><th>{% translate 'Submitted at' %}</th><th>{% translate 'Partner' %}</th><th class="text-right">{% translate 'Needs' %}</th><th class="text-right">{% translate 'Estimated cost' %}</th><th>{% translate 'Status' %}</th><th></th></tr></thead>
+					<tbody>
+					{% for package in colleague_positionings %}
+						<tr><td>{{ package.submitted_at|date:"d/m/Y H:i"|default:"—" }}</td><td>{{ package.user.get_full_name|default:package.user.email }}</td>
+							<td class="text-right">{{ package.needs|intcomma }}</td><td class="text-right text-nowrap">{{ package.cost|default:0|intcomma }} FCFA</td>
+							<td>{% include 'investments/partner/_status_badge.html' %}</td>
+							<td class="text-right"><a class="btn btn-sm btn-outline-primary" href="{% url 'investments:partner_positioning_detail' package.id %}">{% translate 'Details' %}</a></td></tr>
+					{% empty %}
+						<tr><td colspan="6" class="text-center text-muted py-3">{% translate 'Your colleagues have not submitted any positioning yet.' %}</td></tr>
+					{% endfor %}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	{% endif %}
+</div>
+{% endblock %}

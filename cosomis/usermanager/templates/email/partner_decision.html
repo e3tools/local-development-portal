@@ -1,0 +1,10 @@
+{% extends 'email/partner_base.html' %}{% load i18n %}
+{% block body %}
+<p>{% blocktranslate %}Hello {{ user_name }},{% endblocktranslate %}</p>
+{% if approved %}
+    <p>{% translate 'Your partner access has been approved. You can now sign in and browse the needs of the communities, the locality profiles, the dashboard and the gallery, and position yourself on unfunded needs.' %}</p>
+    <p><a href="{{ login_url }}" style="display:inline-block;background:#009639;color:#ffffff;padding:10px 16px;border-radius:4px;text-decoration:none;">{% translate 'Sign in' %}</a></p>
+{% else %}
+    <p>{% translate 'Your partner access request was reviewed and not accepted. Contact the programme team if you think this is a mistake.' %}</p>
+{% endif %}
+{% endblock %}

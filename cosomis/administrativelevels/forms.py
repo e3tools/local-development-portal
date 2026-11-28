@@ -31,7 +31,7 @@ class ProjectForm(forms.ModelForm):
 
     class Meta:
         model = Project
-        exclude = ['id', 'created_date', 'updated_date', 'owner']
+        exclude = ['id', 'created_date', 'updated_date', 'owner', 'status', 'submitted_by']
         labels = {
             'name': _("Name"),
             'description': _("Description"),

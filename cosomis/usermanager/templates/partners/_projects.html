@@ -1,0 +1,45 @@
+{% load i18n humanize %}
+<p class="small text-muted">{% translate 'Projects and funding sources (financing that belongs to no project) of the organizations. Partners propose them; you can also attach an existing project to an organization here.' %}</p>
+<div class="card">
+	<div class="card-body p-0 table-responsive">
+		<table class="table table-sm mb-0">
+			<thead><tr><th>{% translate 'Name' %}</th><th>{% translate 'Status' %}</th><th class="text-right">{% translate 'Amount' %}</th><th>{% translate 'Proposed by' %}</th><th>{% translate 'Type and organization' %}</th><th><span class="sr-only">{% translate 'Actions' %}</span></th></tr></thead>
+			<tbody>
+			{% for project in projects %}
+				<tr>
+					<td><strong>{{ project.name }}</strong>{% if project.implementation_partner %}<div class="small text-muted">{{ project.implementation_partner }}</div>{% endif %}</td>
+					<td>{% if project.status == 'approved' %}<span class="badge badge-success">{% translate 'Approved' %}</span>{% elif project.status == 'pending' %}<span class="badge badge-warning">{% translate 'Pending review' %}</span>{% else %}<span class="badge badge-danger">{% translate 'Rejected' %}</span>{% endif %}</td>
+					<td class="text-right text-nowrap">{% if project.total_amount %}{{ project.total_amount|intcomma }}{% else %}—{% endif %}</td>
+					<td class="small">{% if project.submitted_by %}{{ project.submitted_by.get_full_name|default:project.submitted_by.email }}{% else %}{{ project.owner.email }}{% endif %}</td>
+					<td>
+						<form method="post" class="d-flex flex-wrap" style="gap:4px;">{% csrf_token %}
+							<input type="hidden" name="tab" value="projects"><input type="hidden" name="project" value="{{ project.id }}"><input type="hidden" name="action" value="update_project">
+							<label class="sr-only" for="kind-{{ project.id }}">{% translate 'Type' %}</label>
+							<select class="form-control form-control-sm" id="kind-{{ project.id }}" name="kind" style="width:auto;">
+								{% for value, label in project_kinds %}<option value="{{ value }}" {% if value == project.kind %}selected{% endif %}>{{ label }}</option>{% endfor %}
+							</select>
+							<label class="sr-only" for="porg-{{ project.id }}">{% translate 'Organization' %}</label>
+							<select class="form-control form-control-sm" id="porg-{{ project.id }}" name="organization" style="min-width:180px;width:auto;">
+								<option value="">{% translate 'No organization' %}</option>
+								{% for organization in approved_organizations %}<option value="{{ organization.id }}" {% if organization.id == project.organization_id %}selected{% endif %}>{{ organization.name }}</option>{% endfor %}
+							</select>
+							<button class="btn btn-sm btn-outline-primary" type="submit">{% translate 'Save' %}</button>
+						</form>
+					</td>
+					<td class="text-right">
+						{% if project.status != 'approved' %}
+							<form method="post" class="d-inline">{% csrf_token %}
+								<input type="hidden" name="tab" value="projects"><input type="hidden" name="project" value="{{ project.id }}">
+								<button type="submit" name="action" value="approve_project" class="btn btn-sm btn-success">{% translate 'Approve' %}</button>
+								{% if project.status == 'pending' %}<button type="submit" name="action" value="reject_project" class="btn btn-sm btn-outline-danger">{% translate 'Decline' %}</button>{% endif %}
+							</form>
+						{% endif %}
+					</td>
+				</tr>
+			{% empty %}
+				<tr><td colspan="6" class="text-center text-muted py-4">{% translate 'No project or funding source yet.' %}</td></tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>

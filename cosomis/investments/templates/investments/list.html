@@ -1129,29 +1129,17 @@
                     <div class="results-top">
                         <div class="results-title-wrap">
                             <h6 class="results-title">{% translate 'Results' %}</h6>
-                            <span class="results-sub">{% translate 'Pick investments to assemble a funding package.' %}</span>
+                            <span class="results-sub">{% if is_partner %}{% translate 'Tick the needs you are interested in and add them to your cart.' %}{% else %}{% translate 'Tick rows to see the totals of a selection.' %}{% endif %}</span>
                         </div>
-                        {% if not user.is_moderator %}
-                        <div class="results-project-wrap">
-                            <label for="project-select-id" class="results-project-label">{% translate 'Project' %}</label>
-                            <select class="form-control results-project-select" name="project" id="project-select-id" required>
-                                <option selected value="">{% translate 'project' %}</option>
-                                {% for project in projects %}
-                                    <option value="{{ project.id }}" data-budget="{{ project.total_amount|intcomma }}" {% if forloop.first %}selected{% endif %}>{{ project.name }}</option>
-                                {% endfor %}
-                            </select>
-                            <div class="results-funds-meta">
-                                <span class="results-funds-label">{% translate 'Available' %}</span>
-                                <span class="results-funds-value">
-                                    <b class="project-total-funds-display">{% if cart_project %}{% for project in projects %}{% if cart_project.id == project.id %}{{ project.total_amount|intcomma }}{% endif %}{% endfor %}{% else %}{{ projects.0.total_amount|intcomma }}{% endif %}</b>
-                                    <span class="results-funds-currency">FCFA</span>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="results-action-wrap">
+                        <div class="results-action-wrap" style="gap:8px;">
+                            <a class="btn btn-outline-success" href="{% url 'investments:export:export_investments_excel' %}?{{ selected_investments_data_querystring }}"
+                               title="{% translate 'Download every result of the current filters as an Excel file' %}">
+                                <i class="fas fa-file-excel" aria-hidden="true"></i> {% translate 'Export (Excel)' %}
+                            </a>
+                            {% if is_partner %}
                             <input type="submit" class="btn btn-primary results-submit" name="investments-submit" value="{% translate 'Add to Cart' %}" id="investments-submit">
+                            {% endif %}
                         </div>
-                        {% endif %}
                     </div>
 
                     {% if query_strings %}
@@ -1164,12 +1152,6 @@
                     </div>
                     {% endif %}
 
-                    {% if not user.is_moderator and projects|length == 0 %}
-                    <div class="alert alert-danger results-no-project" role="alert">
-                        {% translate 'Your organization must have a project to submit investments' %}
-                        <a href="{% url 'administrativelevels:project-create' %}" class="underline">{% translate 'Click to create your first project' %}</a>
-                    </div>
-                    {% endif %}
 
                     <div class="results-stats">
                         <div class="results-stat-card">
@@ -1228,11 +1210,11 @@
                         <div class="alert-instructions-body">
                             <div class="alert-instructions-title">{% translate 'How to use this table' %}</div>
                             <ul class="alert-instructions-list">
-                                <li>{% translate 'Tick the box on the left of a row to add that investment to your cart. Use the header checkbox to select every result.' %}</li>
+                                <li>{% if is_partner %}{% translate 'Tick the box on the left of a row to add that investment to your cart. Use the header checkbox to select every result.' %}{% else %}{% translate 'Tick the box on the left of a row to include it in the selection totals. Use the header checkbox to select every result.' %}{% endif %}</li>
                                 <li>{% translate 'Click the indigo + button to expand a row and see any columns hidden on narrow screens.' %}</li>
                                 <li>{% translate 'Sort by any column by clicking its header; use “Show … registers” to change the page size.' %}</li>
                                 <li>{% translate 'Village, arrondissement, commune and department names are clickable — they open the corresponding profile in a new tab.' %}</li>
-                                <li>{% translate 'When you are happy with your selection, click the “Add to Cart” button above to fund the chosen investments.' %}</li>
+                                {% if is_partner %}<li>{% translate 'When you are happy with your selection, click the “Add to Cart” button above, then submit your cart as a positioning from “My cart”.' %}</li>{% endif %}
                             </ul>
                         </div>
                         <button type="button" class="close alert-instructions-close" data-dismiss="alert" aria-label="{% translate 'Close' %}">

@@ -1,0 +1,9 @@
+{% extends 'email/partner_base.html' %}{% load i18n humanize %}
+{% block body %}
+<p>{% blocktranslate %}Hello {{ user_name }},{% endblocktranslate %}</p>
+<p>{% blocktranslate trimmed with count=needs_count cost=estimated_cost|intcomma %}
+    Your positioning on <strong>{{ count }}</strong> need(s), for an estimated cost of <strong>{{ cost }} FCFA</strong>, has been submitted to the programme team.
+{% endblocktranslate %}</p>
+<p>{% translate 'You will receive an email when it has been reviewed.' %}</p>
+<p><a href="{{ detail_url }}" style="color:#009639;">{% translate 'See my positioning' %}</a></p>
+{% endblock %}

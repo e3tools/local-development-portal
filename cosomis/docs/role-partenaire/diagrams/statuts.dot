@@ -1,0 +1,16 @@
+digraph statuts {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.4, ranksep=0.6, bgcolor="white", pad=0.3];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.18,0.10"];
+  edge  [color="#6b7280", fontname="Helvetica", fontsize=9];
+
+  panier   [label="Panier\n(non soumis)", fillcolor="#f3f4f6", color="#9ca3af"];
+  attente  [label="En attente d'examen", fillcolor="#e0f2fe", color="#0369a1"];
+  accepte  [label="Accepté", fillcolor="#dcfce7", color="#15803d"];
+  partiel  [label="Accepté en partie", fillcolor="#dbeafe", color="#1d4ed8"];
+  refuse   [label="Refusé", fillcolor="#fee2e2", color="#b91c1c"];
+
+  panier -> attente [label="le partenaire\nsoumet"];
+  attente -> accepte [label="tous les besoins\nacceptés"];
+  attente -> partiel [label="certains acceptés,\nd'autres refusés"];
+  attente -> refuse  [label="tous les besoins\nrefusés"];
+}

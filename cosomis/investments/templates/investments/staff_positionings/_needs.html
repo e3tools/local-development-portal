@@ -1,0 +1,47 @@
+{% load i18n humanize %}
+<div class="mb-2">
+	{% if shared_only %}
+		<a class="btn btn-sm btn-primary" href="?{{ querystring|default:'' }}&amp;shared=0">{% translate 'Only needs targeted by 2+ partners' %} <i class="fas fa-times ml-1" aria-hidden="true"></i></a>
+	{% else %}
+		<a class="btn btn-sm btn-outline-primary" href="?{{ querystring|default:'' }}&amp;shared=1">{% translate 'Only needs targeted by 2+ partners' %}</a>
+	{% endif %}
+</div>
+<div class="card">
+	<div class="card-body p-0 table-responsive">
+		<table class="table table-sm table-hover mb-0">
+			<thead><tr>
+				<th>{% translate 'Village' %}</th>
+				<th>{% translate 'Need' %}</th>
+				<th>{% translate 'Sector' %}</th>
+				<th class="text-right">{% translate 'Estimated cost' %}</th>
+				<th>{% translate 'Funding status' %}</th>
+				<th class="text-center">{% translate 'Partners' %}</th>
+				<th>{% translate 'Who' %}</th>
+			</tr></thead>
+			<tbody>
+			{% for investment in page_obj %}
+				{% with village=investment.administrative_level %}
+				<tr>
+					<td><a href="{% url 'administrativelevels:village_detail' village.id %}">{{ village.name }}</a>
+						<div class="small text-muted">{{ village.parent.parent.name }}{% if village.parent.parent.parent %} · {{ village.parent.parent.parent.name }}{% endif %}</div></td>
+					<td>{{ investment.title|default:"—" }}</td>
+					<td>{{ investment.sector.category.name|default:"—" }}</td>
+					<td class="text-right text-nowrap">{{ investment.estimated_cost|intcomma }}</td>
+					<td>{{ investment.get_project_status_display }}</td>
+					<td class="text-center"><span class="badge {% if investment.partners > 1 %}badge-warning{% else %}badge-light{% endif %}">{{ investment.partners }}</span></td>
+					<td class="small">
+						{% for item in investment.positioning_items %}
+							<a href="{% url 'investments:staff_positioning_detail' item.package_id %}">{{ item.package.user.get_full_name|default:item.package.user.email }}</a>{% if item.package.user.organization %} ({{ item.package.user.organization.name }}){% endif %}
+							{% with package=item.package %}{% include 'investments/partner/_status_badge.html' %}{% endwith %}{% if not forloop.last %}<br>{% endif %}
+						{% endfor %}
+					</td>
+				</tr>
+				{% endwith %}
+			{% empty %}
+				<tr><td colspan="7" class="text-center text-muted py-4">{% translate 'No need matches these filters' %}</td></tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>
+{% include 'investments/partner/_pagination.html' %}

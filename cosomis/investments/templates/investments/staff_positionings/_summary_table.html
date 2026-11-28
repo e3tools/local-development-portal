@@ -1,0 +1,25 @@
+{% load i18n humanize %}
+<div class="col-12 col-xl-6">
+	<div class="card">
+		<div class="card-header"><h2 class="h6 font-weight-bold mb-0">{{ title }}</h2></div>
+		<div class="card-body p-0 table-responsive">
+			<table class="table table-sm mb-0">
+				<thead><tr>
+					<th></th>
+					<th class="text-right">{% translate 'Needs' %}</th>
+					<th class="text-right">{% translate 'Partners' %}</th>
+					<th class="text-right">{% translate 'Cost (FCFA)' %}</th>
+					<th class="text-right">{% translate 'Accepted (FCFA)' %}</th>
+				</tr></thead>
+				<tbody>
+				{% for row in rows %}
+					<tr><td>{{ row.label }}</td><td class="text-right">{{ row.needs|intcomma }}</td><td class="text-right">{{ row.partners|intcomma }}</td>
+						<td class="text-right text-nowrap">{{ row.cost|intcomma }}</td><td class="text-right text-nowrap">{{ row.accepted_cost|intcomma }}</td></tr>
+				{% empty %}
+					<tr><td colspan="5" class="text-center text-muted py-3">—</td></tr>
+				{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>

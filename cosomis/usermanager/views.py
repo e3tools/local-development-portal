@@ -1,11 +1,11 @@
 from django.views import generic
-from django.shortcuts import resolve_url
 from django.conf import settings
 from django.contrib.auth import get_user_model, login as auth_login
-from django.contrib.auth.views import RedirectURLMixin
 from django.http import HttpResponseRedirect
 from django.views.generic import TemplateView
-from .forms import UserCreationForm
+from .emails import notify_moderators_of_request, send_partner_request_received
+from .forms import PartnerSignupForm
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import redirect
 from django.contrib import messages
 
@@ -14,23 +14,38 @@ from utils.mixpanel.utils import track_user_activity
 User = get_user_model()
 
 
-class SignupView(RedirectURLMixin, generic.CreateView):
-    form_class = UserCreationForm
-    queryset = User.objects.all()
+class SignupView(generic.CreateView):
+    """Partner access request. The account is created signed in but not
+    approved, so the person lands on the "pending" page."""
+    form_class = PartnerSignupForm
     template_name = 'register.html'
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            return redirect(settings.LOGIN_REDIRECT_URL)
+        return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
         self.object = form.save()
-        auth_login(self.request, self.object)
+        auth_login(self.request, self.object, backend='django.contrib.auth.backends.ModelBackend')
+        send_partner_request_received(self.object)
+        notify_moderators_of_request(self.object)
         track_user_activity(self.request, "UserRegistered")
-        return HttpResponseRedirect(self.get_success_url())
+        return redirect('usermanager:pending')
 
-    def get_default_redirect_url(self):
-        """Return the default redirect URL."""
-        if self.next_page:
-            return resolve_url(self.next_page)
-        else:
-            return resolve_url(settings.LOGIN_REDIRECT_URL)
+
+class PendingApprovalView(LoginRequiredMixin, TemplateView):
+    template_name = 'pending_approval.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["emails_enabled"] = settings.PARTNER_EMAILS_ENABLED
+        return context
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated and request.user.is_approved:
+            return redirect(settings.LOGIN_REDIRECT_URL)
+        return super().dispatch(request, *args, **kwargs)
 
 
 # class EmailVerificationView(generic.TemplateView):

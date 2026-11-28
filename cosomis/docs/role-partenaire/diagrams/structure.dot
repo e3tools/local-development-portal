@@ -1,0 +1,22 @@
+digraph structure {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.4, ranksep=0.5, bgcolor="white", pad=0.3];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#e8f5ec", color="#009639", margin="0.18,0.10"];
+  edge  [color="#6b7280", fontname="Helvetica", fontsize=9];
+
+  org      [label="Organisation\n(liste validée par l'administrateur)", fillcolor="#d1ecdc"];
+  focal    [label="Partenaire « point focal »\n(1 par organisation,\ndésigné par l'administrateur)", fillcolor="#fff3c4", color="#b45309"];
+  collab   [label="Autres partenaires\n(collaborateurs)"];
+  projet   [label="Projets"];
+  source   [label="Sources de financement\n(hors projet)"];
+  panier   [label="Panier de chaque partenaire\n→ positionnements"];
+  besoin   [label="Besoins des villages\n(chaque besoin peut être rattaché\nà un projet ou une source)", fillcolor="#f3f4f6", color="#4b5563"];
+
+  org -> focal  [label="  a"];
+  org -> collab [label="  a"];
+  org -> projet [label="  gère"];
+  org -> source [label="  gère"];
+  focal -> panier; collab -> panier;
+  panier -> besoin [label="  vise"];
+  projet -> besoin [style=dashed, label="  facultatif"];
+  source -> besoin [style=dashed];
+}

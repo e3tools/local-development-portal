@@ -1,0 +1,30 @@
+{% load i18n humanize %}
+{% with village=investment.administrative_level %}
+<tr>
+	{% if selectable %}<td class="align-middle"><input type="checkbox" name="investment" value="{{ investment.id }}" aria-label="{% translate 'Select' %} {{ investment.title }}"></td>{% endif %}
+	<td>
+		<a href="{% url 'administrativelevels:village_detail' village.id %}">{{ village.name }}</a>
+		<div class="small text-muted">{{ village.parent.parent.name }}{% if village.parent.parent.parent %} · {{ village.parent.parent.parent.name }}{% endif %}</div>
+	</td>
+	<td>{{ investment.title|default:"—" }}</td>
+	<td>{{ investment.sector.category.name|default:"—" }}{% if investment.sector %}<div class="small text-muted">{{ investment.sector.name }}</div>{% endif %}</td>
+	<td class="text-center">{{ investment.ranking|default:"—" }}</td>
+	<td class="text-right text-nowrap">{{ investment.estimated_cost|intcomma }}</td>
+	<td>
+		{% if investment.project_status == investment.NOT_FUNDED %}
+			<span class="text-muted">{{ investment.get_project_status_display }}</span>
+		{% else %}
+			<span class="badge badge-warning">{{ investment.get_project_status_display }}</span>
+		{% endif %}
+	</td>
+	{% if item_status %}
+		<td class="small">{% if row.project %}{{ row.project.name }} {% with project=row.project %}{% include 'investments/partner/_project_badge.html' %}{% endwith %}{% else %}—{% endif %}</td>
+		<td>
+			{% if row.status == 'A' %}<span class="badge badge-success">{% translate 'Accepted' %}</span>
+			{% elif row.status == 'R' %}<span class="badge badge-danger">{% translate 'Declined' %}</span>
+			{% else %}<span class="badge badge-secondary">{% translate 'Pending' %}</span>{% endif %}
+			{% if row.rejection_reason %}<div class="small text-muted">{{ row.rejection_reason }}</div>{% endif %}
+		</td>
+	{% endif %}
+</tr>
+{% endwith %}

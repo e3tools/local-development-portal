@@ -74,34 +74,28 @@
 {#                {% translate 'Help / FAQ' %}#}
 {#            </a>#}
 {#        </li>#}
-        {% if user.is_moderator %}
+        {% if user.can_moderate %}
         <li class="nav-item">
-            <a href="{% url 'investments:notifications' %}" class="nav-link" aria-label="{% translate 'Notifications' %}">
+            <a href="{% url 'usermanager:partners' %}" class="nav-link" aria-label="{% translate 'Notifications' %}"
+               title="{% translate 'Requests to review' %}">
                 <i class="fa fa-bell" aria-hidden="true"></i>
                 {% if pending_approvals > 0 %}
-                    {% if has_urgent_approvals %}
-                    <span class="badge badge-danger navbar-badge">{{ pending_approvals }}</span>
-                    {% else %}
-                    <span class="badge badge-warning navbar-badge">{{ pending_approvals }}</span>
-                    {% endif %}
+                    <span class="badge {% if has_urgent_approvals %}badge-danger{% else %}badge-warning{% endif %} navbar-badge">{{ pending_approvals }}</span>
                 {% endif %}
             </a>
         </li>
-        {% else %}
+        {% elif user.is_partner %}
         <li class="nav-item">
-            <a href="{% url 'investments:investor_notifications' %}" class="nav-link" aria-label="{% translate 'Notifications' %}">
+            <a href="{% url 'investments:partner_positionings' %}" class="nav-link" aria-label="{% translate 'Notifications' %}"
+               title="{% translate 'Answers to my positionings' %}">
                 <i class="fa fa-bell" aria-hidden="true"></i>
                 {% if pending_approvals > 0 %}
-                    {% if has_urgent_approvals %}
-                    <span class="badge badge-danger navbar-badge">{{ pending_approvals }}</span>
-                    {% else %}
                     <span class="badge badge-warning navbar-badge">{{ pending_approvals }}</span>
-                    {% endif %}
                 {% endif %}
             </a>
         </li>
         <li class="nav-item">
-            <a href="{% url 'investments:cart' %}" class="nav-link" aria-label="{% translate 'Cart' %}">
+            <a href="{% url 'investments:partner_cart' %}" class="nav-link" aria-label="{% translate 'Cart' %}">
                 <i class="fa fa-shopping-cart" aria-hidden="true"></i>
                 {% if cart_items > 0 %}
                 <span class="badge badge-success navbar-badge">{{ cart_items|intcomma }}</span>

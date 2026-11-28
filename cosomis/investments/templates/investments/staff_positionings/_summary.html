@@ -1,0 +1,8 @@
+{% load i18n humanize %}
+<p class="small text-muted">{% translate 'Each need is counted once per line, even when several positionings of the same group target it.' %}</p>
+<div class="row">
+	{% include 'investments/staff_positionings/_summary_table.html' with title=_("By organization") rows=by_organization %}
+	{% include 'investments/staff_positionings/_summary_table.html' with title=_("By sector") rows=by_sector %}
+	{% include 'investments/staff_positionings/_summary_table.html' with title=_("By department") rows=by_department %}
+	{% include 'investments/staff_positionings/_summary_table.html' with title=_("By project or funding source") rows=by_project %}
+</div>

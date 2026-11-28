@@ -1,0 +1,110 @@
+{% load i18n humanize %}
+{% if pending_positionings %}
+	<div class="alert alert-info">
+		{% blocktranslate trimmed count counter=pending_positionings %}{{ counter }} partner positioning is waiting for your answer.{% plural %}{{ counter }} partner positionings are waiting for your answer.{% endblocktranslate %}
+		<a href="{% url 'investments:staff_positionings' %}?status=P" class="alert-link">{% translate 'Review' %}</a>
+	</div>
+{% endif %}
+<div class="card">
+	<div class="card-header"><h2 class="h6 font-weight-bold mb-0">{% translate 'Account requests' %}</h2></div>
+	<div class="card-body p-0 table-responsive">
+		<table class="table mb-0">
+			<thead><tr><th>{% translate 'Person' %}</th><th>{% translate 'Organization' %}</th><th>{% translate 'Requested on' %}</th><th><span class="sr-only">{% translate 'Actions' %}</span></th></tr></thead>
+			<tbody>
+			{% for account in pending_accounts %}
+				<tr>
+					<td><strong>{{ account.get_full_name|default:"—" }}</strong><div class="small text-muted">{{ account.email }}</div></td>
+					<td>{{ account.organization.name|default:"—" }}
+						{% if account.organization.status == 'pending' %}<span class="badge badge-warning">{% translate 'new, pending review' %}</span>{% endif %}</td>
+					<td>{{ account.date_joined|date:"d/m/Y H:i" }}</td>
+					<td class="text-right">
+						<form method="post" class="d-inline">{% csrf_token %}
+							<input type="hidden" name="tab" value="requests"><input type="hidden" name="user" value="{{ account.id }}">
+							{% if account.organization.status == 'pending' %}
+								<div class="custom-control custom-checkbox d-inline-block mr-2 small">
+									<input type="checkbox" class="custom-control-input" id="approve-org-{{ account.id }}" name="approve_organization" value="1" checked>
+									<label class="custom-control-label" for="approve-org-{{ account.id }}">{% translate 'also add the organization' %}</label>
+								</div>
+							{% endif %}
+							<button type="submit" name="action" value="approve_user" class="btn btn-sm btn-success">{% translate 'Approve' %}</button>
+							<button type="submit" name="action" value="reject_user" class="btn btn-sm btn-outline-danger">{% translate 'Decline' %}</button>
+						</form>
+						<form method="post" class="d-inline">{% csrf_token %}
+							<input type="hidden" name="tab" value="requests"><input type="hidden" name="user" value="{{ account.id }}"><input type="hidden" name="notify" value="no">
+							<button type="submit" name="action" value="reject_user" class="btn btn-sm btn-link text-muted" title="{% translate 'Decline without sending an email (spam)' %}">{% translate 'Spam' %}</button>
+						</form>
+					</td>
+				</tr>
+			{% empty %}
+				<tr><td colspan="4" class="text-center text-muted py-4">{% translate 'No request waiting.' %}</td></tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<div class="card">
+	<div class="card-header"><h2 class="h6 font-weight-bold mb-0">{% translate 'Proposed organizations' %}</h2></div>
+	<div class="card-body p-0 table-responsive">
+		<table class="table mb-0">
+			<thead><tr><th>{% translate 'Organization' %}</th><th>{% translate 'Proposed by' %}</th><th>{% translate 'Members' %}</th><th><span class="sr-only">{% translate 'Actions' %}</span></th></tr></thead>
+			<tbody>
+			{% for organization in pending_organizations %}
+				<tr>
+					<td><strong>{{ organization.name }}</strong>{% if organization.description %}<div class="small text-muted">{{ organization.description }}</div>{% endif %}</td>
+					<td class="small">{{ organization.submitted_by.email|default:"—" }}</td>
+					<td>{{ organization.members }}</td>
+					<td class="text-right">
+						<form method="post" class="d-inline">{% csrf_token %}
+							<input type="hidden" name="tab" value="requests"><input type="hidden" name="organization" value="{{ organization.id }}">
+							<button type="submit" name="action" value="approve_organization" class="btn btn-sm btn-success">{% translate 'Add to the list' %}</button>
+							<button type="submit" name="action" value="reject_organization" class="btn btn-sm btn-outline-danger">{% translate 'Decline' %}</button>
+						</form>
+						<form method="post" class="d-inline-flex align-items-center mt-1">{% csrf_token %}
+							<input type="hidden" name="tab" value="requests"><input type="hidden" name="organization" value="{{ organization.id }}">
+							<label class="sr-only" for="merge-{{ organization.id }}">{% translate 'Merge into' %}</label>
+							<select class="form-control form-control-sm" id="merge-{{ organization.id }}" name="into" style="min-width:180px;">
+								<option value="">{% translate 'Same as an existing one…' %}</option>
+								{% for existing in approved_organizations %}<option value="{{ existing.id }}">{{ existing.name }}</option>{% endfor %}
+							</select>
+							<button type="submit" name="action" value="merge_organization" class="btn btn-sm btn-outline-primary ml-1">{% translate 'Merge' %}</button>
+						</form>
+					</td>
+				</tr>
+			{% empty %}
+				<tr><td colspan="4" class="text-center text-muted py-4">{% translate 'No organization waiting.' %}</td></tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<div class="card">
+	<div class="card-header"><h2 class="h6 font-weight-bold mb-0">{% translate 'Proposed projects and funding sources' %}</h2></div>
+	<div class="card-body p-0 table-responsive">
+		<table class="table mb-0">
+			<thead><tr><th>{% translate 'Name' %}</th><th>{% translate 'Type' %}</th><th>{% translate 'Organization' %}</th><th class="text-right">{% translate 'Amount' %}</th><th>{% translate 'Proposed by' %}</th><th><span class="sr-only">{% translate 'Actions' %}</span></th></tr></thead>
+			<tbody>
+			{% for project in pending_projects %}
+				<tr>
+					<td><strong>{{ project.name }}</strong>{% if project.description %}<div class="small text-muted">{{ project.description }}</div>{% endif %}
+						{% if project.implementation_partner %}<div class="small">{% translate 'Donor / implementing partners' %} : {{ project.implementation_partner }}</div>{% endif %}</td>
+					<td>{{ project.get_kind_display }}</td>
+					<td>{{ project.organization.name|default:"—" }}</td>
+					<td class="text-right text-nowrap">{% if project.total_amount %}{{ project.total_amount|intcomma }} FCFA{% else %}—{% endif %}</td>
+					<td class="small">{% if project.submitted_by %}{{ project.submitted_by.get_full_name|default:project.submitted_by.email }}{% else %}—{% endif %}{% if project.submitted_by.phone %}<div>{{ project.submitted_by.phone }}</div>{% endif %}</td>
+					<td class="text-right">
+						<form method="post">{% csrf_token %}
+							<input type="hidden" name="tab" value="requests"><input type="hidden" name="project" value="{{ project.id }}">
+							<button type="submit" name="action" value="approve_project" class="btn btn-sm btn-success">{% translate 'Approve' %}</button>
+							<button type="submit" name="action" value="reject_project" class="btn btn-sm btn-outline-danger">{% translate 'Decline' %}</button>
+						</form>
+					</td>
+				</tr>
+			{% empty %}
+				<tr><td colspan="6" class="text-center text-muted py-4">{% translate 'No project or funding source waiting.' %}</td></tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>

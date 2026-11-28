@@ -1,0 +1,161 @@
+{% extends 'layouts/base.html' %}
+{% load i18n humanize %}
+{% block content %}
+<div class="container-fluid">
+	<p class="text-muted mb-3">
+		{% translate 'Add unfunded needs to your cart from the home page or the locality profiles, then submit them as a positioning: the programme team will review it. Submitting does not change the funding status of the needs.' %}
+	</p>
+
+	<div class="row">
+		<div class="col-6 col-md-3"><div class="card card-body py-2 text-center mb-3">
+			<div class="h4 font-weight-bold mb-0">{{ cart_totals.count|default:0|intcomma }}</div><div class="small text-muted">{% translate 'Needs in my cart' %}</div>
+		</div></div>
+		<div class="col-6 col-md-3"><div class="card card-body py-2 text-center mb-3">
+			<div class="h4 font-weight-bold mb-0">{{ cart_totals.villages|default:0|intcomma }}</div><div class="small text-muted">{% translate 'Villages' %}</div>
+		</div></div>
+		<div class="col-12 col-md-4"><div class="card card-body py-2 text-center mb-3">
+			<div class="h4 font-weight-bold mb-0">{{ cart_totals.cost|default:0|intcomma }} <small>FCFA</small></div><div class="small text-muted">{% translate 'Estimated cost' %}</div>
+		</div></div>
+		<div class="col-12 col-md-2"><div class="card card-body py-2 text-center mb-3 {% if cart_totals.funded %}border-warning{% endif %}">
+			<div class="h4 font-weight-bold mb-0">{{ cart_totals.funded|default:0|intcomma }}</div><div class="small text-muted">{% translate 'Funded in the meantime' %}</div>
+		</div></div>
+	</div>
+
+	{% if not cart_totals.count %}
+		{% translate 'Your cart is empty' as empty_title %}
+		{% translate 'Browse the needs on the home page or in the locality profiles and add the ones you are interested in.' as empty_message %}
+		{% url 'investments:home_investments' as home_url %}
+		{% translate 'See the needs' as cta %}
+		{% include 'common/empty_state.html' with title=empty_title message=empty_message icon='fas fa-shopping-cart' cta_url=home_url cta_label=cta %}
+	{% else %}
+		{% include 'investments/partner/_needs_filters.html' %}
+
+		{% if budget_warnings %}
+			<div class="alert alert-warning">
+				<strong>{% translate 'Amount exceeded' %}</strong> —
+				{% for row in budget_warnings %}
+					{% blocktranslate trimmed with name=row.project__name cost=row.cost|intcomma amount=row.project__total_amount|intcomma %}
+						the needs attached to “{{ name }}” cost {{ cost }} FCFA, more than its amount ({{ amount }} FCFA)
+					{% endblocktranslate %}{% if not forloop.last %} ; {% endif %}
+				{% endfor %}.
+				<span class="small">{% translate 'This is only a warning: you can still submit.' %}</span>
+			</div>
+		{% endif %}
+
+		<form method="post" id="cart-items-form">
+			{% csrf_token %}
+			<input type="hidden" name="querystring" value="{{ querystring }}">
+			<div class="card">
+				<div class="card-header d-flex flex-wrap align-items-center justify-content-between" style="gap:8px;">
+					<span class="small text-muted">
+						{% blocktranslate trimmed count counter=totals.count with count_fmt=totals.count|intcomma cost=totals.cost|default:0|intcomma %}
+							{{ count_fmt }} need shown · {{ cost }} FCFA
+						{% plural %}
+							{{ count_fmt }} needs shown · {{ cost }} FCFA
+						{% endblocktranslate %}
+					</span>
+					<span class="d-flex flex-wrap align-items-center" style="gap:6px;">
+						{% if projects %}
+							<label class="sr-only" for="bulk-project">{% translate 'Project or funding source for the selected needs' %}</label>
+							<select class="form-control form-control-sm" id="bulk-project" name="bulk_project" style="min-width:200px;">
+								<option value="">{% translate 'No project or funding source' %}</option>
+								{% for project in projects %}<option value="{{ project.id }}">{{ project.name }}{% if project.status == 'pending' %} ({% translate 'pending review' %}){% endif %}</option>{% endfor %}
+							</select>
+							<button type="submit" name="action" value="assign_selected" class="btn btn-sm btn-outline-primary">{% translate 'Assign to selected' %}</button>
+						{% endif %}
+						<button type="submit" name="action" value="remove" class="btn btn-sm btn-outline-danger">
+							<i class="fas fa-trash" aria-hidden="true"></i> {% translate 'Remove selected' %}
+						</button>
+						<button type="submit" name="action" value="clear" class="btn btn-sm btn-outline-secondary"
+								onclick="return confirm('{% translate 'Empty the whole cart?' %}');">
+							{% translate 'Empty the cart' %}
+						</button>
+					</span>
+				</div>
+				<div class="card-body p-0 table-responsive">
+					<table class="table table-sm table-hover mb-0">
+						<thead><tr>
+							<th style="width:32px;"><input type="checkbox" id="needs-select-all" aria-label="{% translate 'Select all' %}"></th>
+							<th>{% translate 'Village' %}</th><th>{% translate 'Need' %}</th><th>{% translate 'Sector' %}</th>
+							<th class="text-right">{% translate 'Estimated cost' %}</th><th>{% translate 'Funding status' %}</th>
+							<th>{% translate 'Project or funding source (optional)' %}</th>
+						</tr></thead>
+						<tbody>
+						{% for item in page_obj %}
+							{% with investment=item.investment village=item.investment.administrative_level %}
+							<tr>
+								<td><input type="checkbox" name="item" value="{{ item.id }}" aria-label="{% translate 'Select' %} {{ investment.title }}"></td>
+								<td><a href="{% url 'administrativelevels:village_detail' village.id %}">{{ village.name }}</a>
+									<div class="small text-muted">{{ village.parent.parent.name }}{% if village.parent.parent.parent %} · {{ village.parent.parent.parent.name }}{% endif %}</div></td>
+								<td>{{ investment.title|default:"—" }}
+									{% if investment.id in colleague_ids %}<div><span class="badge badge-info" title="{% translate 'A colleague of your organization also has this need in a cart or a positioning.' %}">{% translate 'Also targeted by a colleague' %}</span></div>{% endif %}</td>
+								<td>{{ investment.sector.category.name|default:"—" }}</td>
+								<td class="text-right text-nowrap">{{ investment.estimated_cost|intcomma }}</td>
+								<td>{% if investment.project_status == investment.NOT_FUNDED %}<span class="text-muted">{{ investment.get_project_status_display }}</span>{% else %}<span class="badge badge-warning">{{ investment.get_project_status_display }}</span>{% endif %}</td>
+								<td>
+									{% if projects %}
+										<label class="sr-only" for="row-project-{{ item.id }}">{% translate 'Project or funding source' %}</label>
+										<select class="form-control form-control-sm row-project" id="row-project-{{ item.id }}" data-item="{{ item.id }}" style="min-width:180px;">
+											<option value="">—</option>
+											{% for project in projects %}<option value="{{ project.id }}" {% if project.id == item.project_id %}selected{% endif %}>{{ project.name }}{% if project.status == 'pending' %} ({% translate 'pending review' %}){% endif %}</option>{% endfor %}
+										</select>
+									{% else %}<span class="small text-muted">{{ item.project.name|default:"—" }}</span>{% endif %}
+								</td>
+							</tr>
+							{% endwith %}
+						{% empty %}
+							<tr><td colspan="7" class="text-center text-muted py-4">{% translate 'No need matches these filters' %}</td></tr>
+						{% endfor %}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</form>
+		{% if not projects %}
+			<p class="small text-muted mt-2">
+				{% translate 'You can attach a project or a funding source of your organization to each need. Propose them from “My organization”.' %}
+			</p>
+		{% endif %}
+		{% include 'investments/partner/_pagination.html' %}
+
+		<div class="card mt-3">
+			<div class="card-header"><h2 class="h6 font-weight-bold mb-0">{% translate 'Submit my positioning' %}</h2></div>
+			<div class="card-body">
+				<form method="post">
+					{% csrf_token %}
+					<input type="hidden" name="action" value="submit">
+					<p class="small text-muted">
+						{% blocktranslate trimmed with count=cart_totals.count|intcomma cost=cart_totals.cost|default:0|intcomma %}
+							The {{ count }} needs of your cart ({{ cost }} FCFA) will be submitted, whatever the filters above. Needs funded in the meantime are left out.
+						{% endblocktranslate %}
+					</p>
+					<div class="form-group">
+						<label for="submit-note" class="small font-weight-bold">{% translate 'Message to the programme team (optional)' %}</label>
+						<textarea class="form-control" id="submit-note" name="note" rows="3" maxlength="2000"></textarea>
+					</div>
+					<button type="submit" class="btn btn-primary">{% translate 'Submit my positioning' %}</button>
+				</form>
+			</div>
+		</div>
+	{% endif %}
+</div>
+{% endblock %}
+{% block javascript %}
+	{{ block.super }}
+	{% include 'investments/partner/_filters_js.html' %}
+	<script>
+		$('#needs-select-all').on('change', function () {
+			$('input[name="item"]').prop('checked', this.checked);
+		});
+		// Changing the project of one line saves it right away.
+		$('select.row-project').on('change', function () {
+			var form = document.getElementById('cart-items-form');
+			[['action', 'set_project'], ['set_item', this.dataset.item], ['project', this.value]].forEach(function (pair) {
+				var input = document.createElement('input');
+				input.type = 'hidden'; input.name = pair[0]; input.value = pair[1];
+				form.appendChild(input);
+			});
+			form.submit();
+		});
+	</script>
+{% endblock %}

@@ -111,6 +111,11 @@ department, country). Rendered by LocalityPrioritiesView and swapped into
 		· {% translate 'Funded' %} <strong>{{ totals.funded|intcomma }}</strong>
 		<span id="lp-loading" class="htmx-indicator ml-2"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> {% translate 'Loading…' %}</span>
 	</div>
+	<span class="d-flex flex-wrap" style="gap:6px;">
+	<a class="btn btn-sm btn-outline-success" href="{% url 'administrativelevels:locality_priorities_export' level.id %}?{{ querystring }}"
+	   title="{% translate 'Download the needs shown (all pages) as an Excel file' %}">
+		<i class="fas fa-file-excel" aria-hidden="true"></i> {% translate 'Export (Excel)' %}
+	</a>
 	{% if active_filter_count %}
 		<button type="button" class="btn btn-sm btn-outline-secondary"
 		        hx-get="{{ partial_url }}" hx-target="#locality-priorities" hx-swap="innerHTML">
@@ -118,6 +123,7 @@ department, country). Rendered by LocalityPrioritiesView and swapped into
 			{% blocktranslate trimmed count counter=active_filter_count %}Clear {{ counter }} filter{% plural %}Clear {{ counter }} filters{% endblocktranslate %}
 		</button>
 	{% endif %}
+	</span>
 </div>
 
 {% if not page_obj.object_list %}
@@ -191,7 +197,7 @@ department, country). Rendered by LocalityPrioritiesView and swapped into
 						{% endif %}
 					</td>
 					<td class="text-nowrap">
-						{% if investment.project_status == investment.NOT_FUNDED %}
+						{% if investment.project_status == investment.NOT_FUNDED and user.is_partner %}
 							<form hx-post="{{ partial_url }}?{{ querystring }}{% if page_obj.number > 1 %}&amp;page={{ page_obj.number }}{% endif %}"
 							      hx-target="#locality-priorities" hx-swap="innerHTML" class="m-0">
 								{% csrf_token %}

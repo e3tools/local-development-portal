@@ -1,0 +1,84 @@
+{% load i18n %}
+<form method="get" class="card card-body py-2 mb-3">
+	<input type="hidden" name="tab" value="users">
+	<div class="form-row align-items-end">
+		<div class="col-12 col-md-5 form-group mb-2">
+			<label class="small font-weight-bold mb-1" for="users-q">{% translate 'Search' %}</label>
+			<input class="form-control form-control-sm" id="users-q" name="q" value="{{ params.q|default:'' }}" placeholder="{% translate 'Name, email or organization…' %}">
+		</div>
+		<div class="col-8 col-md-4 form-group mb-2">
+			<label class="small font-weight-bold mb-1" for="users-role">{% translate 'Role' %}</label>
+			<select class="form-control form-control-sm" id="users-role" name="role" onchange="this.form.submit()">
+				<option value="all" {% if role == 'all' %}selected{% endif %}>{% translate 'All' %}</option>
+				<option value="partners" {% if role == 'partners' %}selected{% endif %}>{% translate 'Partners' %}</option>
+				<option value="staff" {% if role == 'staff' %}selected{% endif %}>{% translate 'Staff' %}</option>
+			</select>
+		</div>
+		<div class="col-4 col-md-3 form-group mb-2"><button class="btn btn-sm btn-primary btn-block">{% translate 'Filter' %}</button></div>
+	</div>
+</form>
+<div class="card">
+	<div class="card-body p-0 table-responsive">
+		<table class="table mb-0">
+			<thead><tr><th>{% translate 'Person' %}</th><th>{% translate 'Role' %}</th><th>{% translate 'Organization' %}</th><th>{% translate 'Focal point' %}</th><th>{% translate 'Status' %}</th><th><span class="sr-only">{% translate 'Actions' %}</span></th></tr></thead>
+			<tbody>
+			{% for account in users %}
+				<tr class="{% if not account.is_active %}text-muted{% endif %}">
+					<td><strong>{{ account.get_full_name|default:"—" }}</strong>
+						<div class="small">{{ account.email }}</div>
+						{% if account.job_title or account.phone %}<div class="small text-muted">{{ account.job_title }}{% if account.job_title and account.phone %} · {% endif %}{{ account.phone }}</div>{% endif %}</td>
+					<td>{% if account.id in partner_ids %}<span class="badge badge-info">{% translate 'Partner' %}</span>{% else %}<span class="badge badge-secondary">{% translate 'Staff' %}</span>{% endif %}</td>
+					<td>
+						<form method="post" class="user-org-form">{% csrf_token %}
+							<input type="hidden" name="tab" value="users"><input type="hidden" name="user" value="{{ account.id }}"><input type="hidden" name="action" value="set_organization">
+							<label class="sr-only" for="org-{{ account.id }}">{% translate 'Organization' %}</label>
+							<select class="form-control form-control-sm user-org-select" id="org-{{ account.id }}" name="organization" style="min-width:200px;">
+								<option value="">{% translate 'No organization' %}</option>
+								{% for organization in approved_organizations %}<option value="{{ organization.id }}" {% if organization.id == account.organization_id %}selected{% endif %}>{{ organization.name }}</option>{% endfor %}
+								<option value="__new__">＋ {% translate 'New organization…' %}</option>
+							</select>
+							{% if account.organization and account.organization.status != 'approved' %}<span class="badge badge-warning">{% translate 'new, pending review' %}: {{ account.organization.name }}</span>{% endif %}
+							<div class="input-group input-group-sm mt-1 new-org" hidden>
+								<input class="form-control" name="new_organization" placeholder="{% translate 'Name of the new organization' %}" aria-label="{% translate 'Name of the new organization' %}">
+								<div class="input-group-append"><button class="btn btn-outline-primary" type="submit">{% translate 'Create and link' %}</button></div>
+							</div>
+						</form>
+					</td>
+					<td>
+						{% if account.organization %}
+							<form method="post">{% csrf_token %}
+								<input type="hidden" name="tab" value="users"><input type="hidden" name="user" value="{{ account.id }}">
+								<button type="submit" name="action" value="toggle_focal_point" class="btn btn-sm {% if account.is_focal_point %}btn-warning{% else %}btn-outline-secondary{% endif %}"
+										title="{% if account.is_focal_point %}{% translate 'Remove the focal point tag' %}{% else %}{% translate 'Make this person the focal point of the organization' %}{% endif %}">
+									<i class="fas fa-star" aria-hidden="true"></i>{% if account.is_focal_point %} {% translate 'Focal point' %}{% endif %}
+								</button>
+							</form>
+						{% else %}<span class="text-muted">—</span>{% endif %}
+					</td>
+					<td>{% if not account.is_active %}<span class="badge badge-secondary">{% translate 'Disabled' %}</span>{% elif account.is_approved %}<span class="badge badge-success">{% translate 'Active' %}</span>{% elif account.is_approved is None %}<span class="badge badge-warning">{% translate 'Pending' %}</span>{% else %}<span class="badge badge-danger">{% translate 'Declined' %}</span>{% endif %}</td>
+					<td class="text-right">
+						<form method="post">{% csrf_token %}
+							<input type="hidden" name="tab" value="users"><input type="hidden" name="user" value="{{ account.id }}">
+							<button type="submit" name="action" value="toggle_active" class="btn btn-sm {% if account.is_active %}btn-outline-secondary{% else %}btn-outline-success{% endif %}">
+								{% if account.is_active %}{% translate 'Disable' %}{% else %}{% translate 'Enable' %}{% endif %}
+							</button>
+						</form>
+					</td>
+				</tr>
+			{% empty %}
+				<tr><td colspan="6" class="text-center text-muted py-4">{% translate 'No account matches.' %}</td></tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>
+<script>
+	// Choosing an organization saves it; "New organization…" opens a name field.
+	document.addEventListener('DOMContentLoaded', function () {
+		$('.user-org-select').on('change', function () {
+			var form = this.form, box = form.querySelector('.new-org');
+			if (this.value === '__new__') { box.hidden = false; box.querySelector('input').focus(); }
+			else { box.hidden = true; form.submit(); }
+		});
+	});
+</script>

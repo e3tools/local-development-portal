@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 12:07+0000\n"
+"POT-Creation-Date: 2026-11-28 13:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: administrativelevels/forms.py:25 investments/export/views.py:32
+#: administrativelevels/forms.py:25
 msgid "Start Date"
 msgstr "Date de début"
 
@@ -38,16 +38,23 @@ msgstr "Date de fin"
 #: cdd_funnel/templates/village_list.html:24
 #: investments/templates/investments/cart.html:195
 #: investments/templates/investments/list.html:1067
-#: investments/templates/investments/list.html:1268
+#: investments/templates/investments/list.html:1250
 #: investments/templates/investments/moderator/package_review.html:271
 #: investments/templates/investments/moderator/package_review.html:398
 #: investments/templates/investments/package.html:181
-#: investments/templates/investments/profile.html:82
+#: investments/templates/investments/partner/organization.html:38
+#: investments/views_partner.py:245 usermanager/models.py:99
+#: usermanager/templates/email/partner_request_moderator.html:5
+#: usermanager/templates/partners/_organizations.html:7
+#: usermanager/templates/partners/_organizations.html:20
+#: usermanager/templates/partners/_organizations.html:27
+#: usermanager/templates/partners/_projects.html:6
+#: usermanager/templates/partners/_requests.html:86
 msgid "Name"
 msgstr "Nom"
 
 #: administrativelevels/forms.py:37 administrativelevels/models.py:267
-#: administrativelevels/models.py:383
+#: administrativelevels/models.py:420
 #: administrativelevels/templates/priorities/goals.html:36
 #: administrativelevels/templates/priorities/goals.html:66
 #: administrativelevels/templates/priorities/obstacles.html:35
@@ -55,28 +62,44 @@ msgstr "Nom"
 #: administrativelevels/templates/priorities/priorities.html:75
 #: administrativelevels/templates/priorities/priorities.html:159
 #: administrativelevels/templates/shared/grm_table.html:15
-#: investments/export/views.py:25
+#: usermanager/models.py:100
+#: usermanager/templates/partners/_organizations.html:8
+#: usermanager/templates/partners/_organizations.html:20
+#: usermanager/templates/partners/_organizations.html:28
 msgid "Description"
 msgstr "Description"
 
 #: administrativelevels/forms.py:38
 #: administrativelevels/templates/project/detail.html:27
 #: dashboard/templates/dashboard_summary.html:107
-#: dashboard/templates/dashboard_summary.html:110
+#: dashboard/templates/dashboard_summary.html:110 investments/models.py:263
 #: investments/templates/investments/investor/approvals_list.html:64
-#: investments/templates/investments/profile.html:78 usermanager/forms.py:155
-#: usermanager/templates/register.html:95
+#: investments/templates/investments/profile.html:18
+#: investments/templates/investments/staff_positionings/_positionings.html:8
+#: investments/templates/investments/staff_positionings/page.html:15
+#: usermanager/forms.py:156 usermanager/forms.py:264 usermanager/models.py:111
+#: usermanager/templates/email/partner_request_moderator.html:7
+#: usermanager/templates/email/partner_request_received.html:5
+#: usermanager/templates/email/positioning_moderator.html:6
+#: usermanager/templates/partners/_projects.html:21
+#: usermanager/templates/partners/_requests.html:12
+#: usermanager/templates/partners/_requests.html:50
+#: usermanager/templates/partners/_requests.html:86
+#: usermanager/templates/partners/_users.html:23
+#: usermanager/templates/partners/_users.html:34
+#: usermanager/templates/pending_approval.html:24
+#: usermanager/views_partners.py:61
 msgid "Organization"
 msgstr "Organisation"
 
-#: administrativelevels/forms.py:39 administrativelevels/models.py:390
+#: administrativelevels/forms.py:39 administrativelevels/models.py:427
 #: dashboard/views_administrativelevels.py:243
 #: dashboard/views_administrativelevels.py:247
 #: dashboard/views_administrativelevels.py:258
 msgid "Start date"
 msgstr "Date de début"
 
-#: administrativelevels/forms.py:40 administrativelevels/models.py:391
+#: administrativelevels/forms.py:40 administrativelevels/models.py:428
 #: dashboard/views_administrativelevels.py:244
 #: dashboard/views_administrativelevels.py:248
 #: dashboard/views_administrativelevels.py:260
@@ -90,19 +113,24 @@ msgstr "Total des fonds"
 #: administrativelevels/forms.py:42
 #: administrativelevels/templates/canton_detail copy.html:409
 #: administrativelevels/templates/shared/locality_priorities.html:42
-#: administrativelevels/templates/shared/locality_priorities.html:141
+#: administrativelevels/templates/shared/locality_priorities.html:145
 #: dashboard/templates/dashboard_summary.html:87
-#: dashboard/templates/dashboard_summary.html:90 investments/export/views.py:27
+#: dashboard/templates/dashboard_summary.html:90 investments/export/xlsx.py:33
 #: investments/templates/investments/list.html:661
 #: investments/templates/investments/list.html:665
 #: investments/templates/investments/list.html:679
 #: investments/templates/investments/moderator/package_review.html:66
 #: investments/templates/investments/moderator/package_review.html:67
 #: investments/templates/investments/moderator/package_review.html:68
+#: investments/templates/investments/partner/_needs_filters.html:27
+#: investments/templates/investments/partner/_needs_table.html:10
+#: investments/templates/investments/partner/cart.html:79
+#: investments/templates/investments/staff_positionings/_needs.html:15
+#: investments/templates/investments/staff_positionings/detail.html:34
 msgid "Sector"
 msgstr "Secteur"
 
-#: administrativelevels/forms.py:43 administrativelevels/models.py:395
+#: administrativelevels/forms.py:43 administrativelevels/models.py:432
 msgid "Source of financing"
 msgstr "Source de financement"
 
@@ -172,6 +200,7 @@ msgstr "Pays"
 #: dashboard/templates/dashboard_subprojects.html:359
 #: dashboard/views_subprojects.py:322 dashboard/views_subprojects.py:340
 #: dashboard/views_subprojects.py:342 dashboard/views_subprojects.py:368
+#: investments/export/xlsx.py:32
 #: investments/templates/investments/cart.html:201
 #: investments/templates/investments/moderator/package_review.html:200
 #: investments/templates/investments/moderator/package_review.html:201
@@ -179,6 +208,7 @@ msgstr "Pays"
 #: investments/templates/investments/moderator/package_review.html:305
 #: investments/templates/investments/moderator/package_review.html:404
 #: investments/templates/investments/package.html:187
+#: investments/templates/investments/partner/_needs_filters.html:13
 msgid "Department"
 msgstr "Département"
 
@@ -191,6 +221,7 @@ msgstr "Département"
 #: administrativelevels/templates/project/detail.html:119
 #: dashboard/templates/dashboard_administrativelevels.html:327
 #: dashboard/templates/dashboard_subprojects.html:363
+#: investments/export/xlsx.py:32
 #: investments/templates/investments/cart.html:200
 #: investments/templates/investments/moderator/package_review.html:160
 #: investments/templates/investments/moderator/package_review.html:161
@@ -198,6 +229,7 @@ msgstr "Département"
 #: investments/templates/investments/moderator/package_review.html:298
 #: investments/templates/investments/moderator/package_review.html:403
 #: investments/templates/investments/package.html:186
+#: investments/templates/investments/partner/_needs_filters.html:20
 msgid "Commune"
 msgstr "Commune"
 
@@ -209,9 +241,10 @@ msgstr "Commune"
 #: administrativelevels/templates/cvds_list.html:64
 #: administrativelevels/templates/geographical_unit_list.html:58
 #: administrativelevels/templates/project/detail.html:118
-#: administrativelevels/views.py:184
+#: administrativelevels/views.py:188
 #: dashboard/templates/dashboard_administrativelevels.html:331
 #: dashboard/templates/dashboard_subprojects.html:367
+#: investments/export/xlsx.py:32
 #: investments/templates/investments/cart.html:199
 #: investments/templates/investments/moderator/package_review.html:219
 #: investments/templates/investments/moderator/package_review.html:220
@@ -224,13 +257,13 @@ msgstr "Arrondissement"
 
 #: administrativelevels/forms.py:249
 #: administrativelevels/templates/attachments/_grid.html:36
-#: administrativelevels/views.py:1300 investments/models.py:317
+#: administrativelevels/views.py:1242 investments/models.py:341
 msgid "Photo"
 msgstr "Photo"
 
 #: administrativelevels/forms.py:250
 #: administrativelevels/templates/attachments/_grid.html:47
-#: administrativelevels/views.py:1300 investments/models.py:317
+#: administrativelevels/views.py:1242 investments/models.py:341
 msgid "Document"
 msgstr "Document"
 
@@ -239,43 +272,47 @@ msgid "Both"
 msgstr "Les deux"
 
 #: administrativelevels/forms.py:253 administrativelevels/models.py:66
+#: administrativelevels/models.py:414
 #: administrativelevels/templates/shared/children_list_table.html:8
 #: administrativelevels/templates/shared/locality_priorities.html:50
-#: administrativelevels/views.py:1303
+#: administrativelevels/views.py:1245
 #: dashboard/templates/dashboard_summary.html:97
 #: dashboard/templates/dashboard_summary.html:100
 #: dashboard/views_subprojects.py:47 dashboard/views_subprojects.py:65
 #: dashboard/views_subprojects.py:67 dashboard/views_subprojects.py:86
 #: dashboard/views_subprojects.py:87 dashboard/views_subprojects.py:88
-#: dashboard/views_subprojects.py:93
+#: dashboard/views_subprojects.py:93 investments/export/xlsx.py:33
 #: investments/templates/investments/list.html:675
 #: investments/templates/investments/list.html:679
 #: investments/templates/investments/moderator/package_review.html:48
 #: investments/templates/investments/moderator/package_review.html:49
+#: investments/templates/investments/partner/organization.html:38
+#: usermanager/templates/partners/_projects.html:17
+#: usermanager/templates/partners/_requests.html:86
 msgid "Type"
 msgstr "Type"
 
 #: administrativelevels/forms.py:254
 #: administrativelevels/templates/administrative_level/detail/index.html:119
-#: administrativelevels/templates/attachments/attachments.html:563
+#: administrativelevels/templates/attachments/attachments.html:565
 #: administrativelevels/templates/components/administrative_level_planning_status.html:9
-#: administrativelevels/views.py:1328
+#: administrativelevels/views.py:1270
 msgid "Phase"
 msgstr "Phase"
 
 #: administrativelevels/forms.py:255
 #: administrativelevels/templates/administrative_level/detail/index.html:123
-#: administrativelevels/templates/attachments/attachments.html:580
+#: administrativelevels/templates/attachments/attachments.html:582
 #: administrativelevels/templates/components/administrative_level_planning_status.html:18
-#: administrativelevels/views.py:1333
+#: administrativelevels/views.py:1275
 msgid "Activity"
 msgstr "Activité"
 
 #: administrativelevels/forms.py:256
 #: administrativelevels/templates/administrative_level/detail/index.html:127
-#: administrativelevels/templates/attachments/attachments.html:590
+#: administrativelevels/templates/attachments/attachments.html:592
 #: administrativelevels/templates/components/administrative_level_planning_status.html:27
-#: administrativelevels/views.py:1334 administrativelevels/views.py:1335
+#: administrativelevels/views.py:1276 administrativelevels/views.py:1277
 msgid "Task"
 msgstr "Tâche"
 
@@ -284,15 +321,16 @@ msgid "Administrative level"
 msgstr "Niveau administrative"
 
 #: administrativelevels/locality_priorities.py:31
-#: administrativelevels/templates/shared/locality_priorities.html:149
+#: administrativelevels/templates/shared/locality_priorities.html:153
 #: administrativelevels/templates/shared/priorities_table.html:18
-#: investments/serializers.py:112
+#: investments/export/xlsx.py:35 investments/serializers.py:112
 msgid "Youth"
 msgstr "Jeunes"
 
 #: administrativelevels/locality_priorities.py:32
-#: administrativelevels/templates/shared/locality_priorities.html:150
+#: administrativelevels/templates/shared/locality_priorities.html:154
 #: administrativelevels/templates/shared/priorities_table.html:23
+#: investments/export/xlsx.py:35
 msgid "Notables & Chefferie"
 msgstr "Notables & Chefferie"
 
@@ -304,32 +342,35 @@ msgstr "Notables & Chefferie"
 #: administrativelevels/templates/components/administrative_level_overview.html:32
 #: administrativelevels/templates/prefecture/prefecture_detail.html:47
 #: administrativelevels/templates/region/region_detail.html:46
-#: administrativelevels/templates/shared/locality_priorities.html:151
+#: administrativelevels/templates/shared/locality_priorities.html:155
 #: administrativelevels/templates/shared/priorities_table.html:28
-#: investments/serializers.py:114
+#: investments/export/xlsx.py:35 investments/serializers.py:114
 msgid "Women"
 msgstr "Femmes"
 
 #: administrativelevels/locality_priorities.py:34
 #: administrativelevels/templates/canton_detail copy.html:368
 #: administrativelevels/templates/components/administrative_level_overview.html:77
-#: administrativelevels/templates/shared/locality_priorities.html:152
+#: administrativelevels/templates/shared/locality_priorities.html:156
 #: administrativelevels/templates/shared/priorities_table.html:33
+#: investments/export/xlsx.py:35
 msgid "Ethnic minorities"
 msgstr "Minorités ethniques"
 
 #: administrativelevels/locality_priorities.py:35
-#: administrativelevels/templates/shared/locality_priorities.html:153
+#: administrativelevels/templates/shared/locality_priorities.html:157
 #: administrativelevels/templates/shared/priorities_table.html:38
+#: investments/export/xlsx.py:35
 msgid "Agriculturist"
 msgstr "Agriculteurs"
 
 #: administrativelevels/locality_priorities.py:40 dashboard/views_summary.py:30
 #: investments/templates/investments/list.html:748
+#: investments/templates/investments/partner/_needs_filters.html:37
 msgid "Unfunded needs"
 msgstr "Non financé"
 
-#: administrativelevels/locality_priorities.py:41 investments/models.py:42
+#: administrativelevels/locality_priorities.py:41 investments/models.py:51
 #: investments/templates/investments/list.html:749
 msgid "Funded — not started"
 msgstr "Financé — non démarré"
@@ -344,13 +385,13 @@ msgstr "Financé — en cours"
 msgid "Funded — completed"
 msgstr "Financé — achevé"
 
-#: administrativelevels/locality_priorities.py:47 investments/views.py:205
-#: investments/views.py:339
+#: administrativelevels/locality_priorities.py:47 investments/views.py:201
+#: investments/views.py:333
 msgid "Priority 1"
 msgstr "Priorité 1"
 
-#: administrativelevels/locality_priorities.py:48 investments/views.py:206
-#: investments/views.py:341
+#: administrativelevels/locality_priorities.py:48 investments/views.py:202
+#: investments/views.py:335
 msgid "Priorities 1 and 2"
 msgstr "Priorité 1 et 2"
 
@@ -396,10 +437,11 @@ msgstr "Bloqué"
 #: administrativelevels/templates/components/download.html:35
 #: administrativelevels/templates/components/villages_overview_under_canton.html:24
 #: administrativelevels/templates/project/detail.html:117
-#: administrativelevels/templates/shared/locality_priorities.html:139
-#: administrativelevels/views.py:182
+#: administrativelevels/templates/shared/locality_priorities.html:143
+#: administrativelevels/views.py:186
 #: dashboard/templates/dashboard_administrativelevels.html:335
 #: dashboard/templates/dashboard_subprojects.html:371
+#: investments/export/xlsx.py:32
 #: investments/templates/investments/cart.html:198
 #: investments/templates/investments/moderator/package_review.html:179
 #: investments/templates/investments/moderator/package_review.html:180
@@ -407,6 +449,10 @@ msgstr "Bloqué"
 #: investments/templates/investments/moderator/package_review.html:288
 #: investments/templates/investments/moderator/package_review.html:401
 #: investments/templates/investments/package.html:184
+#: investments/templates/investments/partner/_needs_table.html:8
+#: investments/templates/investments/partner/cart.html:79
+#: investments/templates/investments/staff_positionings/_needs.html:13
+#: investments/templates/investments/staff_positionings/detail.html:34
 msgid "Village"
 msgstr "Village"
 
@@ -430,7 +476,7 @@ msgstr "Unité géographique"
 #: administrativelevels/models.py:297 administrativelevels/models.py:299
 #: administrativelevels/models.py:301
 #: administrativelevels/templates/project/detail.html:302
-#: investments/export/views.py:38 investments/models.py:121
+#: investments/models.py:130
 msgid "Latitude"
 msgstr "Latitude"
 
@@ -438,7 +484,7 @@ msgstr "Latitude"
 #: administrativelevels/models.py:298 administrativelevels/models.py:300
 #: administrativelevels/models.py:302
 #: administrativelevels/templates/project/detail.html:310
-#: investments/export/views.py:38 investments/models.py:122
+#: investments/models.py:131
 msgid "Longitude"
 msgstr "Longitude"
 
@@ -480,11 +526,79 @@ msgstr "Région"
 msgid "Grid ID"
 msgstr "ID de grille"
 
-#: administrativelevels/models.py:386
+#: administrativelevels/models.py:401
+#: administrativelevels/templates/project/list.html:72
+#: investments/templates/investments/cart.html:64
+#: investments/templates/investments/cart.html:322
+#: investments/templates/investments/cart.html:324
+#: investments/templates/investments/package.html:70
+#: investments/templates/investments/partner/_project_badge.html:1
+#: investments/templates/investments/partner/positioning_detail.html:13
+#: investments/templates/investments/staff_positionings/detail.html:16
+msgid "Project"
+msgstr "Projet"
+
+#: administrativelevels/models.py:402
+#: investments/templates/investments/partner/_project_badge.html:1
+msgid "Funding source"
+msgstr "Source de financement"
+
+#: administrativelevels/models.py:408 cosomis/constants.py:38
+#: investments/models.py:222 investments/models.py:280
+#: investments/templates/investments/investor/approvals_list.html:16
+#: investments/templates/investments/investor/approvals_list.html:83
+#: investments/templates/investments/moderator/approvals_list.html:146
+#: investments/templates/investments/moderator/package_review.html:368
+#: investments/templates/investments/moderator/package_review.html:449
+#: usermanager/models.py:94 usermanager/templates/partners/_projects.html:11
+msgid "Approved"
+msgstr "Approuvé"
+
+#: administrativelevels/models.py:409
+#: investments/templates/investments/partner/_project_badge.html:1
+#: usermanager/models.py:95 usermanager/templates/partners/_projects.html:11
+msgid "Pending review"
+msgstr "En attente de validation"
+
+#: administrativelevels/models.py:410 investments/models.py:223
+#: investments/models.py:281
+#: investments/templates/investments/investor/approvals_list.html:20
+#: investments/templates/investments/investor/approvals_list.html:85
+#: investments/templates/investments/moderator/approvals_list.html:148
+#: investments/templates/investments/moderator/package_review.html:370
+#: investments/templates/investments/moderator/package_review.html:451
+#: investments/templates/investments/partner/_project_badge.html:1
+#: usermanager/models.py:96 usermanager/templates/partners/_projects.html:11
+msgid "Rejected"
+msgstr "Rejeté"
+
+#: administrativelevels/models.py:415
+#: administrativelevels/templates/project/detail.html:125
+#: administrativelevels/templates/project/detail.html:195
+#: administrativelevels/templates/project/detail.html:198
+#: administrativelevels/templates/shared/locality_priorities.html:149
+#: investments/templates/investments/investor/approvals_list.html:65
+#: investments/templates/investments/moderator/package_review.html:362
+#: investments/templates/investments/moderator/package_review.html:405
+#: investments/templates/investments/package.html:80
+#: investments/templates/investments/partner/organization.html:84
+#: investments/templates/investments/partner/positionings.html:19
+#: investments/templates/investments/staff_positionings/_positionings.html:11
+#: investments/templates/investments/staff_positionings/page.html:9
+#: usermanager/models.py:101 usermanager/templates/partners/_projects.html:6
+#: usermanager/templates/partners/_users.html:23
+msgid "Status"
+msgstr "Statut"
+
+#: administrativelevels/models.py:418 usermanager/models.py:104
+msgid "Submitted by"
+msgstr "Proposée par"
+
+#: administrativelevels/models.py:423
 msgid "Implementation agency"
 msgstr "Agence de mise en œuvre"
 
-#: administrativelevels/models.py:393
+#: administrativelevels/models.py:430
 #: administrativelevels/templates/project/create/bulk_upload_investments.html:16
 #: dashboard/views_subprojects.py:46 dashboard/views_subprojects.py:63
 #: dashboard/views_subprojects.py:83 dashboard/views_subprojects.py:84
@@ -496,17 +610,17 @@ msgstr "Agence de mise en œuvre"
 msgid "Sectors"
 msgstr "Secteur"
 
-#: administrativelevels/models.py:394
+#: administrativelevels/models.py:431
 msgid "e.g., WORLD BANK,UNFPA,WFP"
 msgstr "Par exemple, WORLD BANK,UNFPA,WFP"
 
-#: administrativelevels/models.py:394
+#: administrativelevels/models.py:431
 msgid "Implementation partner"
 msgstr "Partenaire de mise en œuvre"
 
 #: administrativelevels/templates/administrative_level/create.html:11
 #: administrativelevels/templates/administrativelevel_village_list.html:11
-#: administrativelevels/views.py:61 administrativelevels/views.py:140
+#: administrativelevels/views.py:65 administrativelevels/views.py:144
 msgid "Administrative levels"
 msgstr "Niveaux administratifs"
 
@@ -637,7 +751,7 @@ msgstr "Cycle de Planification"
 #: administrativelevels/templates/commune/commune_detail.html:95
 #: cdd_funnel/services.py:100 cdd_funnel/templates/cdd_funnel.html:185
 #: cdd_funnel/views.py:19 cdd_funnel/views.py:34 cosomis/constants.py:46
-#: cosomis/templates/common/progress_bar.html:6 investments/models.py:40
+#: cosomis/templates/common/progress_bar.html:6 investments/models.py:49
 msgid "Completed"
 msgstr "Achevé"
 
@@ -648,7 +762,7 @@ msgid "Village Development Plan"
 msgstr "Plan de Développement du Village"
 
 #: administrativelevels/templates/administrative_level/detail/index.html:139
-#: administrativelevels/templates/attachments/attachments.html:719
+#: administrativelevels/templates/attachments/attachments.html:721
 #: dashboard/views_excel.py:21
 msgid "Download"
 msgstr "Télécharger"
@@ -693,7 +807,7 @@ msgstr "L'infrastructure et Services"
 #: administrativelevels/templates/commune/commune_detail.html:165
 #: administrativelevels/templates/prefecture/prefecture_detail.html:89
 #: administrativelevels/templates/region/region_detail.html:88
-#: administrativelevels/templates/shared/locality_priorities.html:172
+#: administrativelevels/templates/shared/locality_priorities.html:176
 #: investments/templates/investments/list.html:899
 msgid "Climate"
 msgstr "Climat"
@@ -866,8 +980,9 @@ msgstr "Impossible de charger le résumé."
 #: administrativelevels/templates/geographical_unit_detail.html:184
 #: administrativelevels/templates/project/create/bulk_upload_investments.html:16
 #: administrativelevels/templates/shared/children_list_table.html:9
-#: investments/templates/investments/list.html:1180 investments/views.py:297
-#: investments/views.py:821
+#: investments/templates/investments/list.html:1162
+#: investments/templates/investments/partner/cart.html:14
+#: investments/views.py:291
 msgid "Villages"
 msgstr "Villages"
 
@@ -897,7 +1012,7 @@ msgstr "Coordonnées"
 #: administrativelevels/templates/cvds_list.html:63
 #: administrativelevels/templates/geographical_unit_list.html:57
 #: administrativelevels/templates/shared/grm_table.html:14
-#: usermanager/models.py:125
+#: usermanager/models.py:170
 msgid "Code"
 msgstr "Code"
 
@@ -1024,6 +1139,13 @@ msgstr "Type de pièce jointe"
 #: administrativelevels/templates/shared/locality_priorities.html:79
 #: dashboard/forms.py:19 dashboard/views_administrativelevels.py:499
 #: dashboard/views_subprojects.py:88
+#: investments/templates/investments/partner/_needs_filters.html:15
+#: investments/templates/investments/partner/_needs_filters.html:22
+#: investments/templates/investments/partner/_needs_filters.html:29
+#: investments/templates/investments/partner/_needs_filters.html:36
+#: investments/templates/investments/staff_positionings/page.html:17
+#: investments/templates/investments/staff_positionings/page.html:24
+#: usermanager/templates/partners/_users.html:12
 msgid "All"
 msgstr "Voir tout"
 
@@ -1039,37 +1161,40 @@ msgstr "Documents"
 msgid "Remove filter"
 msgstr "Supprimer le filtre"
 
-#: administrativelevels/templates/attachments/attachments.html:425
+#: administrativelevels/templates/attachments/attachments.html:426
+#: investments/templates/investments/partner/_needs_row.html:4
+#: investments/templates/investments/partner/cart.html:87
+#: investments/templates/investments/staff_positionings/detail.html:44
 msgid "Select"
 msgstr "Sélectionner"
 
-#: administrativelevels/templates/attachments/attachments.html:428
+#: administrativelevels/templates/attachments/attachments.html:429
 msgid "Download selected"
 msgstr "Télécharger la sélection"
 
-#: administrativelevels/templates/attachments/attachments.html:431
+#: administrativelevels/templates/attachments/attachments.html:433
 msgid "More filters"
 msgstr "Plus de filtres"
 
-#: administrativelevels/templates/attachments/attachments.html:445
+#: administrativelevels/templates/attachments/attachments.html:447
 msgid "Loading more attachments…"
 msgstr "Chargement d'autres pièces jointes…"
 
-#: administrativelevels/templates/attachments/attachments.html:449
+#: administrativelevels/templates/attachments/attachments.html:451
 msgid "Could not load more attachments. Check your connection and try again."
 msgstr ""
 "Impossible de charger d'autres pièces jointes. Vérifiez votre connexion et "
 "réessayez."
 
-#: administrativelevels/templates/attachments/attachments.html:450
+#: administrativelevels/templates/attachments/attachments.html:452
 msgid "Retry"
 msgstr "Réessayer"
 
-#: administrativelevels/templates/attachments/attachments.html:474
+#: administrativelevels/templates/attachments/attachments.html:476
 msgid "Choose attachments to view"
 msgstr "Choisir les documents à visualiser"
 
-#: administrativelevels/templates/attachments/attachments.html:601
+#: administrativelevels/templates/attachments/attachments.html:603
 #: investments/templates/investments/category_review/page.html:155
 #: investments/templates/investments/list.html:761
 #: investments/templates/investments/list.html:882
@@ -1079,19 +1204,19 @@ msgstr "Choisir les documents à visualiser"
 msgid "Apply"
 msgstr "Appliquer"
 
-#: administrativelevels/templates/attachments/attachments.html:641
+#: administrativelevels/templates/attachments/attachments.html:643
 msgid "Missing file"
 msgstr "Fichier manquant"
 
-#: administrativelevels/templates/attachments/attachments.html:642
+#: administrativelevels/templates/attachments/attachments.html:644
 msgid "The image could not be loaded."
 msgstr "L’image n’a pas pu être chargée."
 
-#: administrativelevels/templates/attachments/attachments.html:718
+#: administrativelevels/templates/attachments/attachments.html:720
 msgid "Open in new tab"
 msgstr "Ouvrir dans un nouvel onglet"
 
-#: administrativelevels/templates/attachments/attachments.html:720
+#: administrativelevels/templates/attachments/attachments.html:722
 #: administrativelevels/templates/project/list.html:100
 #: cdd_funnel/templates/_stage_villages.html:40
 #: investments/templates/investments/category_review/_results.html:54
@@ -1099,7 +1224,7 @@ msgstr "Ouvrir dans un nouvel onglet"
 msgid "Previous"
 msgstr "Précédent"
 
-#: administrativelevels/templates/attachments/attachments.html:721
+#: administrativelevels/templates/attachments/attachments.html:723
 #: administrativelevels/templates/project/list.html:110
 #: cdd_funnel/templates/_stage_villages.html:52
 #: investments/templates/investments/category_review/_results.html:66
@@ -1107,15 +1232,15 @@ msgstr "Précédent"
 msgid "Next"
 msgstr "Suivant"
 
-#: administrativelevels/templates/attachments/attachments.html:722
+#: administrativelevels/templates/attachments/attachments.html:724
 msgid "Open document"
 msgstr "Ouvrir le document"
 
-#: administrativelevels/templates/attachments/attachments.html:723
+#: administrativelevels/templates/attachments/attachments.html:725
 msgid "This file opens in a new tab."
 msgstr "Ce fichier s’ouvre dans un nouvel onglet."
 
-#: administrativelevels/templates/attachments/attachments.html:724
+#: administrativelevels/templates/attachments/attachments.html:726
 msgid "View location"
 msgstr "Voir l’emplacement"
 
@@ -1149,8 +1274,16 @@ msgstr "Carte"
 #: administrativelevels/templates/commune/commune_detail.html:187
 #: administrativelevels/templates/project/detail.html:126
 #: administrativelevels/templates/project/detail.html:199
-#: administrativelevels/templates/shared/locality_priorities.html:146
+#: administrativelevels/templates/shared/locality_priorities.html:150
 #: administrativelevels/templates/shared/priorities_table.html:14
+#: investments/templates/investments/partner/positionings.html:20
+#: investments/templates/investments/staff_positionings/_positionings.html:12
+#: usermanager/templates/partners/_organizations.html:20
+#: usermanager/templates/partners/_projects.html:6
+#: usermanager/templates/partners/_requests.html:12
+#: usermanager/templates/partners/_requests.html:50
+#: usermanager/templates/partners/_requests.html:86
+#: usermanager/templates/partners/_users.html:23
 msgid "Actions"
 msgstr "Actions"
 
@@ -1221,7 +1354,7 @@ msgstr "sous-projets actifs"
 
 #: administrativelevels/templates/canton/tabs/map_tab.html:121
 #: administrativelevels/templates/canton/tabs/planning_cycle.html:23
-#: investments/models.py:39
+#: investments/models.py:48
 msgid "In Progress"
 msgstr "En cours"
 
@@ -1245,7 +1378,7 @@ msgstr "Sous-projet"
 
 #: administrativelevels/templates/canton/tabs/map_tab.html:126
 #: administrativelevels/templates/priorities/priorities.html:22
-#: investments/models.py:58
+#: investments/models.py:67
 msgid "Priority"
 msgstr "Priorité"
 
@@ -1346,7 +1479,6 @@ msgid "Farmers"
 msgstr "Agriculteurs et éleveurs"
 
 #: administrativelevels/templates/canton_detail copy.html:436
-#: investments/export/views.py:25
 msgid "Title"
 msgstr "Intitulé"
 
@@ -1481,9 +1613,10 @@ msgstr "Investissements actuels liés au climat"
 #: administrativelevels/templates/components/administrative_level_planning_status.html:56
 #: administrativelevels/templates/components/administrative_level_planning_status.html:71
 #: administrativelevels/templates/shared/locality_priorities.html:80
+#: investments/export/xlsx.py:17
 #: investments/templates/investments/list.html:951
 #: investments/templates/investments/list.html:954
-#: investments/templates/investments/list.html:959 investments/views.py:335
+#: investments/templates/investments/list.html:959 investments/views.py:329
 msgid "Yes"
 msgstr "Oui"
 
@@ -1507,7 +1640,7 @@ msgstr "tâches des villages"
 #: dashboard/views_administrativelevels.py:390
 #: dashboard/views_administrativelevels.py:413
 #: dashboard/views_administrativelevels.py:466
-#: dashboard/views_administrativelevels.py:498 investments/views.py:296
+#: dashboard/views_administrativelevels.py:498 investments/views.py:290
 msgid "Arrondissements"
 msgstr "Arrondissements"
 
@@ -1554,9 +1687,10 @@ msgstr "Achevée"
 #: administrativelevels/templates/components/administrative_level_planning_status.html:73
 #: administrativelevels/templates/shared/locality_priorities.html:81
 #: administrativelevels/templates/shared/priorities_table.html:89
+#: investments/export/xlsx.py:17 investments/export/xlsx.py:60
 #: investments/templates/investments/list.html:952
 #: investments/templates/investments/list.html:955
-#: investments/templates/investments/list.html:960 investments/views.py:335
+#: investments/templates/investments/list.html:960 investments/views.py:329
 msgid "No"
 msgstr "Non"
 
@@ -1597,7 +1731,7 @@ msgstr "Type de fichier"
 #: investments/templates/investments/cart.html:352
 #: investments/templates/investments/category_review/_history.html:23
 #: investments/templates/investments/investor/approvals_list.html:129
-#: investments/templates/investments/list.html:1238
+#: investments/templates/investments/list.html:1220
 #: investments/templates/investments/moderator/approvals_list.html:196
 #: investments/templates/investments/moderator/package_review.html:503
 #: investments/templates/investments/moderator/package_review.html:516
@@ -1749,7 +1883,8 @@ msgstr "Groupement Féminin"
 #: administrativelevels/templates/geographical_unit_list.html:24
 #: administrativelevels/templates/shared/locality_priorities.html:29
 #: dashboard/templates/components/summary_table.html:23
-#: static/config/datatable.py:16
+#: investments/templates/investments/partner/_needs_filters.html:9
+#: static/config/datatable.py:16 usermanager/templates/partners/_users.html:6
 msgid "Search"
 msgstr "Rechercher"
 
@@ -1861,7 +1996,7 @@ msgstr "Page"
 
 #: administrativelevels/templates/cvds_list.html:119
 #: administrativelevels/templates/geographical_unit_list.html:102
-#: investments/templates/investments/list.html:1216
+#: investments/templates/investments/list.html:1198
 msgid "of"
 msgstr "de"
 
@@ -1898,6 +2033,7 @@ msgstr "Ajouter une autre Vision"
 #: administrativelevels/templates/priorities/goals.html:69
 #: administrativelevels/templates/priorities/obstacles.html:68
 #: administrativelevels/templates/priorities/priorities.html:168
+#: usermanager/templates/partners/_organizations.html:13
 msgid "Add"
 msgstr "Ajouter"
 
@@ -2005,7 +2141,7 @@ msgstr "Ce fichier dépasse 5 Mo. Veuillez le scinder ou le compresser."
 #: administrativelevels/templates/project/create/index.html:48
 #: administrativelevels/templates/project/list.html:9
 #: administrativelevels/templates/project/list.html:126
-#: administrativelevels/views.py:998
+#: administrativelevels/views.py:940
 msgid "Create Project"
 msgstr "Créer un projet"
 
@@ -2041,7 +2177,7 @@ msgstr "Déposez plus d'investissements"
 #: administrativelevels/templates/project/detail.html:197
 #: investments/templates/investments/cart.html:197
 #: investments/templates/investments/list.html:1077
-#: investments/templates/investments/list.html:1270
+#: investments/templates/investments/list.html:1252
 #: investments/templates/investments/moderator/package_review.html:281
 #: investments/templates/investments/moderator/package_review.html:400
 #: investments/templates/investments/package.html:183
@@ -2051,7 +2187,7 @@ msgstr "Coût estimé"
 #: administrativelevels/templates/project/detail.html:121
 #: investments/templates/investments/cart.html:202
 #: investments/templates/investments/list.html:1106
-#: investments/templates/investments/list.html:1275
+#: investments/templates/investments/list.html:1257
 #: investments/templates/investments/moderator/package_review.html:310
 #: investments/templates/investments/package.html:188
 msgid "Village priority"
@@ -2069,17 +2205,6 @@ msgstr "Taux d'exécution physique"
 #: administrativelevels/templates/project/detail.html:124
 msgid "Package status"
 msgstr "Statut du colis"
-
-#: administrativelevels/templates/project/detail.html:125
-#: administrativelevels/templates/project/detail.html:195
-#: administrativelevels/templates/project/detail.html:198
-#: administrativelevels/templates/shared/locality_priorities.html:145
-#: investments/templates/investments/investor/approvals_list.html:65
-#: investments/templates/investments/moderator/package_review.html:362
-#: investments/templates/investments/moderator/package_review.html:405
-#: investments/templates/investments/package.html:80
-msgid "Status"
-msgstr "Statut"
 
 #: administrativelevels/templates/project/detail.html:135
 #: administrativelevels/templates/shared/priorities_table.html:77
@@ -2104,9 +2229,9 @@ msgstr "Date"
 #: administrativelevels/templates/project/detail.html:320
 #: investments/templates/investments/cart.html:333
 #: investments/templates/investments/category_review/_sector_form.html:18
-#: investments/templates/investments/profile.html:257
-#: investments/templates/investments/profile.html:476
-#: investments/templates/investments/profile.html:484
+#: investments/templates/investments/profile.html:54
+#: usermanager/templates/partners/_organizations.html:29
+#: usermanager/templates/partners/_projects.html:26
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -2167,15 +2292,6 @@ msgstr "Voir"
 #: administrativelevels/templates/project/list.html:56
 msgid "Search a project"
 msgstr "Rechercher un projet"
-
-#: administrativelevels/templates/project/list.html:72
-#: investments/templates/investments/cart.html:64
-#: investments/templates/investments/cart.html:322
-#: investments/templates/investments/cart.html:324
-#: investments/templates/investments/list.html:1136
-#: investments/templates/investments/package.html:70
-msgid "Project"
-msgstr "Projet"
 
 #: administrativelevels/templates/project/list.html:73
 msgid "Number of Investments"
@@ -2247,6 +2363,12 @@ msgid "Need title…"
 msgstr "Intitulé du besoin…"
 
 #: administrativelevels/templates/shared/locality_priorities.html:34
+#: investments/export/xlsx.py:34
+#: investments/templates/investments/partner/_needs_filters.html:34
+#: investments/templates/investments/partner/_needs_table.html:13
+#: investments/templates/investments/partner/cart.html:80
+#: investments/templates/investments/staff_positionings/_needs.html:17
+#: investments/templates/investments/staff_positionings/detail.html:35
 msgid "Funding status"
 msgstr "Statut de financement"
 
@@ -2264,116 +2386,146 @@ msgstr "Soutenu par"
 
 #: administrativelevels/templates/shared/locality_priorities.html:68
 #: administrativelevels/templates/shared/priorities_table.html:8
-#: investments/export/views.py:25
 msgid "Ranking"
 msgstr "Classement"
 
 #: administrativelevels/templates/shared/locality_priorities.html:77
 #: administrativelevels/templates/shared/priorities_table.html:13
+#: investments/export/xlsx.py:36
 #: investments/templates/investments/list.html:958
 msgid "Climate contribution"
 msgstr "Contribution climatique"
 
-#: administrativelevels/templates/shared/locality_priorities.html:107
+#: administrativelevels/templates/shared/locality_priorities.html:105
 #, python-format
 msgid "<strong>%(count_fmt)s</strong> need in %(villages)s village(s)"
 msgid_plural "<strong>%(count_fmt)s</strong> needs in %(villages)s village(s)"
 msgstr[0] "<strong>%(count_fmt)s</strong> besoin dans %(villages)s village(s)"
 msgstr[1] "<strong>%(count_fmt)s</strong> besoins dans %(villages)s village(s)"
 
-#: administrativelevels/templates/shared/locality_priorities.html:112
-#: administrativelevels/templates/shared/locality_priorities.html:144
+#: administrativelevels/templates/shared/locality_priorities.html:110
+#: administrativelevels/templates/shared/locality_priorities.html:148
 #: administrativelevels/templates/shared/priorities_table.html:11
 #: dashboard/views_subprojects.py:326 dashboard/views_subprojects.py:353
+#: investments/templates/investments/partner/_needs_table.html:12
+#: investments/templates/investments/partner/cart.html:17
+#: investments/templates/investments/partner/cart.html:80
+#: investments/templates/investments/partner/organization.html:84
+#: investments/templates/investments/partner/positionings.html:18
+#: investments/templates/investments/staff_positionings/_needs.html:16
+#: investments/templates/investments/staff_positionings/_positionings.html:10
+#: investments/templates/investments/staff_positionings/detail.html:35
 msgid "Estimated cost"
 msgstr "Coût estimé"
 
-#: administrativelevels/templates/shared/locality_priorities.html:113
+#: administrativelevels/templates/shared/locality_priorities.html:111
 #: cdd_funnel/services.py:86 cdd_funnel/views.py:32
-#: dashboard/templates/dashboard_summary.html:280 investments/models.py:38
+#: dashboard/templates/dashboard_summary.html:280 investments/models.py:47
 msgid "Funded"
 msgstr "Financé"
 
-#: administrativelevels/templates/shared/locality_priorities.html:114
+#: administrativelevels/templates/shared/locality_priorities.html:112
 #: administrativelevels/templates/shared/locality_priorities_container.html:7
 msgid "Loading…"
 msgstr "Chargement…"
 
-#: administrativelevels/templates/shared/locality_priorities.html:120
+#: administrativelevels/templates/shared/locality_priorities.html:116
+msgid "Download the needs shown (all pages) as an Excel file"
+msgstr "Télécharger les besoins affichés (toutes les pages) au format Excel"
+
+#: administrativelevels/templates/shared/locality_priorities.html:117
+#: investments/templates/investments/list.html:1137
+msgid "Export (Excel)"
+msgstr "Exporter (Excel)"
+
+#: administrativelevels/templates/shared/locality_priorities.html:123
 #, python-format
 msgid "Clear %(counter)s filter"
 msgid_plural "Clear %(counter)s filters"
 msgstr[0] "Effacer %(counter)s filtre"
 msgstr[1] "Effacer %(counter)s filtres"
 
-#: administrativelevels/templates/shared/locality_priorities.html:127
+#: administrativelevels/templates/shared/locality_priorities.html:131
+#: investments/templates/investments/partner/_needs_table.html:22
+#: investments/templates/investments/partner/cart.html:107
+#: investments/templates/investments/staff_positionings/_needs.html:41
 msgid "No need matches these filters"
 msgstr "Aucun besoin ne correspond à ces filtres"
 
-#: administrativelevels/templates/shared/locality_priorities.html:128
+#: administrativelevels/templates/shared/locality_priorities.html:132
 msgid "Change or clear the filters to see more needs."
 msgstr "Modifiez ou effacez les filtres pour voir plus de besoins."
 
-#: administrativelevels/templates/shared/locality_priorities.html:130
+#: administrativelevels/templates/shared/locality_priorities.html:134
 msgid "No priorities yet"
 msgstr "Pas encore de priorités"
 
-#: administrativelevels/templates/shared/locality_priorities.html:131
+#: administrativelevels/templates/shared/locality_priorities.html:135
 msgid "No investment priorities have been recorded here yet."
 msgstr "Aucune priorité d’investissement n’a encore été enregistrée ici."
 
-#: administrativelevels/templates/shared/locality_priorities.html:140
+#: administrativelevels/templates/shared/locality_priorities.html:144
+#: investments/export/xlsx.py:33
+#: investments/templates/investments/partner/_needs_table.html:9
+#: investments/templates/investments/partner/cart.html:79
+#: investments/templates/investments/staff_positionings/_needs.html:14
+#: investments/templates/investments/staff_positionings/detail.html:34
 msgid "Need"
 msgstr "Besoin"
 
-#: administrativelevels/templates/shared/locality_priorities.html:142
+#: administrativelevels/templates/shared/locality_priorities.html:146
 msgid "Prioritized by"
 msgstr "Priorisé par"
 
-#: administrativelevels/templates/shared/locality_priorities.html:143
+#: administrativelevels/templates/shared/locality_priorities.html:147
 msgid "Rank of the need in the village"
 msgstr "Rang du besoin dans le village"
 
-#: administrativelevels/templates/shared/locality_priorities.html:143
+#: administrativelevels/templates/shared/locality_priorities.html:147
+#: investments/templates/investments/partner/_needs_table.html:11
 msgid "Rank"
 msgstr "Rang"
 
-#: administrativelevels/templates/shared/locality_priorities.html:202
-#: administrativelevels/templates/shared/locality_priorities.html:203
+#: administrativelevels/templates/shared/locality_priorities.html:206
+#: administrativelevels/templates/shared/locality_priorities.html:207
 #: administrativelevels/templates/shared/priorities_table.html:97
 #: investments/templates/investments/cart.html:242
 msgid "Remove from cart"
 msgstr "Retirer du panier"
 
-#: administrativelevels/templates/shared/locality_priorities.html:206
-#: administrativelevels/templates/shared/locality_priorities.html:207
+#: administrativelevels/templates/shared/locality_priorities.html:210
+#: administrativelevels/templates/shared/locality_priorities.html:211
 #: administrativelevels/templates/shared/priorities_table.html:95
 msgid "Add to cart"
 msgstr "Ajouter au panier"
 
-#: administrativelevels/templates/shared/locality_priorities.html:221
+#: administrativelevels/templates/shared/locality_priorities.html:225
 #: investments/templates/investments/category_review/_results.html:49
+#: investments/templates/investments/partner/_pagination.html:3
 msgid "Pagination"
 msgstr "Pagination"
 
-#: administrativelevels/templates/shared/locality_priorities.html:223
+#: administrativelevels/templates/shared/locality_priorities.html:227
+#: investments/templates/investments/partner/_pagination.html:4
 #, python-format
 msgid "%(start)s–%(end)s of %(total)s"
 msgstr "%(start)s–%(end)s sur %(total)s"
 
-#: administrativelevels/templates/shared/locality_priorities.html:229
+#: administrativelevels/templates/shared/locality_priorities.html:233
 msgid "First page"
 msgstr "Première page"
 
-#: administrativelevels/templates/shared/locality_priorities.html:230
+#: administrativelevels/templates/shared/locality_priorities.html:234
+#: investments/templates/investments/partner/_pagination.html:7
 msgid "Previous page"
 msgstr "Page précédente"
 
-#: administrativelevels/templates/shared/locality_priorities.html:234
+#: administrativelevels/templates/shared/locality_priorities.html:238
+#: investments/templates/investments/partner/_pagination.html:11
 msgid "Next page"
 msgstr "Page suivante"
 
-#: administrativelevels/templates/shared/locality_priorities.html:235
+#: administrativelevels/templates/shared/locality_priorities.html:239
 msgid "Last page"
 msgstr "Dernière page"
 
@@ -2403,11 +2555,12 @@ msgid "Sub-project priorities"
 msgstr "Priorités des sous-projets"
 
 #: administrativelevels/templates/shared/priorities_table.html:12
+#: investments/export/xlsx.py:34
 msgid "Funded by"
 msgstr "Financé par"
 
 #: administrativelevels/templates/shared/priorities_table.html:85
-#: investments/models.py:37
+#: investments/models.py:46
 msgid "Not Funded"
 msgstr "Non financé"
 
@@ -2444,91 +2597,115 @@ msgid "Project tracking"
 msgstr "Suivi des projets"
 
 #: administrativelevels/templatetags/custom_tags.py:139
-#: administrativelevels/views.py:1083 cosomis/templates/layouts/sidebar.html:77
+#: administrativelevels/views.py:1025 cosomis/templates/layouts/sidebar.html:77
 msgid "Gallery"
 msgstr "Galerie"
 
 #: administrativelevels/templatetags/custom_tags.py:144
-#: administrativelevels/templatetags/custom_tags.py:266
-#: cosomis/templates/layouts/sidebar.html:85 usermanager/models.py:142
-msgid "User"
-msgstr "Utilisateur"
+#: cosomis/templates/layouts/sidebar.html:107 investments/views.py:38
+#: usermanager/templates/account_password_change_done.html:6
+msgid "My profile"
+msgstr "Mon profil"
 
-#: administrativelevels/templatetags/custom_tags.py:149
+#: administrativelevels/templatetags/custom_tags.py:150
 #: investments/views_category_review.py:71
 msgid "Category review"
 msgstr "Vérification des catégories"
 
-#: administrativelevels/templatetags/custom_tags.py:154 cdd_funnel/views.py:68
-#: cosomis/templates/layouts/sidebar.html:102
+#: administrativelevels/templatetags/custom_tags.py:155 cdd_funnel/views.py:68
+#: cosomis/templates/layouts/sidebar.html:141
 msgid "CDD Funnel"
 msgstr "Processus DCC"
 
-#: administrativelevels/templatetags/custom_tags.py:241
+#: administrativelevels/templatetags/custom_tags.py:242
 msgid "Principal Administrator"
 msgstr "Administrateur principal"
 
 #: administrativelevels/templatetags/custom_tags.py:244
+#: investments/templates/investments/partner/organization.html:84
+#: investments/templates/investments/profile.html:12
+#: investments/templates/investments/staff_positionings/_positionings.html:7
+#: investments/templates/investments/staff_positionings/page.html:22
+#: usermanager/templates/email/positioning_moderator.html:5
+#: usermanager/templates/partners/_users.html:30
+msgid "Partner"
+msgstr "Partenaire"
+
+#: administrativelevels/templatetags/custom_tags.py:246
+#: investments/templates/investments/partner/organization.html:24
+#: investments/templates/investments/profile.html:15 usermanager/models.py:142
+#: usermanager/templates/partners/_users.html:23
+#: usermanager/templates/partners/_users.html:53
+msgid "Focal point"
+msgstr "Point focal"
+
+#: administrativelevels/templatetags/custom_tags.py:250
+#: investments/templates/investments/profile.html:13
 msgid "Administrator"
 msgstr "Administrateur"
 
-#: administrativelevels/templatetags/custom_tags.py:246
+#: administrativelevels/templatetags/custom_tags.py:252
 msgid "CDD Specialist"
 msgstr "Spécialiste DCC"
 
-#: administrativelevels/templatetags/custom_tags.py:248
+#: administrativelevels/templatetags/custom_tags.py:254
 msgid "Evaluator"
 msgstr "Évaluateur"
 
-#: administrativelevels/templatetags/custom_tags.py:250
+#: administrativelevels/templatetags/custom_tags.py:256
 msgid "Accountant"
 msgstr "Comptable"
 
-#: administrativelevels/templatetags/custom_tags.py:252
+#: administrativelevels/templatetags/custom_tags.py:258
 msgid "Regional Coordinator"
 msgstr "Coordonnateur Regional"
 
-#: administrativelevels/templatetags/custom_tags.py:254
+#: administrativelevels/templatetags/custom_tags.py:260
 msgid "National Coordinator"
 msgstr "Coordonnateur National"
 
-#: administrativelevels/templatetags/custom_tags.py:256
+#: administrativelevels/templatetags/custom_tags.py:262
 msgid "General Manager"
 msgstr "Directeur(trice) Général(e)"
 
-#: administrativelevels/templatetags/custom_tags.py:258
+#: administrativelevels/templatetags/custom_tags.py:264
 msgid "Director"
 msgstr "Directeur(trice)"
 
-#: administrativelevels/templatetags/custom_tags.py:260
+#: administrativelevels/templatetags/custom_tags.py:266
 msgid "Advisor"
 msgstr "Conseillé"
 
-#: administrativelevels/templatetags/custom_tags.py:262
+#: administrativelevels/templatetags/custom_tags.py:268
 msgid "Minister"
 msgstr "Ministre"
 
-#: administrativelevels/templatetags/custom_tags.py:264
+#: administrativelevels/templatetags/custom_tags.py:270
 msgid "Infra"
 msgstr "Infrastructure"
 
-#: administrativelevels/templatetags/custom_tags.py:337
+#: administrativelevels/templatetags/custom_tags.py:272
+#: usermanager/models.py:187
+msgid "User"
+msgstr "Utilisateur"
+
+#: administrativelevels/templatetags/custom_tags.py:343
 msgid "and"
 msgstr "et"
 
-#: administrativelevels/views.py:97
+#: administrativelevels/views.py:101
 msgid "Create Administrative level"
 msgstr "Créer niveau administratif"
 
-#: administrativelevels/views.py:832
+#: administrativelevels/views.py:774
 msgid "Projects"
 msgstr "Projets"
 
-#: administrativelevels/views.py:880
+#: administrativelevels/views.py:822
 msgid "Investment image uploaded."
 msgstr "Image de l’investissement téléversée."
 
-#: administrativelevels/views.py:888
+#: administrativelevels/views.py:830
 #, python-format
 msgid ""
 "The image could not be uploaded. Please use a JPG or PNG under 5 MB and try "
@@ -2537,19 +2714,19 @@ msgstr ""
 "L’image n’a pas pu être téléversée. Veuillez utiliser un JPG ou PNG de moins "
 "de 5 Mo et réessayer. (Détail technique : %(reason)s)"
 
-#: administrativelevels/views.py:902
+#: administrativelevels/views.py:844
 msgid "Investment updated."
 msgstr "Investissement mis à jour."
 
-#: administrativelevels/views.py:905
+#: administrativelevels/views.py:847
 msgid "Investment could not be updated."
 msgstr "L'investissement n'a pas pu être mis à jour."
 
-#: administrativelevels/views.py:975
+#: administrativelevels/views.py:917
 msgid "Project updated."
 msgstr "Projet mis à jour."
 
-#: administrativelevels/views.py:1029
+#: administrativelevels/views.py:971
 #, python-format
 msgid "Successfully imported %(count)s investment(s) into the project."
 msgstr "%(count)s investissement(s) importé(s) dans le projet."
@@ -2842,7 +3019,7 @@ msgstr "Erreur"
 msgid "Not funded"
 msgstr "Non financé"
 
-#: cdd_funnel/views.py:35 investments/models.py:41
+#: cdd_funnel/views.py:35 investments/models.py:50
 msgid "Paused"
 msgstr "En suspens"
 
@@ -2853,15 +3030,6 @@ msgstr "Identifié"
 #: cosomis/constants.py:37
 msgid "Not approved"
 msgstr "Non approuvé"
-
-#: cosomis/constants.py:38 investments/models.py:213 investments/models.py:261
-#: investments/templates/investments/investor/approvals_list.html:16
-#: investments/templates/investments/investor/approvals_list.html:83
-#: investments/templates/investments/moderator/approvals_list.html:146
-#: investments/templates/investments/moderator/package_review.html:368
-#: investments/templates/investments/moderator/package_review.html:449
-msgid "Approved"
-msgstr "Approuvé"
 
 #: cosomis/constants.py:39
 msgid "DAO launched"
@@ -2909,11 +3077,11 @@ msgstr ""
 "Veuillez cocher cette câche et cliquez sur le bouton de confirmation pour la "
 "validation."
 
-#: cosomis/settings.py:202
+#: cosomis/settings.py:206
 msgid "English"
 msgstr "Anglais"
 
-#: cosomis/settings.py:203
+#: cosomis/settings.py:207
 msgid "French"
 msgstr "Français"
 
@@ -2928,7 +3096,6 @@ msgstr "Français"
 #: usermanager/templates/password_reset_confirm.html:86
 #: usermanager/templates/password_reset_done.html:17
 #: usermanager/templates/password_reset_done.html:71
-#: usermanager/templates/register.html:17
 msgid "Log in"
 msgstr "Connexion"
 
@@ -2940,8 +3107,8 @@ msgstr "Votre utilisateur est toujours en cours de validation"
 msgid "or you do not have permission to see this page."
 msgstr "ou vous n'avez pas la permission de voir cette page."
 
-#: cosomis/templates/403.html:45 cosomis/templates/layouts/navbar.html:116
-#: cosomis/templates/layouts/navbar.html:117
+#: cosomis/templates/403.html:45 cosomis/templates/layouts/navbar.html:110
+#: cosomis/templates/layouts/navbar.html:111
 #: usermanager/templates/email_confirmed_successfully.html:40
 msgid "Logout"
 msgstr "Se déconnecter"
@@ -2988,7 +3155,7 @@ msgstr ""
 #: cosomis/templates/layouts/base.html:76
 #: cosomis/templates/layouts/foot.html:38
 #: cosomis/templates/layouts/navbar.html:79
-#: cosomis/templates/layouts/navbar.html:92
+#: cosomis/templates/layouts/navbar.html:89
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -3054,16 +3221,51 @@ msgstr "Afficher/masquer le menu de navigation"
 msgid "Welcome"
 msgstr "Bienvenu(e)"
 
-#: cosomis/templates/layouts/navbar.html:104
+#: cosomis/templates/layouts/navbar.html:80
+msgid "Requests to review"
+msgstr "Demandes à traiter"
+
+#: cosomis/templates/layouts/navbar.html:90
+msgid "Answers to my positionings"
+msgstr "Réponses à mes positionnements"
+
+#: cosomis/templates/layouts/navbar.html:98
 msgid "Cart"
 msgstr "Panier"
 
-#: cosomis/templates/layouts/sidebar.html:95
+#: cosomis/templates/layouts/sidebar.html:85 investments/views_partner.py:101
+msgid "My cart"
+msgstr "Mon panier"
+
+#: cosomis/templates/layouts/sidebar.html:92
+#: investments/templates/investments/partner/positioning_detail.html:5
+#: investments/views_partner.py:190
+msgid "My positionings"
+msgstr "Mes positionnements"
+
+#: cosomis/templates/layouts/sidebar.html:99
+#: investments/templates/investments/partner/positioning_detail.html:5
+#: investments/templates/investments/profile.html:27
+#: investments/views_partner.py:271
+msgid "My organization"
+msgstr "Mon organisation"
+
+#: cosomis/templates/layouts/sidebar.html:116
+#: investments/templates/investments/staff_positionings/detail.html:5
+#: investments/views_staff_positionings.py:78
+msgid "Partner positionings"
+msgstr "Positionnements des partenaires"
+
+#: cosomis/templates/layouts/sidebar.html:125 usermanager/views_partners.py:95
+msgid "Partner management"
+msgstr "Gestion des partenaires"
+
+#: cosomis/templates/layouts/sidebar.html:134
 msgctxt "sidebar"
 msgid "Category review"
 msgstr "Catégorisation"
 
-#: cosomis/templates/layouts/sidebar.html:113
+#: cosomis/templates/layouts/sidebar.html:152
 msgid "Toggle Sidebar"
 msgstr "Basculer la barre latérale"
 
@@ -3471,173 +3673,105 @@ msgstr "Nombre"
 msgid "Step°"
 msgstr "Etape°"
 
-#: dashboard/views_summary.py:92 investments/views.py:82
-#: investments/views.py:789
+#: dashboard/views_summary.py:92 investments/views.py:79
 msgid "Endorsed by youth"
 msgstr "Soutenu par les jeunes"
 
-#: dashboard/views_summary.py:93 investments/views.py:83
-#: investments/views.py:790
+#: dashboard/views_summary.py:93 investments/views.py:80
 msgid "Endorsed by women"
 msgstr "Soutenu pas le femmes"
 
-#: dashboard/views_summary.py:94 investments/views.py:84
-#: investments/views.py:791
+#: dashboard/views_summary.py:94 investments/views.py:81
 msgid "Endorsed by agriculturist"
 msgstr "Soutenu par les agriculteurs et éléveurs"
 
-#: dashboard/views_summary.py:95 investments/views.py:85
+#: dashboard/views_summary.py:95 investments/views.py:82
 msgid "Endorsed by ethnic minorities"
 msgstr "Soutenu par les minorités ethniques"
 
-#: investments/export/views.py:25
-msgid "Responsible Structure"
-msgstr "Structure Responsable"
+#: investments/export/xlsx.py:30
+#: investments/templates/investments/partner/organization.html:84
+#: investments/templates/investments/partner/positionings.html:17
+#: investments/templates/investments/staff_positionings/_positionings.html:9
+#: investments/templates/investments/staff_positionings/_summary_table.html:9
+#: usermanager/templates/email/positioning_moderator.html:7
+msgid "Needs"
+msgstr "Besoins"
 
-#: investments/export/views.py:27
-msgid "ADL Parent"
-msgstr "ADL Parent"
+#: investments/export/xlsx.py:33
+msgid "Rank in the village"
+msgstr "Rang dans le village"
 
-#: investments/export/views.py:27
-msgid "Administrative Level"
-msgstr "Niveau Administrative"
+#: investments/export/xlsx.py:33
+#: investments/templates/investments/category_review/_card.html:21
+msgid "Raised by"
+msgstr "Remonté par"
 
-#: investments/export/views.py:27
-msgid "Came From (Projects)"
-msgstr "Provenance (Projets)"
+#: investments/export/xlsx.py:34
+#: investments/templates/investments/staff_positionings/page.html:42
+msgid "Estimated cost (FCFA)"
+msgstr "Coût estimé (FCFA)"
 
-#: investments/export/views.py:29
-msgid "Estimated Cost"
-msgstr "Coût Estimé"
-
-#: investments/export/views.py:29
-msgid "Real Cost"
-msgstr "Coût réel"
-
-#: investments/export/views.py:29
-msgid "Financial Implementation Rate (%)"
-msgstr "Taux de mise en œuvre financière (%)"
-
-#: investments/export/views.py:30
-msgid "Investment Status"
-msgstr "Statut d'investissement"
-
-#: investments/export/views.py:30
-msgid "Project Status"
-msgstr "Statut du projet"
-
-#: investments/export/views.py:32
-msgid "Duration (Days)"
-msgstr "Durée (jours)"
-
-#: investments/export/views.py:32
-msgid "Delays Consumed (Days)"
-msgstr "Délais consommés (jours)"
-
-#: investments/export/views.py:33
-msgid "Physical Execution Rate (%)"
+#: investments/export/xlsx.py:36
+msgid "Physical execution rate (%)"
 msgstr "Taux d'exécution physique (%)"
 
-#: investments/export/views.py:35
-msgid "Endorsed by Youth"
-msgstr "Soutenu par les jeunes"
+#: investments/export/xlsx.py:39
+msgid "Investment ID"
+msgstr "ID de l'investissement"
 
-#: investments/export/views.py:35
-msgid "Endorsed by Women"
-msgstr "Soutenu pas le femmes"
-
-#: investments/export/views.py:35
-msgid "Endorsed by Agriculturist"
-msgstr "Approuvé par un Agriculteur"
-
-#: investments/export/views.py:36
-msgid "Endorsed by Pastoralist"
-msgstr "Approuvé par Pastoralist"
-
-#: investments/export/views.py:36
-#: investments/templates/investments/list.html:947
-#: investments/templates/investments/list.html:948
-msgid "Climate Contribution"
-msgstr "Contribution Climatique"
-
-#: investments/export/views.py:36
-msgid "Climate Contribution Text"
-msgstr "Texte de Contribution au Climat"
-
-#: investments/export/views.py:38
-msgid "Funded By"
-msgstr "Financé Par"
-
-#: investments/export/views.py:38
+#: investments/export/xlsx.py:39
 msgid "NoSQL ID"
 msgstr "NoSQL ID"
 
-#: investments/export/views.py:39
-msgid "Imported Project ID"
-msgstr "ID du Projet Importé"
-
-#: investments/forms.py:59
-#: investments/templates/investments/investor/approvals_list.html:66
-msgid "Reject reason"
-msgstr "Raison du rejet"
-
-#: investments/forms.py:60
-msgid ""
-"You are about to send this submission for revision. The submitter will see "
-"flagged investments. Please leave comments to help with re-submission."
-msgstr ""
-"Vous êtes sur le point d’envoyer cette soumission pour révision. L’auteur "
-"verra les investissements signalés. Veuillez laisser des commentaires pour "
-"faciliter une nouvelle soumission."
-
-#: investments/models.py:59
+#: investments/models.py:68
 msgid "SubProject"
 msgstr "Sous-projet"
 
-#: investments/models.py:67
+#: investments/models.py:76
 msgid "1.1"
 msgstr "1.1"
 
-#: investments/models.py:68
+#: investments/models.py:77
 msgid "1.2a"
 msgstr "1.2a"
 
-#: investments/models.py:69
+#: investments/models.py:78
 msgid "1.2b"
 msgstr "1.2b"
 
-#: investments/models.py:70
+#: investments/models.py:79
 msgid "1.3"
 msgstr "1.3"
 
-#: investments/models.py:78
+#: investments/models.py:87
 msgid "Sub Component"
 msgstr "Composante"
 
-#: investments/models.py:101 investments/models.py:102
+#: investments/models.py:110 investments/models.py:111
 msgid "In days"
 msgstr "En quelques jours"
 
-#: investments/models.py:103 investments/models.py:105
+#: investments/models.py:112 investments/models.py:114
 msgid "Percentage"
 msgstr "Pourcentage"
 
-#: investments/models.py:195
+#: investments/models.py:204
 msgid "Sector change"
 msgstr "Changement de sous-catégorie"
 
-#: investments/models.py:196
+#: investments/models.py:205
 msgid "Sector changes"
 msgstr "Changements de sous-catégorie"
 
-#: investments/models.py:211
+#: investments/models.py:220
 #: investments/templates/investments/investor/approvals_list.html:79
 #: investments/templates/investments/moderator/approvals_list.html:142
 #: investments/templates/investments/moderator/package_review.html:364
 msgid "Pending Submission"
 msgstr "En attente de soumission"
 
-#: investments/models.py:212 investments/models.py:260
+#: investments/models.py:221 investments/models.py:279
 #: investments/templates/investments/investor/approvals_list.html:81
 #: investments/templates/investments/moderator/approvals_list.html:144
 #: investments/templates/investments/moderator/package_review.html:366
@@ -3645,52 +3779,71 @@ msgstr "En attente de soumission"
 msgid "Pending Approval"
 msgstr "En attente d'approbation"
 
-#: investments/models.py:214 investments/models.py:262
-#: investments/templates/investments/investor/approvals_list.html:20
-#: investments/templates/investments/investor/approvals_list.html:85
-#: investments/templates/investments/moderator/approvals_list.html:148
-#: investments/templates/investments/moderator/package_review.html:370
-#: investments/templates/investments/moderator/package_review.html:451
-msgid "Rejected"
-msgstr "Rejeté"
-
-#: investments/models.py:215
+#: investments/models.py:224
 #: investments/templates/investments/investor/approvals_list.html:87
 #: investments/templates/investments/moderator/approvals_list.html:150
 #: investments/templates/investments/moderator/package_review.html:372
 msgid "Under Execution"
 msgstr "En construction"
 
-#: investments/models.py:216
+#: investments/models.py:225
 msgid "Partially Approved"
 msgstr "Approbation Partielle"
 
-#: investments/models.py:217
+#: investments/models.py:226
 msgid "Selected by Government"
 msgstr "Sélectionné par le gouvernement"
 
-#: investments/models.py:232
+#: investments/models.py:241
 msgid "Source of the funding, e.g., a particular organization or grant"
 msgstr ""
 "Source de financement, par exemple une organisation ou une subvention "
 "particulière"
 
-#: investments/models.py:242
+#: investments/models.py:251
 msgid ""
 "User who reviews the status of the Package. This user must be a moderator."
 msgstr ""
 "Utilisateur qui examine le statut du dossier. Cet utilisateur doit être un "
 "modérateur."
 
-#: investments/models.py:324
+#: investments/models.py:256
+#: investments/templates/investments/partner/organization.html:84
+#: investments/templates/investments/partner/positioning_detail.html:12
+#: investments/templates/investments/partner/positionings.html:16
+#: investments/templates/investments/staff_positionings/_positionings.html:6
+#: investments/templates/investments/staff_positionings/detail.html:13
+msgid "Submitted at"
+msgstr "Soumis le"
+
+#: investments/models.py:257
+#: investments/templates/investments/partner/positioning_detail.html:20
+#: investments/templates/investments/staff_positionings/detail.html:23
+msgid "Message from the partner"
+msgstr "Message du partenaire"
+
+#: investments/models.py:258
+#: investments/templates/investments/partner/positioning_detail.html:12
+#: investments/templates/investments/staff_positionings/detail.html:14
+msgid "Reviewed at"
+msgstr "Examiné le"
+
+#: investments/models.py:289
+#: investments/templates/investments/partner/_needs_table.html:14
+#: investments/templates/investments/partner/cart.html:97
+#: investments/templates/investments/staff_positionings/detail.html:36
+msgid "Project or funding source"
+msgstr "Projet ou source de financement"
+
+#: investments/models.py:348
 msgid "Community Process"
 msgstr "Processus communautaire"
 
-#: investments/models.py:325
+#: investments/models.py:349
 msgid "Infrastructure in Progress"
 msgstr "L'infrastructure et Services"
 
-#: investments/models.py:326
+#: investments/models.py:350
 msgid "Completed Infrastructure"
 msgstr "Nombre d'infrastuctures"
 
@@ -3776,13 +3929,14 @@ msgstr "Type de sous-projet"
 
 #: investments/templates/investments/cart.html:203
 #: investments/templates/investments/list.html:1111
-#: investments/templates/investments/list.html:1276
+#: investments/templates/investments/list.html:1258
 #: investments/templates/investments/moderator/package_review.html:315
 #: investments/templates/investments/package.html:189
 msgid "Population priority"
 msgstr "Priorité de la population"
 
 #: investments/templates/investments/cart.html:249
+#: investments/templates/investments/partner/cart.html:25
 msgid "Your cart is empty"
 msgstr "Votre panier est vide"
 
@@ -3829,10 +3983,6 @@ msgstr "Vérifié"
 #: investments/templates/investments/category_review/page.html:142
 msgid "To verify"
 msgstr "À vérifier"
-
-#: investments/templates/investments/category_review/_card.html:21
-msgid "Raised by"
-msgstr "Remonté par"
 
 #: investments/templates/investments/category_review/_card.html:23
 msgid "Location"
@@ -3921,6 +4071,7 @@ msgstr "Le coût estimé est remplacé par celui de la nouvelle sous-catégorie.
 
 #: investments/templates/investments/category_review/_sector_form.html:19
 #: investments/templates/investments/moderator/package_review.html:525
+#: usermanager/templates/account_password_change.html:12
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -3999,6 +4150,10 @@ msgstr "# de projets"
 msgid "Total amount"
 msgstr "Total des fonds"
 
+#: investments/templates/investments/investor/approvals_list.html:66
+msgid "Reject reason"
+msgstr "Raison du rejet"
+
 #: investments/templates/investments/investor/approvals_list.html:89
 #: investments/templates/investments/moderator/approvals_list.html:152
 msgid "Partially Approve"
@@ -4048,6 +4203,11 @@ msgstr "min"
 msgid "max"
 msgstr "max"
 
+#: investments/templates/investments/list.html:947
+#: investments/templates/investments/list.html:948
+msgid "Climate Contribution"
+msgstr "Contribution Climatique"
+
 #: investments/templates/investments/list.html:967
 #: investments/templates/investments/list.html:968
 #: investments/templates/investments/list.html:970
@@ -4070,62 +4230,52 @@ msgid "Results"
 msgstr "Résultats"
 
 #: investments/templates/investments/list.html:1132
-msgid "Pick investments to assemble a funding package."
-msgstr ""
-"Sélectionnez des investissements pour constituer un dossier de financement."
+msgid "Tick the needs you are interested in and add them to your cart."
+msgstr "Cochez les besoins qui vous intéressent et ajoutez-les à votre panier."
 
-#: investments/templates/investments/list.html:1138
-msgid "project"
-msgstr "Projet"
+#: investments/templates/investments/list.html:1132
+msgid "Tick rows to see the totals of a selection."
+msgstr "Cochez des lignes pour voir les totaux d'une sélection."
 
-#: investments/templates/investments/list.html:1144
-msgid "Available"
-msgstr "Disponible"
+#: investments/templates/investments/list.html:1136
+msgid "Download every result of the current filters as an Excel file"
+msgstr "Télécharger tous les résultats des filtres actuels au format Excel"
 
-#: investments/templates/investments/list.html:1152
+#: investments/templates/investments/list.html:1140
 msgid "Add to Cart"
-msgstr "Ajouter une priorité"
+msgstr "Ajouter au panier"
 
-#: investments/templates/investments/list.html:1169
-msgid "Your organization must have a project to submit investments"
-msgstr ""
-"Votre organisation doit avoir un projet pour soumettre des investissements"
-
-#: investments/templates/investments/list.html:1170
-msgid "Click to create your first project"
-msgstr "Cliquez pour créer votre premier projet"
-
-#: investments/templates/investments/list.html:1182
-#: investments/templates/investments/list.html:1184
-#: investments/templates/investments/list.html:1197
-#: investments/templates/investments/list.html:1199
-#: investments/templates/investments/list.html:1212
-#: investments/templates/investments/list.html:1216
+#: investments/templates/investments/list.html:1164
+#: investments/templates/investments/list.html:1166
+#: investments/templates/investments/list.html:1179
+#: investments/templates/investments/list.html:1181
+#: investments/templates/investments/list.html:1194
+#: investments/templates/investments/list.html:1198
 msgid "Loading"
 msgstr "Chargement"
 
-#: investments/templates/investments/list.html:1186
-#: investments/templates/investments/list.html:1201
+#: investments/templates/investments/list.html:1168
+#: investments/templates/investments/list.html:1183
 msgid "selected of available"
 msgstr "sélectionné(s) sur disponible(s)"
 
-#: investments/templates/investments/list.html:1195
+#: investments/templates/investments/list.html:1177
 msgid "Sub-projects"
 msgstr "Sous-projets"
 
-#: investments/templates/investments/list.html:1210
+#: investments/templates/investments/list.html:1192
 msgid "Funding selected"
 msgstr "Financement sélectionné"
 
-#: investments/templates/investments/list.html:1216
+#: investments/templates/investments/list.html:1198
 msgid "required"
 msgstr "obligatoire"
 
-#: investments/templates/investments/list.html:1229
+#: investments/templates/investments/list.html:1211
 msgid "How to use this table"
 msgstr "Comment utiliser ce tableau"
 
-#: investments/templates/investments/list.html:1231
+#: investments/templates/investments/list.html:1213
 msgid ""
 "Tick the box on the left of a row to add that investment to your cart. Use "
 "the header checkbox to select every result."
@@ -4133,7 +4283,15 @@ msgstr ""
 "Cochez la case à gauche d’une ligne pour ajouter cet investissement à votre "
 "panier. Utilisez la case d’en‑tête pour sélectionner tous les résultats."
 
-#: investments/templates/investments/list.html:1232
+#: investments/templates/investments/list.html:1213
+msgid ""
+"Tick the box on the left of a row to include it in the selection totals. Use "
+"the header checkbox to select every result."
+msgstr ""
+"Cochez la case à gauche d’une ligne pour l’inclure dans les totaux de la "
+"sélection. Utilisez la case d’en‑tête pour sélectionner tous les résultats."
+
+#: investments/templates/investments/list.html:1214
 msgid ""
 "Click the indigo + button to expand a row and see any columns hidden on "
 "narrow screens."
@@ -4141,7 +4299,7 @@ msgstr ""
 "Cliquez sur le bouton + indigo pour développer une ligne et afficher les "
 "colonnes masquées sur les écrans étroits."
 
-#: investments/templates/investments/list.html:1233
+#: investments/templates/investments/list.html:1215
 msgid ""
 "Sort by any column by clicking its header; use “Show … registers” to change "
 "the page size."
@@ -4149,7 +4307,7 @@ msgstr ""
 "Triez par n’importe quelle colonne en cliquant sur son en‑tête ; utilisez « "
 "Afficher … enregistrements » pour modifier la taille de page."
 
-#: investments/templates/investments/list.html:1234
+#: investments/templates/investments/list.html:1216
 msgid ""
 "Village, arrondissement, commune and department names are clickable — they "
 "open the corresponding profile in a new tab."
@@ -4157,28 +4315,29 @@ msgstr ""
 "Les noms de village, arrondissement, commune et département sont cliquables "
 "— ils ouvrent le profil correspondant dans un nouvel onglet."
 
-#: investments/templates/investments/list.html:1235
+#: investments/templates/investments/list.html:1217
 msgid ""
-"When you are happy with your selection, click the “Add to Cart” button above "
-"to fund the chosen investments."
+"When you are happy with your selection, click the “Add to Cart” button "
+"above, then submit your cart as a positioning from “My cart”."
 msgstr ""
-"Lorsque votre sélection vous convient, cliquez sur le bouton « Ajouter au "
-"panier » ci‑dessus pour financer les investissements choisis."
+"Lorsque votre sélection vous convient, cliquez sur « Ajouter au panier » "
+"ci‑dessus, puis soumettez votre panier comme positionnement depuis « Mon "
+"panier »."
 
-#: investments/templates/investments/list.html:1243
+#: investments/templates/investments/list.html:1225
 #: investments/templates/investments/moderator/package_review.html:393
 msgid "You have no investments"
 msgstr "Vous n'avez pas d'investissements"
 
-#: investments/templates/investments/list.html:1246
+#: investments/templates/investments/list.html:1228
 msgid "Loading investments…"
 msgstr "Chargement des investissements…"
 
-#: investments/templates/investments/list.html:1247
+#: investments/templates/investments/list.html:1229
 msgid "Loading investments"
 msgstr "Chargement des investissements"
 
-#: investments/templates/investments/list.html:1269
+#: investments/templates/investments/list.html:1251
 msgid "Source"
 msgstr "Source"
 
@@ -4200,6 +4359,9 @@ msgstr "En retard"
 #: investments/templates/investments/moderator/package_review.html:382
 #: investments/templates/investments/moderator/package_review.html:466
 #: investments/templates/investments/moderator/package_review.html:700
+#: usermanager/templates/partners/_projects.html:33
+#: usermanager/templates/partners/_requests.html:29
+#: usermanager/templates/partners/_requests.html:99
 msgid "Approve"
 msgstr "Approuver"
 
@@ -4212,6 +4374,7 @@ msgid "Reject"
 msgstr "Rejeter"
 
 #: investments/templates/investments/moderator/approvals_list.html:93
+#: usermanager/templates/partners/_requests.html:34
 msgid "Spam"
 msgstr "Courrier indésirable"
 
@@ -4267,182 +4430,641 @@ msgstr "Aucun investissement ajouté pour le moment"
 msgid "This package has no funded investments."
 msgstr "Ce package ne contient aucun investissement financé."
 
-#: investments/templates/investments/profile.html:41
-#: investments/templates/investments/profile.html:90
-msgid "Total investments"
-msgstr "Investissements"
+#: investments/templates/investments/partner/_needs_filters.html:10
+msgid "Need or village…"
+msgstr "Besoin ou village…"
 
-#: investments/templates/investments/profile.html:44
-msgid "Total committed funds"
-msgstr "Total des fonds engagés"
+#: investments/templates/investments/partner/_needs_filters.html:38
+msgid "Funded (all statuses)"
+msgstr "Financé (tous statuts)"
 
-#: investments/templates/investments/profile.html:47
-msgid "Total target communities"
-msgstr "Total des communautés cibles"
+#: investments/templates/investments/partner/_needs_filters.html:42
+#: usermanager/templates/partners/_users.html:17
+msgid "Filter"
+msgstr "Filtrer"
 
-#: investments/templates/investments/profile.html:52
-#: investments/templates/investments/profile.html:173
+#: investments/templates/investments/partner/_needs_filters.html:46
+msgid "Clear filters"
+msgstr "Effacer les filtres"
+
+#: investments/templates/investments/partner/_needs_row.html:23
+#: investments/templates/investments/partner/_status_badge.html:1
+#: investments/templates/investments/staff_positionings/detail.html:54
+#: investments/views_staff_positionings.py:33
+msgid "Accepted"
+msgstr "Accepté"
+
+#: investments/templates/investments/partner/_needs_row.html:24
+#: investments/templates/investments/partner/_status_badge.html:1
+#: investments/templates/investments/staff_positionings/detail.html:55
+#: investments/views_staff_positionings.py:35
+#: usermanager/templates/partners/_users.html:58
+msgid "Declined"
+msgstr "Refusé"
+
+#: investments/templates/investments/partner/_needs_row.html:25
+#: investments/templates/investments/staff_positionings/detail.html:56
+#: usermanager/templates/partners/_users.html:58
+msgid "Pending"
+msgstr "En attente"
+
+#: investments/templates/investments/partner/_needs_table.html:7
+#: investments/templates/investments/partner/cart.html:78
+#: investments/templates/investments/staff_positionings/detail.html:33
+msgid "Select all"
+msgstr "Tout sélectionner"
+
+#: investments/templates/investments/partner/_needs_table.html:14
+#: investments/templates/investments/staff_positionings/detail.html:38
+msgid "Answer"
+msgstr "Réponse"
+
+#: investments/templates/investments/partner/_status_badge.html:1
+#: investments/views_staff_positionings.py:32
+msgid "Waiting for review"
+msgstr "En attente d'examen"
+
+#: investments/templates/investments/partner/_status_badge.html:1
+#: investments/views_staff_positionings.py:34
+msgid "Partially accepted"
+msgstr "Accepté en partie"
+
+#: investments/templates/investments/partner/_status_badge.html:1
+msgid "Cart (not submitted)"
+msgstr "Panier (non soumis)"
+
+#: investments/templates/investments/partner/cart.html:6
+msgid ""
+"Add unfunded needs to your cart from the home page or the locality profiles, "
+"then submit them as a positioning: the programme team will review it. "
+"Submitting does not change the funding status of the needs."
+msgstr ""
+"Ajoutez des besoins non financés à votre panier depuis la page d'accueil ou "
+"les profils de localité, puis soumettez-les comme positionnement : l'équipe "
+"du programme l'examinera. La soumission ne change pas le statut de "
+"financement des besoins."
+
+#: investments/templates/investments/partner/cart.html:11
+#: investments/templates/investments/profile.html:22
+msgid "Needs in my cart"
+msgstr "Besoins dans mon panier"
+
+#: investments/templates/investments/partner/cart.html:20
+msgid "Funded in the meantime"
+msgstr "Financés entre-temps"
+
+#: investments/templates/investments/partner/cart.html:26
+msgid ""
+"Browse the needs on the home page or in the locality profiles and add the "
+"ones you are interested in."
+msgstr ""
+"Parcourez les besoins sur la page d'accueil ou dans les profils de localité "
+"et ajoutez ceux qui vous intéressent."
+
+#: investments/templates/investments/partner/cart.html:28
+msgid "See the needs"
+msgstr "Voir les besoins"
+
+#: investments/templates/investments/partner/cart.html:35
+msgid "Amount exceeded"
+msgstr "Montant dépassé"
+
+#: investments/templates/investments/partner/cart.html:37
+#, python-format
+msgid ""
+"the needs attached to “%(name)s” cost %(cost)s FCFA, more than its amount "
+"(%(amount)s FCFA)"
+msgstr ""
+"les besoins rattachés à « %(name)s » coûtent %(cost)s FCFA, plus que son "
+"montant (%(amount)s FCFA)"
+
+#: investments/templates/investments/partner/cart.html:41
+msgid "This is only a warning: you can still submit."
+msgstr "Ce n'est qu'un avertissement : vous pouvez quand même soumettre."
+
+#: investments/templates/investments/partner/cart.html:51
+#, python-format
+msgid "%(count_fmt)s need shown · %(cost)s FCFA"
+msgid_plural "%(count_fmt)s needs shown · %(cost)s FCFA"
+msgstr[0] "%(count_fmt)s besoin affiché · %(cost)s FCFA"
+msgstr[1] "%(count_fmt)s besoins affichés · %(cost)s FCFA"
+
+#: investments/templates/investments/partner/cart.html:59
+msgid "Project or funding source for the selected needs"
+msgstr "Projet ou source de financement pour les besoins sélectionnés"
+
+#: investments/templates/investments/partner/cart.html:61
+#: investments/views_staff_positionings.py:186
+msgid "No project or funding source"
+msgstr "Sans projet ni source de financement"
+
+#: investments/templates/investments/partner/cart.html:62
+#: investments/templates/investments/partner/cart.html:100
+msgid "pending review"
+msgstr "en attente de validation"
+
+#: investments/templates/investments/partner/cart.html:64
+msgid "Assign to selected"
+msgstr "Attribuer à la sélection"
+
+#: investments/templates/investments/partner/cart.html:67
+msgid "Remove selected"
+msgstr "Retirer la sélection"
+
+#: investments/templates/investments/partner/cart.html:70
+msgid "Empty the whole cart?"
+msgstr "Vider tout le panier ?"
+
+#: investments/templates/investments/partner/cart.html:71
+msgid "Empty the cart"
+msgstr "Vider le panier"
+
+#: investments/templates/investments/partner/cart.html:81
+msgid "Project or funding source (optional)"
+msgstr "Projet ou source de financement (facultatif)"
+
+#: investments/templates/investments/partner/cart.html:91
+msgid ""
+"A colleague of your organization also has this need in a cart or a "
+"positioning."
+msgstr ""
+"Un collègue de votre organisation a aussi ce besoin dans un panier ou un "
+"positionnement."
+
+#: investments/templates/investments/partner/cart.html:91
+msgid "Also targeted by a colleague"
+msgstr "Aussi visé par un collègue"
+
+#: investments/templates/investments/partner/cart.html:116
+msgid ""
+"You can attach a project or a funding source of your organization to each "
+"need. Propose them from “My organization”."
+msgstr ""
+"Vous pouvez rattacher un projet ou une source de financement de votre "
+"organisation à chaque besoin. Proposez-les depuis « Mon organisation »."
+
+#: investments/templates/investments/partner/cart.html:122
+#: investments/templates/investments/partner/cart.html:136
+msgid "Submit my positioning"
+msgstr "Soumettre mon positionnement"
+
+#: investments/templates/investments/partner/cart.html:128
+#, python-format
+msgid ""
+"The %(count)s needs of your cart (%(cost)s FCFA) will be submitted, whatever "
+"the filters above. Needs funded in the meantime are left out."
+msgstr ""
+"Les %(count)s besoins de votre panier (%(cost)s FCFA) seront soumis, quels "
+"que soient les filtres ci-dessus. Les besoins financés entre-temps sont "
+"écartés."
+
+#: investments/templates/investments/partner/cart.html:133
+msgid "Message to the programme team (optional)"
+msgstr "Message à l'équipe du programme (facultatif)"
+
+#: investments/templates/investments/partner/organization.html:6
+msgid "You are not linked to an organization"
+msgstr "Vous n'êtes rattaché à aucune organisation"
+
+#: investments/templates/investments/partner/organization.html:7
+msgid ""
+"Contact the programme team so they link your account to your organization."
+msgstr ""
+"Contactez l'équipe du programme pour qu'elle rattache votre compte à votre "
+"organisation."
+
+#: investments/templates/investments/partner/organization.html:12
+#: investments/templates/investments/profile.html:20
+#: usermanager/templates/email/partner_request_received.html:5
+#: usermanager/templates/partners/_requests.html:18
+#: usermanager/templates/partners/_users.html:40
+#: usermanager/templates/pending_approval.html:26
+msgid "new, pending review"
+msgstr "nouvelle, en attente de validation"
+
+#: investments/templates/investments/partner/organization.html:19
+#: usermanager/templates/partners/_organizations.html:20
+#: usermanager/templates/partners/_requests.html:50
+msgid "Members"
+msgstr "Membres"
+
+#: investments/templates/investments/partner/organization.html:25
+msgid "you"
+msgstr "vous"
+
+#: investments/templates/investments/partner/organization.html:30
+msgid ""
+"The focal point is the person the programme team calls to check the "
+"information of the organization. It is set by the programme team."
+msgstr ""
+"Le point focal est la personne que l'équipe du programme appelle pour "
+"vérifier les informations de l'organisation. Il est désigné par l'équipe du "
+"programme."
+
+#: investments/templates/investments/partner/organization.html:35
+#: usermanager/templates/partners/_organizations.html:20
+#: usermanager/templates/partners/page.html:10
+msgid "Projects and funding sources"
+msgstr "Projets et sources de financement"
+
+#: investments/templates/investments/partner/organization.html:38
+#: usermanager/templates/partners/_projects.html:6
+#: usermanager/templates/partners/_requests.html:86
+msgid "Amount"
+msgstr "Montant"
+
+#: investments/templates/investments/partner/organization.html:38
+#: investments/views_partner.py:247
+#: usermanager/templates/partners/_requests.html:91
+msgid "Donor / implementing partners"
+msgstr "Bailleur / partenaires de mise en œuvre"
+
+#: investments/templates/investments/partner/organization.html:38
+#: usermanager/templates/partners/_projects.html:6
+#: usermanager/templates/partners/_requests.html:50
+#: usermanager/templates/partners/_requests.html:86
+msgid "Proposed by"
+msgstr "Proposée par"
+
+#: investments/templates/investments/partner/organization.html:46
+#: usermanager/templates/partners/_projects.html:40
+msgid "No project or funding source yet."
+msgstr "Aucun projet ni source de financement pour l'instant."
+
+#: investments/templates/investments/partner/organization.html:54
+msgid "Propose a project or a funding source"
+msgstr "Proposer un projet ou une source de financement"
+
+#: investments/templates/investments/partner/organization.html:56
+msgid ""
+"Once proposed, you can already attach it to the needs of your cart; the "
+"programme team reviews it."
+msgstr ""
+"Dès sa proposition, vous pouvez le rattacher aux besoins de votre panier ; "
+"l'équipe du programme le valide."
+
+#: investments/templates/investments/partner/organization.html:72
+msgid "Propose"
+msgstr "Proposer"
+
+#: investments/templates/investments/partner/organization.html:81
+msgid "Positionings of my colleagues"
+msgstr "Positionnements de mes collègues"
+
+#: investments/templates/investments/partner/organization.html:90
+#: investments/templates/investments/partner/positionings.html:30
+#: investments/templates/investments/staff_positionings/_positionings.html:23
+msgid "Details"
+msgstr "Détails"
+
+#: investments/templates/investments/partner/organization.html:92
+msgid "Your colleagues have not submitted any positioning yet."
+msgstr "Vos collègues n'ont encore soumis aucun positionnement."
+
+#: investments/templates/investments/partner/positioning_detail.html:6
+#, python-format
+msgid "Positioning of your colleague %(name)s (read-only)."
+msgstr "Positionnement de votre collègue %(name)s (lecture seule)."
+
+#: investments/templates/investments/partner/positioning_detail.html:7
+#, python-format
+msgid ""
+"The needs attached to “%(name)s” cost %(cost)s FCFA, more than its amount "
+"(%(amount)s FCFA)."
+msgstr ""
+"Les besoins rattachés à « %(name)s » coûtent %(cost)s FCFA, plus que son "
+"montant (%(amount)s FCFA)."
+
+#: investments/templates/investments/partner/positioning_detail.html:17
+#: investments/templates/investments/staff_positionings/detail.html:20
+#, python-format
+msgid "%(counter)s need"
+msgid_plural "%(counter)s needs"
+msgstr[0] "%(counter)s besoin"
+msgstr[1] "%(counter)s besoins"
+
+#: investments/templates/investments/partner/positioning_detail.html:17
+#: investments/templates/investments/staff_positionings/detail.html:20
+#, python-format
+msgid "%(counter)s village"
+msgid_plural "%(counter)s villages"
+msgstr[0] "%(counter)s village"
+msgstr[1] "%(counter)s villages"
+
+#: investments/templates/investments/partner/positioning_detail.html:20
+msgid "My message"
+msgstr "Mon message"
+
+#: investments/templates/investments/partner/positioning_detail.html:21
+#: investments/templates/investments/staff_positionings/detail.html:24
+#: usermanager/templates/email/positioning_decision.html:9
+msgid "Comment from the programme team"
+msgstr "Commentaire de l'équipe du programme"
+
+#: investments/templates/investments/partner/positionings.html:6
+msgid "No positioning yet"
+msgstr "Aucun positionnement pour l'instant"
+
+#: investments/templates/investments/partner/positionings.html:7
+msgid ""
+"Submit your cart to position yourself on the needs you are interested in."
+msgstr ""
+"Soumettez votre panier pour vous positionner sur les besoins qui vous "
+"intéressent."
+
+#: investments/templates/investments/partner/positionings.html:9
+msgid "Go to my cart"
+msgstr "Aller à mon panier"
+
+#: investments/templates/investments/partner/positionings.html:26
+msgid "New answer"
+msgstr "Nouvelle réponse"
+
+#: investments/templates/investments/profile.html:14
+#: usermanager/templates/partners/_users.html:14
+#: usermanager/templates/partners/_users.html:30
+msgid "Staff"
+msgstr "Staff"
+
+#: investments/templates/investments/profile.html:23
+#: investments/templates/investments/staff_positionings/page.html:38
+#: investments/templates/investments/staff_positionings/page.html:47
+msgid "Positionings"
+msgstr "Positionnements"
+
+#: investments/templates/investments/profile.html:33 usermanager/forms.py:80
+#: usermanager/forms.py:102 usermanager/forms.py:137 usermanager/forms.py:224
+#: usermanager/forms.py:255 usermanager/views_partners.py:52
+msgid "Password"
+msgstr "Mot de passe"
+
+#: investments/templates/investments/profile.html:34
+#: usermanager/templates/account_password_change.html:7
+#: usermanager/templates/account_password_change.html:11
 msgid "Change password"
 msgstr "Changer mon mot de passe"
 
-#: investments/templates/investments/profile.html:66
+#: investments/templates/investments/profile.html:36
 msgid "Token"
 msgstr "Jeton"
 
-#: investments/templates/investments/profile.html:85
-msgid "About organization"
-msgstr "À propos de l'organisation"
+#: investments/templates/investments/profile.html:43
+msgid "My contact details"
+msgstr "Mes coordonnées"
 
-#: investments/templates/investments/profile.html:95
-msgid "Total investments amount"
-msgstr "Montant total des investissements"
-
-#: investments/templates/investments/profile.html:191
-#: investments/templates/investments/profile.html:195
-msgid "Confirmation code sent by email"
-msgstr "Code de confirmation envoyé par mail"
-
-#: investments/templates/investments/profile.html:198
-msgid "A confirmation code has been e-mailed to your e-mail address"
-msgstr "Un code de confirmation a été envoyé par mail sur votre adresse mail"
-
-#: investments/templates/investments/profile.html:203
-#: investments/templates/investments/profile.html:206
-msgid "Current password"
-msgstr "Mot de passe actuel"
-
-#: investments/templates/investments/profile.html:214
-#: investments/templates/investments/profile.html:217
-msgid "New password"
-msgstr "Nouveau mot de passe"
-
-#: investments/templates/investments/profile.html:223
-msgid "Enter your new password."
-msgstr "Entrez votre nouveau mot de passe."
-
-#: investments/templates/investments/profile.html:224
+#: investments/templates/investments/profile.html:45
 msgid ""
-"It must contain at least 8 characters, including at least one letter and one "
-"number."
+"The programme team uses these details to reach you, for example to check the "
+"information your organization submits."
 msgstr ""
-"Il doit contenir au moins 8 caractères, dont au moins une lettre et un "
-"chiffre."
+"L'équipe du programme utilise ces coordonnées pour vous joindre, par exemple "
+"pour vérifier les informations soumises par votre organisation."
 
-#: investments/templates/investments/profile.html:225
-msgid "Numbers and letters are accepted."
-msgstr "Seuls les chiffres et les lettres sont acceptés."
+#: investments/templates/investments/staff_positionings/_needs.html:4
+#: investments/templates/investments/staff_positionings/_needs.html:6
+msgid "Only needs targeted by 2+ partners"
+msgstr "Seulement les besoins visés par 2 partenaires ou plus"
 
-#: investments/templates/investments/profile.html:230
-#: investments/templates/investments/profile.html:233
-msgid "Confirm new password"
-msgstr "Confirmer le nouveau mot de passe"
+#: investments/templates/investments/staff_positionings/_needs.html:18
+#: investments/templates/investments/staff_positionings/_summary_table.html:10
+#: investments/templates/investments/staff_positionings/page.html:39
+#: usermanager/templates/partners/_users.html:13
+msgid "Partners"
+msgstr "Partenaires"
 
-#: investments/templates/investments/profile.html:281
-msgid "The password must contain only letters and numbers."
-msgstr "Le mot de passe ne doit contenir que des lettres et des chiffres."
+#: investments/templates/investments/staff_positionings/_needs.html:19
+msgid "Who"
+msgstr "Qui"
 
-#: investments/templates/investments/profile.html:286
-#: usermanager/functions.py:69
-msgid "The password must contain at least 8 characters."
-msgstr "Le mot de passe doit contenir au moins 8 caractères."
+#: investments/templates/investments/staff_positionings/_positionings.html:23
+#: usermanager/templates/partners/_requests.html:5
+msgid "Review"
+msgstr "Examiner"
 
-#: investments/templates/investments/profile.html:291
-#: usermanager/functions.py:73
-msgid "The password must contain at least one letter."
-msgstr "Le mot de passe doit contenir au moins une lettre."
+#: investments/templates/investments/staff_positionings/_positionings.html:26
+msgid "No positioning matches these filters"
+msgstr "Aucun positionnement ne correspond à ces filtres"
 
-#: investments/templates/investments/profile.html:296
-#: usermanager/functions.py:77
-msgid "The password must contain at least one digit."
-msgstr "Le mot de passe doit contenir au moins un chiffre."
+#: investments/templates/investments/staff_positionings/_summary.html:2
+msgid ""
+"Each need is counted once per line, even when several positionings of the "
+"same group target it."
+msgstr ""
+"Chaque besoin est compté une fois par ligne, même quand plusieurs "
+"positionnements du même groupe le visent."
 
-#: investments/templates/investments/profile.html:329
-msgid "This field is mandatory"
-msgstr "Ce champs est obligatoire"
+#: investments/templates/investments/staff_positionings/_summary.html:4
+msgid "By organization"
+msgstr "Par organisation"
 
-#: investments/templates/investments/profile.html:367
-#: investments/templates/investments/profile.html:382
-#: usermanager/views_change_password.py:115
-msgid "The password must be the same as the previous one."
-msgstr "Le mot de passe doit être le même que le précédent."
+#: investments/templates/investments/staff_positionings/_summary.html:5
+msgid "By sector"
+msgstr "Par secteur"
 
-#: investments/templates/investments/profile.html:445
-msgid "Recording in progress..."
-msgstr "Enregistrement en cours..."
+#: investments/templates/investments/staff_positionings/_summary.html:6
+msgid "By department"
+msgstr "Par département"
 
-#: investments/templates/investments/profile.html:491
-#: usermanager/views_change_password.py:137
-msgid "You have to fill all the fields"
-msgstr "Vous devez remplir tous los champs"
+#: investments/templates/investments/staff_positionings/_summary.html:7
+msgid "By project or funding source"
+msgstr "Par projet ou source de financement"
 
-#: investments/views.py:38
-msgid "profile"
-msgstr "profil"
+#: investments/templates/investments/staff_positionings/_summary_table.html:11
+msgid "Cost (FCFA)"
+msgstr "Coût (FCFA)"
 
-#: investments/views.py:77
+#: investments/templates/investments/staff_positionings/_summary_table.html:12
+#: investments/templates/investments/staff_positionings/page.html:43
+msgid "Accepted (FCFA)"
+msgstr "Accepté (FCFA)"
+
+#: investments/templates/investments/staff_positionings/detail.html:14
+msgid "by"
+msgstr "par"
+
+#: investments/templates/investments/staff_positionings/detail.html:37
+msgid "Other partners positioned on this need"
+msgstr "Autres partenaires positionnés sur ce besoin"
+
+#: investments/templates/investments/staff_positionings/detail.html:37
+msgid "Other partners"
+msgstr "Autres partenaires"
+
+#: investments/templates/investments/staff_positionings/detail.html:69
+msgid "Comment for the partner (optional, shown with declined needs)"
+msgstr ""
+"Commentaire pour le partenaire (facultatif, affiché avec les besoins refusés)"
+
+#: investments/templates/investments/staff_positionings/detail.html:73
+msgid "Accept selected"
+msgstr "Accepter la sélection"
+
+#: investments/templates/investments/staff_positionings/detail.html:74
+msgid "Decline selected"
+msgstr "Refuser la sélection"
+
+#: investments/templates/investments/staff_positionings/detail.html:76
+msgid "Accept all"
+msgstr "Tout accepter"
+
+#: investments/templates/investments/staff_positionings/detail.html:77
+msgid "Decline all"
+msgstr "Tout refuser"
+
+#: investments/templates/investments/staff_positionings/detail.html:79
+msgid ""
+"Accepting a positioning records the agreement with the partner; it does not "
+"change the funding status of the needs."
+msgstr ""
+"Accepter un positionnement enregistre l'accord avec le partenaire ; cela ne "
+"change pas le statut de financement des besoins."
+
+#: investments/templates/investments/staff_positionings/page.html:40
+#: investments/templates/investments/staff_positionings/page.html:48
+msgid "Needs targeted"
+msgstr "Besoins visés"
+
+#: investments/templates/investments/staff_positionings/page.html:41
+msgid "Needs targeted by 2+ partners"
+msgstr "Besoins visés par 2+ partenaires"
+
+#: investments/templates/investments/staff_positionings/page.html:49
+msgid "Summaries"
+msgstr "Bilans"
+
+#: investments/views.py:46
+msgid "Your contact details have been saved."
+msgstr "Vos coordonnées ont été enregistrées."
+
+#: investments/views.py:74
 msgid "Investments"
 msgstr "Investissements"
 
-#: investments/views.py:86
+#: investments/views.py:83
 msgid "Endorsed by chiefs"
 msgstr "Soutenu par les Notables & Chefferie"
 
-#: investments/views.py:207 investments/views.py:343
+#: investments/views.py:203 investments/views.py:337
 msgid "All priorities"
 msgstr "Toutes les priorités"
 
-#: investments/views.py:293 investments/views.py:800
+#: investments/views.py:287
 msgid "Countries"
 msgstr "Pays"
 
-#: investments/views.py:294 investments/views.py:807
+#: investments/views.py:288
 msgid "Departments"
 msgstr "Départements"
 
-#: investments/views.py:295 investments/views.py:814
+#: investments/views.py:289
 msgid "Communes"
 msgstr "Communes"
 
-#: investments/views.py:400
-msgid "Your package"
-msgstr "Votre paquet"
-
-#: investments/views.py:410 investments/views.py:434
-msgid "Not enough funds"
-msgstr "Pas assez de fonds"
-
-#: investments/views.py:421
-msgid "Investment removed from cart."
-msgstr "Investissement retiré du panier."
-
-#: investments/views.py:438
-msgid "Package submitted."
-msgstr "Paquet soumis."
-
-#: investments/views.py:459
+#: investments/views.py:352
 #, python-format
-msgid "No %(verbose_name)s found matching the query"
-msgstr "Aucun %(verbose_name)s ne correspond à la requête."
+msgid "%(count)s need(s) added to your cart."
+msgstr "%(count)s besoin(s) ajouté(s) à votre panier."
 
-#: investments/views.py:505
-msgid "Welcome, Moderator!"
-msgstr "Bienvenue, Monsieur le Modérateur !"
-
-#: investments/views.py:580
-msgid "Welcome, Dear Partner!"
-msgstr "Bienvenue, Cher partenaire !"
-
-#: investments/views.py:663
-msgid "Investment Package Review"
-msgstr "Examen du dossier d'investissement"
-
-#: investments/views.py:792
-msgid "Endorsed by pastoralist"
-msgstr "Soutenu par les minorités ethniques"
+#: investments/views.py:354
+msgid "No new unfunded need to add to your cart."
+msgstr "Aucun nouveau besoin non financé à ajouter à votre panier."
 
 #: investments/views_category_review.py:101
 msgid "Choose a sub-category."
 msgstr "Choisissez une sous-catégorie."
+
+#: investments/views_partner.py:31
+msgid "This page is for partner accounts."
+msgstr "Cette page est réservée aux comptes partenaires."
+
+#: investments/views_partner.py:113
+msgid "Need(s) removed from your cart."
+msgstr "Besoin(s) retiré(s) de votre panier."
+
+#: investments/views_partner.py:117
+msgid "Your cart has been emptied."
+msgstr "Votre panier a été vidé."
+
+#: investments/views_partner.py:127
+#, python-format
+msgid "Project or funding source updated for %(count)s need(s)."
+msgstr "Projet ou source de financement mis à jour pour %(count)s besoin(s)."
+
+#: investments/views_partner.py:133
+#, python-format
+msgid "%(count)s need(s) funded in the meantime were taken out of your cart."
+msgstr ""
+"%(count)s besoin(s) financé(s) entre-temps ont été retirés de votre panier."
+
+#: investments/views_partner.py:135
+msgid "Your cart is empty: nothing to submit."
+msgstr "Votre panier est vide : rien à soumettre."
+
+#: investments/views_partner.py:140
+msgid "Your positioning has been submitted to the programme team."
+msgstr "Votre positionnement a été soumis à l'équipe du programme."
+
+#: investments/views_partner.py:208
+msgid "My positioning"
+msgstr "Mon positionnement"
+
+#: investments/views_partner.py:246
+msgid "Amount (FCFA, optional)"
+msgstr "Montant (FCFA, facultatif)"
+
+#: investments/views_partner.py:260
+msgid "A funding source is financing that belongs to no project."
+msgstr "Une source de financement est un financement rattaché à aucun projet."
+
+#: investments/views_partner.py:277
+msgid "Your organization must be approved before you can propose projects."
+msgstr ""
+"Votre organisation doit être validée avant que vous puissiez proposer des "
+"projets."
+
+#: investments/views_partner.py:287
+#, python-format
+msgid "“%(name)s” has been proposed: the programme team will review it."
+msgstr "« %(name)s » a été proposé : l'équipe du programme va l'examiner."
+
+#: investments/views_staff_positionings.py:31
+msgid "All submitted"
+msgstr "Tous les soumis"
+
+#: investments/views_staff_positionings.py:36
+msgid "Carts (not submitted)"
+msgstr "Paniers (non soumis)"
+
+#: investments/views_staff_positionings.py:37
+msgid "Submitted and carts"
+msgstr "Soumis et paniers"
+
+#: investments/views_staff_positionings.py:182
+#: usermanager/templates/partners/_projects.html:23
+#: usermanager/templates/partners/_users.html:36
+#: usermanager/views_partners.py:62
+msgid "No organization"
+msgstr "Sans organisation"
+
+#: investments/views_staff_positionings.py:191
+msgid "Partner positioning"
+msgstr "Positionnement partenaire"
+
+#: investments/views_staff_positionings.py:204
+msgid "This cart has not been submitted yet."
+msgstr "Ce panier n'a pas encore été soumis."
+
+#: investments/views_staff_positionings.py:211
+msgid "Select at least one need."
+msgstr "Sélectionnez au moins un besoin."
+
+#: investments/views_staff_positionings.py:225
+msgid "Positioning reviewed: the partner has been notified by email."
+msgstr "Positionnement examiné : le partenaire a été prévenu par e-mail."
+
+#: investments/views_staff_positionings.py:227
+msgid "Answer saved. Some needs are still waiting for an answer."
+msgstr "Réponse enregistrée. Certains besoins attendent encore une réponse."
 
 #: static/config/datatable.py:11
 msgid "Show _MENU_ registers"
@@ -4510,26 +5132,51 @@ msgstr "Jeton invalide"
 msgid "Incorrect identifiers"
 msgstr "Identifiants incorrects"
 
-#: usermanager/forms.py:24
+#: usermanager/emails.py:63
+msgid "Your partner access request has been received"
+msgstr "Votre demande d'accès partenaire a bien été reçue"
+
+#: usermanager/emails.py:73
+msgid "New partner access request"
+msgstr "Nouvelle demande d'accès partenaire"
+
+#: usermanager/emails.py:88
+msgid "Your partner access has been approved"
+msgstr "Votre accès partenaire a été approuvé"
+
+#: usermanager/emails.py:89
+msgid "Your partner access request was not accepted"
+msgstr "Votre demande d'accès partenaire n'a pas été retenue"
+
+#: usermanager/emails.py:113
+msgid "Your positioning has been submitted"
+msgstr "Votre positionnement a été soumis"
+
+#: usermanager/emails.py:124
+msgid "New partner positioning to review"
+msgstr "Nouveau positionnement partenaire à examiner"
+
+#: usermanager/emails.py:138
+msgid "Answer to your positioning"
+msgstr "Réponse à votre positionnement"
+
+#: usermanager/forms.py:25
 msgid "No password set."
 msgstr "Aucun mot de passe défini."
 
-#: usermanager/forms.py:32
+#: usermanager/forms.py:33
 msgid "Invalid password format or unknown hashing algorithm."
 msgstr "Format de mot de passe invalide ou algorithme de hachage inconnu."
 
-#: usermanager/forms.py:75 usermanager/forms.py:102 usermanager/forms.py:148
-#: usermanager/forms.py:150 usermanager/forms.py:170 usermanager/forms.py:171
-#: usermanager/models.py:126
+#: usermanager/forms.py:76 usermanager/forms.py:103 usermanager/forms.py:149
+#: usermanager/forms.py:151 usermanager/forms.py:171 usermanager/forms.py:172
+#: usermanager/forms.py:253 usermanager/models.py:171
+#: usermanager/templates/email/partner_request_moderator.html:6
+#: usermanager/views_partners.py:50
 msgid "Email"
 msgstr "E-mail"
 
-#: usermanager/forms.py:79 usermanager/forms.py:101 usermanager/forms.py:136
-#: usermanager/forms.py:223
-msgid "Password"
-msgstr "Mot de passe"
-
-#: usermanager/forms.py:86
+#: usermanager/forms.py:87
 #, python-format
 msgid ""
 "Please enter a correct %(email)s and password. Note that password field may "
@@ -4538,36 +5185,39 @@ msgstr ""
 "Veuillez saisir un %(email)s et un mot de passe corrects. Notez que le champ "
 "du mot de passe peut être sensible à la casse."
 
-#: usermanager/forms.py:89
+#: usermanager/forms.py:90
 msgid "This account is inactive."
 msgstr "Ce compte est inactif."
 
-#: usermanager/forms.py:123
+#: usermanager/forms.py:124
 msgid "Pass Code"
 msgstr "Code Secret"
 
-#: usermanager/forms.py:133 usermanager/templates/register.html:112
+#: usermanager/forms.py:134 usermanager/forms.py:300
+#: usermanager/views_partners.py:74
 msgid "The two password fields didn’t match."
 msgstr "Les deux champs de mot de passe ne correspondent pas."
 
-#: usermanager/forms.py:142
+#: usermanager/forms.py:143 usermanager/forms.py:260
+#: usermanager/views_partners.py:57
 msgid "Password confirmation"
 msgstr "Confirmation du mot de passe"
 
-#: usermanager/forms.py:145
+#: usermanager/forms.py:146
 msgid "Enter the same password as before, for verification."
 msgstr "Entrez le même mot de passe que précédemment, pour vérification."
 
-#: usermanager/forms.py:152
+#: usermanager/forms.py:153
 msgid "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
 msgstr ""
 "Requis. 150 caractères ou moins. Lettres, chiffres et @/./+/-/_ uniquement."
 
-#: usermanager/forms.py:217
+#: usermanager/forms.py:218 usermanager/forms.py:290
+#: usermanager/views_partners.py:68
 msgid "A user with this email already exists."
 msgstr "Un utilisateur avec cet e-mail existe déjà."
 
-#: usermanager/forms.py:225
+#: usermanager/forms.py:226
 msgid ""
 "Raw passwords are not stored, so there is no way to see this user’s "
 "password, but you can change the password using <a href=\"{}\">this form</a>."
@@ -4575,6 +5225,46 @@ msgstr ""
 "Les mots de passe bruts ne sont pas stockés, il n’est donc pas possible de "
 "voir le mot de passe de cet utilisateur, mais vous pouvez le modifier en "
 "utilisant <a href=\"{}\">ce formulaire</a>."
+
+#: usermanager/forms.py:266 usermanager/templates/register.html:55
+msgid "Choose your organization"
+msgstr "Choisissez votre organisation"
+
+#: usermanager/forms.py:269
+msgid "My organization is not in the list: its name"
+msgstr "Mon organisation n'est pas dans la liste : son nom"
+
+#: usermanager/forms.py:272
+msgid "Short description of the organization"
+msgstr "Courte description de l'organisation"
+
+#: usermanager/forms.py:304
+msgid "Choose an organization from the list or propose a new one, not both."
+msgstr ""
+"Choisissez une organisation dans la liste ou proposez-en une nouvelle, pas "
+"les deux."
+
+#: usermanager/forms.py:307
+msgid "Choose your organization, or propose it if it is not in the list."
+msgstr ""
+"Choisissez votre organisation, ou proposez-la si elle n’est pas dans la "
+"liste."
+
+#: usermanager/forms.py:312
+msgid "This organization is already in the list: choose it above."
+msgstr "Cette organisation est déjà dans la liste : choisissez-la ci-dessus."
+
+#: usermanager/functions.py:69
+msgid "The password must contain at least 8 characters."
+msgstr "Le mot de passe doit contenir au moins 8 caractères."
+
+#: usermanager/functions.py:73
+msgid "The password must contain at least one letter."
+msgstr "Le mot de passe doit contenir au moins une lettre."
+
+#: usermanager/functions.py:77
+msgid "The password must contain at least one digit."
+msgstr "Le mot de passe doit contenir au moins un chiffre."
 
 #: usermanager/functions.py:90
 msgid "Password change confirmation code"
@@ -4618,23 +5308,35 @@ msgstr "E-mail : %(email)s"
 msgid "Password : %(motif)s"
 msgstr "Mot de passe : %(motif)s"
 
-#: usermanager/models.py:91
+#: usermanager/models.py:112 usermanager/templates/partners/page.html:9
+msgid "Organizations"
+msgstr "Organisations"
+
+#: usermanager/models.py:119
 msgid "email address"
 msgstr "Adresse e-mail"
 
-#: usermanager/models.py:127
+#: usermanager/models.py:138
+msgid "Phone"
+msgstr "Téléphone"
+
+#: usermanager/models.py:139
+msgid "Job title"
+msgstr "Fonction"
+
+#: usermanager/models.py:172
 msgid "Asking datetime"
 msgstr "Date et heure de la demande"
 
-#: usermanager/models.py:128
+#: usermanager/models.py:173
 msgid "Validation Code Ending datetime"
 msgstr "Date et heure de fin du code de validation"
 
-#: usermanager/models.py:129
+#: usermanager/models.py:174
 msgid "Reason"
 msgstr "Raison"
 
-#: usermanager/models.py:130
+#: usermanager/models.py:175
 msgid "Already Use?"
 msgstr "Code déjà utilisé"
 
@@ -4647,9 +5349,110 @@ msgstr "Code déjà utilisé"
 msgid "Page not found"
 msgstr "Page non trouvée"
 
+#: usermanager/templates/account_password_change_done.html:5
+msgid "Your password has been changed."
+msgstr "Votre mot de passe a été modifié."
+
 #: usermanager/templates/email/confirmation_email.html:6
 msgid "Registration confirmation - PURS"
 msgstr "Confirmation d'inscription - PURS"
+
+#: usermanager/templates/email/partner_decision.html:3
+#: usermanager/templates/email/partner_request_received.html:3
+#: usermanager/templates/email/positioning_decision.html:3
+#: usermanager/templates/email/positioning_submitted.html:3
+#, python-format
+msgid "Hello %(user_name)s,"
+msgstr "Bonjour %(user_name)s,"
+
+#: usermanager/templates/email/partner_decision.html:5
+msgid ""
+"Your partner access has been approved. You can now sign in and browse the "
+"needs of the communities, the locality profiles, the dashboard and the "
+"gallery, and position yourself on unfunded needs."
+msgstr ""
+"Votre accès partenaire a été approuvé. Vous pouvez maintenant vous connecter "
+"pour consulter les besoins des communautés, les profils de localité, le "
+"tableau de bord et la galerie, et vous positionner sur des besoins non "
+"financés."
+
+#: usermanager/templates/email/partner_decision.html:6
+msgid "Sign in"
+msgstr "Se connecter"
+
+#: usermanager/templates/email/partner_decision.html:8
+#: usermanager/templates/pending_approval.html:10
+msgid ""
+"Your partner access request was reviewed and not accepted. Contact the "
+"programme team if you think this is a mistake."
+msgstr ""
+"Votre demande d'accès partenaire a été examinée et n'a pas été retenue. "
+"Contactez l'équipe du programme si vous pensez qu'il s'agit d'une erreur."
+
+#: usermanager/templates/email/partner_request_moderator.html:3
+msgid "A new partner access request is waiting for review."
+msgstr "Une nouvelle demande d'accès partenaire attend d'être examinée."
+
+#: usermanager/templates/email/partner_request_moderator.html:7
+msgid "new organization to review"
+msgstr "nouvelle organisation à valider"
+
+#: usermanager/templates/email/partner_request_moderator.html:9
+msgid "Review the request"
+msgstr "Examiner la demande"
+
+#: usermanager/templates/email/partner_request_received.html:4
+msgid "We have received your request for partner access to the platform."
+msgstr "Nous avons bien reçu votre demande d'accès partenaire à la plateforme."
+
+#: usermanager/templates/email/partner_request_received.html:6
+msgid ""
+"The programme team will review it and you will receive an email with the "
+"decision."
+msgstr ""
+"L'équipe du programme va l'examiner et vous recevrez un e-mail avec la "
+"décision."
+
+#: usermanager/templates/email/positioning_decision.html:4
+#, python-format
+msgid "Your positioning has been reviewed: <strong>%(status)s</strong>."
+msgstr "Votre positionnement a été examiné : <strong>%(status)s</strong>."
+
+#: usermanager/templates/email/positioning_decision.html:6
+msgid "Needs accepted"
+msgstr "Besoins acceptés"
+
+#: usermanager/templates/email/positioning_decision.html:7
+msgid "Needs declined"
+msgstr "Besoins refusés"
+
+#: usermanager/templates/email/positioning_decision.html:10
+#: usermanager/templates/email/positioning_submitted.html:8
+msgid "See my positioning"
+msgstr "Voir mon positionnement"
+
+#: usermanager/templates/email/positioning_moderator.html:3
+msgid "A partner has submitted a positioning."
+msgstr "Un partenaire a soumis un positionnement."
+
+#: usermanager/templates/email/positioning_moderator.html:10
+msgid "Review the positioning"
+msgstr "Examiner le positionnement"
+
+#: usermanager/templates/email/positioning_submitted.html:4
+#, python-format
+msgid ""
+"Your positioning on <strong>%(count)s</strong> need(s), for an estimated "
+"cost of <strong>%(cost)s FCFA</strong>, has been submitted to the programme "
+"team."
+msgstr ""
+"Votre positionnement sur <strong>%(count)s</strong> besoin(s), pour un coût "
+"estimé de <strong>%(cost)s FCFA</strong>, a été soumis à l'équipe du "
+"programme."
+
+#: usermanager/templates/email/positioning_submitted.html:7
+msgid "You will receive an email when it has been reviewed."
+msgstr "Vous recevrez un e-mail une fois qu'il aura été examiné."
 
 #: usermanager/templates/email_confirmed_successfully.html:54
 msgid "Your email was successfully confirmed!"
@@ -4676,15 +5479,199 @@ msgstr "J’ai oublié mon mot de passe"
 #: usermanager/templates/password_reset_complete.html:71
 #: usermanager/templates/password_reset_confirm.html:89
 #: usermanager/templates/password_reset_done.html:74
-#: usermanager/templates/register.html:50
+#: usermanager/templates/register.html:3 usermanager/templates/register.html:13
 msgid "Sign up as a partner"
 msgstr "Inscrivez-vous en tant que partenaire"
+
+#: usermanager/templates/partners/_create.html:4
+msgid ""
+"The account is approved right away and has the partner view (read-only "
+"pages, Excel exports, cart). Useful to show the partner view to the team. No "
+"email is sent: give the password to the person yourself."
+msgstr ""
+"Le compte est approuvé tout de suite et a la vue partenaire (pages en "
+"lecture seule, exports Excel, panier). Pratique pour montrer la vue "
+"partenaire à l'équipe. Aucun e-mail n'est envoyé : communiquez vous-même le "
+"mot de passe à la personne."
+
+#: usermanager/templates/partners/_create.html:15
+msgid "Create the account"
+msgstr "Créer le compte"
+
+#: usermanager/templates/partners/_organizations.html:3
+msgid "Add an organization"
+msgstr "Ajouter une organisation"
+
+#: usermanager/templates/partners/_organizations.html:9
+msgid "Existing projects to attach"
+msgstr "Projets existants à rattacher"
+
+#: usermanager/templates/partners/_organizations.html:33
+msgid "pending"
+msgstr "en attente"
+
+#: usermanager/templates/partners/_organizations.html:38
+msgid "Delete this organization?"
+msgstr "Supprimer cette organisation ?"
+
+#: usermanager/templates/partners/_organizations.html:38
+msgid "Delete"
+msgstr "Supprimer"
+
+#: usermanager/templates/partners/_organizations.html:44
+msgid "No organization yet: add the first one above."
+msgstr "Aucune organisation pour l'instant : ajoutez la première ci-dessus."
+
+#: usermanager/templates/partners/_projects.html:2
+msgid ""
+"Projects and funding sources (financing that belongs to no project) of the "
+"organizations. Partners propose them; you can also attach an existing "
+"project to an organization here."
+msgstr ""
+"Projets et sources de financement (financements rattachés à aucun projet) "
+"des organisations. Les partenaires les proposent ; vous pouvez aussi "
+"rattacher ici un projet existant à une organisation."
+
+#: usermanager/templates/partners/_projects.html:6
+msgid "Type and organization"
+msgstr "Type et organisation"
+
+#: usermanager/templates/partners/_projects.html:34
+#: usermanager/templates/partners/_requests.html:30
+#: usermanager/templates/partners/_requests.html:61
+#: usermanager/templates/partners/_requests.html:100
+msgid "Decline"
+msgstr "Refuser"
+
+#: usermanager/templates/partners/_requests.html:4
+#, python-format
+msgid "%(counter)s partner positioning is waiting for your answer."
+msgid_plural "%(counter)s partner positionings are waiting for your answer."
+msgstr[0] "%(counter)s positionnement partenaire attend votre réponse."
+msgstr[1] "%(counter)s positionnements partenaires attendent votre réponse."
+
+#: usermanager/templates/partners/_requests.html:9
+msgid "Account requests"
+msgstr "Demandes de compte"
+
+#: usermanager/templates/partners/_requests.html:12
+#: usermanager/templates/partners/_users.html:23
+msgid "Person"
+msgstr "Personne"
+
+#: usermanager/templates/partners/_requests.html:12
+msgid "Requested on"
+msgstr "Demandé le"
+
+#: usermanager/templates/partners/_requests.html:26
+msgid "also add the organization"
+msgstr "ajouter aussi l'organisation"
+
+#: usermanager/templates/partners/_requests.html:34
+msgid "Decline without sending an email (spam)"
+msgstr "Refuser sans envoyer d'e-mail (spam)"
+
+#: usermanager/templates/partners/_requests.html:39
+msgid "No request waiting."
+msgstr "Aucune demande en attente."
+
+#: usermanager/templates/partners/_requests.html:47
+msgid "Proposed organizations"
+msgstr "Organisations proposées"
+
+#: usermanager/templates/partners/_requests.html:60
+msgid "Add to the list"
+msgstr "Ajouter à la liste"
+
+#: usermanager/templates/partners/_requests.html:65
+msgid "Merge into"
+msgstr "Fusionner avec"
+
+#: usermanager/templates/partners/_requests.html:67
+msgid "Same as an existing one…"
+msgstr "Identique à une organisation existante…"
+
+#: usermanager/templates/partners/_requests.html:70
+msgid "Merge"
+msgstr "Fusionner"
+
+#: usermanager/templates/partners/_requests.html:75
+msgid "No organization waiting."
+msgstr "Aucune organisation en attente."
+
+#: usermanager/templates/partners/_requests.html:83
+msgid "Proposed projects and funding sources"
+msgstr "Projets et sources de financement proposés"
+
+#: usermanager/templates/partners/_requests.html:105
+msgid "No project or funding source waiting."
+msgstr "Aucun projet ni source de financement en attente."
+
+#: usermanager/templates/partners/_users.html:7
+msgid "Name, email or organization…"
+msgstr "Nom, e-mail ou organisation…"
+
+#: usermanager/templates/partners/_users.html:10
+#: usermanager/templates/partners/_users.html:23
+msgid "Role"
+msgstr "Rôle"
+
+#: usermanager/templates/partners/_users.html:38
+msgid "New organization…"
+msgstr "Nouvelle organisation…"
+
+#: usermanager/templates/partners/_users.html:42
+msgid "Name of the new organization"
+msgstr "Nom de la nouvelle organisation"
+
+#: usermanager/templates/partners/_users.html:43
+msgid "Create and link"
+msgstr "Créer et rattacher"
+
+#: usermanager/templates/partners/_users.html:52
+msgid "Remove the focal point tag"
+msgstr "Retirer le tag point focal"
+
+#: usermanager/templates/partners/_users.html:52
+msgid "Make this person the focal point of the organization"
+msgstr "Faire de cette personne le point focal de l'organisation"
+
+#: usermanager/templates/partners/_users.html:58
+msgid "Disabled"
+msgstr "Désactivé"
+
+#: usermanager/templates/partners/_users.html:58
+msgid "Active"
+msgstr "Actif"
+
+#: usermanager/templates/partners/_users.html:63
+msgid "Disable"
+msgstr "Désactiver"
+
+#: usermanager/templates/partners/_users.html:63
+msgid "Enable"
+msgstr "Réactiver"
+
+#: usermanager/templates/partners/_users.html:69
+msgid "No account matches."
+msgstr "Aucun compte ne correspond."
+
+#: usermanager/templates/partners/page.html:7
+msgid "Requests"
+msgstr "Demandes"
+
+#: usermanager/templates/partners/page.html:8
+msgid "Users"
+msgstr "Utilisateurs"
+
+#: usermanager/templates/partners/page.html:11
+msgid "Create a partner account"
+msgstr "Créer un compte partenaire"
 
 #: usermanager/templates/password_reset.html:42
 #: usermanager/templates/password_reset_complete.html:42
 #: usermanager/templates/password_reset_confirm.html:42
 #: usermanager/templates/password_reset_done.html:42
-#: usermanager/templates/register.html:44
 msgid "Emergency program to strengthen community resilience and security"
 msgstr ""
 "Programme d'urgence de renforcement de la résilience et de la sécurité des "
@@ -4751,15 +5738,71 @@ msgstr ""
 "laquelle vous vous êtes inscrit et vérifiez votre dossier de courrier "
 "indésirable."
 
-#: usermanager/templates/register.html:64
+#: usermanager/templates/pending_approval.html:3
+msgid "Request pending"
+msgstr "Demande en attente"
+
+#: usermanager/templates/pending_approval.html:9
+msgid "Your request was not accepted"
+msgstr "Votre demande n'a pas été retenue"
+
+#: usermanager/templates/pending_approval.html:12
+msgid "Your request is being reviewed"
+msgstr "Votre demande est en cours d'examen"
+
+#: usermanager/templates/pending_approval.html:15
+#, python-format
+msgid ""
+"Your partner access request has been received. You will get an email at "
+"<strong>%(email)s</strong> once it has been reviewed."
+msgstr ""
+"Votre demande d'accès partenaire a bien été reçue. Vous recevrez un e-mail à "
+"<strong>%(email)s</strong> une fois qu'elle aura été examinée."
+
+#: usermanager/templates/pending_approval.html:19
+msgid ""
+"Your partner access request has been received. Sign in again later: you will "
+"have access as soon as it has been approved. The programme team may call you "
+"to check your information."
+msgstr "Votre demande d'accès partenaire a bien été reçue. Reconnectez-vous plus tard : vous aurez accès dès qu'elle aura été validée. L'équipe du programme pourra vous appeler pour vérifier vos informations."
+
+#: usermanager/templates/pending_approval.html:33
+msgid "Log out"
+msgstr "Se déconnecter"
+
+#: usermanager/templates/register.html:15
+msgid ""
+"Partner accounts can browse the needs of the communities, the locality "
+"profiles, the dashboard and the gallery, export data to Excel and position "
+"themselves on unfunded needs. Every request is reviewed by the programme "
+"team."
+msgstr ""
+"Les comptes partenaires peuvent consulter les besoins des communautés, les "
+"profils de localité, le tableau de bord et la galerie, exporter des données "
+"vers Excel et se positionner sur des besoins non financés. Chaque demande "
+"est examinée par l'équipe du programme."
+
+#: usermanager/templates/register.html:31
+msgid "My organization is not in the list"
+msgstr "Mon organisation n'est pas dans la liste"
+
+#: usermanager/templates/register.html:37
+msgid ""
+"A new organization is reviewed by the programme team together with your "
+"request."
+msgstr ""
+"Une nouvelle organisation est validée par l'équipe du programme en même "
+"temps que votre demande."
+
+#: usermanager/templates/register.html:39
 msgid "Signing up…"
 msgstr "Inscription…"
 
-#: usermanager/templates/register.html:66
-msgid "Sign up"
-msgstr "Inscrivez-vous"
+#: usermanager/templates/register.html:41
+msgid "Send my request"
+msgstr "Envoyer ma demande"
 
-#: usermanager/templates/register.html:73
+#: usermanager/templates/register.html:45
 msgid "Already has an account? Sign in"
 msgstr "Vous avez déjà un compte ? Connectez-vous"
 
@@ -4824,6 +5867,10 @@ msgstr "Code expiré"
 msgid "Code already used"
 msgstr "Code déjà utilisé"
 
+#: usermanager/views_change_password.py:115
+msgid "The password must be the same as the previous one."
+msgstr "Le mot de passe doit être le même que le précédent."
+
 #: usermanager/views_change_password.py:122
 msgid "Current password does not match."
 msgstr "Le mot de passe actuel ne correspond pas."
@@ -4832,8 +5879,275 @@ msgstr "Le mot de passe actuel ne correspond pas."
 msgid "The password has been successfully changed."
 msgstr "Le mot de passe a été changé avec succès."
 
-#~ msgid "Funded (all statuses)"
-#~ msgstr "Financé (tous statuts)"
+#: usermanager/views_change_password.py:137
+msgid "You have to fill all the fields"
+msgstr "Vous devez remplir tous los champs"
+
+#: usermanager/views_partners.py:43
+msgid "An organization with this name already exists."
+msgstr "Une organisation porte déjà ce nom."
+
+#: usermanager/views_partners.py:48
+msgid "First name"
+msgstr "Prénom"
+
+#: usermanager/views_partners.py:49
+msgid "Last name"
+msgstr "Nom"
+
+#: usermanager/views_partners.py:54
+msgid "Give it to the person yourself; no email is sent."
+msgstr "Communiquez-le vous-même à la personne : aucun e-mail n'est envoyé."
+
+#: usermanager/views_partners.py:133
+#, python-format
+msgid "%(name)s can now sign in as a partner."
+msgstr "%(name)s peut maintenant se connecter en tant que partenaire."
+
+#: usermanager/views_partners.py:141
+#, python-format
+msgid "The request of %(name)s was declined."
+msgstr "La demande de %(name)s a été refusée."
+
+#: usermanager/views_partners.py:149
+#, python-format
+msgid "%(name)s is active again."
+msgstr "%(name)s est de nouveau actif."
+
+#: usermanager/views_partners.py:150
+#, python-format
+msgid "%(name)s can no longer sign in."
+msgstr "%(name)s ne peut plus se connecter."
+
+#: usermanager/views_partners.py:160
+msgid "Give the name of the new organization."
+msgstr "Indiquez le nom de la nouvelle organisation."
+
+#: usermanager/views_partners.py:174
+#, python-format
+msgid "Organization of %(name)s updated."
+msgstr "Organisation de %(name)s mise à jour."
+
+#: usermanager/views_partners.py:181
+msgid "Link the person to an organization first."
+msgstr "Rattachez d'abord la personne à une organisation."
+
+#: usermanager/views_partners.py:188
+#, python-format
+msgid "%(name)s is now the focal point of %(org)s."
+msgstr "%(name)s est maintenant le point focal de %(org)s."
+
+#: usermanager/views_partners.py:189
+#, python-format
+msgid "%(name)s is no longer the focal point of %(org)s."
+msgstr "%(name)s n'est plus le point focal de %(org)s."
+
+#: usermanager/views_partners.py:201
+#, python-format
+msgid "“%(name)s” approved."
+msgstr "« %(name)s » validé."
+
+#: usermanager/views_partners.py:207
+#, python-format
+msgid "“%(name)s” declined."
+msgstr "« %(name)s » refusé."
+
+#: usermanager/views_partners.py:217
+#, python-format
+msgid "“%(name)s” updated."
+msgstr "« %(name)s » mis à jour."
+
+#: usermanager/views_partners.py:223
+#, python-format
+msgid "“%(name)s” added to the list of organizations."
+msgstr "« %(name)s » ajoutée à la liste des organisations."
+
+#: usermanager/views_partners.py:230
+#, python-format
+msgid "“%(name)s” was declined; its members no longer have an organization."
+msgstr "« %(name)s » a été refusée ; ses membres n'ont plus d'organisation."
+
+#: usermanager/views_partners.py:239
+msgid "Choose the organization to merge into."
+msgstr "Choisissez l'organisation avec laquelle fusionner."
+
+#: usermanager/views_partners.py:245
+#, python-format
+msgid "“%(name)s” merged into “%(target)s”."
+msgstr "« %(name)s » fusionnée avec « %(target)s »."
+
+#: usermanager/views_partners.py:260
+#, python-format
+msgid "Organization “%(name)s” saved."
+msgstr "Organisation « %(name)s » enregistrée."
+
+#: usermanager/views_partners.py:267
+msgid "This organization still has members or projects."
+msgstr "Cette organisation a encore des membres ou des projets."
+
+#: usermanager/views_partners.py:271
+#, python-format
+msgid "Organization “%(name)s” deleted."
+msgstr "Organisation « %(name)s » supprimée."
+
+#: usermanager/views_partners.py:277
+#, python-format
+msgid "Partner account %(email)s created: it can sign in right away."
+msgstr "Compte partenaire %(email)s créé : il peut se connecter tout de suite."
+
+#~ msgid "No project"
+#~ msgstr "Aucun projet"
+
+#~ msgid "Total investments"
+#~ msgstr "Investissements"
+
+#~ msgid "Total committed funds"
+#~ msgstr "Total des fonds engagés"
+
+#~ msgid "Total target communities"
+#~ msgstr "Total des communautés cibles"
+
+#~ msgid "About organization"
+#~ msgstr "À propos de l'organisation"
+
+#~ msgid "Total investments amount"
+#~ msgstr "Montant total des investissements"
+
+#~ msgid "Confirmation code sent by email"
+#~ msgstr "Code de confirmation envoyé par mail"
+
+#~ msgid "A confirmation code has been e-mailed to your e-mail address"
+#~ msgstr ""
+#~ "Un code de confirmation a été envoyé par mail sur votre adresse mail"
+
+#~ msgid "Current password"
+#~ msgstr "Mot de passe actuel"
+
+#~ msgid "New password"
+#~ msgstr "Nouveau mot de passe"
+
+#~ msgid "Enter your new password."
+#~ msgstr "Entrez votre nouveau mot de passe."
+
+#~ msgid ""
+#~ "It must contain at least 8 characters, including at least one letter and "
+#~ "one number."
+#~ msgstr ""
+#~ "Il doit contenir au moins 8 caractères, dont au moins une lettre et un "
+#~ "chiffre."
+
+#~ msgid "Numbers and letters are accepted."
+#~ msgstr "Seuls les chiffres et les lettres sont acceptés."
+
+#~ msgid "Confirm new password"
+#~ msgstr "Confirmer le nouveau mot de passe"
+
+#~ msgid "The password must contain only letters and numbers."
+#~ msgstr "Le mot de passe ne doit contenir que des lettres et des chiffres."
+
+#~ msgid "This field is mandatory"
+#~ msgstr "Ce champs est obligatoire"
+
+#~ msgid "Recording in progress..."
+#~ msgstr "Enregistrement en cours..."
+
+#~ msgid "Last login"
+#~ msgstr "Dernière connexion"
+
+#~ msgid "Partner accounts"
+#~ msgstr "Comptes partenaires"
+
+#~ msgid "Responsible Structure"
+#~ msgstr "Structure Responsable"
+
+#~ msgid "ADL Parent"
+#~ msgstr "ADL Parent"
+
+#~ msgid "Administrative Level"
+#~ msgstr "Niveau Administrative"
+
+#~ msgid "Came From (Projects)"
+#~ msgstr "Provenance (Projets)"
+
+#~ msgid "Estimated Cost"
+#~ msgstr "Coût Estimé"
+
+#~ msgid "Real Cost"
+#~ msgstr "Coût réel"
+
+#~ msgid "Financial Implementation Rate (%)"
+#~ msgstr "Taux de mise en œuvre financière (%)"
+
+#~ msgid "Investment Status"
+#~ msgstr "Statut d'investissement"
+
+#~ msgid "Project Status"
+#~ msgstr "Statut du projet"
+
+#~ msgid "Duration (Days)"
+#~ msgstr "Durée (jours)"
+
+#~ msgid "Delays Consumed (Days)"
+#~ msgstr "Délais consommés (jours)"
+
+#~ msgid "Endorsed by Youth"
+#~ msgstr "Soutenu par les jeunes"
+
+#~ msgid "Endorsed by Women"
+#~ msgstr "Soutenu pas le femmes"
+
+#~ msgid "Endorsed by Agriculturist"
+#~ msgstr "Approuvé par un Agriculteur"
+
+#~ msgid "Endorsed by Pastoralist"
+#~ msgstr "Approuvé par Pastoralist"
+
+#~ msgid "Climate Contribution Text"
+#~ msgstr "Texte de Contribution au Climat"
+
+#~ msgid "Funded By"
+#~ msgstr "Financé Par"
+
+#~ msgid "Imported Project ID"
+#~ msgstr "ID du Projet Importé"
+
+#~ msgid ""
+#~ "You are about to send this submission for revision. The submitter will "
+#~ "see flagged investments. Please leave comments to help with re-submission."
+#~ msgstr ""
+#~ "Vous êtes sur le point d’envoyer cette soumission pour révision. L’auteur "
+#~ "verra les investissements signalés. Veuillez laisser des commentaires "
+#~ "pour faciliter une nouvelle soumission."
+
+#~ msgid "Pick investments to assemble a funding package."
+#~ msgstr ""
+#~ "Sélectionnez des investissements pour constituer un dossier de "
+#~ "financement."
+
+#~ msgid "Click to create your first project"
+#~ msgstr "Cliquez pour créer votre premier projet"
+
+#~ msgid "Your package"
+#~ msgstr "Votre paquet"
+
+#~ msgid "Not enough funds"
+#~ msgstr "Pas assez de fonds"
+
+#, python-format
+#~ msgid "No %(verbose_name)s found matching the query"
+#~ msgstr "Aucun %(verbose_name)s ne correspond à la requête."
+
+#~ msgid "Welcome, Moderator!"
+#~ msgstr "Bienvenue, Monsieur le Modérateur !"
+
+#~ msgid "Welcome, Dear Partner!"
+#~ msgstr "Bienvenue, Cher partenaire !"
+
+#~ msgid "Investment Package Review"
+#~ msgstr "Examen du dossier d'investissement"
+
+#~ msgid "Endorsed by pastoralist"
+#~ msgstr "Soutenu par les minorités ethniques"
 
 #~ msgid "You have no Sub-projects"
 #~ msgstr "Vous n'avez pas de sous-projets"
@@ -5026,10 +6340,6 @@ msgstr "Le mot de passe a été changé avec succès."
 #~ msgid "May"
 #~ msgstr "Carte"
 
-#~| msgid "Number"
-#~ msgid "November"
-#~ msgstr "Nombre"
-
 #~| msgid "Man"
 #~ msgid "jan"
 #~ msgstr "Homme"
@@ -5106,6 +6416,3 @@ msgstr "Le mot de passe a été changé avec succès."
 #, python-format
 #~ msgid "%(len_cantons)s cantons in the %(region_name)s region"
 #~ msgstr "%(len_cantons)s cantons dans la région %(region_name)s"
-
-#~ msgid "Part"
-#~ msgstr "Partie"

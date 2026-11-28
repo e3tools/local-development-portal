@@ -378,8 +378,45 @@ class Sector(BaseModel):
         return self.name
 
 
+class ProjectQuerySet(models.QuerySet):
+    def approved(self):
+        return self.filter(status=Project.APPROVED)
+
+    def usable_by(self, user):
+        """Projects / funding sources a partner can attach to a need: the approved
+        ones of their organization, plus the ones they proposed and that are
+        still waiting for review."""
+        if not user.organization_id:
+            return self.none()
+        return self.filter(organization_id=user.organization_id).filter(
+            models.Q(status=Project.APPROVED) | models.Q(status=Project.PENDING, submitted_by=user))
+
+
 class Project(BaseModel):
+    """A project or a funding source (financing that belongs to no project) of
+    an organization. Partners propose them; the moderator approves them."""
+    PROJECT = "project"
+    FUNDING_SOURCE = "funding_source"
+    KIND_CHOICES = (
+        (PROJECT, _("Project")),
+        (FUNDING_SOURCE, _("Funding source")),
+    )
+    APPROVED = "approved"
+    PENDING = "pending"
+    REJECTED = "rejected"
+    STATUS_CHOICES = (
+        (APPROVED, _("Approved")),
+        (PENDING, _("Pending review")),
+        (REJECTED, _("Rejected")),
+    )
+
     name = models.CharField(max_length=255)
+    kind = models.CharField(_("Type"), max_length=20, choices=KIND_CHOICES, default=PROJECT)
+    status = models.CharField(_("Status"), max_length=20, choices=STATUS_CHOICES, default=APPROVED)
+    submitted_by = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True, blank=True,
+        related_name="submitted_projects", verbose_name=_("Submitted by"),
+    )
     description = models.TextField(null=True, blank=True, verbose_name=_("Description"))
     organization = models.ForeignKey(Organization, on_delete=models.CASCADE,
                                      null=True, blank=True, related_name="projects",
@@ -393,6 +430,11 @@ class Project(BaseModel):
     sectors = models.ManyToManyField(Category, verbose_name=_("Sectors"))
     implementation_partner = models.TextField(null=True, blank=True, help_text=_("e.g., WORLD BANK,UNFPA,WFP"), verbose_name=_("Implementation partner"))
     source_of_financing = models.CharField(_("Source of financing"), null=True, blank=True, max_length=255)
+
+    objects = ProjectQuerySet.as_manager()
+
+    def __str__(self):
+        return self.name
 
 
 class Phase(BaseModel):

@@ -96,6 +96,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'django_htmx.middleware.HtmxMiddleware',
+    'usermanager.partner_access.PartnerAccessMiddleware',
 ]
 
 ROOT_URLCONF = 'cosomis.urls'
@@ -182,6 +183,9 @@ EMAIL_USE_TLS = env('EMAIL_USE_TLS')
 EMAIL_HOST_USER = env('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD')
 RECIPIENT_EMAIL_DEFAULT = env('RECIPIENT_EMAIL_DEFAULT')
+# Partner flow e-mails (request received, decisions, positionings). Off until a
+# mail service is available in production: the bell notifications are enough.
+PARTNER_EMAILS_ENABLED = env.bool('PARTNER_EMAILS_ENABLED', default=False)
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.8/topics/i18n/

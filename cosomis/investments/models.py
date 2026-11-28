@@ -25,6 +25,15 @@ class PackageQuerySet(models.QuerySet):
             )
         return package
 
+    def positionings(self):
+        """Carts a partner has submitted (whatever the answer), with at least one need."""
+        return self.exclude(status=Package.PENDING_SUBMISSION).filter(
+            funded_investments__isnull=False).distinct()
+
+    def submitted_positionings(self):
+        """Positionings waiting for the moderator's answer."""
+        return self.filter(status=Package.PENDING_APPROVAL, funded_investments__isnull=False).distinct()
+
 
 class Investment(BaseModel): # Investment module
     NOT_FUNDED = "N"
@@ -243,6 +252,16 @@ class Package(BaseModel):  # investments module (orden de compra(cart de invesme
                                   null=True, blank=True)
 
     rejection_reason = models.TextField(null=True, blank=True)
+    # Partner positioning (the cart once submitted): when, and the partner's note.
+    submitted_at = models.DateTimeField(_("Submitted at"), null=True, blank=True)
+    partner_note = models.TextField(_("Message from the partner"), null=True, blank=True)
+    reviewed_at = models.DateTimeField(_("Reviewed at"), null=True, blank=True)
+    # Organization of the partner when the positioning was submitted (kept even
+    # if the partner changes organization later).
+    organization = models.ForeignKey(
+        "usermanager.Organization", on_delete=models.SET_NULL, null=True, blank=True,
+        related_name="positionings", verbose_name=_("Organization"),
+    )
 
     def estimated_final_cost(self):
         return self.funded_investments.all().aggregate(
@@ -264,6 +283,11 @@ class PackageFundedInvestment(BaseModel):
 
     status = models.CharField(max_length=50, choices=STATUS, default=PENDING_APPROVAL)
     rejection_reason = models.TextField(null=True, blank=True)
+    # Optional: the partner's project or funding source meant for this need.
+    project = models.ForeignKey(
+        Project, on_delete=models.SET_NULL, null=True, blank=True,
+        related_name="positioning_items", verbose_name=_("Project or funding source"),
+    )
 
     class Meta:
         db_table = "investments_package_funded_investments"

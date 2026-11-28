@@ -3,6 +3,148 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (partner structure: organizations, focal point, projects)
+
+### Added
+
+- **Projects and funding sources**: `Project.kind` (project / funding source —
+  financing that belongs to no project), `status` (approved / pending review /
+  rejected) and `submitted_by`. Existing projects (e.g. COSO) are approved.
+  `Project.objects.usable_by(user)`: approved projects of the user's
+  organization plus the ones they proposed that are still pending.
+- **"My organization"** for partners (`/investments/my-organization/`):
+  members with the focal point, the organization's projects / funding
+  sources, a form to **propose** one (pending until the moderator approves
+  it), and the **positionings of colleagues** (read-only; a colleague's
+  positioning detail is viewable, not editable).
+- **Focal point** (`User.is_focal_point`): the person the moderator calls to
+  check what the organization submits; one per organization, set by the
+  moderator (giving the tag removes it from the other members).
+- **Contact details** on accounts (`User.job_title`, `User.phone`), edited on
+  the profile page and shown to the moderator (users list, proposals,
+  positioning review).
+- **Per-need project / funding source in the cart** (optional,
+  `PackageFundedInvestment.project`): one select per line, or "assign to
+  selected". A **warning** (not a block) when the needs attached to a project
+  cost more than its amount. A badge flags needs a colleague of the same
+  organization already has in a cart or a positioning.
+- `Package.organization`: the partner's organization at submission time, kept
+  if they change organization later; used by the staff filters and summaries.
+- **Partner management** (`/partners/`): proposed projects / funding sources
+  in "Requests" (approve / decline) and a reminder of the positionings
+  waiting; a **Users** tab for every account (partners and staff): search,
+  role filter, link to an organization or **create one on the fly**, focal
+  point tag, enable / disable; organizations can be created with **existing
+  projects attached**; a **Projects and funding sources** tab (status, type,
+  organization). The bell also counts pending projects.
+- Staff positionings: "By project or funding source" summary; the project of
+  each need on the review page; the partner's phone on the review page.
+- Password confirmation when the moderator creates a partner account.
+- `PARTNER_EMAILS_ENABLED` setting (default `False`): partner-flow e-mails
+  are ready but not sent until a mail service exists in production; the
+  bell is the notification channel. The pending page wording follows it.
+- **Documentation** for non-technical readers: `docs/role-partenaire/`
+  (`role-partenaire.md`, `role-partenaire.pdf`, screenshots, Graphviz
+  diagrams); `build.py` regenerates the diagrams and the PDF from the
+  markdown.
+
+### Changed
+
+- **"My profile"** (`/investments/profile`, formerly "User"): for every
+  account, name / job title / phone, organization, role badges, and a
+  password change that needs no e-mail (Django's password change form; the
+  former e-mailed-code flow cannot work without mail). The old investment
+  statistics (based on staff packages) are gone. Partners reach it too.
+- The cart lists cart lines (need + project) instead of needs; submission no
+  longer takes a single project for the whole cart.
+- The sidebar shows "Partner" (and "Focal point") as the role of partner
+  accounts; "Add to Cart" is translated "Ajouter au panier" (was "Ajouter une
+  priorité").
+
+## [Unreleased] — 2026-11-28 (partner accounts)
+
+### Added
+
+- **Partner role** (`Partenaire` group, created by migration
+  `usermanager.0011_partner_roles`; helpers in `usermanager/roles.py`).
+  Partners only reach the investments home page, the locality profiles,
+  the dashboard (`dashboard-summary/`) and the gallery, read-only, plus their
+  cart, their positionings, the Excel exports and their account pages. The
+  list of allowed routes lives in `usermanager/partner_access.py` and is
+  enforced by `PartnerAccessMiddleware` (403 otherwise). The gallery has no
+  bulk (ZIP) download for partners.
+- **Sign-up as a partner** (`/register/`): first and last name, email,
+  password and an organization chosen from the approved list, or a new one
+  proposed for review. The account lands on a **"request pending" page**
+  (`/pending/`) instead of a bare 403 until it is reviewed. The person gets a
+  "request received" email and the moderator(s) a notification.
+- **Organizations**: `status` (approved / pending review / rejected) and
+  `submitted_by`; the sign-up form only offers approved ones.
+- **Partner management** (`/partners/`, superuser — or legacy
+  `is_moderator` — only, sidebar entry "Partner management", bell badge):
+  approve / decline (with or without email) account requests, approve /
+  decline / merge proposed organizations, manage the list of organizations,
+  enable / disable partner accounts and change their organization, and
+  **create a partner account directly** (approved at once, with or without
+  organization, no email) — e.g. a demo account to show the partner view.
+- **Partner cart** (`/investments/my-cart/`): needs added from the home page
+  or the profiles' "Priorities" tabs, with filters (search, department,
+  commune, sector, funding status), totals, removal, and **submission as a
+  positioning** (optional message and project). Needs funded in the meantime
+  are left out at submission. The partner and the moderator get an email.
+- **Partner positionings** (`/investments/my-positionings/`, detail page):
+  status of each submitted positioning and the answer per need; new answers
+  are flagged until opened (bell badge).
+- **Staff view of the positionings** (`/investments/positionings/`, every
+  non-partner account): filters by status (incl. carts not submitted),
+  organization, partner and need filters; key figures; three tabs —
+  positionings, **needs targeted** (with "only needs targeted by 2+
+  partners" and who positioned on each need) and **summaries** by
+  organization / sector / department (needs, partners, cost, accepted cost,
+  each need counted once per line). The detail page lets the moderator
+  accept or decline all or selected needs, with a comment; the partner is
+  emailed once every need has an answer. Accepting a positioning does **not**
+  change the funding status of the needs.
+- **Excel exports**: "Export (Excel)" on the investments page (all results of
+  the current filters) and in the "Priorities" tab of the locality profiles
+  (same filters). Columns: department → village, need, raising group,
+  sector / type, estimated cost, funding status, funder, endorsing groups,
+  climate contribution, execution rate; internal ids for staff only
+  (`investments/export/xlsx.py`).
+- Migration `investments.0033_partner_positionings` (`Package.submitted_at`,
+  `partner_note`, `reviewed_at`).
+- E-mails of the flow in `usermanager/emails.py` (programme name from
+  `PROGRAM_NAME`, absolute links from `FRONTEND_URL_ROOT`), new neutral
+  templates `usermanager/templates/email/partner_*.html` and
+  `positioning_*.html`. Tests: `usermanager/test_partners.py`.
+
+### Changed
+
+- **Cart only for partners**: cart icon, "Add to cart" buttons (home page,
+  profiles) and the cart endpoints are partner-only; staff keep the row
+  checkboxes for selection totals. Adding to the cart no longer sets
+  `funded_by` on the needs nor requires a project; "select all" now takes the
+  results of the current filters (it used to take every unfunded need).
+- The menu follows the role (partner: home, profiles, dashboard, gallery,
+  my cart, my positionings). The bell shows what the moderator has to review
+  (accounts, organizations, positionings) or, for a partner, the new answers.
+- Old cart / package / notification / moderator review URLs redirect to the
+  new pages; the former views, forms (`InvestmentsForm`,
+  `PackageApprovalForm`, `UserApprovalForm`) and templates are removed.
+- The "welcome" email sent on every user creation (staff included, from a
+  `post_save` signal, with another programme's wording) is gone; the
+  package-status email signal (crashed without a project, wrong link) is
+  replaced by the explicit submit / review emails.
+- The cart counter no longer creates an empty cart for every account on
+  every page view.
+
+### Fixed
+
+- The investments Excel export now requires an approved account.
+- The gallery ZIP download requires an approved, non-partner account.
+- Removed an unused attachment-download route that fetched any URL given in
+  its path.
+
 ## [Unreleased] — 2026-11-28 (profile carousel)
 
 ### Changed

@@ -1,0 +1,66 @@
+{% extends 'layouts/base.html' %}
+{% load i18n humanize %}
+{% block content %}
+<div class="container-fluid">
+	<form method="get" class="card card-body py-2 mb-3">
+		<input type="hidden" name="tab" value="{{ tab }}">
+		<div class="form-row align-items-end">
+			<div class="col-6 col-md-3 form-group mb-2">
+				<label class="small font-weight-bold mb-1" for="sp-status">{% translate 'Status' %}</label>
+				<select class="form-control form-control-sm auto-submit" id="sp-status" name="status">
+					{% for value, label in status_choices %}<option value="{{ value }}" {% if current_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+				</select>
+			</div>
+			<div class="col-6 col-md-3 form-group mb-2">
+				<label class="small font-weight-bold mb-1" for="sp-organization">{% translate 'Organization' %}</label>
+				<select class="form-control form-control-sm auto-submit" id="sp-organization" name="organization">
+					<option value="">{% translate 'All' %}</option>
+					{% for org in organizations %}<option value="{{ org.id }}" {% if params.organization == org.id|stringformat:'s' %}selected{% endif %}>{{ org.name }}</option>{% endfor %}
+				</select>
+			</div>
+			<div class="col-12 col-md-3 form-group mb-2">
+				<label class="small font-weight-bold mb-1" for="sp-partner">{% translate 'Partner' %}</label>
+				<select class="form-control form-control-sm auto-submit" id="sp-partner" name="partner">
+					<option value="">{% translate 'All' %}</option>
+					{% for partner in partners %}<option value="{{ partner.id }}" {% if params.partner == partner.id|stringformat:'s' %}selected{% endif %}>{{ partner.get_full_name|default:partner.email }}{% if partner.organization %} — {{ partner.organization.name }}{% endif %}</option>{% endfor %}
+				</select>
+			</div>
+		</div>
+		{% if params.q %}<input type="hidden" name="q" value="{{ params.q }}">{% endif %}
+		{% if params.department %}<input type="hidden" name="department" value="{{ params.department }}">{% endif %}
+		{% if params.commune %}<input type="hidden" name="commune" value="{{ params.commune }}">{% endif %}
+		{% if params.category %}<input type="hidden" name="category" value="{{ params.category }}">{% endif %}
+		{% if params.funding %}<input type="hidden" name="funding" value="{{ params.funding }}">{% endif %}
+		{% if params.shared %}<input type="hidden" name="shared" value="{{ params.shared }}">{% endif %}
+	</form>
+
+	<div class="row">
+		<div class="col-6 col-lg-2"><div class="card card-body py-2 text-center mb-3"><div class="h5 font-weight-bold mb-0">{{ overview.positionings|intcomma }}</div><div class="small text-muted">{% translate 'Positionings' %}</div></div></div>
+		<div class="col-6 col-lg-2"><div class="card card-body py-2 text-center mb-3"><div class="h5 font-weight-bold mb-0">{{ overview.partners|intcomma }}</div><div class="small text-muted">{% translate 'Partners' %}</div></div></div>
+		<div class="col-6 col-lg-2"><div class="card card-body py-2 text-center mb-3"><div class="h5 font-weight-bold mb-0">{{ overview.needs|intcomma }}</div><div class="small text-muted">{% translate 'Needs targeted' %}</div></div></div>
+		<div class="col-6 col-lg-2"><div class="card card-body py-2 text-center mb-3"><div class="h5 font-weight-bold mb-0">{{ overview.shared_needs|intcomma }}</div><div class="small text-muted">{% translate 'Needs targeted by 2+ partners' %}</div></div></div>
+		<div class="col-6 col-lg-2"><div class="card card-body py-2 text-center mb-3"><div class="h6 font-weight-bold mb-0">{{ overview.cost|intcomma }}</div><div class="small text-muted">{% translate 'Estimated cost (FCFA)' %}</div></div></div>
+		<div class="col-6 col-lg-2"><div class="card card-body py-2 text-center mb-3"><div class="h6 font-weight-bold mb-0">{{ overview.accepted_cost|intcomma }}</div><div class="small text-muted">{% translate 'Accepted (FCFA)' %}</div></div></div>
+	</div>
+
+	<ul class="nav nav-tabs mb-3">
+		<li class="nav-item"><a class="nav-link {% if tab == 'positionings' %}active{% endif %}" href="?tab=positionings&amp;{{ filters_querystring }}">{% translate 'Positionings' %}</a></li>
+		<li class="nav-item"><a class="nav-link {% if tab == 'needs' %}active{% endif %}" href="?tab=needs&amp;{{ filters_querystring }}">{% translate 'Needs targeted' %}</a></li>
+		<li class="nav-item"><a class="nav-link {% if tab == 'summary' %}active{% endif %}" href="?tab=summary&amp;{{ filters_querystring }}">{% translate 'Summaries' %}</a></li>
+	</ul>
+
+	{% include 'investments/partner/_needs_filters.html' %}
+
+	{% if tab == 'positionings' %}
+		{% include 'investments/staff_positionings/_positionings.html' %}
+	{% elif tab == 'needs' %}
+		{% include 'investments/staff_positionings/_needs.html' %}
+	{% else %}
+		{% include 'investments/staff_positionings/_summary.html' %}
+	{% endif %}
+</div>
+{% endblock %}
+{% block javascript %}
+	{{ block.super }}
+	{% include 'investments/partner/_filters_js.html' %}
+{% endblock %}

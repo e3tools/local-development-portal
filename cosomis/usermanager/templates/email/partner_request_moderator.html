@@ -1,0 +1,10 @@
+{% extends 'email/partner_base.html' %}{% load i18n %}
+{% block body %}
+<p>{% translate 'A new partner access request is waiting for review.' %}</p>
+<ul>
+    <li>{% translate 'Name' %} : <strong>{{ user_name }}</strong></li>
+    <li>{% translate 'Email' %} : {{ user_email }}</li>
+    {% if organization %}<li>{% translate 'Organization' %} : {{ organization.name }}{% if organization.status == 'pending' %} — <strong>{% translate 'new organization to review' %}</strong>{% endif %}</li>{% endif %}
+</ul>
+<p><a href="{{ review_url }}" style="display:inline-block;background:#009639;color:#ffffff;padding:10px 16px;border-radius:4px;text-decoration:none;">{% translate 'Review the request' %}</a></p>
+{% endblock %}

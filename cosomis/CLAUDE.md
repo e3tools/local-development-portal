@@ -146,6 +146,32 @@ and reviewed translations were overwritten. Rules:
 - `cosomis/tests/test_translations.py` fails if a `.po` does not compile or
   the committed `.mo` is out of sync with it.
 
+### 7. Partner accounts are whitelisted, not blacklisted
+
+Accounts in the `Partenaire` group (`usermanager/roles.py`: `is_partner`,
+`can_moderate`) only reach the routes listed in
+`usermanager/partner_access.py` (`PartnerAccessMiddleware` answers 403 for
+everything else). **A new page is hidden from partners until you add its
+route name there** — add it only if partners should see it, and keep write
+actions out of their reach server-side, not just in the template.
+
+- Only partners have a cart (`investments/cart.py`); staff browsing never
+  creates a `Package`.
+- A submitted cart is a *positioning*: accepting it records the agreement,
+  it never changes `Investment.project_status` / `funded_by` (funding stays
+  driven by the staff imports).
+- Moderation (accounts, organizations, positionings) = superuser or legacy
+  `is_moderator` (`can_moderate`), at `/partners/` and `/investments/positionings/`.
+- Account / positioning e-mails go through `usermanager/emails.py`
+  (`send_html_email`), never from model signals. They are off unless
+  `PARTNER_EMAILS_ENABLED` (no mail service in production yet).
+- An organization has partners (one `is_focal_point`, set by the moderator)
+  and projects / funding sources (`Project.kind`, `Project.status`); a cart
+  line may carry one (`PackageFundedInvestment.project`, optional).
+- **When partner features change, update `docs/role-partenaire/role-partenaire.md`**
+  (non-technical guide, history table at the end) and rebuild the PDF with
+  `docs/role-partenaire/build.py`.
+
 ## How work usually ships
 
 - `develop2` is the shared integration branch — most feature PRs merge there.

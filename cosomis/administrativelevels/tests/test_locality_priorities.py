@@ -209,6 +209,13 @@ class OtherFiltersTest(LocalityPrioritiesTestBase):
 
 
 class CartToggleTest(LocalityPrioritiesTestBase):
+    """Only partners have a cart."""
+
+    def setUp(self):
+        from django.contrib.auth.models import Group
+        from usermanager.roles import PARTNER_GROUP
+        self.user.groups.add(Group.objects.get_or_create(name=PARTNER_GROUP)[0])
+
     def _post(self, level, investment):
         self.client.force_login(self.user)
         url = reverse("administrativelevels:locality_priorities", args=[level.id])
@@ -222,6 +229,11 @@ class CartToggleTest(LocalityPrioritiesTestBase):
         self.assertIn(self.i_djegbe.id, response.context["cart_items_id"])
         self._post(self.zou, self.i_djegbe)
         self.assertFalse(cart.funded_investments.filter(id=self.i_djegbe.id).exists())
+
+    def test_staff_has_no_cart(self):
+        self.user.groups.clear()
+        self.assertEqual(self._post(self.zou, self.i_djegbe).status_code, 403)
+        self.assertFalse(Package.objects.filter(user=self.user).exists())
 
     def test_funded_or_outside_investments_are_not_added(self):
         cart = Package.objects.get_active_cart(user=self.user)

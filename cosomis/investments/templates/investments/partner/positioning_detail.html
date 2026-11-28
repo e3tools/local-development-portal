@@ -1,0 +1,29 @@
+{% extends 'layouts/base.html' %}
+{% load i18n humanize %}
+{% block content %}
+<div class="container-fluid">
+	<p><a href="{% if is_own %}{% url 'investments:partner_positionings' %}{% else %}{% url 'investments:partner_organization' %}{% endif %}"><i class="fas fa-chevron-left" aria-hidden="true"></i> {% if is_own %}{% translate 'My positionings' %}{% else %}{% translate 'My organization' %}{% endif %}</a></p>
+	{% if not is_own %}<div class="alert alert-info small">{% blocktranslate trimmed with name=object.user.get_full_name|default:object.user.email %}Positioning of your colleague {{ name }} (read-only).{% endblocktranslate %}</div>{% endif %}
+	{% if budget_warnings %}<div class="alert alert-warning small">{% for row in budget_warnings %}{% blocktranslate trimmed with name=row.project__name cost=row.cost|intcomma amount=row.project__total_amount|intcomma %}The needs attached to “{{ name }}” cost {{ cost }} FCFA, more than its amount ({{ amount }} FCFA).{% endblocktranslate %} {% endfor %}</div>{% endif %}
+	<div class="card card-body">
+		<div class="d-flex flex-wrap justify-content-between align-items-start">
+			<div>
+				<div class="mb-1">{% with package=object %}{% include 'investments/partner/_status_badge.html' %}{% endwith %}</div>
+				<div class="small text-muted">{% translate 'Submitted at' %} {{ object.submitted_at|default:object.updated_date|date:"d/m/Y H:i" }}{% if object.reviewed_at %} · {% translate 'Reviewed at' %} {{ object.reviewed_at|date:"d/m/Y H:i" }}{% endif %}</div>
+				{% if object.project %}<div class="small">{% translate 'Project' %} : {{ object.project.name }}</div>{% endif %}
+			</div>
+			<div class="text-right">
+				<div class="h5 font-weight-bold mb-0">{{ totals.cost|default:0|intcomma }} FCFA</div>
+				<div class="small text-muted">{% blocktranslate count counter=totals.count %}{{ counter }} need{% plural %}{{ counter }} needs{% endblocktranslate %} · {% blocktranslate count counter=totals.villages %}{{ counter }} village{% plural %}{{ counter }} villages{% endblocktranslate %}</div>
+			</div>
+		</div>
+		{% if object.partner_note %}<div class="mt-2 small"><strong>{% if is_own %}{% translate 'My message' %}{% else %}{% translate 'Message from the partner' %}{% endif %}</strong> : {{ object.partner_note|linebreaksbr }}</div>{% endif %}
+		{% if object.rejection_reason %}<div class="mt-2 small"><strong>{% translate 'Comment from the programme team' %}</strong> : {{ object.rejection_reason|linebreaksbr }}</div>{% endif %}
+	</div>
+	<div class="card">
+		<div class="card-body p-0 table-responsive">
+			{% include 'investments/partner/_needs_table.html' with rows=items item_status=True %}
+		</div>
+	</div>
+</div>
+{% endblock %}

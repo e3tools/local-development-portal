@@ -1,0 +1,15 @@
+{% extends 'layouts/base.html' %}
+{% load i18n bootstrap4 %}
+{% block content %}
+<div class="container-fluid">
+	<ul class="nav nav-tabs mb-3">
+		<li class="nav-item"><a class="nav-link {% if tab == 'requests' %}active{% endif %}" href="?tab=requests">
+			{% translate 'Requests' %}{% if counts.requests %} <span class="badge badge-warning">{{ counts.requests }}</span>{% endif %}</a></li>
+		<li class="nav-item"><a class="nav-link {% if tab == 'users' %}active{% endif %}" href="?tab=users">{% translate 'Users' %}</a></li>
+		<li class="nav-item"><a class="nav-link {% if tab == 'organizations' %}active{% endif %}" href="?tab=organizations">{% translate 'Organizations' %}</a></li>
+		<li class="nav-item"><a class="nav-link {% if tab == 'projects' %}active{% endif %}" href="?tab=projects">{% translate 'Projects and funding sources' %}</a></li>
+		<li class="nav-item"><a class="nav-link {% if tab == 'create' %}active{% endif %}" href="?tab=create">{% translate 'Create a partner account' %}</a></li>
+	</ul>
+	{% include 'partners/_'|add:tab|add:'.html' %}
+</div>
+{% endblock %}

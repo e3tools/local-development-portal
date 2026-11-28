@@ -5,57 +5,54 @@ from cosomis.mixins import PageMixin, LoginRequiredApproveRequiredMixin
 from django.conf import settings
 from django.contrib import messages
 from django.db.models import Subquery, Sum, Count
+from django.core.exceptions import PermissionDenied
 from django.http import Http404, HttpResponseRedirect
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
+from django import forms
 from django.views import generic
 
 from administrativelevels.models import AdministrativeLevel, Category, Sector, Project
 from static.config.datatable import get_datatable_config
 from usermanager.models import User
-from usermanager.permissions import IsInvestorMixin, IsModeratorMixin
-from .forms import InvestmentsForm, PackageApprovalForm, UserApprovalForm
+from usermanager.roles import is_partner
+from .forms import AddToCartForm
+from . import cart as partner_cart
 from .models import Investment, Package, PackageFundedInvestment
 from utils.mixpanel.utils import track_user_activity
 
 
 
-class ProfileTemplateView(IsInvestorMixin, PageMixin, generic.DetailView):
+class ProfileContactForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ("first_name", "last_name", "job_title", "phone")
+
+
+class ProfileTemplateView(LoginRequiredApproveRequiredMixin, PageMixin, generic.UpdateView):
+    """"My profile" for every account: name and contact details (the moderator
+    uses them to reach the person), organization, password change."""
     template_name = "investments/profile.html"
+    form_class = ProfileContactForm
+    title = _("My profile")
+    active_level1 = "profile"
 
     def get_object(self, queryset=None):
-        """
-        Return the object the view is displaying.
-
-        Require `self.queryset` and a `pk` or `slug` argument in the URLconf.
-        Subclasses can override this to return any object.
-        """
         return self.request.user
+
+    def form_valid(self, form):
+        form.save()
+        messages.success(self.request, _("Your contact details have been saved."))
+        return redirect("investments:profile")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['title'] = "{} {} ".format(self.request.user.first_name, self.request.user.last_name) + _("profile")
-
-        context["organization"] = self.request.user.organization
-
-        if context["organization"] is not None:
-            user_qs = context["organization"].users.all().values_list("id")
-            investments_qs = Investment.objects.filter(
-                packages__user__id__in=Subquery(user_qs)
-            )
-            context["organization"].total_investments = investments_qs.count()
-            context["organization"].total_investments_amount = investments_qs.aggregate(
-                Sum("estimated_cost")
-            )["estimated_cost__sum"]
-
-        user_investments_qs = Investment.objects.filter(packages__user=self.request.user)
-        context['user_investments'] = user_investments_qs.count()
-        context['user_investments_commited_funds'] = user_investments_qs.aggregate(
-            Sum("estimated_cost")
-        )["estimated_cost__sum"]
-        context['user_investments_target_communities'] = user_investments_qs.values(
-            'administrative_level').distinct().count()
+        user = self.request.user
+        context["organization"] = user.organization
+        if is_partner(user):
+            context["positionings_count"] = Package.objects.positionings().filter(user=user).count()
+            context["cart_count"] = len(partner_cart.cart_investment_ids(user))
         return context
 
 
@@ -73,7 +70,7 @@ class IndexListView(
     queryset = Investment.objects.filter(
         investment_status__in=[Investment.PRIORITY, Investment.SUBPROJECT]
     )
-    form_class = InvestmentsForm
+    form_class = AddToCartForm
     title = _("Investments")
 
     # BJ context: added endorsed_by_chiefs for Notables & Chefferie group.
@@ -125,7 +122,6 @@ class IndexListView(
         kwargs = {
             "initial": self.get_initial(),
             "prefix": self.get_prefix(),
-            "context": {"user": self.request.user},
         }
 
         if self.request.method in ("POST", "PUT"):
@@ -218,9 +214,7 @@ class IndexListView(
         # ajax URL.
         kwargs["selected_investments_data_querystring"] = kwargs["query_strings_raw"].urlencode()
 
-        if self.request.user.organization is not None:
-            kwargs["projects"] = self.request.user.organization.projects.all()
-            kwargs['cart_project'] = Package.objects.get_active_cart(user=self.request.user).project
+        kwargs["is_partner"] = is_partner(self.request.user)
 
         kwargs.setdefault("view", self)
         if self.extra_context is not None:
@@ -344,575 +338,22 @@ class IndexListView(
         return resp
 
     def form_valid(self, form):
-        form.save()
-        return HttpResponseRedirect(self.get_success_url())
+        """Add the ticked needs (unfunded ones only) to the partner's cart."""
+        if not is_partner(self.request.user):
+            raise PermissionDenied
+        from rest_framework.request import Request
+        from .ajax_views import InvestmentModelViewSet
 
-    def get_success_url(self):
-        return reverse("investments:cart")
-
-
-class PackageDetailView(IsInvestorMixin, PageMixin, generic.DetailView):
-    template_name = "investments/package.html"
-    queryset = Package.objects.all()
-
-    def get_queryset(self):
-        queryset = super(PackageDetailView, self).get_queryset()
-        return queryset.filter(project__organization=self.request.user.organization)
-
-    def get_context_data(self, **kwargs):
-        context = super(PackageDetailView, self).get_context_data(**kwargs)
-        context["datatable_config"] = get_datatable_config()
-        context["datatable_config"]["responsive"] = "true"
-        context["datatable_config"]["columnDefs"] = [
-            {"responsivePriority": 1, "targets": 0},
-            {"responsivePriority": 2, "targets": 1},
-            {"responsivePriority": 3, "targets": 2},
-            {"responsivePriority": 4, "targets": 3},
-            {"responsivePriority": 5, "targets": 4},
-            {"responsivePriority": 6, "targets": 5},
-            {"responsivePriority": 7, "targets": 6},
-            {"responsivePriority": 9, "targets": 7},
-            {"responsivePriority": 8, "targets": 8},
-        ]
-        sectors = list()
-        categories = list()
-        context['total_funding'] = 0
-
-        for inv in context["object"].funded_investments.all():
-            sectors.append(inv.sector)
-            categories.append(inv.sector.category)
-            context['total_funding'] += inv.estimated_cost
-
-        context['title'] = context["object"].status
-
-        context["sectors"] = dict.fromkeys(sectors)
-        context["categories"] = dict.fromkeys(categories)
-
-        context['cart_project'] = Package.objects.get_active_cart(user=self.request.user).project
-        context['projects'] = self.request.user.organization.projects.all() if self.request.user.organization else []
-
-        return context
-
-
-class CartView(IsInvestorMixin, PageMixin, generic.DetailView):
-    template_name = "investments/cart.html"
-    queryset = Package.objects.filter(status=Package.PENDING_APPROVAL)
-    title = _("Your package")
-
-    def post(self, request, *args, **kwargs):
-        package = Package.objects.get_active_cart(user=self.request.user)
-        if not package.project:
-            project = Project.objects.get(id=request.POST["project"], organization=request.user.organization)
-            total_investment = 0
-            for inv in package.funded_investments.all():
-                total_investment = total_investment + inv.estimated_cost
-            if total_investment > project.total_amount:
-                messages.add_message(request, messages.ERROR, _("Not enough funds"))
-                return redirect(reverse('investments:cart'))
-            package.project = project
-            package.save()
-            return redirect(reverse('investments:cart'))
+        viewset = InvestmentModelViewSet()
+        viewset.request = Request(self.request)
+        viewset.format_kwarg = None
+        added = partner_cart.add_many(self.request.user, form.selected(viewset.get_queryset()))
+        if added:
+            messages.success(self.request, _("%(count)s need(s) added to your cart.") % {"count": added})
         else:
-            obj = self.get_object()
-            if "remove-from-cart" in request.POST:
-                investment = Investment.objects.get(pk=request.POST["remove-from-cart"])
-                package.funded_investments.remove(investment)
-                track_user_activity(request, 'RemoveInvestmentInPackage')
-                messages.add_message(request, messages.SUCCESS, _("Investment removed from cart."))
-                return redirect(reverse('investments:cart'))
-            elif "clear-package-input" in request.POST:
-                obj.funded_investments.clear()
-                obj.project = None
-                obj.save()
-                track_user_activity(request, 'RemoveAllInvestmentsInPackage')
-            else:
-                project = package.project
-                total_investment = 0
-                for inv in package.funded_investments.all():
-                    total_investment = total_investment + inv.estimated_cost
-                if total_investment > project.total_amount:
-                    messages.add_message(request, messages.ERROR, _("Not enough funds"))
-                    return redirect(reverse('investments:cart'))
-                obj.status = Package.PENDING_APPROVAL
-                obj.save()
-                messages.add_message(request, messages.SUCCESS, _("Package submitted."))
-                track_user_activity(request, 'PackageSubmitted')
-            return redirect(reverse('investments:home_investments'))
+            messages.info(self.request, _("No new unfunded need to add to your cart."))
+        track_user_activity(self.request, "AddInvestmentInPackage")
+        return HttpResponseRedirect(self.request.get_full_path())
 
-    def get_object(self, queryset=None):
-        """
-        Return the object the view is displaying.
-
-        Require `self.queryset` and a `pk` or `slug` argument in the URLconf.
-        Subclasses can override this to return any object.
-        """
-        # Use a custom queryset if provided; this is required for subclasses
-        # like DateDetailView
-        if queryset is None:
-            queryset = self.get_queryset()
-
-        try:
-            # Get the single item from the filtered queryset
-            obj = queryset.get_active_cart(self.request.user)
-        except queryset.model.DoesNotExist:
-            raise Http404(
-                _("No %(verbose_name)s found matching the query")
-                % {"verbose_name": queryset.model._meta.verbose_name}
-            )
-        return obj
-
-    def get_context_data(self, **kwargs):
-        context = super(CartView, self).get_context_data(**kwargs)
-        context["datatable_config"] = get_datatable_config()
-        context["datatable_config"]["responsive"] = "true"
-        context["datatable_config"]["columnDefs"] = [
-            {"responsivePriority": 1, "targets": 0},
-            {"responsivePriority": 2, "targets": 1},
-            {"responsivePriority": 3, "targets": 2},
-            {"responsivePriority": 4, "targets": 3},
-            {"responsivePriority": 5, "targets": 4},
-            {"responsivePriority": 6, "targets": 5},
-            {"responsivePriority": 7, "targets": 6},
-            {"responsivePriority": 10, "targets": 7},
-            {"responsivePriority": 9, "targets": 8},
-            {"responsivePriority": 8, "targets": 9},
-        ]
-        sectors = list()
-        categories = list()
-        context['total_funding'] = 0
-
-        for inv in context["object"].funded_investments.all():
-            sectors.append(inv.sector)
-            categories.append(inv.sector.category)
-            context['total_funding'] += inv.estimated_cost
-
-        context["sectors"] = dict.fromkeys(sectors)
-        context["categories"] = dict.fromkeys(categories)
-
-        context['cart_project'] = Package.objects.get_active_cart(user=self.request.user).project
-        context['projects'] = self.request.user.organization.projects.all() if self.request.user.organization else []
-
-        return super(CartView, self).get_context_data(**context)
-
-
-class InvestorApprovesListView(IsInvestorMixin, PageMixin, generic.ListView):
-    template_name = "investments/investor/approvals_list.html"
-    package_model = Package
-    user_model = User
-    ordering = ["-status", "-created_date"]
-    allow_empty = True
-    object_list = None
-    title = _("Welcome, Moderator!")
-
-    def get(self, request, *args, **kwargs):
-        self.package_list = self.get_package_queryset()
-        self.user_list = self.get_user_queryset()
-
-        context = self.get_context_data()
-        return self.render_to_response(context)
-
-    def get_package_queryset(self):
-        queryset = self.package_model._default_manager.annotate(
-            investments_count=Count('funded_investments')
-        ).filter(
-            user_id=self.request.user.id
-        ).exclude(investments_count=0)
-        ordering = self.get_ordering()
-        packages_list = list(queryset)
-        for pck in packages_list:
-            pck.acknowledge_by_investor = True
-        Package.objects.bulk_update(packages_list, fields=['acknowledge_by_investor'])
-        if ordering:
-            if isinstance(ordering, str):
-                ordering = (ordering,)
-            queryset = queryset.order_by(*ordering)
-
-        return queryset
-
-    def get_user_queryset(self):
-        queryset = self.user_model._default_manager.filter(
-            is_approved=None, is_moderator=False
-        ).order_by("date_joined")
-        return queryset
-
-    def get_context_data(self, *, object_list=None, **kwargs):
-        """Get the context for this view."""
-        overdue_date = datetime.now() - timedelta(days=settings.MAX_RESPONSE_DAYS)
-        package_queryset = self.package_list
-        user_queryset = self.user_list
-        context = {
-            "paginator": None,
-            "page_obj": None,
-            "is_paginated": False,
-            "package_list": package_queryset,
-            "packages_overdue": package_queryset.filter(updated_date__lt=overdue_date),
-            "user_list": user_queryset,
-            "users_overdue": user_queryset.filter(date_joined__lt=overdue_date),
-
-            "packages_approved": package_queryset.filter(status=Package.APPROVED),
-            "packages_rejected": package_queryset.filter(status=Package.REJECTED),
-            "packages_pending_approval": package_queryset.filter(status=Package.PENDING_APPROVAL),
-            "packages_pending_submission": package_queryset.filter(status=Package.PENDING_SUBMISSION),
-            "packages_under_execution": package_queryset.filter(status=Package.UNDER_EXECUTION),
-
-        }
-        context.update(kwargs)
-
-        context.setdefault("title", self.title)
-        context.setdefault("active_level1", self.active_level1)
-        context.setdefault("active_level2", self.active_level2)
-        context.setdefault("breadcrumb", self.breadcrumb)
-        context.setdefault("form_mixin", self.form_mixin)
-
-        context.setdefault("view", self)
-        if self.extra_context is not None:
-            context.update(self.extra_context)
-        return context
-
-
-class ModeratorApprovalsListView(IsModeratorMixin, PageMixin, generic.ListView):
-    template_name = "investments/moderator/approvals_list.html"
-    package_model = Package
-    user_model = User
-    ordering = ["-status", "-created_date"]
-    allow_empty = True
-    object_list = None
-    title = _("Welcome, Dear Partner!")
-
-    def post(self, request, *args, **kwargs):
-        form = UserApprovalForm(data=request.POST)
-        if form.is_valid():
-            form.save()
-            messages.add_message(
-                self.request,
-                messages.SUCCESS,
-                message=form.success_message,
-                extra_tags=messages.DEFAULT_TAGS[messages.SUCCESS],
-            )
-            track_user_activity(request, form.success_message.title().replace(" ", ""))
-        return self.get(request, *args, **kwargs)
-
-    def get(self, request, *args, **kwargs):
-        self.package_list = self.get_package_queryset()
-        self.user_list = self.get_user_queryset()
-
-        context = self.get_context_data()
-        return self.render_to_response(context)
-
-    def get_context_data(self, *, object_list=None, **kwargs):
-        """Get the context for this view."""
-        overdue_date = datetime.now() - timedelta(days=settings.MAX_RESPONSE_DAYS)
-        package_queryset = self.package_list
-        user_queryset = self.user_list
-        packages_overdue = package_queryset.filter(updated_date__lt=overdue_date)
-        users_overdue = user_queryset.filter(date_joined__lt=overdue_date)
-        context = {
-            "paginator": None,
-            "page_obj": None,
-            "is_paginated": False,
-            "package_list": package_queryset,
-            "packages_overdue": packages_overdue,
-            # Ids let the main table badge overdue rows inline instead of relying
-            # on a separate count the moderator has to cross-reference.
-            "packages_overdue_ids": set(
-                packages_overdue.values_list("id", flat=True)
-            ),
-            "user_list": user_queryset,
-            "users_overdue": users_overdue,
-            "users_overdue_ids": set(users_overdue.values_list("id", flat=True)),
-        }
-        context.update(kwargs)
-
-        context.setdefault("title", self.title)
-        context.setdefault("active_level1", self.active_level1)
-        context.setdefault("active_level2", self.active_level2)
-        context.setdefault("breadcrumb", self.breadcrumb)
-        context.setdefault("form_mixin", self.form_mixin)
-
-        context.setdefault("view", self)
-        if self.extra_context is not None:
-            context.update(self.extra_context)
-        return context
-
-    def get_package_queryset(self):
-        queryset = self.package_model._default_manager.exclude(
-            status=Package.PENDING_SUBMISSION
-        )
-        ordering = self.get_ordering()
-        if ordering:
-            if isinstance(ordering, str):
-                ordering = (ordering,)
-            queryset = queryset.order_by(*ordering)
-
-        return queryset
-
-    def get_user_queryset(self):
-        queryset = self.user_model._default_manager.filter(
-            is_approved=None, is_moderator=False
-        ).order_by("date_joined")
-        return queryset
-
-
-class ModeratorPackageReviewView(
-    IsModeratorMixin, PageMixin, generic.FormView, generic.DetailView
-):
-    template_name = "investments/moderator/package_review.html"
-    form_class = PackageApprovalForm
-    queryset = Package.objects.filter()
-    pk_url_kwarg = "package"
-    title = _("Investment Package Review")
-
-    def post(self, request, *args, **kwargs):
-        if "investments-from" in request.POST:
-            form = self.get_form()
-            if form.is_valid():
-                return self.form_valid(form)
-            else:
-                return self.form_invalid(form)
-        elif 'package-item' in request.POST and 'action' in request.POST:
-            package_item = PackageFundedInvestment.objects.filter(id=self.request.POST['package-item']).first()
-            if request.POST['action'] == 'approve':
-                package_item.approve()
-                track_user_activity(request, "PackageApproved")
-            elif request.POST['action'] == 'reject':
-                package_item.reject()
-                track_user_activity(request, "PackageRejected")
-
-        url = reverse(
-            "investments:package_review", kwargs={"package": self.get_object().id}
-        )
-        final_querystring = request.GET.copy()
-
-        for key, value in request.GET.items():
-            if (
-                    key in request.POST
-                    and value != request.POST[key]
-                    and request.POST[key] != ""
-            ):
-                final_querystring.pop(key)
-
-        post_dict = request.POST.copy()
-        post_dict.update(final_querystring)
-        post_dict.pop("csrfmiddlewaretoken")
-        if "reset-hidden" in post_dict and post_dict["reset-hidden"] == "true":
-            return redirect(url)
-
-        for key, value in request.POST.items():
-            if value == "":
-                post_dict.pop(key)
-        final_querystring.update(post_dict)
-        if final_querystring:
-            url = "{}?{}".format(url, urlencode(final_querystring))
-        return redirect(url)
-
-    def get_context_data(self, **kwargs):
-        context = {}
-        self.object = self.get_object()
-        if "form" not in kwargs:
-            kwargs["form"] = self.get_form()
-
-        if self.object:
-            context["object"] = self.object
-            context_object_name = self.get_context_object_name(self.object)
-            if context_object_name:
-                context[context_object_name] = self.object
-        context.update(kwargs)
-        context.update(self.get_filters_context())
-        context.update(self.get_investment_list())
-        return super().get_context_data(**context)
-
-    def get_form_kwargs(self):
-        """Return the keyword arguments for instantiating the form."""
-        kwargs = {
-            "initial": self.get_initial(),
-            "prefix": self.get_prefix(),
-            "context": {"user": self.request.user},
-        }
-
-        post_data = self.request.POST.copy()
-        post_data["package"] = self.get_object()
-
-        if self.request.method in ("POST", "PUT"):
-            kwargs.update(
-                {
-                    "data": post_data,
-                    "files": self.request.FILES,
-                }
-            )
-        return kwargs
-
-    SUBPOPULATION_FIELDS = (
-        "endorsed_by_youth",
-        "endorsed_by_women",
-        "endorsed_by_agriculturist",
-        "endorsed_by_pastoralist",
-    )
-
-    def get_filters_context(self):
-        kwargs = dict()
-        adm_queryset = AdministrativeLevel.objects.all()
-        kwargs["regions"] = adm_queryset.filter(AdministrativeLevel.type_filter_q(AdministrativeLevel.REGION))
-
-        kwargs["prefectures"] = adm_queryset.filter(AdministrativeLevel.type_filter_q(AdministrativeLevel.PREFECTURE))
-        if "region-filter" in self.request.GET:
-            kwargs["prefectures"] = kwargs["prefectures"].filter(
-                parent__id=self.request.GET["region-filter"]
-            )
-
-        kwargs["communes"] = adm_queryset.filter(AdministrativeLevel.type_filter_q(AdministrativeLevel.COMMUNE))
-        if "prefecture-filter" in self.request.GET:
-            kwargs["communes"] = kwargs["communes"].filter(
-                parent__id=self.request.GET["prefecture-filter"]
-            )
-
-        kwargs["cantons"] = adm_queryset.filter(AdministrativeLevel.type_filter_q(AdministrativeLevel.CANTON))
-        if "commune-filter" in self.request.GET:
-            kwargs["cantons"] = kwargs["cantons"].filter(
-                parent__id=self.request.GET["commune-filter"]
-            )
-
-        kwargs["villages"] = adm_queryset.filter(AdministrativeLevel.type_filter_q(AdministrativeLevel.VILLAGE))
-        if "canton-filter" in self.request.GET:
-            kwargs["villages"] = kwargs["villages"].filter(
-                parent__id=self.request.GET["canton-filter"]
-            )
-
-        kwargs["query_strings"] = self.get_query_strings_context()
-        kwargs["query_strings_raw"] = self.request.GET.copy()
-
-        kwargs["categories"] = Category.objects.all()
-        if "category-filter" in self.request.GET:
-            kwargs["sectors"] = Sector.objects.filter(
-                category=self.request.GET["category-filter"]
-            )
-        kwargs["subpopulations"] = [
-            {"id": "endorsed_by_youth", "name": _("Endorsed by youth")},
-            {"id": "endorsed_by_women", "name": _("Endorsed by women")},
-            {"id": "endorsed_by_agriculturist", "name": _("Endorsed by agriculturist")},
-            {"id": "endorsed_by_pastoralist", "name": _("Endorsed by pastoralist")},
-        ]
-        return kwargs
-
-    def get_query_strings_context(self):
-        resp = dict()
-        for key, value in self.request.GET.items():
-            if key == "region-filter":
-                resp[str(_("Countries"))] = ", ".join(
-                    AdministrativeLevel.objects.filter(
-                        AdministrativeLevel.type_filter_q(AdministrativeLevel.REGION),
-                        id__in=[int(value)],
-                    ).values_list("name", flat=True)
-                )
-            if key == "prefecture-filter":
-                resp[str(_("Departments"))] = ", ".join(
-                    AdministrativeLevel.objects.filter(
-                        AdministrativeLevel.type_filter_q(AdministrativeLevel.PREFECTURE),
-                        id__in=[int(value)],
-                    ).values_list("name", flat=True)
-                )
-            if key == "commune-filter":
-                resp[str(_("Communes"))] = ", ".join(
-                    AdministrativeLevel.objects.filter(
-                        AdministrativeLevel.type_filter_q(AdministrativeLevel.COMMUNE),
-                        id__in=[int(value)],
-                    ).values_list("name", flat=True)
-                )
-            if key == "village-filter":
-                resp[str(_("Villages"))] = ", ".join(
-                    AdministrativeLevel.objects.filter(
-                        AdministrativeLevel.type_filter_q(AdministrativeLevel.VILLAGE),
-                        id__in=[int(value)],
-                    ).values_list("name", flat=True)
-                )
-
-            if key == "category-filter":
-                resp["Categories"] = ", ".join(
-                    Category.objects.filter(
-                        id__in=[int(value)],
-                    ).values_list("name", flat=True)
-                )
-            if key == "sector-filter":
-                resp["Sectors"] = ", ".join(
-                    Sector.objects.filter(
-                        id__in=[int(value)],
-                    ).values_list("name", flat=True)
-                )
-            if key == "subpopulation-filter":
-                resp["Subpopulations"] = " ".join(value.split("_"))
-        return resp
-
-    def get_investment_list(self):
-        queryset = PackageFundedInvestment.objects.select_related('investment').filter(package_id=self.object.id)
-        if "region-filter" in self.request.GET and self.request.GET[
-            "region-filter"
-        ] not in ["", None]:
-            queryset = queryset.filter(
-                AdministrativeLevel.type_filter_q(AdministrativeLevel.REGION, field="investment__administrative_level__parent__parent__parent__parent__type"),
-                investment__administrative_level__parent__parent__parent__parent__id=self.request.GET[
-                    "region-filter"
-                ],
-            )
-        if "prefecture-filter" in self.request.GET and self.request.GET[
-            "prefecture-filter"
-        ] not in ["", None]:
-            queryset = queryset.filter(
-                AdministrativeLevel.type_filter_q(AdministrativeLevel.PREFECTURE, field="investment__administrative_level__parent__parent__parent__type"),
-                investment__administrative_level__parent__parent__parent__id=self.request.GET[
-                    "prefecture-filter"
-                ],
-            )
-        if "commune-filter" in self.request.GET and self.request.GET[
-            "commune-filter"
-        ] not in ["", None]:
-            queryset = queryset.filter(
-                AdministrativeLevel.type_filter_q(AdministrativeLevel.COMMUNE, field="investment__administrative_level__parent__parent__type"),
-                investment__administrative_level__parent__parent__id=self.request.GET[
-                    "commune-filter"
-                ],
-            )
-        if "canton-filter" in self.request.GET and self.request.GET[
-            "canton-filter"
-        ] not in ["", None]:
-            queryset = queryset.filter(
-                AdministrativeLevel.type_filter_q(AdministrativeLevel.CANTON, field="investment__administrative_level__parent__type"),
-                investment__administrative_level__parent__id=self.request.GET["canton-filter"],
-            )
-        if "village-filter" in self.request.GET and self.request.GET[
-            "village-filter"
-        ] not in ["", None]:
-            queryset = queryset.filter(
-                AdministrativeLevel.type_filter_q(AdministrativeLevel.VILLAGE, field="investment__administrative_level__type"),
-                investment__administrative_level__id=self.request.GET["village-filter"],
-            )
-
-        if "sector-filter" in self.request.GET and self.request.GET[
-            "sector-filter"
-        ] not in ["", None]:
-            queryset = queryset.filter(investment__sector__id=self.request.GET["sector-filter"])
-        if "category-filter" in self.request.GET and self.request.GET[
-            "category-filter"
-        ] not in ["", None]:
-            queryset = queryset.filter(
-                investment__sector__category__id=self.request.GET["category-filter"]
-            )
-
-        subpopulation = self.request.GET.get("subpopulation-filter")
-        if subpopulation in self.SUBPOPULATION_FIELDS:
-            queryset = queryset.filter(**{f"investment__{subpopulation}": True})
-
-        return {"package_investments": queryset}
-
-    def form_valid(self, form):
-        """If the form is valid, redirect to the supplied URL."""
-        form.save()
-        return HttpResponseRedirect(self.get_success_url())
-
-    def get_success_url(self):
-        messages.add_message(
-            self.request,
-            messages.SUCCESS,
-            message="Package approved successfully.",
-            extra_tags=messages.DEFAULT_TAGS[messages.SUCCESS],
-        )
-        track_user_activity(self.request, "PackageApproved")
-        return reverse("investments:notifications")
+    def form_invalid(self, form):
+        return HttpResponseRedirect(self.request.get_full_path())

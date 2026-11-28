@@ -79,9 +79,37 @@ class UserManager(BaseUserManager):
         return self.none()
 
 
+class OrganizationQuerySet(models.QuerySet):
+    def approved(self):
+        return self.filter(status=Organization.APPROVED)
+
+
 class Organization(BaseModel):
-    name = models.CharField(max_length=255)
-    description = models.TextField(null=True, blank=True)
+    """Partner organization. The list is managed by the moderator; a person
+    signing up can propose a new one, which stays PENDING until reviewed."""
+    APPROVED = "approved"
+    PENDING = "pending"
+    REJECTED = "rejected"
+    STATUS_CHOICES = (
+        (APPROVED, _("Approved")),
+        (PENDING, _("Pending review")),
+        (REJECTED, _("Rejected")),
+    )
+
+    name = models.CharField(_("Name"), max_length=255)
+    description = models.TextField(_("Description"), null=True, blank=True)
+    status = models.CharField(_("Status"), max_length=20, choices=STATUS_CHOICES, default=APPROVED)
+    submitted_by = models.ForeignKey(
+        "User", on_delete=models.SET_NULL, null=True, blank=True,
+        related_name="submitted_organizations", verbose_name=_("Submitted by"),
+    )
+
+    objects = OrganizationQuerySet.as_manager()
+
+    class Meta:
+        ordering = ("name",)
+        verbose_name = _("Organization")
+        verbose_name_plural = _("Organizations")
 
     def __str__(self):
         return "%s" % self.name
@@ -106,7 +134,24 @@ class User(AbstractUser):
     
     password_changed_once = models.BooleanField(null=True, blank=True, default=None)
 
+    # Contact details shown to the moderator (partner profile page).
+    phone = models.CharField(_("Phone"), max_length=50, blank=True, default="")
+    job_title = models.CharField(_("Job title"), max_length=150, blank=True, default="")
+    # The person of the organization the moderator calls to check what it submits.
+    # One per organization, given by the moderator.
+    is_focal_point = models.BooleanField(_("Focal point"), default=False)
+
     objects = UserManager()
+
+    @property
+    def is_partner(self):
+        from usermanager.roles import is_partner
+        return is_partner(self)
+
+    @property
+    def can_moderate(self):
+        from usermanager.roles import can_moderate
+        return can_moderate(self)
 
     EMAIL_FIELD = "email"
     USERNAME_FIELD = "email"

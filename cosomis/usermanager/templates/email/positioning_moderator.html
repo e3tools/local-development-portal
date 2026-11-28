@@ -1,0 +1,11 @@
+{% extends 'email/partner_base.html' %}{% load i18n humanize %}
+{% block body %}
+<p>{% translate 'A partner has submitted a positioning.' %}</p>
+<ul>
+    <li>{% translate 'Partner' %} : <strong>{{ user_name }}</strong> ({{ partner_email }})</li>
+    {% if organization %}<li>{% translate 'Organization' %} : {{ organization.name }}</li>{% endif %}
+    <li>{% translate 'Needs' %} : {{ needs_count }} — {{ estimated_cost|intcomma }} FCFA</li>
+</ul>
+{% if partner_note %}<p><em>{{ partner_note|linebreaksbr }}</em></p>{% endif %}
+<p><a href="{{ review_url }}" style="display:inline-block;background:#009639;color:#ffffff;padding:10px 16px;border-radius:4px;text-decoration:none;">{% translate 'Review the positioning' %}</a></p>
+{% endblock %}

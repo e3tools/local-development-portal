@@ -1,0 +1,32 @@
+{% load i18n humanize %}
+<div class="card">
+	<div class="card-body p-0 table-responsive">
+		<table class="table table-hover mb-0">
+			<thead><tr>
+				<th>{% translate 'Submitted at' %}</th>
+				<th>{% translate 'Partner' %}</th>
+				<th>{% translate 'Organization' %}</th>
+				<th class="text-right">{% translate 'Needs' %}</th>
+				<th class="text-right">{% translate 'Estimated cost' %}</th>
+				<th>{% translate 'Status' %}</th>
+				<th><span class="sr-only">{% translate 'Actions' %}</span></th>
+			</tr></thead>
+			<tbody>
+			{% for package in page_obj %}
+				<tr>
+					<td>{% if package.submitted_at %}{{ package.submitted_at|date:"d/m/Y H:i" }}{% else %}<span class="text-muted">—</span>{% endif %}</td>
+					<td>{{ package.user.get_full_name|default:package.user.email }}<div class="small text-muted">{{ package.user.email }}</div></td>
+					<td>{% with org=package.organization|default:package.user.organization %}{{ org.name|default:"—" }}{% endwith %}</td>
+					<td class="text-right">{{ package.needs|intcomma }}</td>
+					<td class="text-right text-nowrap">{{ package.cost|default:0|intcomma }} FCFA</td>
+					<td>{% include 'investments/partner/_status_badge.html' %}</td>
+					<td class="text-right"><a class="btn btn-sm btn-outline-primary" href="{% url 'investments:staff_positioning_detail' package.id %}">{% if package.status == 'P' and request.user.can_moderate %}{% translate 'Review' %}{% else %}{% translate 'Details' %}{% endif %}</a></td>
+				</tr>
+			{% empty %}
+				<tr><td colspan="7" class="text-center text-muted py-4">{% translate 'No positioning matches these filters' %}</td></tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>
+{% include 'investments/partner/_pagination.html' %}

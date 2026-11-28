@@ -10,7 +10,8 @@ import requests
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.utils.text import slugify
 from django.core.paginator import Paginator
 from django.db.models import QuerySet, Sum, Count, Subquery, Q, Case, When, F, IntegerField, Value
 from django.db.models.functions import Coalesce
@@ -43,7 +44,10 @@ from cosomis.mixins import PageMixin, LoginRequiredApproveRequiredMixin
 from cosomis.utils_functions import get_api_datas
 from investments.domain.investment_criteria import InvestmentCriteria
 from investments.infrastructure.repositories.db_investment_repository import DbInvestmentRepository
+from investments import cart as partner_cart
+from investments.export.xlsx import investments_xlsx_response
 from investments.models import Attachment, Investment, Package
+from usermanager.roles import is_partner
 from static.config.datatable import get_datatable_config
 from usermanager.permissions import AdminPermissionRequiredMixin, IsInvestorMixin
 from utils.mixpanel.utils import track_user_activity
@@ -199,17 +203,15 @@ class AdministrativeLevelDetailView(PageMixin, LoginRequiredApproveRequiredMixin
 
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
-        if 'cart-toggle' in request.POST:
-            investment = Investment.objects.get(id=request.POST['cart-toggle'])
-            if investment.project_status == Investment.NOT_FUNDED:
-                package = Package.objects.get_active_cart(user=self.request.user)
-                if package.funded_investments.filter(id=investment.id).exists():
-                    package.funded_investments.remove(investment)
-                    track_user_activity(request, 'RemoveInvestmentInPackage')
-                else:
-                    package.funded_investments.add(investment)
-                    track_user_activity(request, 'AddInvestmentInPackage')
-            return super().get(request, *args, **kwargs)
+        if not is_partner(request.user):
+            raise PermissionDenied
+        investment_id = request.POST.get('cart-toggle', '')
+        investment = Investment.objects.filter(id=investment_id).first() if investment_id.isdigit() else None
+        if investment is not None:
+            added = partner_cart.toggle(request.user, investment)
+            if added is not None:
+                track_user_activity(request, 'AddInvestmentInPackage' if added else 'RemoveInvestmentInPackage')
+        return super().get(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
         context = super(AdministrativeLevelDetailView, self).get_context_data(**kwargs)
@@ -359,8 +361,7 @@ class AdministrativeLevelDetailView(PageMixin, LoginRequiredApproveRequiredMixin
 
         context['children_coordinates'] = json.dumps(self.object.get_villages_coordinates())
 
-        package = Package.objects.get_active_cart(user=self.request.user)
-        context["cart_items_id"] = [inv.id for inv in package.funded_investments.all()]
+        context["cart_items_id"] = partner_cart.cart_investment_ids(self.request.user)
 
         # GRM Call
         complaints = []
@@ -732,29 +733,38 @@ class LocalityPrioritiesView(LoginRequiredApproveRequiredMixin, DetailView):
 
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
+        if not is_partner(request.user):
+            raise PermissionDenied
         investment_id = request.POST.get("cart-toggle", "")
         if investment_id.isdigit():
             investment = Investment.objects.filter(
                 id=investment_id,
-                project_status=Investment.NOT_FUNDED,
                 administrative_level_id__in=descendant_village_ids(self.object),
             ).first()
             if investment:
-                package = Package.objects.get_active_cart(user=request.user)
-                if package.funded_investments.filter(id=investment.id).exists():
-                    package.funded_investments.remove(investment)
-                    track_user_activity(request, 'RemoveInvestmentInPackage')
-                else:
-                    package.funded_investments.add(investment)
-                    track_user_activity(request, 'AddInvestmentInPackage')
+                added = partner_cart.toggle(request.user, investment)
+                if added is not None:
+                    track_user_activity(request, 'AddInvestmentInPackage' if added else 'RemoveInvestmentInPackage')
         return self.render_to_response(self.get_context_data())
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context.update(LocalityPriorities(self.object, self.request.GET).get_context())
-        package = Package.objects.get_active_cart(user=self.request.user)
-        context["cart_items_id"] = set(package.funded_investments.values_list("id", flat=True))
+        context["cart_items_id"] = partner_cart.cart_investment_ids(self.request.user)
         return context
+
+
+class LocalityPrioritiesExportView(LoginRequiredApproveRequiredMixin, DetailView):
+    """Excel export of the "Priorities" tab, with the same filters."""
+
+    model = AdministrativeLevel
+
+    def get(self, request, *args, **kwargs):
+        level = self.get_object()
+        queryset = LocalityPriorities(level, request.GET).filtered_queryset()
+        return investments_xlsx_response(
+            queryset, "besoins_{}".format(slugify(level.name) or level.id),
+            include_internal_ids=not is_partner(request.user))
 
 
 class ProjectListView(PageMixin, IsInvestorMixin, ListView):
@@ -1327,31 +1337,6 @@ class AttachmentListView(PageMixin, LoginRequiredApproveRequiredMixin, ListView)
 
 
 @login_required
-def attachment_download(self, adm_id: int, url: str):
-    response = requests.get(url)
-    if response.status_code == 200:
-        content_disposition = response.headers.get("content-disposition")
-        filename = url.split("/")[-1]
-        if content_disposition is not None:
-            try:
-                fname = re.findall('filename="(.+)"', content_disposition)
-
-                if len(fname) != 0:
-                    filename = fname[0]
-            except:
-                pass
-
-        response = HttpResponse(
-            response.content, content_type=response.headers.get("content-type")
-        )
-        response["Content-Disposition"] = f'attachment; filename="{filename}"'
-        return response
-
-    else:
-        return HttpResponse("Failed to download the file.")
-
-
-@login_required
 def attachment_download_by_id(request, pk: int):
     attachment = Attachment.objects.get(pk=pk)
     url = attachment.url.split("?")[0]
@@ -1378,7 +1363,10 @@ def attachment_download_by_id(request, pk: int):
 
 @login_required
 def attachment_download_zip(self, adm_id: int):
-    ids = self.GET.get("ids").split(",")
+    # `self` is the request. Bulk download: approved staff accounts only.
+    if not self.user.is_approved or is_partner(self.user):
+        raise PermissionDenied
+    ids = [i for i in (self.GET.get("ids") or "").split(",") if i.isdigit()]
 
     buffer = BytesIO()
     zip_file = zipfile.ZipFile(buffer, "w")

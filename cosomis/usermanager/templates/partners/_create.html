@@ -1,0 +1,18 @@
+{% load i18n bootstrap4 %}
+<div class="card" style="max-width:640px;">
+	<div class="card-body">
+		<p class="small text-muted">{% translate 'The account is approved right away and has the partner view (read-only pages, Excel exports, cart). Useful to show the partner view to the team. No email is sent: give the password to the person yourself.' %}</p>
+		<form method="post" novalidate>{% csrf_token %}
+			<input type="hidden" name="tab" value="create"><input type="hidden" name="action" value="create_partner">
+			<div class="form-row">
+				<div class="col-6">{% bootstrap_field create_form.first_name %}</div>
+				<div class="col-6">{% bootstrap_field create_form.last_name %}</div>
+			</div>
+			{% bootstrap_field create_form.email %}
+			{% bootstrap_field create_form.password %}
+			{% bootstrap_field create_form.password2 %}
+			{% bootstrap_field create_form.organization %}
+			<button type="submit" class="btn btn-primary">{% translate 'Create the account' %}</button>
+		</form>
+	</div>
+</div>

@@ -1,0 +1,11 @@
+{% extends 'email/partner_base.html' %}{% load i18n %}
+{% block body %}
+<p>{% blocktranslate %}Hello {{ user_name }},{% endblocktranslate %}</p>
+<p>{% blocktranslate trimmed %}Your positioning has been reviewed: <strong>{{ status }}</strong>.{% endblocktranslate %}</p>
+<ul>
+    <li>{% translate 'Needs accepted' %} : {{ accepted_count }}</li>
+    <li>{% translate 'Needs declined' %} : {{ declined_count }}</li>
+</ul>
+{% if reason %}<p>{% translate 'Comment from the programme team' %} :<br><em>{{ reason|linebreaksbr }}</em></p>{% endif %}
+<p><a href="{{ detail_url }}" style="color:#009639;">{% translate 'See my positioning' %}</a></p>
+{% endblock %}

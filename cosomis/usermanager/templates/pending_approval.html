@@ -1,0 +1,37 @@
+{% extends 'auth_base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Request pending' %}{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-body login-card-body text-center">
+        <i class="fas fa-hourglass-half fa-2x text-primary mb-3" aria-hidden="true"></i>
+        {% if user.is_approved is False %}
+            <h1 class="h5 font-weight-bold">{% translate 'Your request was not accepted' %}</h1>
+            <p class="text-muted">{% translate 'Your partner access request was reviewed and not accepted. Contact the programme team if you think this is a mistake.' %}</p>
+        {% else %}
+            <h1 class="h5 font-weight-bold">{% translate 'Your request is being reviewed' %}</h1>
+            <p class="text-muted">
+                {% if emails_enabled %}
+                    {% blocktranslate trimmed with email=user.email %}
+                        Your partner access request has been received. You will get an email at <strong>{{ email }}</strong> once it has been reviewed.
+                    {% endblocktranslate %}
+                {% else %}
+                    {% translate 'Your partner access request has been received. Sign in again later: you will have access as soon as it has been approved. The programme team may call you to check your information.' %}
+                {% endif %}
+            </p>
+            {% if user.organization %}
+                <p class="small mb-1">
+                    {% translate 'Organization' %} : <strong>{{ user.organization.name }}</strong>
+                    {% if user.organization.status == 'pending' %}
+                        <span class="badge badge-warning">{% translate 'new, pending review' %}</span>
+                    {% endif %}
+                </p>
+            {% endif %}
+        {% endif %}
+        <form method="post" action="{% url 'usermanager:logout' %}" class="mt-3">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-secondary btn-block">{% translate 'Log out' %}</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
