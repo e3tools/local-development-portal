@@ -339,19 +339,12 @@ class StatisticsView(View):
             investment_status=Investment.PRIORITY,
             project_status=Investment.NOT_FUNDED
         ).aggregate(total_unfunding=Sum('estimated_cost'))['total_unfunding'] or 0
-        # Subprojects by sector and minority groups
-        # minority_groups = [
-        #     'endorsed_by_youth',
-        #     'endorsed_by_women',
-        #     'endorsed_by_agriculturist',
-        #     'endorsed_by_pastoralist'
-        # ]
+        # Needs by sector for each "endorsed by" group: the same boxes as the
+        # filters of the other pages (investments/filters.py), not a keyword
+        # search in the description, which is empty for ~1,700 needs.
         minority_groups = {
-            'youth':      Q(description__icontains='jeunes'),
-            'women':      Q(description__icontains='femmes'),
-            'farmers':    Q(description__icontains='éleveurs et agriculteurs'),
-            'minorities': Q(description__icontains='minorités ethniques'),
-            'chiefs':     Q(description__icontains='chefferie'),
+            key: need_filters.subpopulation_q([field])
+            for key, field in need_filters.DASHBOARD_GROUPS.items()
         }
 
         # Sector priorities
