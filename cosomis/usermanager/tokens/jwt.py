@@ -1,5 +1,5 @@
 import jwt
-from datetime import datetime, timedelta
+from datetime import datetime
 from django.conf import settings # Assurez-vous que SECRET_KEY est bien défini
 from usermanager.models import TOKEN_LIFETIME, UserToken
 from django.db.models.signals import post_save
@@ -51,56 +51,12 @@ def decode_jwt_token(token):
         # Le token est invalide
         return None
     
-def is_jwt_token_valid(token):
-    """Vérifie si un JWT est valide et non expiré."""
-    decoded_payload = decode_jwt_token(token)
-    return decoded_payload is not None
-
 def get_user_id_from_jwt(token):
     """Récupère l'ID utilisateur à partir du JWT."""
     decoded_payload = decode_jwt_token(token)
     if decoded_payload:
         return decoded_payload.get('user_id')
     return None
-
-def refresh_jwt_token(token):
-    """Rafraîchit un JWT en générant un nouveau token avec une nouvelle expiration."""
-    decoded_payload = decode_jwt_token(token)
-    if decoded_payload:
-        user_id = decoded_payload.get('user_id')
-        return create_jwt_token(user_id)
-    return None
-
-def jwt_token_remaining_time(token):
-    """Retourne le temps restant avant l'expiration du JWT en secondes."""
-    decoded_payload = decode_jwt_token(token)
-    if decoded_payload:
-        exp_timestamp = decoded_payload.get('exp')
-        exp_datetime = datetime.utcfromtimestamp(exp_timestamp)
-        remaining_time = exp_datetime - datetime.utcnow()
-        return max(0, int(remaining_time.total_seconds()))
-    return 0
-
-
-def create_token_for_all_users():
-    """Crée des tokens JWT pour tous les utilisateurs existants."""
-    
-    
-    users = User.objects.all()
-    tokens = {}
-    
-    for user in users:
-        token = create_jwt_token(user.id)
-
-        # Enregistrer ou mettre à jour le token dans UserToken
-        UserToken.objects.update_or_create(
-            user=user,
-            defaults={'token': token, 'expires_at': timezone.now() + TOKEN_LIFETIME}
-        )
-
-        tokens[user.id] = token
-    
-    return tokens
 
 # Create or update UserToken upon user creation
 def create_token_for_user(user_id):

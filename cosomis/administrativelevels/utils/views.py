@@ -276,20 +276,12 @@ class FillAttachmentSelectFilters(generics.GenericAPIView):
         })
 
 
-# class SectorCodesCSVView(LoginRequiredApproveRequiredMixin, generic.View):
-#     queryset = Sector.objects.all()
 #
-#     def get(self, *args, **kwargs):
-#         response = HttpResponse(content_type='text/csv')
-#         response['Content-Disposition'] = 'attachment; filename="sectors_codes.csv"'
 #
 #         writer = csv.writer(response)
 #
 #         writer.writerow(['id', 'name', 'category'])
 #
-#         rows = self.queryset.values_list('id', 'name', 'category__name')
-#         for row in rows:
-#             writer.writerow(row)
 #
 #         return response
 
@@ -325,21 +317,12 @@ class SectorCodesXLSXView(LoginRequiredApproveRequiredMixin, generic.View):
         return response
 
 
-# class VillagesCodesCSVView(LoginRequiredApproveRequiredMixin, generic.View):
-#     queryset = AdministrativeLevel.objects.filter(type=AdministrativeLevel.VILLAGE)
 #
-#     def get(self, *args, **kwargs):
-#         response = HttpResponse(content_type='text/csv')
-#         response['Content-Disposition'] = 'attachment; filename="administrative_level_codes.csv"'
 #
 #         writer = csv.writer(response)
 #
 #         writer.writerow(['id', 'region', 'prefecture', 'commune', 'canton', 'village'])
 #
-#         rows = self.queryset.values_list('id', 'parent__parent__parent__parent__name', 'parent__parent__parent__name',
-#                                          'parent__parent__name', 'parent__name', 'name')
-#         for row in rows:
-#             writer.writerow(row)
 #
 #         return response
 

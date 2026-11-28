@@ -21,13 +21,6 @@ from django.conf.urls.static import static
 
 from . import views
 
-# urlpatterns = [
-#     path('admin/', admin.site.urls),
-#     path('', include('usermanager.urls')),
-#     path('subprojects/', include('subprojects.urls')),
-#     path('administrative-levels/', include('administrativelevels.urls')),
-#     path('unicorn/', include('django_unicorn.urls')),
-# ]
 urlpatterns = [
     path('set-language/', 
          views.set_language, 

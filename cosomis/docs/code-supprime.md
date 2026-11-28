@@ -60,6 +60,21 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | `cosomis/templates/common/403.html` | Jamais utilisée (Django cherche `403.html` à la racine) ; remplacée par `cosomis/templates/403.html` | benin/feat-pages-erreur |
 | `cosomis/templates/common/404.html` | Jamais utilisée (Django cherche `404.html` à la racine) ; remplacée par `cosomis/templates/404.html` | benin/feat-pages-erreur |
 | `cosomis/templates/common/500.html` | Jamais utilisée (Django cherche `500.html` à la racine) ; remplacée par `cosomis/templates/500.html` | benin/feat-pages-erreur |
+| `cosomis/forms.py` | Ne contenait que `DeleteConfirmForm`, utilisé par la vue supprimée `DeleteObjectFormView` | benin/chore-code-mort |
+| `usermanager/utils.py` | E-mails de bienvenue / confirmation / statut de package, remplacés par `usermanager/emails.py` | benin/chore-code-mort |
+| `usermanager/tokens/utils.py` | Générateurs de jetons jamais appelés | benin/chore-code-mort |
+| `administrativelevels/libraries/convert_file_to_dict.py` | Conversion de fichiers utilisée seulement par `libraries/services`, jamais branché | benin/chore-code-mort |
+| `administrativelevels/libraries/call_services.py` | Entièrement commenté | benin/chore-code-mort |
+| `administrativelevels/libraries/services/views_file.py` | Vues de service jamais routées | benin/chore-code-mort |
+| `administrativelevels/libraries/services/urls.py` | Jamais inclus dans les URL | benin/chore-code-mort |
+| `administrativelevels/api/views.py` | API d'origine Togo, désactivée (include commenté), presque entièrement commentée | benin/chore-code-mort |
+| `administrativelevels/api/urls.py` | Idem | benin/chore-code-mort |
+| `usermanager/templates/email/welcome.html` | Utilisé par `usermanager/utils.py` (supprimé) | benin/chore-code-mort |
+| `usermanager/templates/email/confirmation_email.html` | Idem | benin/chore-code-mort |
+| `usermanager/templates/email/package/approved.html` | Idem | benin/chore-code-mort |
+| `usermanager/templates/email/package/partially_approved.html` | Idem | benin/chore-code-mort |
+| `usermanager/templates/email/package/pending_approval.html` | Idem | benin/chore-code-mort |
+| `usermanager/templates/email/package/rejected.html` | Idem | benin/chore-code-mort |
 
 ## Routes (noms d'URL)
 
@@ -77,3 +92,7 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | Méthode `AdministrativeLevelDetailView.__get_upper_services_infrastructure` et filtre de gabarit `InfrastructurePercentage` | Ne servaient qu'au gabarit `upper_service_infrastructure.html`, inclus nulle part | benin/perf-profils-requetes |
 | Mixins `CommunePrioritiesMixin`, `CantonPrioritiesMixin` | Remplacés par `administrativelevels/locality_priorities.py` | 6240e16c |
 | Signal d'e-mail « bienvenue » à chaque création d'utilisateur ; signal d'e-mail de statut de package | Remplacés par les e-mails explicites de `usermanager/emails.py` | e2ed6a2f |
+| Fonctions et classes jamais appelées : `FinancialPartnerForm` ; filtres/tags `join_with_commas`, `call_method`, `get_step_color`, `structureTheFields`, `string_to_date` ; `extract_priority_description` ; `DeleteObjectFormView` ; `get_user_by_email` ; `IsModeratorMixin` ; `is_jwt_token_valid`, `refresh_jwt_token`, `jwt_token_remaining_time`, `create_token_for_all_users`, `token_view` ; `needs_queryset` | Aucun appel dans le code ni les gabarits | benin/chore-code-mort |
+| Dans `cosomis/utils.py` : `all_functions_call`, `set_projects_images` (SQL en dur), `sort_dictionary_list_by_field` et six fonctions de sous-projets Togo (`attribute_component_to_subprojects`, `attribute_project_to_subprojects`, `link_infrastures_to_subproject`, `copy_cvd_to_list_of_beneficiary_villages`, `set_step`, `save_subproject_tracking`) | Jamais appelées ; quatre faisaient référence à des modèles qui n'existent plus | benin/chore-code-mort |
+| Application `django_unicorn` (`INSTALLED_APPS`, `requirements.txt`) | Ne servait qu'aux anciennes pages de priorités supprimées | benin/chore-code-mort |
+| ~200 lignes de code commenté (anciennes versions de vues, de filtres, d'URL, de signaux CouchDB) | Versions obsolètes conservées en commentaire ; l'historique Git les garde | benin/chore-code-mort |

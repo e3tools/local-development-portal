@@ -1,3 +1,5 @@
+# LEGACY (to be arbitrated): CouchDB client used by the CDD synchronisation of earlier
+# versions (management commands 1_... to 10_..., cdd_client.py). Kept until a decision is made.
 from django.conf import settings
 
 

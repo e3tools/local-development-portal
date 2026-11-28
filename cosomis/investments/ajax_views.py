@@ -257,17 +257,6 @@ class InvestmentModelViewSet(ReadOnlyModelViewSet):
         # BJ context: 3-state funding filter replacing the old true/false binary.
         # not_funded = unfunded needs, in_progress = funded and ongoing,
         # completed = funded and done. Empty = show all.
-        # BEFORE:
-        # if "is-funded-filter" in self.request.GET and self.request.GET[
-        #     "is-funded-filter"
-        # ] not in ["", None]:
-        #     if self.request.GET["is-funded-filter"] == 'true':
-        #         queryset = queryset.exclude(project_status=Investment.NOT_FUNDED)
-        #     else:
-        #         queryset = queryset.exclude(
-        #             project_status=Investment.FUNDED
-        #         )
-        # Multi-select: several states are OR-ed together; unknown values are ignored.
         funded_statuses = [
             self.FUNDED_FILTER_STATUSES[v]
             for v in self.request.GET.getlist("is-funded-filter")
@@ -343,9 +332,6 @@ class StatisticsView(View):
             filters &= Q(administrative_level__parent__parent__parent__parent__id=region_id)
 
         # BJ context: 3-state filter replacing the old single project_status value.
-        # BEFORE:
-        # if project_status and project_status is not None:
-        #     filters &= Q(project_status=project_status)
         if project_status:
             if project_status == 'not_funded':
                 filters &= Q(project_status=Investment.NOT_FUNDED)
@@ -375,16 +361,6 @@ class StatisticsView(View):
         total_unfunded_priorities = investments.filter(investment_status=Investment.PRIORITY,funded_by__isnull=True).count()
 
         # BJ context: funded = SUBPROJECT, unfunded = PRIORITY + NOT_FUNDED.
-        # BEFORE:
-        # total_amount_funding = investments.filter(
-        #     investment_status=Investment.PRIORITY,
-        #     funded_by__isnull=False
-        # ).aggregate(total_funding=Sum('estimated_cost'))['total_funding'] or 0
-        #
-        # total_amount_unfunding = investments.filter(
-        #     investment_status=Investment.PRIORITY,
-        #     funded_by__isnull=True
-        # ).aggregate(total_unfunding=Sum('estimated_cost'))['total_unfunding'] or 0
         total_amount_funding = investments.filter(
             investment_status=Investment.SUBPROJECT
         ).aggregate(total_funding=Sum('estimated_cost'))['total_funding'] or 0
@@ -414,13 +390,6 @@ class StatisticsView(View):
                 sector__category__name=F('sector__name'),  # Rename the key here
                 total=Count('sector__name')
             )
-            # subprojects_by_sector_and_group = {
-            #     group: investments.filter(**{group: True}).values('sector__name').annotate(
-            #         sector__category__name=F('sector__name'),  # Rename the key here
-            #         total=Count('sector__name')
-            #     )
-            #     for group in minority_groups
-            # }
             subprojects_by_sector_and_group = {
                 group: investments.filter(q).values('sector__name').annotate(
                     sector__category__name=F('sector__name'),
@@ -431,11 +400,6 @@ class StatisticsView(View):
         else:
             sector_priorities = investments.values('sector__category__name').annotate(
                 total=Count('sector__category__name'))
-            # subprojects_by_sector_and_group = {
-            #     group: investments.filter(**{group: True}).values('sector__category__name').annotate(
-            #         total=Count('sector__category__name'))
-            #     for group in minority_groups
-            # }
             subprojects_by_sector_and_group = {
                 group: investments.filter(q).values('sector__category__name').annotate(
                     total=Count('sector__category__name')

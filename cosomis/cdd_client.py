@@ -1,3 +1,4 @@
+# LEGACY (to be arbitrated): see no_sql_client.py.
 # This library is meant to be a wrapper to connect
 # To the cdd app couch db database. This depends on the
 # no_sql_client.py library
