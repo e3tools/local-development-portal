@@ -266,13 +266,6 @@ class InfraPermissionRequiredMixin(UserPassesTestMixin):
         return super(InfraPermissionRequiredMixin, self).dispatch(request, *args, **kwargs)
 
 
-class IsModeratorMixin(UserPassesTestMixin):
-    permission_denied_message = ''
-
-    def test_func(self):
-        return self.request.user.is_authenticated and self.request.user.is_approved and self.request.user.is_moderator
-
-
 class IsInvestorMixin(UserPassesTestMixin):
     permission_denied_message = ''
 

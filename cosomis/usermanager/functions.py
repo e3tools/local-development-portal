@@ -1,10 +1,6 @@
 from datetime import datetime
-from django.core.mail import EmailMessage
-from django.template.loader import render_to_string
-from django.urls import reverse
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
-from django.contrib.auth.models import User
 from django.template.loader import get_template
 from django.core.mail import EmailMultiAlternatives
 import re
@@ -139,10 +135,3 @@ def user_manager_email_notification(user, mail_type, motif, deadline, user_posit
         
 
 
-def get_user_by_email(email):
-
-    if email:
-
-        return User.objects.filter(email=email, is_active=True).first()
-    
-    return None, None

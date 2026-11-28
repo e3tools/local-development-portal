@@ -71,7 +71,6 @@ CREATED_APPS = [
 
 THIRD_PARTY_APPS = [
     'bootstrap4',
-    'django_unicorn',
     'django_celery_results',
     'drf_spectacular',
     'rest_framework',

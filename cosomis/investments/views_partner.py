@@ -32,13 +32,6 @@ class PartnerRequiredMixin(LoginRequiredApproveRequiredMixin):
         return super().dispatch(request, *args, **kwargs)
 
 
-def needs_queryset(qs):
-    return qs.select_related(
-        "administrative_level__parent__parent__parent", "sector__category", "funded_by",
-    ).order_by("administrative_level__parent__parent__parent__name",
-               "administrative_level__parent__parent__name", "administrative_level__name", "ranking")
-
-
 def filter_needs(qs, params):
     """Filters shared by the partner cart and the staff pages."""
     search = params.get("q", "").strip()

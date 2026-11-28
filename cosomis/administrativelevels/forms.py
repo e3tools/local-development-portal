@@ -1,11 +1,9 @@
-import csv
-from io import TextIOWrapper
 from django import forms
 from django.forms import RadioSelect, Select
 
 from investments.models import Attachment, Package, Investment
 from .models import AdministrativeLevel, Project, Sector
-from django.core.exceptions import NON_FIELD_ERRORS, ObjectDoesNotExist
+from django.core.exceptions import ObjectDoesNotExist
 from django.utils.translation import gettext_lazy as _
 from openpyxl import load_workbook
 from django.core.exceptions import ValidationError
@@ -236,13 +234,6 @@ class VillageSearchForm(forms.Form):
                     AdministrativeLevel.type_filter_q(AdministrativeLevel.PREFECTURE)
                 )
             )
-
-class FinancialPartnerForm(forms.Form):
-    name = forms.CharField()
-    is_full_contribution = forms.BooleanField()
-    potential_date = forms.DateField()
-    commentaries = forms.CharField(widget=forms.Textarea())
-
 
 class AttachmentFilterForm(forms.Form):
     TYPE_CHOICES = (

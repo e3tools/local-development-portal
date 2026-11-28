@@ -3,6 +3,24 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (dead code)
+
+### Removed
+
+- Functions, classes, template filters and modules called nowhere (~450
+  lines), the `administrativelevels.api` package (disabled), the old e-mail
+  helpers `usermanager/utils.py` and their templates, the unused
+  `administrativelevels/libraries` service modules, Togo sub-project helpers
+  in `cosomis/utils.py` that referenced models that no longer exist, the
+  `django_unicorn` app, ~200 lines of commented-out code, and the unused
+  imports left behind. Everything is listed in `docs/code-supprime.md`.
+
+### Changed
+
+- The CouchDB / MIS code of earlier versions (`no_sql_client.py`,
+  `cdd_client.py`, facilitator helpers of `cosomis/utils.py`) is marked
+  "LEGACY (to be arbitrated)" and kept as is.
+
 ## [Unreleased] — 2026-11-28 (error pages)
 
 ### Changed

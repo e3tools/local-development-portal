@@ -1,4 +1,3 @@
-import pandas as pd
 import re
 import math
 
@@ -54,15 +53,6 @@ def normalize_text(text):
     text = text.split("DANS LES ")[0]
     
     return text
-
-def extract_priority_description(text):
-    """Extrait la description du projet en retirant le coût (entre parenthèses)."""
-    if pd.isna(text):
-        return ""
-    # Enlève les parenthèses et ce qu'elles contiennent (le coût)
-    text = re.sub(r'\s*\([^)]+\)', '', str(text)).strip()
-    return text
-
 
 def safe_value(value):
     try:

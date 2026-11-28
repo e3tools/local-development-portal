@@ -5,9 +5,6 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.db.models import Sum, Max
 
-#from subprojects.models import Subproject, Step
-#from administrativelevels.models import AdministrativeLevel
-#from administrativelevels.functions import get_administrative_level_ids_descendants
 from . import forms
 from . import functions
 
@@ -110,100 +107,24 @@ class DashboardSubprojectsListView(DashboardSubprojectsMixin, AJAXRequestMixin, 
         }
 
 
-    # def summary_amount_subprojects_by_sectors_1(self, columns_listes, sectors, all_subprojects, characters_length):
-    #     datas = {
-    #         _("Sectors"): {},
-    #         _("Number of subprojects"): {},
-    #         _("Number of subproject infrastructures"): {}
-    #     }
-    #     for column in columns_listes:
-    #         datas[column[1]] = {}
             
-    #     datas[_("Total")] = {}
-    #     # datas[_("OBSERVATIONS")] = {}
 
-    #     count = 0
-    #     _sectors = sectors
             
-    #     for i in range(len(_sectors)):
-    #         datas[_("Sectors")][count] = _sectors[i]
 
-    #         subprojects_filter = all_subprojects.filter(subproject_sector=_sectors[i])
-    #         datas[_("Number of subprojects")][count] = subprojects_filter.filter(
-    #             subproject_type_designation="Subproject"
-    #         ).count()
             
-    #         subprojects_filter_infras = all_subprojects.filter(
-    #             subproject_sector=_sectors[i], subproject_type_designation__in=["Infrastructure", "Subproject"]
-    #         )
-    #         datas[_("Number of subproject infrastructures")][count] = subprojects_filter_infras.count()
 
-    #         toal_mount = 0
-    #         for column in columns_listes:
-    #             estimated_cost = subprojects_filter_infras.filter(
-    #                 Q(location_subproject_realized__id__in=column[2]) | 
-    #                 Q(canton__id__in=column[2])
-    #             ).aggregate(Sum('estimated_cost'))['estimated_cost__sum']
-    #             estimated_cost = estimated_cost if estimated_cost else 0
                 
-    #             datas[column[1]][count] = estimated_cost #str(estimated_cost).rjust(characters_length,'0')
-    #             toal_mount += estimated_cost
 
-    #         datas[_("Total")][count] = toal_mount #str(toal_mount).rjust(characters_length,'0')
-    #         count += 1
 
     #     datas[_("Sectors")][count] = _("Total")
 
-    #     # All sum
-    #     columns_skip = [
-    #         _("Sectors"),
-    #         # _("OBSERVATIONS")
-    #     ]
-    #     for k_data in datas.keys():
-    #         _sum = 0
-    #         if k_data not in columns_skip:
-    #             _sum = functions.sum_dict_value(datas[k_data], count)
-    #         if _sum:
-    #             datas[k_data][count] = _sum #str(_sum).rjust(characters_length,'0')
-    #     # End All sum
-
-    #     return {
-    #         'title': _("Amount of sub-projects by administrative level and sector"),
-    #         'datas': datas,
-    #         'length_loop': range(0, count+1),
-    #         'values': list(datas.values())
-    #     }
 
 
-    # def get_context_data(self, **kwargs):
-    #     ctx = super(DashboardSubprojectsListView, self).get_context_data(**kwargs)
-    #     # subprojects = ctx['queryset_results']['subprojects']
-    #     sectors = ctx['queryset_results']['sectors']
-    #     columns_tuples = ctx['queryset_results']['columns_tuples']
-    #     columns_listes = []
-    #     for column in columns_tuples:
-    #         ids_descendants = get_administrative_level_ids_descendants(column[0], None, [])
-    #         columns_listes.append(
-    #             [
-    #                 column[0],
-    #                 column[1],
-    #                 [column[0]] + ids_descendants if column[0] != "All" else ids_descendants
-    #             ]
-    #         )
-    #     all_subprojects = ctx['queryset_results']['subprojects']
-    #     all_steps = Step.objects.all().order_by('-ranking')
+
     #
     #     ctx["summary"] = {}
     #
-    #     characters_length = 0 #len(str(all_subprojects.count()))
-    #     ctx["summary"]["summary_subprojects_by_sectors_1"] = {}
-    #     for k, v in self.summary_subprojects_by_sectors_1(columns_listes, sectors, all_subprojects, characters_length).items():
-    #         ctx["summary"]["summary_subprojects_by_sectors_1"][k] = v
     #
-    #     # characters_length = 0 #len(str(all_subprojects.aggregate(Sum('estimated_cost'))['estimated_cost__sum']))
-    #     # ctx["summary"]["summary_amount_subprojects_by_sectors_1"] = {}
-    #     # for k, v in self.summary_amount_subprojects_by_sectors_1(columns_listes, sectors, all_subprojects, characters_length).items():
-    #     #     ctx["summary"]["summary_amount_subprojects_by_sectors_1"][k] = v
     #
     #
     #     return ctx
@@ -280,30 +201,9 @@ class DashboardSubprojectsBySectorAmountListView(DashboardSubprojectsMixin, AJAX
         }
 
 
-    # def get_context_data(self, **kwargs):
-    #     ctx = super(DashboardSubprojectsBySectorAmountListView, self).get_context_data(**kwargs)
-    #     # subprojects = ctx['queryset_results']['subprojects']
-    #     sectors = ctx['queryset_results']['sectors']
-    #     columns_tuples = ctx['queryset_results']['columns_tuples']
-    #     columns_listes = []
-    #     for column in columns_tuples:
-    #         ids_descendants = get_administrative_level_ids_descendants(column[0], None, [])
-    #         columns_listes.append(
-    #             [
-    #                 column[0],
-    #                 column[1],
-    #                 [column[0]] + ids_descendants if column[0] != "All" else ids_descendants
-    #             ]
-    #         )
-    #     all_subprojects = ctx['queryset_results']['subprojects']
-    #     all_steps = Step.objects.all().order_by('-ranking')
     #
     #     ctx["summary"] = {}
     #
-    #     characters_length = 0 #len(str(all_subprojects.aggregate(Sum('estimated_cost'))['estimated_cost__sum']))
-    #     ctx["summary"]["summary_amount_subprojects_by_sectors_1"] = {}
-    #     for k, v in self.summary_amount_subprojects_by_sectors_1(columns_listes, sectors, all_subprojects, characters_length).items():
-    #         ctx["summary"]["summary_amount_subprojects_by_sectors_1"][k] = v
     #
     #     return ctx
     
@@ -388,26 +288,12 @@ class DashboardSubprojectsSectorsAndStepsListView(DashboardSubprojectsMixin, AJA
         }
 
 
-    # def get_context_data(self, **kwargs):
-    #     ctx = super(DashboardSubprojectsSectorsAndStepsListView, self).get_context_data(**kwargs)
-    #     adls = ctx['queryset_results']['ald_filter_ids'] + ctx['queryset_results']['administrative_levels_ids']
-    #     all_subprojects = subprojects = Subproject.objects.filter(
-    #             Q(location_subproject_realized__id__in=adls) |
-    #             Q(canton__id__in=adls)
-    #         )
     #
     #     # all_subprojects = ctx['queryset_results']['subprojects']
     #
     #     ctx["summary"] = {}
     #
-    #     characters_length = 3
-    #     ctx["summary"]["summary_subprojects_by_sectors_and_steps"] = {}
-    #     for k, v in self.summary_subprojects_by_sectors_and_steps(all_subprojects, characters_length).items():
-    #         ctx["summary"]["summary_subprojects_by_sectors_and_steps"][k] = v
     #
-    #     ctx["queryset_results"]["administrative_level_type"] = None
-    #     ctx['not_allow_datatable_auto_width'] = True
-    #     return ctx
     
 
 
@@ -424,8 +310,6 @@ class DashboardSubprojectsStepsAlreadyTrackListView(DashboardSubprojectsMixin, A
         
         count = 0
 
-        # for step in Step.objects.all():
-        #     datas[_("Step")][count] = step.__str__()
         #
         #     datas[_("Number")][count] = all_subprojects.filter_by_steps_already_track(Subproject, step_id=step.id).count()
         #
@@ -471,8 +355,6 @@ class DashboardSubprojectsCurrentStepsListView(DashboardSubprojectsMixin, AJAXRe
         
         count = 0
 
-        # for step in Step.objects.all():
-        #     datas[_("Step")][count] = step.__str__()
         #
         #     datas[_("Number")][count] = all_subprojects.filter_by_step(Subproject, step_id=step.id).count()
         #

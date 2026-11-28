@@ -2,12 +2,8 @@ from django import template
 from django.utils.translation import gettext_lazy
 from django.utils.safestring import mark_safe
 from django.urls import reverse
-from datetime import datetime
-import json
 
-from administrativelevels.models import Project, AdministrativeLevel
 from itertools import zip_longest
-from cosomis.constants import SUB_PROJECT_STATUS_COLOR
 from investments.models import Investment, Package
 from cosomis.utils import structure_the_words as utils_structure_the_words
 
@@ -327,23 +323,6 @@ def isnumber(value):
 
 
 @register.filter
-def join_with_commas(obj_list):
-    """Takes a list of objects and returns their string representations,
-    separated by commas and with 'and' between the penultimate and final items
-    For example, for a list of fruit objects:
-    [<Fruit: apples>, <Fruit: oranges>, <Fruit: pears>] -> 'apples, oranges and pears'
-    """
-    if not obj_list:
-        return ""
-    l = len(obj_list)
-    if l == 1:
-        return u"%s" % obj_list[0]
-    else:
-        return ", ".join(str(obj) for obj in obj_list[:l - 1]) \
-            + " " + gettext_lazy("and").__str__() + " " + str(obj_list[l - 1])
-
-
-@register.filter
 def separate_with_space(value, unit=None, show_float=False):
     if unit:
         unit = " " + unit
@@ -414,17 +393,6 @@ def split(value, key):
     return value.split(key)
 
 
-@register.simple_tag
-def call_method(obj, method_name, *args):
-    method = getattr(obj, method_name)
-    return method(*args)
-
-
-@register.filter
-def get_step_color(key):
-    return SUB_PROJECT_STATUS_COLOR.get(key, '#000000')
-
-
 @register.filter
 def get_item(dictionary, key):
     try:
@@ -457,50 +425,6 @@ def getlist_int(dictionary, key):
         except (ValueError, TypeError):
             continue
     return result
-
-
-@register.filter(name="structureTheFields")
-def structure_the_fields(task):
-    fields_values = {}
-    if task.get("form_response"):
-        for fields in task.get("form_response"):
-            for field, value in fields.items():
-                if type(value) in (dict, list):
-                    if type(value) == list:
-                        for l_field in value:
-                            for field1, value1 in l_field.items():
-                                if type(value1) in (dict, list):
-                                    if type(value1) == list:
-                                        for l_field in value1:
-                                            for field2, value2 in l_field.items():
-                                                fields_values[field2] = value2
-                                    else:
-                                        for field3, value3 in value1.items():
-                                            if type(value3) == list:
-                                                for l_field in value3:
-                                                    for field4, value4 in l_field.items():
-                                                        fields_values[field4] = value4
-                                            else:
-                                                fields_values[field3] = value3
-                                else:
-                                    fields_values[field1] = value1
-
-                    else:
-                        for field5, value5 in value.items():
-                            if type(value5) in (dict, list):
-                                if type(value5) == list:
-                                    for l_field in value5:
-                                        for field6, value6 in l_field.items():
-                                            fields_values[field6] = value6
-                                else:
-                                    for field7, value7 in value5.items():
-                                        fields_values[field7] = value7
-                            else:
-                                fields_values[field5] = value5
-                else:
-                    fields_values[field] = value
-
-    return fields_values
 
 
 @register.filter(name="structureTheFieldsLabels")
@@ -670,12 +594,6 @@ def divide(value, arg):
         return float(value) / float(arg)
     except (ValueError, ZeroDivisionError, TypeError):
         return 0
-
-
-@register.filter(expects_localtime=True)
-def string_to_date(date_time, date_format="%Y-%m-%dT%H:%M:%S.%fZ"):
-    if date_time:
-        return datetime.strptime(date_time, date_format)
 
 
 # --- CDD planning cycle: completion stats -----------------------------------

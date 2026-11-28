@@ -62,11 +62,6 @@ class IndexListView(
     template_name = "investments/list.html"
     # BJ context: show all investments (needs + funded sub-projects) by default,
     # filtering is handled per-request in get_queryset().
-    # BEFORE:
-    # queryset = Investment.objects.filter(
-    #     investment_status=Investment.PRIORITY,
-    #     project_status=Investment.NOT_FUNDED
-    # )
     queryset = Investment.objects.filter(
         investment_status__in=[Investment.PRIORITY, Investment.SUBPROJECT]
     )
@@ -186,15 +181,6 @@ class IndexListView(
                 category__id__in=category_filter_ids
             )
 
-        # kwargs["subpopulations"] = [
-        #     {"id": "endorsed_by_youth", "name": _("Endorsed by youth")},
-        #     {"id": "endorsed_by_women", "name": _("Endorsed by women")},
-        #     {"id": "endorsed_by_agriculturist", "name": _("Endorsed by agriculturist")},
-        #     {
-        #         "id": "endorsed_by_pastoralist",
-        #         "name": _("Endorsed by ethnic minorities"),
-        #     },
-        # ]
         kwargs["subpopulations"] = self.SUBPOPULATIONS
 
         kwargs["priorities"] = [
