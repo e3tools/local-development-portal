@@ -25,3 +25,7 @@ Procfile
 Dockerfile.dev
 docker-compose.yml
 .dockerignore
+# Outputs of the one-off scripts (scripts/ponctuels) and import files, kept out of Git
+/*.json
+/*.csv
+/messages.mo

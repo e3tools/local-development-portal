@@ -75,6 +75,7 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | `usermanager/templates/email/package/partially_approved.html` | Idem | benin/chore-code-mort |
 | `usermanager/templates/email/package/pending_approval.html` | Idem | benin/chore-code-mort |
 | `usermanager/templates/email/package/rejected.html` | Idem | benin/chore-code-mort |
+| `messages.mo` | Catalogue compilé égaré à la racine (le vrai est dans `locale/fr/LC_MESSAGES/`) | benin/chore-racine-depot |
 
 ## Routes (noms d'URL)
 

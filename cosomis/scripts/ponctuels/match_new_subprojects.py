@@ -2,7 +2,7 @@
 Extract new subprojects from the complete dashboard file, deduplicate against
 already-processed files, then match against DB investments using resolve_adm_level.
 
-Run with: python manage.py shell < match_new_subprojects.py
+Run with: python manage.py shell < scripts/ponctuels/match_new_subprojects.py   (from cosomis/)
 Outputs:  new_matching_results.json  +  new_matching_results.xlsx
 Place both output files alongside manage.py before running.
 """
