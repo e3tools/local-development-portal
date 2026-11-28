@@ -3,7 +3,8 @@ from django.views import generic
 from django.utils.translation import gettext_lazy as _
 from cosomis.mixins import LoginRequiredApproveRequiredMixin
 from usermanager.models import Organization
-from administrativelevels.models import AdministrativeLevel, Sector, Category
+from administrativelevels.models import AdministrativeLevel, Category
+from investments import filters as need_filters
 from investments.models import Investment
 
 
@@ -22,12 +23,8 @@ class DashboardSummaryView(LoginRequiredApproveRequiredMixin, generic.TemplateVi
         context['en_bound'] = settings.DIAGNOSTIC_MAP_EN_BOUND
         context['country_iso_code'] = settings.DIAGNOSTIC_MAP_ISO_CODE
         context.update(self.get_filters_context())
-        # BJ context: 3-state funding filter replacing the old PROJECT_STATUS_CHOICES.
-        context['project_statuses'] = [
-            ('not_funded',  _('Unfunded needs')),
-            ('in_progress', _('Funded — in progress')),
-            ('completed',   _('Funded — completed')),
-        ]
+        # Same funding choices as the investments page (investments/filters.py).
+        context['project_statuses'] = need_filters.FUNDING_STATUSES
         return context
 
     def get_filters_context(self):
@@ -85,10 +82,4 @@ class DashboardSummaryView(LoginRequiredApproveRequiredMixin, generic.TemplateVi
 
         filters_context["query_strings_raw"] = self.request.GET.copy()
 
-        filters_context["subpopulations"] = [
-            {"id": "endorsed_by_youth", "name": _("Endorsed by youth")},
-            {"id": "endorsed_by_women", "name": _("Endorsed by women")},
-            {"id": "endorsed_by_agriculturist", "name": _("Endorsed by agriculturist")},
-            {"id": "endorsed_by_pastoralist", "name": _("Endorsed by ethnic minorities")},
-        ]
         return filters_context
