@@ -76,6 +76,9 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | `usermanager/templates/email/package/pending_approval.html` | Idem | benin/chore-code-mort |
 | `usermanager/templates/email/package/rejected.html` | Idem | benin/chore-code-mort |
 | `messages.mo` | Catalogue compilé égaré à la racine (le vrai est dans `locale/fr/LC_MESSAGES/`) | benin/chore-racine-depot |
+| `administrativelevels/services/canton_summary_service.py` | Remplacé par le service commun `administrativelevels/locality.py` (`Locality`) | benin/refactor-service-localite |
+| `administrativelevels/tests/test_canton_summary_service.py` | Testait le service supprimé (couvert par `test_locality.py` et `test_canton_detail_view.py`) | benin/refactor-service-localite |
+| `administrativelevels/locality_stats.py` | Fusionné dans `administrativelevels/locality.py` | benin/refactor-service-localite |
 
 ## Routes (noms d'URL)
 
@@ -97,3 +100,4 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | Dans `cosomis/utils.py` : `all_functions_call`, `set_projects_images` (SQL en dur), `sort_dictionary_list_by_field` et six fonctions de sous-projets Togo (`attribute_component_to_subprojects`, `attribute_project_to_subprojects`, `link_infrastures_to_subproject`, `copy_cvd_to_list_of_beneficiary_villages`, `set_step`, `save_subproject_tracking`) | Jamais appelées ; quatre faisaient référence à des modèles qui n'existent plus | benin/chore-code-mort |
 | Application `django_unicorn` (`INSTALLED_APPS`, `requirements.txt`) | Ne servait qu'aux anciennes pages de priorités supprimées | benin/chore-code-mort |
 | ~200 lignes de code commenté (anciennes versions de vues, de filtres, d'URL, de signaux CouchDB) | Versions obsolètes conservées en commentaire ; l'historique Git les garde | benin/chore-code-mort |
+| `AdministrativeLevel.get_all_descendants()` | Parcours récursif (une requête par nœud), remplacé par `Locality(level).subtree_ids` | benin/refactor-service-localite |

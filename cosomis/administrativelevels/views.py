@@ -13,7 +13,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.utils.text import slugify
 from django.core.paginator import Paginator
-from django.db.models import QuerySet, Sum, Count, Subquery, Q, Case, When, F, IntegerField, Value
+from django.db.models import QuerySet, Sum, Count, Subquery, Q, Case, When, F, IntegerField
 from django.db.models.functions import Coalesce
 from django.http import HttpResponse
 from django.shortcuts import redirect
@@ -36,12 +36,9 @@ from administrativelevels.forms import (
 from administrativelevels.models import AdministrativeLevel, Phase, Task, Project, Activity
 from administrativelevels.services.canton_map_service import CantonMapService
 from administrativelevels.services.canton_planning_service import CantonPlanningService
-from administrativelevels.services.canton_summary_service import CantonSummaryService
-from administrativelevels.locality_priorities import (
-    LocalityPriorities, descendant_ids_by_depth, descendant_village_ids,
-)
-from administrativelevels.locality_stats import needs_summary, planning_completion
-from administrativelevels.carousel import PROCESS_ORDER, images_context
+from administrativelevels.locality_priorities import LocalityPriorities
+from administrativelevels.locality import Locality, descendant_village_ids
+from administrativelevels.carousel import PROCESS_ORDER
 from cosomis.mixins import PageMixin, LoginRequiredApproveRequiredMixin
 from cosomis.utils_functions import get_api_datas
 from investments.domain.investment_criteria import InvestmentCriteria
@@ -228,44 +225,26 @@ class AdministrativeLevelDetailView(PageMixin, LoginRequiredApproveRequiredMixin
         context["context_object_name"] = admin_level.type.lower()
 
 
-        context['phases'] = self._get_planning_cycle()
-        context['development_plan'] = self._get_development_plan(context['phases'])
+        # Every figure of a non-village level comes from the villages of its
+        # subtree, walked once by the Locality service.
+        locality = Locality(admin_level)
 
-        tasks_qs = Task.objects.filter(activity__phase__village=admin_level)
-        current_task = admin_level.get_current_task()
-        current_activity = current_task.activity if current_task else None
-        current_phase = current_activity.phase if current_activity else None
+        if admin_level.is_village():
+            # The planning cycle runs in the village itself.
+            context['phases'] = self._get_planning_cycle()
+            context['development_plan'] = self._get_development_plan(context['phases'])
+            current_task = admin_level.get_current_task()
+            current_activity = current_task.activity if current_task else None
+            context["planning_status"] = {
+                "current_phase": current_activity.phase if current_activity else None,
+                "current_activity": current_activity,
+                "current_task": current_task,
+                "completed": locality.planning_completion(),
+                "village_development_plan_date": "",
+                "facilitator": "",
+            }
 
-        task_number = tasks_qs.count()
-        tasks_done = tasks_qs.filter(status=Task.COMPLETED).count()
-        context["planning_status"] = {
-            "current_phase": current_phase,
-            "current_activity": current_activity,
-            "current_task": current_task,
-            "completed": round(float(tasks_done) * 100 / float(task_number), 2) if task_number != 0 else '-',
-            "priorities_identified": context["object"].identified_priority,
-            "village_development_plan_date": "",
-            "facilitator": "",
-        }
-
-        # Walk the subtree iteratively (one query per tree level) so the
-        # carousel on region/prefecture pages can surface images attached to
-        # descendant villages, not just the level itself. is_village() is the
-        # fast path — no descendants to walk.
-        level_ids = [admin_level.id]
-        if not admin_level.is_village():
-            frontier = [admin_level.id]
-            while frontier:
-                next_ids = list(
-                    AdministrativeLevel.objects.filter(parent_id__in=frontier)
-                    .values_list('id', flat=True)
-                )
-                if not next_ids:
-                    break
-                level_ids.extend(next_ids)
-                frontier = next_ids
-
-        context["images_data"] = images_context(level_ids)
+        context["images_data"] = locality.images()
 
         # Always display village priorities in ranking order, regardless of
         # funding state. NULL rankings sink to the bottom so legacy rows
@@ -275,88 +254,23 @@ class AdministrativeLevelDetailView(PageMixin, LoginRequiredApproveRequiredMixin
                 InvestmentCriteria(administrative_level=self.object)
             ).order_by(F('ranking').asc(nulls_last=True), 'id')
 
-        # Non-village levels (region/prefecture/etc.) have no direct
-        # population, planning, or investment rows of their own — every
-        # data point lives on descendant villages. Aggregate from the
-        # subtree we already walked above for the carousel.
         if not admin_level.is_village():
-            descendant_villages = AdministrativeLevel.objects.filter(
-                id__in=level_ids
-            ).filter(
-                AdministrativeLevel.type_filter_q(AdministrativeLevel.VILLAGE)
-            )
-            descendant_village_ids = list(
-                descendant_villages.values_list('id', flat=True)
-            )
-            village_count = len(descendant_village_ids)
-
-            pop_agg = descendant_villages.aggregate(
-                total=Coalesce(Sum('total_population'), 0),
-                men=Coalesce(Sum('population_men'), 0),
-                women=Coalesce(Sum('population_women'), 0),
-                young=Coalesce(Sum('population_young'), 0),
-                elder=Coalesce(Sum('population_elder'), 0),
-                handicap=Coalesce(Sum('population_handicap'), 0),
-                agriculturist=Coalesce(Sum('population_agriculturist'), 0),
-                pastoralist=Coalesce(Sum('population_pastoralist'), 0),
-                minorities=Coalesce(Sum('population_minorities'), 0),
-            )
-            context["population"] = {
-                **pop_agg,
-                "village_count": village_count,
+            context["population"] = locality.population()
+            context["planning_status"] = {
+                "current_phase": None,
+                "current_activity": None,
+                "current_task": None,
+                "completed": locality.planning_completion(),
+                "village_development_plan_date": "",
+                "facilitator": "",
             }
-
-            if descendant_village_ids:
-                agg_tasks_qs = Task.objects.filter(
-                    activity__phase__village_id__in=descendant_village_ids
-                )
-                total_tasks = agg_tasks_qs.count()
-                done_tasks = agg_tasks_qs.filter(status=Task.COMPLETED).count()
-                villages_with_priorities = descendant_villages.exclude(
-                    identified_priority__isnull=True
-                ).count()
-                context["planning_status"] = {
-                    "current_phase": None,
-                    "current_activity": None,
-                    "current_task": None,
-                    "completed": round(float(done_tasks) * 100 / float(total_tasks), 2) if total_tasks else '-',
-                    "priorities_identified": f"{villages_with_priorities}/{village_count}" if village_count else "-",
-                    "village_development_plan_date": "",
-                    "facilitator": "",
-                }
-
-            # Attach aggregated village_count + total_population to each direct
-            # child by bucketing every descendant village under the child whose
-            # subtree it sits in. A single parent map over the subtree avoids
-            # per-child queries.
-            parent_map = dict(
-                AdministrativeLevel.objects.filter(id__in=level_ids)
-                .values_list('id', 'parent_id')
-            )
-            children = list(admin_level.children.all().order_by('name'))
-            direct_child_ids = {c.id for c in children}
-            child_stats = {
-                cid: {"village_count": 0, "total_population": 0}
-                for cid in direct_child_ids
-            }
-            for v in descendant_villages.values('parent_id', 'total_population'):
-                cur = v['parent_id']
-                while cur is not None and cur not in direct_child_ids:
-                    cur = parent_map.get(cur)
-                if cur is not None:
-                    child_stats[cur]["village_count"] += 1
-                    child_stats[cur]["total_population"] += v['total_population'] or 0
-            for child in children:
-                s = child_stats.get(child.id, {"village_count": 0, "total_population": 0})
-                child.computed_village_count = s["village_count"]
-                child.computed_total_population = s["total_population"]
-            context["children_list"] = children
+            context["children_list"] = locality.children_with_stats()
             # Priorities are loaded by LocalityPrioritiesView (shared tab).
 
-        context["needs"] = needs_summary(admin_level)
+        context["needs"] = locality.needs()
         context["mapbox_access_token"] = os.environ.get("MAPBOX_ACCESS_TOKEN")
 
-        context['children_coordinates'] = json.dumps(self.object.get_villages_coordinates())
+        context['children_coordinates'] = json.dumps(locality.coordinates())
 
         context["cart_items_id"] = partner_cart.cart_investment_ids(self.request.user)
 
@@ -508,55 +422,17 @@ class CommuneDetailView(PageMixin, LoginRequiredApproveRequiredMixin, DetailView
 
         context["context_object_name"] = admin_level.type.lower()
 
-        # Get images with priority on process_moment (like village_detail)
-        # For Commune, include images from child cantons and grandchild villages
-        child_cantons = AdministrativeLevel.objects.filter(
-            parent=admin_level,
-        ).filter(
-            AdministrativeLevel.type_filter_q(AdministrativeLevel.CANTON)
-        )
-        descendant_villages = AdministrativeLevel.objects.filter(
-            parent__in=child_cantons,
-        ).filter(
-            AdministrativeLevel.type_filter_q(AdministrativeLevel.VILLAGE)
-        )
-        context["images_data"] = images_context(
-            [admin_level.id]
-            + list(child_cantons.values_list('id', flat=True))
-            + list(descendant_villages.values_list('id', flat=True))
-        )
-
-        # Aggregate population data from descendant villages
-        population_aggregation = descendant_villages.aggregate(
-            agg_total_population=Coalesce(Sum('total_population'), 0),
-            agg_population_men=Coalesce(Sum('population_men'), 0),
-            agg_population_women=Coalesce(Sum('population_women'), 0),
-            agg_population_young=Coalesce(Sum('population_young'), 0),
-            agg_population_elder=Coalesce(Sum('population_elder'), 0),
-            agg_population_handicap=Coalesce(Sum('population_handicap'), 0),
-            agg_population_agriculturist=Coalesce(Sum('population_agriculturist'), 0),
-            agg_population_pastoralist=Coalesce(Sum('population_pastoralist'), 0),
-            agg_population_minorities=Coalesce(Sum('population_minorities'), 0),
-        )
-        # Separate query: summing investments in the aggregate above would join
-        # them and count each village's population once per investment.
-        total_estimated_cost = Investment.objects.filter(
-            administrative_level__in=descendant_villages
-        ).aggregate(total=Coalesce(Sum('estimated_cost'), 0))['total']
+        locality = Locality(admin_level)
+        context["images_data"] = locality.images()
+        needs = locality.needs()
+        context["needs"] = needs
         context["population"] = {
-            "total": population_aggregation['agg_total_population'],
-            "men": population_aggregation['agg_population_men'],
-            "women": population_aggregation['agg_population_women'],
-            "young": population_aggregation['agg_population_young'],
-            "elder": population_aggregation['agg_population_elder'],
-            "handicap": population_aggregation['agg_population_handicap'],
-            "agriculturist": population_aggregation['agg_population_agriculturist'],
-            "pastoralist": population_aggregation['agg_population_pastoralist'],
-            "minorities": population_aggregation['agg_population_minorities'],
-            "total_estimated_cost": total_estimated_cost,
-            "village_count": descendant_villages.count(),
-            "canton_count": child_cantons.count(),
+            **locality.population(),
+            "total_estimated_cost": needs["cost"],
+            "canton_count": locality.child_count(AdministrativeLevel.CANTON),
         }
+        # The planning cycle runs in the villages: aggregate their tasks.
+        context["planning_status"] = {"completed": locality.planning_completion()}
 
         context["villages"] = AdministrativeLevel.objects.filter(
             parent__parent=admin_level
@@ -586,16 +462,8 @@ class CommuneDetailView(PageMixin, LoginRequiredApproveRequiredMixin, DetailView
             )
         )
 
-        # The planning cycle runs in the villages: aggregate their tasks.
-        village_ids = list(descendant_villages.values_list('id', flat=True))
-        context["planning_status"] = {
-            "completed": planning_completion(village_ids),
-        }
-        context["needs"] = needs_summary(admin_level, village_ids)
-
-
         context["mapbox_access_token"] = os.environ.get("MAPBOX_ACCESS_TOKEN")
-        context['children_coordinates'] = json.dumps(self.object.get_villages_coordinates())
+        context['children_coordinates'] = json.dumps(locality.coordinates())
 
         return context
 
@@ -616,22 +484,10 @@ class CantonDetailView(PageMixin, LoginRequiredApproveRequiredMixin, DetailView)
         context["title"] = f"{_(canton.type)} {canton.name}"
         context["context_object_name"] = canton.type.lower()
 
-        # --- Delegate aggregation to the service layer ---
-        summary_service = CantonSummaryService(canton)
-
-        images = summary_service.get_carousel_images()
-        context["images_data"] = {
-            "images": images,
-            "exists_at_least_image": bool(images),
-            "first_image": images[0] if images else None,
-        }
-
-        # Always use aggregated population
-        context["canton_population"] = summary_service.get_population_aggregates()
-
-        # New: Villages Summary card
-        context["villages_summary"] = summary_service.get_villages_summary()
-        context["needs"] = needs_summary(canton)
+        locality = Locality(canton)
+        context["images_data"] = locality.images()
+        context["population"] = locality.population()
+        context["needs"] = locality.needs()
 
         # Keep existing villages queryset for the Villages tab
         context["villages"] = AdministrativeLevel.objects.filter(
@@ -651,7 +507,7 @@ class CantonDetailView(PageMixin, LoginRequiredApproveRequiredMixin, DetailView)
         )
 
         context["mapbox_access_token"] = os.environ.get("MAPBOX_ACCESS_TOKEN")
-        context['children_coordinates'] = json.dumps(self.object.get_villages_coordinates())
+        context['children_coordinates'] = json.dumps(locality.coordinates())
 
         return context
 
@@ -1280,8 +1136,7 @@ class AttachmentListView(PageMixin, LoginRequiredApproveRequiredMixin, ListView)
 
         if adm_type and request_get[adm_type] not in empty_list:
             level = AdministrativeLevel.objects.get(id=request_get[adm_type])
-            subtree = [level.id] + [i for depth in descendant_ids_by_depth(level) for i in depth]
-            queryset = queryset.filter(adm__id__in=subtree)
+            queryset = queryset.filter(adm__id__in=Locality(level).subtree_ids)
 
         ordering = self.get_ordering()
         if ordering:

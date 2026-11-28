@@ -4,7 +4,7 @@ import json
 import geojson
 import os
 import subprocess
-from django.db.models import Subquery, Sum
+from django.db.models import Subquery
 from django.urls import reverse, NoReverseMatch
 from django.views import generic
 from django.http import HttpResponse, Http404
@@ -13,6 +13,7 @@ from openpyxl import Workbook
 from rest_framework import generics, response
 
 from cosomis.mixins import AJAXRequestMixin, JSONResponseMixin, LoginRequiredApproveRequiredMixin
+from administrativelevels.locality import Locality
 from administrativelevels.models import AdministrativeLevel, Phase, Activity, Task, Sector, GeoSegment
 from investments.models import Investment
 
@@ -124,26 +125,15 @@ class AdministrativeLevelSummaryAjaxView(AJAXRequestMixin, LoginRequiredApproveR
         sample_child = children_qs.first()
         next_level_label = (sample_child.type or '').strip().capitalize() if sample_child else ''
 
-        # Whole subtree (self + descendants). The non-leaf metrics below aggregate
-        # over every admin level rooted at `adm`, so the card answers "how big is
-        # everything under this region/commune/..." in one place.
-        descendants = adm.get_all_descendants() if children_count else []
-        subtree_ids = [adm.id] + [d.id for d in descendants]
-        total_villages = sum(1 for d in descendants if not d.children.exists())
-        if not children_count:
-            # Leaf entity (typically a village) counts as 1 itself.
-            total_villages = 1
+        # Whole subtree (self + descendants), walked once: the card answers "how
+        # big is everything under this region/commune/..." in one place.
+        locality = Locality(adm)
+        subtree_ids = locality.subtree_ids
+        total_villages = len(locality.village_ids) or 1  # a leaf counts as 1 itself
 
-        # Population: prefer the entity's own number when set, otherwise roll up
-        # from descendants (most non-leaf rows store 0 in this dataset).
-        if adm.total_population:
-            total_population = adm.total_population
-        else:
-            total_population = (
-                AdministrativeLevel.objects
-                .filter(id__in=subtree_ids)
-                .aggregate(s=Sum('total_population'))['s'] or 0
-            )
+        # Population: prefer the entity's own number when set, otherwise the sum of
+        # its villages (non-leaf rows store 0 in this dataset).
+        total_population = adm.total_population or locality.population()["total"]
 
         investments_qs = Investment.objects.filter(administrative_level_id__in=subtree_ids)
         total_priorities = investments_qs.filter(investment_status=Investment.PRIORITY).count()
