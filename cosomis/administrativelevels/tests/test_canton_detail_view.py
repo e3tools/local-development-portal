@@ -22,6 +22,7 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
+from administrativelevels.carousel import CAROUSEL_SIZE
 from administrativelevels.models import AdministrativeLevel, Category, Sector
 from investments.models import Investment, Attachment, Package
 
@@ -382,17 +383,17 @@ class CantonDetailViewCarouselContextTest(CantonDetailViewBaseTest):
         community_att.delete()
         completed_att.delete()
 
-    def test_carousel_capped_at_max_five_images(self):
-        """Carousel must never return more than 5 images."""
+    def test_carousel_capped_at_carousel_size(self):
+        """Carousel must never return more than CAROUSEL_SIZE images."""
         attachments = [
             _make_attachment(
                 self.village_a,
                 url=f"https://s3.example.com/photo_{i}.jpg"
             )
-            for i in range(8)
+            for i in range(CAROUSEL_SIZE + 3)
         ]
         ctx = self._get_context()
-        self.assertLessEqual(len(ctx['images_data']['images']), 5)
+        self.assertEqual(len(ctx['images_data']['images']), CAROUSEL_SIZE)
         for att in attachments:
             att.delete()
 

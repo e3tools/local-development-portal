@@ -3,6 +3,20 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (profile carousel)
+
+### Changed
+
+- **Profile carousel** (village, arrondissement, commune, department,
+  country): up to 12 photos instead of 5, ordered like the gallery —
+  completed sub-projects first, then in progress, then the community process,
+  newest first in each group. It used to take at most 3 completed photos and
+  fill with community-process ones. Scanned documents (type "Document", e.g.
+  minutes) are no longer shown even when they are images. Photos after the
+  second are lazy-loaded. Shared code: `administrativelevels/carousel.py`
+  (`CAROUSEL_SIZE`), used by the three profile views and
+  `CantonSummaryService.get_carousel_images`.
+
 ## [Unreleased] — 2026-11-28 (locality profiles: single "Priorities" tab)
 
 ### Changed

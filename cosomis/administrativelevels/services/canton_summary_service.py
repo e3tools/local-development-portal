@@ -1,8 +1,8 @@
-from django.db.models import Sum, Count, Q
+from django.db.models import Sum, Count
 from django.db.models.functions import Coalesce
-from cosomis.constants import IMAGE_EXTENSIONS
+from administrativelevels.carousel import CAROUSEL_SIZE, carousel_images
 from administrativelevels.models import AdministrativeLevel
-from investments.models import Attachment, Investment
+from investments.models import Investment
 
 
 class CantonSummaryService:
@@ -70,46 +70,14 @@ class CantonSummaryService:
             'total_estimated_cost': investment_agg['total_estimated_cost'],
         }
 
-    def get_carousel_images(self, max_images: int = 5) -> list:
+    def get_carousel_images(self, max_images: int = CAROUSEL_SIZE) -> list:
         """
-        Returns up to max_images Attachment instances from child villages,
-        prioritizing COMPLETED_INFRASTRUCTURE, then IN_PROGRESS, then COMMUNITY.
+        Returns up to max_images photos of the arrondissement and its villages,
+        completed sub-projects first (see administrativelevels/carousel.py).
         Returns empty list if none found (template handles the default image).
         """
-        images_extensions_query = Q()
-        for ext in IMAGE_EXTENSIONS:
-            images_extensions_query |= Q(url__icontains=ext)
-
-        village_filter = (
-            Q(adm__in=self._child_villages) |
-            Q(task__activity__phase__village__in=self._child_villages)
-        )
-
-        completed = list(
-            Attachment.objects.filter(
-                village_filter,
-                process_moment=Attachment.COMPLETED_INFRASTRUCTURE
-            ).filter(images_extensions_query)[:3]
-        )
-
-        in_progress = []
-        if not completed:
-            in_progress = list(
-                Attachment.objects.filter(
-                    village_filter,
-                    process_moment=Attachment.INFRASTRUCTURE_IN_PROGRESS
-                ).filter(images_extensions_query)[:1]
-            )
-
-        slots_remaining = max_images - len(completed) - len(in_progress)
-        community = list(
-            Attachment.objects.filter(
-                village_filter,
-                process_moment=Attachment.COMMUNITY_PROCESS
-            ).filter(images_extensions_query)[:slots_remaining]
-        )
-
-        return completed + in_progress + community
+        level_ids = [self._canton.id] + list(self._child_villages.values_list("id", flat=True))
+        return carousel_images(level_ids, max_images)
 
     # ------------------------------------------------------------------ #
     # Private helpers

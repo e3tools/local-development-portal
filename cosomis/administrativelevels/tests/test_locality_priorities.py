@@ -287,3 +287,47 @@ class ProfileStatsTest(LocalityPrioritiesTestBase):
         planning = self._context("commune_detail", self.abomey)["planning_status"]
         self.assertEqual(planning["completed"], 75.0)
         self.assertEqual(self._context("commune_detail", self.bohicon)["planning_status"]["completed"], "-")
+
+
+class CarouselTest(LocalityPrioritiesTestBase):
+    """Profile carousel: completed sub-projects first, like the gallery."""
+
+    def _photo(self, village, name, moment, type_="Photo", ext="jpg"):
+        from investments.models import Attachment
+        return Attachment.objects.create(
+            adm=village, url=f"https://s3.example.com/{name}.{ext}", type=type_, process_moment=moment)
+
+    def _images(self, route, level):
+        self.client.force_login(self.user)
+        context = self.client.get(reverse(f"administrativelevels:{route}", args=[level.id])).context
+        return [a.url.rsplit("/", 1)[1].split(".")[0] for a in context["images_data"]["images"]]
+
+    def test_completed_first_then_in_progress_then_community(self):
+        from investments.models import Attachment
+        self._photo(self.v_djegbe, "community", Attachment.COMMUNITY_PROCESS)
+        self._photo(self.v_hounli, "completed", Attachment.COMPLETED_INFRASTRUCTURE)
+        self._photo(self.v_djegbe, "progress", Attachment.INFRASTRUCTURE_IN_PROGRESS)
+        for route, level in (("village_detail", self.v_djegbe), ("canton_detail", self.djegbe),
+                             ("commune_detail", self.abomey), ("prefecture_detail", self.zou),
+                             ("region_detail", self.country)):
+            images = self._images(route, level)
+            expected = ["progress", "community"] if level in (self.v_djegbe, self.djegbe) \
+                else ["completed", "progress", "community"]
+            self.assertEqual(images, expected, route)
+
+    def test_scanned_documents_and_pdfs_are_left_out(self):
+        from investments.models import Attachment
+        self._photo(self.v_djegbe, "minutes", Attachment.COMPLETED_INFRASTRUCTURE, type_="Document")
+        self._photo(self.v_djegbe, "report", Attachment.COMPLETED_INFRASTRUCTURE, ext="pdf")
+        self._photo(self.v_djegbe, "photo", Attachment.COMMUNITY_PROCESS)
+        self.assertEqual(self._images("commune_detail", self.abomey), ["photo"])
+
+    def test_up_to_carousel_size_completed_photos(self):
+        from administrativelevels.carousel import CAROUSEL_SIZE
+        from investments.models import Attachment
+        for i in range(CAROUSEL_SIZE + 2):
+            self._photo(self.v_titirou, f"done{i}", Attachment.COMPLETED_INFRASTRUCTURE)
+        self._photo(self.v_titirou, "community", Attachment.COMMUNITY_PROCESS)
+        images = self._images("region_detail", self.country)
+        self.assertEqual(len(images), CAROUSEL_SIZE)
+        self.assertTrue(all(name.startswith("done") for name in images))

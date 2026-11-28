@@ -38,7 +38,7 @@ from administrativelevels.services.canton_planning_service import CantonPlanning
 from administrativelevels.services.canton_summary_service import CantonSummaryService
 from administrativelevels.locality_priorities import LocalityPriorities, descendant_village_ids
 from administrativelevels.locality_stats import needs_summary, planning_completion
-from cosomis.constants import IMAGE_EXTENSIONS
+from administrativelevels.carousel import images_context
 from cosomis.mixins import PageMixin, LoginRequiredApproveRequiredMixin
 from cosomis.utils_functions import get_api_datas
 from investments.domain.investment_criteria import InvestmentCriteria
@@ -214,10 +214,6 @@ class AdministrativeLevelDetailView(PageMixin, LoginRequiredApproveRequiredMixin
     def get_context_data(self, **kwargs):
         context = super(AdministrativeLevelDetailView, self).get_context_data(**kwargs)
 
-        images_extensions_query = Q()
-        for ext in IMAGE_EXTENSIONS:
-            images_extensions_query |= Q(url__icontains=ext)
-
         if "object" in context:
             context["title"] = "%s %s" % (_(context['object'].type), context['object'].name)
             if context["object"].is_village():
@@ -253,7 +249,6 @@ class AdministrativeLevelDetailView(PageMixin, LoginRequiredApproveRequiredMixin
             "facilitator": "",
         }
 
-        images_number = 5
         # Walk the subtree iteratively (one query per tree level) so the
         # carousel on region/prefecture pages can surface images attached to
         # descendant villages, not just the level itself. is_village() is the
@@ -271,37 +266,7 @@ class AdministrativeLevelDetailView(PageMixin, LoginRequiredApproveRequiredMixin
                 level_ids.extend(next_ids)
                 frontier = next_ids
 
-        subtree_q = (
-            Q(adm_id__in=level_ids) |
-            Q(task__activity__phase__village_id__in=level_ids)
-        )
-
-        completed = Attachment.objects.filter(
-            subtree_q,
-            process_moment=Attachment.COMPLETED_INFRASTRUCTURE
-        ).filter(images_extensions_query)[:3]
-        in_progress = []
-        if not completed:
-            in_progress = Attachment.objects.filter(
-                subtree_q,
-                process_moment=Attachment.INFRASTRUCTURE_IN_PROGRESS
-            ).filter(images_extensions_query)[:1]
-
-        community = Attachment.objects.filter(
-            subtree_q,
-            process_moment=Attachment.COMMUNITY_PROCESS
-        ).filter(images_extensions_query)[:(images_number - len(completed) - len(in_progress))]
-
-        images = list(completed) + list(in_progress) + list(community)
-        # images = Attachment.objects.filter(
-        #     Q (adm=admin_level) |
-        #     Q (task__activity__phase__village=admin_level)
-        # ).exclude(url__icontains='.pdf').all()[:5]
-        context["images_data"] = {
-            "images": images,
-            "exists_at_least_image": len(images) != 0,
-            "first_image": images[0] if len(images) > 0 else None,
-        }
+        context["images_data"] = images_context(level_ids)
 
         # Always display village priorities in ranking order, regardless of
         # funding state. NULL rankings sink to the bottom so legacy rows
@@ -573,10 +538,6 @@ class CommuneDetailView(PageMixin, LoginRequiredApproveRequiredMixin, DetailView
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        images_extensions_query = Q()
-        for ext in IMAGE_EXTENSIONS:
-            images_extensions_query |= Q(url__icontains=ext)
-
         if "object" in context:
             context["title"] = "%s %s" % (_(context['object'].type), context['object'].name)
             if context["object"].is_village():
@@ -598,40 +559,11 @@ class CommuneDetailView(PageMixin, LoginRequiredApproveRequiredMixin, DetailView
         ).filter(
             AdministrativeLevel.type_filter_q(AdministrativeLevel.VILLAGE)
         )
-        all_descendants = AdministrativeLevel.objects.filter(
-            Q(id=admin_level.id) |
-            Q(id__in=child_cantons) |
-            Q(id__in=descendant_villages)
+        context["images_data"] = images_context(
+            [admin_level.id]
+            + list(child_cantons.values_list('id', flat=True))
+            + list(descendant_villages.values_list('id', flat=True))
         )
-
-        images_number = 5
-        completed = Attachment.objects.filter(
-            Q(adm__in=all_descendants) |
-            Q(task__activity__phase__village__in=all_descendants),
-            process_moment=Attachment.COMPLETED_INFRASTRUCTURE
-        ).filter(images_extensions_query)[:3]
-
-        in_progress = []
-        if not completed:
-            in_progress = Attachment.objects.filter(
-                Q(adm__in=all_descendants) |
-                Q(task__activity__phase__village__in=all_descendants),
-                process_moment=Attachment.INFRASTRUCTURE_IN_PROGRESS
-            ).filter(images_extensions_query)[:1]
-
-        community = Attachment.objects.filter(
-            Q(adm__in=all_descendants) |
-            Q(task__activity__phase__village__in=all_descendants),
-            process_moment=Attachment.COMMUNITY_PROCESS
-        ).filter(images_extensions_query)[:(images_number - len(completed) - len(in_progress))]
-
-        images = list(completed) + list(in_progress) + list(community)
-
-        context["images_data"] = {
-            "images": images,
-            "exists_at_least_image": len(images) != 0,
-            "first_image": images[0] if len(images) > 0 else None,
-        }
 
         # Aggregate population data from descendant villages
         population_aggregation = descendant_villages.aggregate(

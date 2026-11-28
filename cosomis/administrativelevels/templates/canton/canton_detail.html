@@ -36,7 +36,7 @@
 						{% for image in images_data.images %}
 							<div class="carousel-item {% if forloop.first %}active{% endif %}">
 								<a href="{% url 'administrativelevels:attachments' %}?{{ context_object_name }}={{ object.id }}">
-									<img class="d-block w-100 img-fluid" src="{{ image.url|imgAWSS3Filter }}"
+									<img class="d-block w-100 img-fluid" src="{{ image.url|imgAWSS3Filter }}" {% if forloop.counter > 2 %}loading="lazy"{% endif %}
 										 style="height: 500px; object-fit: cover;" alt="{% blocktranslate with name=object.name %}Photo of {{ name }}{% endblocktranslate %}{% if image.name %} — {{ image.name }}{% endif %}">
 								</a>
 							</div>

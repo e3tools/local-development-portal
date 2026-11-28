@@ -43,24 +43,17 @@ class CantonSummaryServiceVillagesSummaryTest(TestCase):
 
 class CantonSummaryServiceCarouselTest(TestCase):
 
-    @patch('administrativelevels.services.canton_summary_service.Attachment.objects')
-    @patch('administrativelevels.services.canton_summary_service.AdministrativeLevel.objects')
-    def test_carousel_returns_empty_list_when_no_attachments(self, mock_adm, mock_att):
+    @patch('administrativelevels.services.canton_summary_service.carousel_images', return_value=[])
+    def test_carousel_returns_empty_list_when_no_attachments(self, mock_carousel):
         """When no images exist, carousel returns []; template shows default."""
-        mock_att_qs = MagicMock()
-        mock_att.objects.filter.return_value = mock_att_qs
-        mock_att_qs.filter.return_value = mock_att_qs
-        mock_att_qs.__iter__ = lambda s: iter([])
-        mock_att_qs.__len__ = lambda s: 0
-        # Simulate slicing returning empty list
-        mock_att_qs.__getitem__ = lambda s, k: []
-
         canton = MagicMock(spec=AdministrativeLevel)
+        canton.id = 7
         canton.type = AdministrativeLevel.CANTON
 
         service = CantonSummaryService.__new__(CantonSummaryService)
         service._canton = canton
         service._child_villages = MagicMock()
+        service._child_villages.values_list.return_value = [8, 9]
 
         result = service.get_carousel_images()
         self.assertIsInstance(result, list)
