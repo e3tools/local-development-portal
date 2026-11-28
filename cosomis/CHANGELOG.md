@@ -3,6 +3,23 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (management commands)
+
+### Removed
+
+- 32 management commands (listed in `docs/code-supprime.md`): Togo versions
+  replaced by the `_bj` ones and old planning-cycle syncs (11), commands
+  unsafe on production data — fake endorsements, simulated funding, 100
+  training accounts with a shared password, random dates (6), commands that
+  no longer load (3), one-off fixes and imports already applied (12).
+
+### Changed
+
+- `docs/commandes-gestion.md`: the 25 commands kept, grouped by use (CouchDB
+  sync, new-needs pipeline, funded sub-projects, data quality, geography).
+- Real help texts for `1_syncvillagegeneral_bj`, `5_synctasks_bj` and
+  `7_updatetaskresponses_bj`.
+
 ## [Unreleased] — 2026-11-28 (views split)
 
 ### Changed

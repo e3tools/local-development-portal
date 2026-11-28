@@ -184,6 +184,8 @@ actions out of their reach server-side, not just in the template.
   `tests/test_removed_code.py` fails if a listed file comes back.
 - Commits use Conventional Commits style: `feat(scope): …`, `fix(scope): …`,
   `i18n: …`, etc. See `git log` for examples.
+- Management commands kept for Benin, by use: `docs/commandes-gestion.md`
+  (add a line there when you add one).
 - Production deployment (Docker Hub image + VM): `docs/deploiement-prod.md`.
   Keep its "next version" section (migrations, variables, post-deploy steps)
   up to date as work lands, and never write secret values in it.

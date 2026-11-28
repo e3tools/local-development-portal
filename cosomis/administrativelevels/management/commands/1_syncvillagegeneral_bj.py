@@ -4,7 +4,7 @@ from administrativelevels.models import AdministrativeLevel
 
 
 class Command(BaseCommand):
-    help = 'Description of your command'
+    help = 'Sync the administrative levels (name, type, parent) from the CouchDB "administrative_levels" database'
 
     def add_arguments(self, parser):
         # You can add command-line arguments here, if needed

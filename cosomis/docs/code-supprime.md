@@ -80,6 +80,38 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | `administrativelevels/tests/test_canton_summary_service.py` | Testait le service supprimé (couvert par `test_locality.py` et `test_canton_detail_view.py`) | benin/refactor-service-localite |
 | `administrativelevels/locality_stats.py` | Fusionné dans `administrativelevels/locality.py` | benin/refactor-service-localite |
 | `administrativelevels/views.py` | Découpé en paquet `administrativelevels/views/` (un module par thème) : reporter les changements dans le module concerné, ne pas recréer le fichier | benin/refactor-decoupage-vues |
+| `administrativelevels/management/commands/1_syncvillagegeneral.py` | Version Togo, remplacée par 1_syncvillagegeneral_bj | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/2_syncpriorities.py` | Version Togo, remplacée par 2_syncpriorities_bj | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/5_synctasks.py` | Version Togo, remplacée par 5_synctasks_bj | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/7_updatetaskresponses.py` | Version Togo, remplacée par 7_updatetaskresponses_bj | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/9_syncattachments.py` | Version Togo, remplacée par 9_syncattachments_bj | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/3_syncpopulation.py` | Synchro CouchDB de l'ancien cycle (Togo), sans équivalent Bénin utilisé | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/4_syncendorsement.py` | Ancien cycle ; les cases « porté par » viennent de populate_endorsed_booleans | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/6_updatecurrenttask.py` | Ancien cycle (Togo) | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/8_syncclimatecontribution.py` | Ancien cycle (Togo) | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/10_updatefacilitatorstoadminlevel.py` | Ancien cycle (Togo) | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/sync_service_infrastructure_togo.py` | Spécifique Togo | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/4_random_data.py` | Dangereuse : écrase les cases « porté par » avec des valeurs factices | benin/chore-commandes-gestion |
+| `investments/management/commands/simulate_mark_investments_funded.py` | Dangereuse : marque 843 besoins financés (simulation) | benin/chore-commandes-gestion |
+| `investments/management/commands/simulate_rollback_mark_investments_funded.py` | Rollback de la simulation ci-dessus | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/create_training_users.py` | Dangereuse : 100 comptes au mot de passe commun | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/remove_training_users.py` | Pendant de create_training_users | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/add_priorities_date.py` | Dangereuse : dates aléatoires | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/export_cdd_data.py` | Cassée (importe un modèle qui n'existe plus) | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/priorities_diagnostic.py` | Cassée (importe un modèle qui n'existe plus) | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/update_coso_subprojects_mis_export.py` | Cassée (dépendance thefuzz absente) | benin/chore-commandes-gestion |
+| `investments/management/commands/fix_forage_categorization.py` | Correctif ponctuel déjà appliqué | benin/chore-commandes-gestion |
+| `investments/management/commands/fix_forage_categorization_2.py` | Correctif ponctuel déjà appliqué | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/missing_demographics.py` | Correctif ponctuel déjà appliqué | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/resync_attachments.py` | Correctif ponctuel déjà appliqué | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/sync_proj_vill_coor.py` | Correctif ponctuel déjà appliqué | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/check_investments_consistency.py` | Contrôle ponctuel | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/check_missing_investments.py` | Contrôle ponctuel | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/ensures_the_compliance_of_securities_and_sectors.py` | Correctif ponctuel déjà appliqué | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/update_investment_description.py` | Correctif ponctuel déjà appliqué | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/sync_subprojects_from_excel.py` | Import ponctuel déjà appliqué | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/sync_subprojects_from_api.py` | Import ponctuel déjà appliqué | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/update_subprojects_attachments_by_api_mis.py` | Import ponctuel déjà appliqué | benin/chore-commandes-gestion |
 
 ## Routes (noms d'URL)
 
