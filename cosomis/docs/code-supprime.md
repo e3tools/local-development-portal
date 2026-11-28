@@ -79,6 +79,7 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | `administrativelevels/services/canton_summary_service.py` | Remplacé par le service commun `administrativelevels/locality.py` (`Locality`) | benin/refactor-service-localite |
 | `administrativelevels/tests/test_canton_summary_service.py` | Testait le service supprimé (couvert par `test_locality.py` et `test_canton_detail_view.py`) | benin/refactor-service-localite |
 | `administrativelevels/locality_stats.py` | Fusionné dans `administrativelevels/locality.py` | benin/refactor-service-localite |
+| `administrativelevels/views.py` | Découpé en paquet `administrativelevels/views/` (un module par thème) : reporter les changements dans le module concerné, ne pas recréer le fichier | benin/refactor-decoupage-vues |
 
 ## Routes (noms d'URL)
 

@@ -3,6 +3,20 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (views split)
+
+### Changed
+
+- `administrativelevels/views.py` (1,200 lines, 19 views) is split into the
+  package `administrativelevels/views/`: `search`, `profiles`, `priorities`,
+  `projects`, `attachments`, each with only the imports it uses (~160 unused
+  imports dropped). `views/__init__.py` re-exports every view, so URLs are
+  unchanged. No behaviour change (tests, 210 routes and query counts
+  identical).
+- `docs/workflow-branches.md`: how to port a change made to the old
+  `views.py` on another branch; the file is listed in
+  `docs/code-supprime.md` so it is not recreated by a merge.
+
 ## [Unreleased] — 2026-11-28 (dashboard groups)
 
 ### Fixed

@@ -20,6 +20,7 @@ lives). Anything above that is a thin GitLab-template shell.
 ```
 cosomis/
 ├── administrativelevels/   # Hierarchy, search, profiles, maps
+│   └── views/              # one module per theme (search, profiles, priorities, projects, attachments)
 ├── authentication/         # Login flows
 ├── cdd_funnel/             # CDD funnel views
 ├── cosomis/                # settings, root URLs, shared mixins/services
