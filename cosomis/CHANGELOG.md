@@ -3,6 +3,18 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (dead templates)
+
+### Removed
+
+- 38 templates included or rendered nowhere (~6,500 lines): old
+  profile pages (region / prefecture / canton / village copies), CVD and
+  geographical unit pages, the `django_unicorn` priorities pages, the old
+  cart / package / moderation pages, and the components only they used.
+  Each file is listed in `docs/code-supprime.md`; every parameterless route
+  answers as before (two routes already failed before this change and are
+  noted in the cleanup backlog).
+
 ## [Unreleased] — 2026-11-28 (gallery queries, stable pagination)
 
 ### Performance
