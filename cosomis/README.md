@@ -1,5 +1,7 @@
 # COSOMIS — Local Development Portal
 
+> **Déploiement Bénin** : la branche de référence est `benin-main` ; une branche `benin/<type>-<sujet>` par tâche. Voir [`docs/workflow-branches.md`](docs/workflow-branches.md) et [`docs/deploiement-prod.md`](docs/deploiement-prod.md).
+
 Django application for managing community-driven development data (administrative levels, investments, planning cycles) across multiple country datasets (Togo, Benin, …).
 
 ## Quick start

@@ -174,11 +174,21 @@ actions out of their reach server-side, not just in the template.
 
 ## How work usually ships
 
-- `develop2` is the shared integration branch — most feature PRs merge there.
-- Branch from `develop2`, prefix with `claude/` (Claude work) or `feature/`
-  (human work), open the PR back to `develop2`.
+- **Benin deployment: `benin-main` is the reference branch.** For every task,
+  branch `benin/<type>-<topic>` from `benin-main` (one topic per branch), run
+  the tests and `makemigrations --check`, update `CHANGELOG.md`, then
+  `git merge --no-ff` into `benin-main`. Full procedure (and how to bring in
+  changes from `main` / `develop2` without resurrecting removed code):
+  `docs/workflow-branches.md`.
+- `main` / `develop2` are the shared multi-country branches; don't work on
+  them directly for Benin.
+- Code removed on purpose is listed in `docs/code-supprime.md`;
+  `tests/test_removed_code.py` fails if a listed file comes back.
 - Commits use Conventional Commits style: `feat(scope): …`, `fix(scope): …`,
   `i18n: …`, etc. See `git log` for examples.
+- Production deployment (Docker Hub image + VM): `docs/deploiement-prod.md`.
+  Keep its "next version" section (migrations, variables, post-deploy steps)
+  up to date as work lands, and never write secret values in it.
 
 ## External integrations to know about (mostly stubbed locally)
 

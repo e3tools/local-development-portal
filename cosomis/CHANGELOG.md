@@ -3,6 +3,25 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (deployment guide)
+
+### Added
+
+- `docs/workflow-branches.md`: Git workflow for the Benin deployment —
+  `benin-main` is the reference branch, one `benin/<type>-<topic>` branch per
+  task merged with `--no-ff`, how to bring in changes from `main` /
+  `develop2`. `CLAUDE.md` and `README.md` point to it.
+- `docs/deploiement-prod.md`: production deployment procedure (checks before
+  the build, image build / verification / push, VM steps, rollback,
+  running an import command with a mounted folder, non-secret environment
+  variables, what to do for the next version, version history).
+
+### Changed
+
+- `.dockerignore` leaves out the data files of the one-off import scripts
+  (Excel, CSV, root-level JSON, photo and shapefile folders) and the docs:
+  they are not needed to run the app.
+
 ## [Unreleased] — 2026-11-28 (UserToken defaults)
 
 ### Fixed
