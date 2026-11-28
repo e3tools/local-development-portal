@@ -2,7 +2,7 @@
 Export tous les investments du secteur "Accès à l'eau"
 dont le type/secteur contient "Forage" ou "abreuvoir".
 
-Run: python manage.py shell < export_forage_abreuvoir.py
+Run: python manage.py shell < scripts/ponctuels/export_forage_abreuvoir.py   (from cosomis/)
 Output: forage_abreuvoir_export.csv (à la racine du projet)
 """
 import csv

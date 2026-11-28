@@ -3,6 +3,19 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (repository root)
+
+### Changed
+
+- UX sprint notes (`UX-SPRINT.md`, `sprint-plan-ux*.md`,
+  `design-improvements.md`, `UX-IMPROVEMENTS-REPORT.md`) archived in
+  `docs/archives/sprint-ux/`; the new-needs sync protocol moved to
+  `docs/protocole-synchro-nouveaux-besoins.md`.
+- One-off scripts (`match_new_subprojects.py`, `export_forage_abreuvoir.py`)
+  moved to `scripts/ponctuels/` (with a README); their output files
+  (root-level `*.json`, `*.csv`) are no longer tracked by Git (ignored, kept
+  locally). The stray root `messages.mo` is removed.
+
 ## [Unreleased] — 2026-11-28 (dead code)
 
 ### Removed
@@ -538,7 +551,7 @@ Measured on the local Benin data (queries / response time):
   database — it is the only one meant to run in production, and only
   against the already-arbitrated review file. Full protocol, decision
   thresholds, and known limitations documented in
-  `NEW_NEEDS_SYNC_PROTOCOL.md`.
+  `NEW_NEEDS_SYNC_PROTOCOL.md` (now `docs/protocole-synchro-nouveaux-besoins.md`).
 - **`config_data/resolved_needs_bj.json` ledger.** Every besoin arbitrated by
   the pipeline above (whether created, already-in-DB, or excluded) is keyed
   by a stable `no_sql_id` (`<couchdb_doc_id>:<sub_component>:<ranking>`).
