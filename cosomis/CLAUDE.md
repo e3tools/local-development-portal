@@ -220,9 +220,8 @@ bugs surface only against a real dataset.
   village coordinates, children stats) come from
   `administrativelevels/locality.py` (`Locality(level)`), which walks the
   subtree once. Don't re-walk parents / children in a view or a service.
-
 - Read the model first — many methods (`is_village()`, `get_villages_coordinates()`,
-  `get_all_descendants()`, `type_filter_q()`) already exist.
+  `type_filter_q()`) already exist.
 - Check `administrativelevels/templatetags/custom_tags.py` for existing
   template-tag patterns before adding a new one.
 - Default to **position in hierarchy** over **type string** for any logic

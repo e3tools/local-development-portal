@@ -407,16 +407,21 @@ class StatisticsView(View):
         # Fetch all completed-infrastructure image attachments in a single query
         # and group them in Python. The previous per-subproject query was an N+1
         # that fired one DB hit per pin (~12k queries, ~37s on the full dataset).
+        # Investments as a subquery rather than a list of ~13k ids sent back
+        # to the database; pins dropped above (NaN coordinates) are skipped.
+        pin_ids = {sp['id'] for sp in filtered_subprojects}
         attachments_by_investment = defaultdict(list)
         attachment_rows = (
             Attachment.objects.filter(
-                investment__id__in=[sp['id'] for sp in filtered_subprojects],
+                investment_id__in=Subquery(subprojects_with_coordinates.values('id')),
                 process_moment=Attachment.COMPLETED_INFRASTRUCTURE,
             )
             .filter(images_extensions_query)
-            .values_list('investment__id', 'url')
+            .values_list('investment_id', 'url')
         )
         for investment_id, url in attachment_rows:
+            if investment_id not in pin_ids:
+                continue
             urls = attachments_by_investment[investment_id]
             if len(urls) < 3:
                 urls.append(url)

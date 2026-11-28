@@ -3,6 +3,23 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (query tuning)
+
+### Changed
+
+- Carousel photos: the planning tasks of the locality are selected in a
+  subquery instead of joining task / activity / phase for every attachment
+  (35 ms → 5 ms on a commune; same photos, same order).
+- Dashboard statistics: map pin photos are fetched with a subquery instead of
+  a list of ~13,000 ids sent back to the database (same response).
+- `AdministrativeLevel.get_hierarchy_labels()` (filter labels on the
+  investments page, the dashboard and the gallery) reads the tree in one
+  query instead of one per depth: 5 queries fewer per page.
+- Indexes on the funding status, ranking, need status, task status and
+  attachment order were measured on the Benin data (14k needs, 28k tasks,
+  16k attachments): no noticeable gain (≤ 5 ms), so no migration added.
+- `CLAUDE.md`: drop the reference to the removed `get_all_descendants()`.
+
 ## [Unreleased] — 2026-11-28 (shared need filters)
 
 ### Changed
