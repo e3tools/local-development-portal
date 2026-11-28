@@ -3,6 +3,28 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (locality service)
+
+### Changed
+
+- **One service for the figures of a locality**:
+  `administrativelevels/locality.py` (`Locality(level)`) walks the subtree
+  once — one query per tree level, villages identified on the way — and
+  serves the population, the needs summary, the planning completion, the
+  carousel photos, the village coordinates and the children statistics. The
+  generic profile view (village / department / country), the commune and
+  arrondissement views, the search summary card, the gallery locality filter
+  and the "Priorities" tab use it instead of their own walks and aggregates.
+- The arrondissement page uses the same context keys as the others
+  (`population`, `needs`); `CantonSummaryService`, `locality_stats.py` and
+  `AdministrativeLevel.get_all_descendants()` are removed
+  (`docs/code-supprime.md`). Department and country pages no longer compute
+  the level's own planning cycle only to replace it.
+- Figures checked against the previous values on the five levels (population,
+  needs, costs, funded, planning completion): unchanged. Queries: country
+  41 → 24, department 39 → 24, commune 31 → 25, arrondissement 28 → 20.
+- `CLAUDE.md`: go through `Locality` for any figure of a locality.
+
 ## [Unreleased] — 2026-11-28 (repository root)
 
 ### Changed

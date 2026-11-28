@@ -21,6 +21,7 @@ from django.core.paginator import Paginator
 from django.db.models import Case, Count, F, IntegerField, Q, Sum, Value, When
 from django.utils.translation import gettext_lazy as _
 
+from administrativelevels.locality import descendant_ids_by_depth, descendant_village_ids  # noqa: F401 (re-exported)
 from administrativelevels.models import AdministrativeLevel, Category, Sector
 from investments.models import Investment
 
@@ -52,31 +53,6 @@ RANKINGS = (
 FILTER_KEYS = (
     "q", "category", "sector", "endorsed", "climate", "status", "ranking",
 )
-
-
-def descendant_ids_by_depth(level):
-    """[[children ids], [grandchildren ids], ...] below `level`, one query per depth."""
-    depths = []
-    frontier = [level.id]
-    while frontier:
-        frontier = list(
-            AdministrativeLevel.objects.filter(parent_id__in=frontier).values_list("id", flat=True)
-        )
-        if frontier:
-            depths.append(frontier)
-    return depths
-
-
-def descendant_village_ids(level):
-    """Ids of every village in the subtree of `level` (itself if it is a village)."""
-    if level.is_village():
-        return [level.id]
-    ids = [i for depth in descendant_ids_by_depth(level) for i in depth]
-    return list(
-        AdministrativeLevel.objects.filter(id__in=ids)
-        .filter(AdministrativeLevel.type_filter_q(AdministrativeLevel.VILLAGE))
-        .values_list("id", flat=True)
-    )
 
 
 class LocalityPriorities:

@@ -94,9 +94,6 @@ and the summary-card detail-URL resolver both do this.
 - `AdministrativeLevelSearchListView.get_queryset` filtered `type='Village'`
   and returned zero rows on Benin.
 - `VillageSearchForm.region` queryset was empty for the same reason.
-- `CantonSummaryService.__init__` still asserts
-  `canton.type == AdministrativeLevel.CANTON`. There is a follow-up task
-  open for this — see git log around `claude/eager-kare-0ed0de`.
 
 ### 2. `.env` lives at `cosomis/cosomis/.env`
 
@@ -218,6 +215,11 @@ verification, use the dev server and check the actual page — type-coupling
 bugs surface only against a real dataset.
 
 ## When you're unsure
+
+- Figures of a locality (population, needs, planning completion, photos,
+  village coordinates, children stats) come from
+  `administrativelevels/locality.py` (`Locality(level)`), which walks the
+  subtree once. Don't re-walk parents / children in a view or a service.
 
 - Read the model first — many methods (`is_village()`, `get_villages_coordinates()`,
   `get_all_descendants()`, `type_filter_q()`) already exist.

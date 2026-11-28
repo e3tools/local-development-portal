@@ -209,45 +209,45 @@ class CantonDetailViewPopulationContextTest(CantonDetailViewBaseTest):
         return response.context
 
     def test_canton_population_key_exists_in_context(self):
-        """Context must include canton_population dict."""
+        """Context must include the population dict."""
         ctx = self._get_context()
-        self.assertIn('canton_population', ctx)
+        self.assertIn('population', ctx)
 
     def test_total_population_is_sum_of_child_villages(self):
         """total must equal village_a.population + village_b.population."""
         ctx = self._get_context()
         expected = self.village_a.total_population + self.village_b.total_population
-        self.assertEqual(ctx['canton_population']['total'], expected)
+        self.assertEqual(ctx['population']['total'], expected)
 
     def test_men_population_is_aggregated(self):
         ctx = self._get_context()
         expected = self.village_a.population_men + self.village_b.population_men
-        self.assertEqual(ctx['canton_population']['men'], expected)
+        self.assertEqual(ctx['population']['men'], expected)
 
     def test_women_population_is_aggregated(self):
         ctx = self._get_context()
         expected = self.village_a.population_women + self.village_b.population_women
-        self.assertEqual(ctx['canton_population']['women'], expected)
+        self.assertEqual(ctx['population']['women'], expected)
 
     def test_young_population_is_aggregated(self):
         ctx = self._get_context()
         expected = self.village_a.population_young + self.village_b.population_young
-        self.assertEqual(ctx['canton_population']['young'], expected)
+        self.assertEqual(ctx['population']['young'], expected)
 
     def test_elder_population_is_aggregated(self):
         ctx = self._get_context()
         expected = self.village_a.population_elder + self.village_b.population_elder
-        self.assertEqual(ctx['canton_population']['elder'], expected)
+        self.assertEqual(ctx['population']['elder'], expected)
 
     def test_disabilities_population_is_aggregated(self):
         ctx = self._get_context()
         expected = self.village_a.population_handicap + self.village_b.population_handicap
-        self.assertEqual(ctx['canton_population']['disabilities'], expected)
+        self.assertEqual(ctx['population']['handicap'], expected)
 
     def test_ethnic_groups_population_is_aggregated(self):
         ctx = self._get_context()
         expected = self.village_a.population_minorities + self.village_b.population_minorities
-        self.assertEqual(ctx['canton_population']['minorities'], expected)
+        self.assertEqual(ctx['population']['minorities'], expected)
 
     def test_population_zero_when_no_child_villages(self):
         """An empty canton must return zeros, not None or crash."""
@@ -260,8 +260,8 @@ class CantonDetailViewPopulationContextTest(CantonDetailViewBaseTest):
             )
             response = self.client.get(url)
         ctx = response.context
-        self.assertEqual(ctx['canton_population']['total'], 0)
-        self.assertEqual(ctx['canton_population']['men'], 0)
+        self.assertEqual(ctx['population']['total'], 0)
+        self.assertEqual(ctx['population']['men'], 0)
 
 
 # ---------------------------------------------------------------------------
@@ -282,19 +282,19 @@ class CantonDetailViewVillagesSummaryContextTest(CantonDetailViewBaseTest):
     def test_villages_summary_key_exists_in_context(self):
         """Context must include villages_summary dict."""
         ctx = self._get_context()
-        self.assertIn('villages_summary', ctx)
+        self.assertIn('needs', ctx)
 
     def test_village_count_is_correct(self):
         """village_count must equal the number of direct child villages."""
         ctx = self._get_context()
-        self.assertEqual(ctx['villages_summary']['village_count'], 2)
+        self.assertEqual(ctx['needs']['village_count'], 2)
 
     def test_priority_count_counts_all_investments(self):
         """priority_count must reflect investments across all child villages."""
         inv_a = _make_investment(self.village_a, self.sector, cost=500_000)
         inv_b = _make_investment(self.village_b, self.sector, cost=750_000)
         ctx = self._get_context()
-        self.assertGreaterEqual(ctx['villages_summary']['priority_count'], 2)
+        self.assertGreaterEqual(ctx['needs']['needs'], 2)
         # Cleanup so other tests are not affected (setUpTestData is rolled back
         # automatically, but objects created in test methods are not)
         inv_a.delete()
@@ -305,23 +305,23 @@ class CantonDetailViewVillagesSummaryContextTest(CantonDetailViewBaseTest):
         inv_a = _make_investment(self.village_a, self.sector, cost=1_000_000)
         inv_b = _make_investment(self.village_b, self.sector, cost=2_000_000)
         ctx = self._get_context()
-        self.assertEqual(ctx['villages_summary']['total_estimated_cost'], 3_000_000)
+        self.assertEqual(ctx['needs']['cost'], 3_000_000)
         inv_a.delete()
         inv_b.delete()
 
     def test_villages_summary_zero_when_no_investments(self):
         """With no investments, cost and count must be 0, not None."""
         ctx = self._get_context()
-        self.assertEqual(ctx['villages_summary']['total_estimated_cost'], 0)
-        self.assertEqual(ctx['villages_summary']['priority_count'], 0)
+        self.assertEqual(ctx['needs']['cost'], 0)
+        self.assertEqual(ctx['needs']['needs'], 0)
 
     def test_villages_summary_required_keys_present(self):
         """All four required keys must be present in villages_summary."""
         ctx = self._get_context()
-        required_keys = {'village_count', 'cvd_count', 'priority_count', 'total_estimated_cost'}
+        required_keys = {'village_count', 'needs', 'funded', 'cost', 'funded_cost'}
         self.assertTrue(
-            required_keys.issubset(ctx['villages_summary'].keys()),
-            f"Missing keys: {required_keys - ctx['villages_summary'].keys()}"
+            required_keys.issubset(ctx['needs'].keys()),
+            f"Missing keys: {required_keys - ctx['needs'].keys()}"
         )
 
 
