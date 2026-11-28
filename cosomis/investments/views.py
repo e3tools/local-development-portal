@@ -1,25 +1,21 @@
-from datetime import datetime, timedelta
-from urllib.parse import urlencode
-
 from cosomis.mixins import PageMixin, LoginRequiredApproveRequiredMixin
-from django.conf import settings
 from django.contrib import messages
-from django.db.models import Subquery, Sum, Count
 from django.core.exceptions import PermissionDenied
-from django.http import Http404, HttpResponseRedirect
+from django.http import HttpResponseRedirect
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django import forms
 from django.views import generic
 
-from administrativelevels.models import AdministrativeLevel, Category, Sector, Project
+from administrativelevels.models import AdministrativeLevel, Category, Sector
 from static.config.datatable import get_datatable_config
 from usermanager.models import User
 from usermanager.roles import is_partner
 from .forms import AddToCartForm
+from . import filters as need_filters
 from . import cart as partner_cart
-from .models import Investment, Package, PackageFundedInvestment
+from .models import Investment, Package
 from utils.mixpanel.utils import track_user_activity
 
 
@@ -68,15 +64,8 @@ class IndexListView(
     form_class = AddToCartForm
     title = _("Investments")
 
-    # BJ context: added endorsed_by_chiefs for Notables & Chefferie group.
-    # Ids must match InvestmentModelViewSet.SUBPOPULATION_FILTER_FIELDS.
-    SUBPOPULATIONS = [
-        {"id": "endorsed_by_youth",         "name": _("Endorsed by youth")},
-        {"id": "endorsed_by_women",         "name": _("Endorsed by women")},
-        {"id": "endorsed_by_agriculturist", "name": _("Endorsed by agriculturist")},
-        {"id": "endorsed_by_pastoralist",   "name": _("Endorsed by ethnic minorities")},
-        {"id": "endorsed_by_chiefs",        "name": _("Endorsed by chiefs")},
-    ]
+    # "Endorsed by" choices, shared with the API and the profiles (investments/filters.py).
+    SUBPOPULATIONS = need_filters.as_options(need_filters.SUBPOPULATIONS)
 
     def post(self, request, *args, **kwargs):
         if "cart-submitted" in request.POST:
@@ -182,11 +171,10 @@ class IndexListView(
             )
 
         kwargs["subpopulations"] = self.SUBPOPULATIONS
+        kwargs["funding_statuses"] = need_filters.FUNDING_STATUSES
 
         kwargs["priorities"] = [
-            {"id": 1, "name": _("Priority 1")},
-            {"id": 2, "name": _("Priorities 1 and 2")},
-            {"id": 3, "name": _("All priorities")}
+            {"id": int(value), "name": label} for value, label in need_filters.RANKINGS
         ]
 
         kwargs["land_types"] = ['Grassland', 'Cropland', 'Savanna', 'Cropland Mosaic', 'Urban/Built-Up Land', 'Water']
@@ -314,13 +302,8 @@ class IndexListView(
             if key == "climate-contribution-filter":
                 resp["Climate contribution"] = _("Yes") if value == "True" else _("No")
 
-            if key == "priorities-filter":
-                if value == "1":
-                    resp["Priorities"] = _('Priority 1')
-                elif value == "2":
-                    resp["Priorities"] = _('Priorities 1 and 2')
-                else:
-                    resp["Priorities"] = _('All priorities')
+            if key == "priorities-filter" and value in dict(need_filters.RANKINGS):
+                resp["Priorities"] = dict(need_filters.RANKINGS)[value]
         return resp
 
     def form_valid(self, form):

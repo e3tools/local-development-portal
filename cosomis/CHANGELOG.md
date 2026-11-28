@@ -3,6 +3,25 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (shared need filters)
+
+### Changed
+
+- **One definition of the need filters**: `investments/filters.py` holds the
+  choices and the conditions of the "endorsed by", funding status and
+  village ranking filters. The investments page, its API, the dashboard and
+  the locality "Priorities" tab use it instead of their own copies (the
+  "endorsed by" list existed in four versions, the funding list in three).
+
+### Fixed
+
+- Investments page: the third ranking option said "All priorities" but kept
+  ranks 1 to 3 only; it now says "Priorities 1 to 3".
+- Dashboard: the funding filter lacked "Funded — not started" (1,426 needs);
+  it now offers the same four choices as the other pages, and its
+  statistics endpoint applies them.
+- Unused imports left in the investments and dashboard views.
+
 ## [Unreleased] — 2026-11-28 (locality service)
 
 ### Changed

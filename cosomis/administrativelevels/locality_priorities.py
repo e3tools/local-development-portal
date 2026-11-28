@@ -19,36 +19,18 @@ from functools import cached_property
 
 from django.core.paginator import Paginator
 from django.db.models import Case, Count, F, IntegerField, Q, Sum, Value, When
-from django.utils.translation import gettext_lazy as _
 
-from administrativelevels.locality import descendant_ids_by_depth, descendant_village_ids  # noqa: F401 (re-exported)
+from administrativelevels.locality import descendant_village_ids  # noqa: F401 (re-exported)
 from administrativelevels.models import AdministrativeLevel, Category, Sector
+from investments import filters as need_filters
 from investments.models import Investment
 
 PAGE_SIZE = 25
 
-# Keys must be Investment boolean fields (whitelisted before any filter()).
-SUBPOPULATIONS = (
-    ("endorsed_by_youth", _("Youth")),
-    ("endorsed_by_chiefs", _("Notables & Chefferie")),
-    ("endorsed_by_women", _("Women")),
-    ("endorsed_by_pastoralist", _("Ethnic minorities")),
-    ("endorsed_by_agriculturist", _("Agriculturist")),
-)
-
-# Same choices and statuses as the funding filter of the investments page.
-FUNDING_STATUSES = (
-    ("not_funded", _("Unfunded needs")),
-    ("funded_not_started", _("Funded — not started")),
-    ("in_progress", _("Funded — in progress")),
-    ("completed", _("Funded — completed")),
-)
-
-RANKINGS = (
-    ("1", _("Priority 1")),
-    ("2", _("Priorities 1 and 2")),
-    ("3", _("Priorities 1 to 3")),
-)
+# Choices shared with the investments page and the dashboard.
+SUBPOPULATIONS = need_filters.SUBPOPULATIONS
+FUNDING_STATUSES = need_filters.FUNDING_STATUSES
+RANKINGS = need_filters.RANKINGS
 
 FILTER_KEYS = (
     "q", "category", "sector", "endorsed", "climate", "status", "ranking",
@@ -135,27 +117,17 @@ class LocalityPriorities:
             if sectors:
                 qs = qs.filter(sector_id__in=sectors)
 
-        endorsed = Q()
-        for field in p.getlist("endorsed"):
-            if field in dict(SUBPOPULATIONS):
-                endorsed |= Q(**{field: True})
-        if endorsed:
-            qs = qs.filter(endorsed)
+        qs = qs.filter(need_filters.subpopulation_q(p.getlist("endorsed")))
 
         climate = p.get("climate", "")
         if climate in ("yes", "no"):
             qs = qs.filter(climate_contribution=(climate == "yes"))
 
-        statuses = [
-            Investment.FUNDING_FILTER_STATUSES[v]
-            for v in p.getlist("status") if v in Investment.FUNDING_FILTER_STATUSES
-        ]
+        statuses = need_filters.funding_statuses(p.getlist("status"))
         if statuses:
             qs = qs.filter(project_status__in=statuses)
 
-        ranking = p.get("ranking", "")
-        if ranking in dict(RANKINGS):
-            qs = qs.filter(ranking__lte=int(ranking))
+        qs = qs.filter(need_filters.ranking_q(p.get("ranking", "")))
 
         return qs
 

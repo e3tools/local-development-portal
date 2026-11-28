@@ -1,8 +1,7 @@
 import math
 from collections import defaultdict
-from xml.sax.handler import property_interning_dict
 
-from django.db.models import Count, Q, Subquery, F, Sum, Case, When, Value, IntegerField
+from django.db.models import Count, Q, Subquery, F, Sum
 from django.http import JsonResponse
 from django.views import View
 
@@ -12,7 +11,8 @@ from rest_framework.viewsets import ReadOnlyModelViewSet
 from rest_framework.response import Response
 
 from administrativelevels.models import AdministrativeLevel, Sector, Project, GeoSegment
-from .models import Investment, PackageFundedInvestment, Attachment
+from . import filters as need_filters
+from .models import Investment, Attachment
 from .serializers import InvestmentSerializer
 from cosomis.constants import IMAGE_EXTENSIONS
 from usermanager.permissions import IsApprovedUser
@@ -126,13 +126,7 @@ class InvestmentModelViewSet(ReadOnlyModelViewSet):
     )
 
     # Allowed "subpopulation-filter" values (Investment boolean fields)
-    SUBPOPULATION_FILTER_FIELDS = (
-        "endorsed_by_youth",
-        "endorsed_by_women",
-        "endorsed_by_agriculturist",
-        "endorsed_by_pastoralist",
-        "endorsed_by_chiefs",
-    )
+    SUBPOPULATION_FILTER_FIELDS = need_filters.SUBPOPULATION_FIELDS
 
     @staticmethod
     def _totals(qs):
@@ -227,12 +221,7 @@ class InvestmentModelViewSet(ReadOnlyModelViewSet):
 
         # Multi-select: "endorsed by at least one of the selected groups".
         # Only whitelisted field names are used, never the raw querystring.
-        subpopulation_q = Q()
-        for field in self.request.GET.getlist("subpopulation-filter"):
-            if field in self.SUBPOPULATION_FILTER_FIELDS:
-                subpopulation_q |= Q(**{field: True})
-        if subpopulation_q:
-            queryset = queryset.filter(subpopulation_q)
+        queryset = queryset.filter(need_filters.subpopulation_q(self.request.GET.getlist("subpopulation-filter")))
 
         if "climate-contribution-filter" in self.request.GET and self.request.GET[
             "climate-contribution-filter"
@@ -241,27 +230,12 @@ class InvestmentModelViewSet(ReadOnlyModelViewSet):
                 climate_contribution=self.request.GET["climate-contribution-filter"]
             )
 
-        if "priorities-filter" in self.request.GET and self.request.GET[
-            "priorities-filter"
-        ] not in ["", None]:
-            priorities = [1]
-            if self.request.GET["priorities-filter"] == '2':
-                priorities.append(2)
-            elif self.request.GET["priorities-filter"] == '3':
-                priorities.append(2)
-                priorities.append(3)
-            queryset = queryset.filter(
-                ranking__in=priorities
-            )
+        queryset = queryset.filter(need_filters.ranking_q(self.request.GET.get("priorities-filter", "")))
 
         # BJ context: 3-state funding filter replacing the old true/false binary.
         # not_funded = unfunded needs, in_progress = funded and ongoing,
         # completed = funded and done. Empty = show all.
-        funded_statuses = [
-            self.FUNDED_FILTER_STATUSES[v]
-            for v in self.request.GET.getlist("is-funded-filter")
-            if v in self.FUNDED_FILTER_STATUSES
-        ]
+        funded_statuses = need_filters.funding_statuses(self.request.GET.getlist("is-funded-filter"))
         if funded_statuses:
             queryset = queryset.filter(project_status__in=funded_statuses)
 
@@ -331,14 +305,10 @@ class StatisticsView(View):
         elif region_id and region_id is not None:
             filters &= Q(administrative_level__parent__parent__parent__parent__id=region_id)
 
-        # BJ context: 3-state filter replacing the old single project_status value.
-        if project_status:
-            if project_status == 'not_funded':
-                filters &= Q(project_status=Investment.NOT_FUNDED)
-            elif project_status == 'in_progress':
-                filters &= Q(project_status=Investment.IN_PROGRESS)
-            elif project_status == 'completed':
-                filters &= Q(project_status=Investment.COMPLETED)
+        # Same funding choices as the investments page (investments/filters.py).
+        statuses = need_filters.funding_statuses([project_status]) if project_status else []
+        if statuses:
+            filters &= Q(project_status__in=statuses)
 
         if organization and organization is not None:
             filters &= Q(funded_by__organization__id=organization)
