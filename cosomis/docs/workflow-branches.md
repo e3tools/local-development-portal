@@ -51,7 +51,10 @@ git branch -d benin/<type>-<sujet>                      # la branche de tâche p
 
 ## Code hérité
 
-Certains éléments viennent du déploiement togolais ou d'anciennes versions (synchronisation CouchDB, commandes de gestion numérotées `1_…` à `10_…`, anciens tableaux de bord). Ils ne sont supprimés qu'après arbitrage, et sont signalés comme « hérité » dans le code. Ce qui est supprimé est consigné dans `docs/code-supprime.md`.
+Certains éléments viennent du déploiement togolais ou d'anciennes versions. Ils ne sont supprimés qu'après arbitrage, et ce qui est supprimé est consigné dans `docs/code-supprime.md`.
+
+- **Arbitré (2026-11)** : les commandes de gestion Togo, ponctuelles ou cassées sont supprimées ; les 25 commandes conservées sont décrites dans `docs/commandes-gestion.md`. Le client CouchDB `no_sql_client.py` est **conservé et actif** (synchro Bénin `*_bj`, pipeline des nouveaux besoins) ; `cdd_client.py` et les fonctions animateurs de `cosomis/utils.py` sont supprimés.
+- **Reste à arbitrer** : anciens tableaux de bord, CVD, unités géographiques, page de création de niveau administratif.
 
 ## Liens utiles
 

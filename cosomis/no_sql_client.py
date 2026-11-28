@@ -1,5 +1,6 @@
-# LEGACY (to be arbitrated): CouchDB client used by the CDD synchronisation of earlier
-# versions (management commands 1_... to 10_..., cdd_client.py). Kept until a decision is made.
+# CouchDB client (NO_SQL_* settings): the facilitators' app data. Used by the Benin
+# sync commands (*_bj) and the new-needs pipeline (extract_new_needs_bj); see
+# docs/commandes-gestion.md.
 from django.conf import settings
 
 
