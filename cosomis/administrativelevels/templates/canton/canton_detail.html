@@ -77,27 +77,27 @@
 						</tr>
 						<tr>
 							<td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Young" %}</td>
-							<td class="border-0 p-0 pr-2 text-right">{{ canton_population.young|intcomma }}</td>
+							<td class="border-0 p-0 pr-2 text-right">{{ canton_population.young|default:"—"|intcomma }}</td>
 						</tr>
 						<tr>
 							<td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Elder" %}</td>
-							<td class="border-0 p-0 pr-2 text-right">{{ canton_population.elder|intcomma }}</td>
+							<td class="border-0 p-0 pr-2 text-right">{{ canton_population.elder|default:"—"|intcomma }}</td>
 						</tr>
 						<tr>
 							<td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Persons with disabilities" %}</td>
-							<td class="border-0 p-0 pr-2 text-right">{{ canton_population.disabilities|intcomma }}</td>
+							<td class="border-0 p-0 pr-2 text-right">{{ canton_population.disabilities|default:"—"|intcomma }}</td>
 						</tr>
 						<tr>
 							<td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Agriculturists" %}</td>
-							<td class="border-0 p-0 pr-2 text-right">{{ canton_population.agriculturists|intcomma }}</td>
+							<td class="border-0 p-0 pr-2 text-right">{{ canton_population.agriculturists|default:"—"|intcomma }}</td>
 						</tr>
 						<tr>
 							<td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Breeders" %}</td>
-							<td class="border-0 p-0 pr-2 text-right">{{ canton_population.pastoralists|intcomma }}</td>
+							<td class="border-0 p-0 pr-2 text-right">{{ canton_population.pastoralists|default:"—"|intcomma }}</td>
 						</tr>
 						<tr>
 							<td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Ethnic groups" %}</td>
-							<td class="border-0 p-0 pr-2 text-right">{{ canton_population.minorities|intcomma }}</td>
+							<td class="border-0 p-0 pr-2 text-right">{{ canton_population.minorities|default:"—"|intcomma }}</td>
 						</tr>
 						</tbody>
 					</table>
@@ -114,20 +114,13 @@
 							<td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Number of Villages" %}</td>
 							<td class="border-0 p-0 pr-2 text-right">{{ villages_summary.village_count }}</td>
 						</tr>
+						{% if villages_summary.cvd_count %}
 						<tr>
 							<td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Number of CVDs" %}</td>
 							<td class="border-0 p-0 pr-2 text-right">{{ villages_summary.cvd_count }}</td>
 						</tr>
-						<tr>
-							<td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Priorities Identified" %}</td>
-							<td class="border-0 p-0 pr-2 text-right">{{ villages_summary.priority_count }}</td>
-						</tr>
-						<tr>
-							<td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Total Estimated Cost" %}</td>
-							<td class="border-0 p-0 pr-2 text-right">{{ villages_summary.total_estimated_cost|intcomma }}
-								FCFA
-							</td>
-						</tr>
+						{% endif %}
+						{% include 'shared/needs_summary_rows.html' %}
 						</tbody>
 					</table>
 				</div>
@@ -141,11 +134,11 @@
 				<div class="card-body">
 					<div class="col-12">
 						<ul class="nav nav-tabs">
-							<!-- <li class="nav-item btn p-0">
+							<li class="nav-item btn p-0">
 								<a class="nav-link active" data-toggle="tab" href="#priorities">
 									{% translate "Priorities" %}
 								</a>
-							</li> -->
+							</li>
 							<li class="nav-item btn p-0 pl-2 pr-2">
 								<a class="nav-link" data-toggle="tab" href="#villages">
 									{% translate "Villages" %}
@@ -166,18 +159,13 @@
 									{% translate "Climate" %}
 								</a>
 							</li>
-							<li class="nav-item btn p-0 pl-2 pr-2">
-								<a class="nav-link" data-toggle="tab" href="#subprojects">
-									{% translate "Subprojects" %}
-								</a>
-							</li>
 						</ul>
 
 						<div class="tab-content">
-							<!-- <div id="priorities" class="tab-pane fade">
-								{% include 'canton/tabs/priorities.html' %}
-							</div> -->
-							<div id="villages" class="tab-pane active">
+							<div id="priorities" class="tab-pane active">
+								{% include 'shared/locality_priorities_container.html' %}
+							</div>
+							<div id="villages" class="tab-pane fade">
 								<div class="table-responsive">
 									<table class="table table-bordered">
 										<thead>
@@ -228,95 +216,6 @@
 							</div>
 							<div id="climate" class="tab-pane fade position-relative">
 								{% include 'climate/tabs/mapbox.html' %}
-							</div>
-							<div id="subprojects" class="tab-pane fade">
-								{% if subprojects.count == 0 %}
-									<h3>{% translate 'You have no Sub-projects' %}</h3>
-								{% else %}
-									<div class="table-responsive">
-										<table class="table table-bordered">
-											<thead>
-											<tr>
-												<th class="align-middle" rowspan="2">{% translate 'Ranking' %}</th>
-												<th class="align-middle"
-													rowspan="2">{% translate 'Sub-project priorities' %}</th>
-												<th class="align-middle" colspan="5">{% translate 'Priorities' %}</th>
-												<!-- <th class="align-middle" rowspan="2">{% translate 'Beneficiaries' %}</th> -->
-												<th class="align-middle"
-													rowspan="2">{% translate 'Estimated cost' %}</th>
-												<th class="align-middle" rowspan="2">{% translate 'Funded by' %}</th>
-												<th class="align-middle"
-													rowspan="2">{% translate 'Climate contribution' %}</th>
-												<th class="align-middle" rowspan="2">{% translate 'Actions' %}</th>
-											</tr>
-											<tr>
-												<th class="bg-green rounded-0 border-sides-0 white-font pointer-event align-content-center"
-													title="{% translate 'Youth' %}" data-toggle="tooltip"
-													data-placement="top">
-													<span>J</span>
-												</th>
-												<th class="bg-yellow rounded-0 border-sides-0 white-font pointer-event align-content-center"
-													title="{% translate 'Notables & Chefferie' %}" data-toggle="tooltip"
-													data-placement="top">
-													<span>N&C</span>
-												</th>
-												<th class="bg-blue rounded-0 border-sides-0 white-font pointer-event align-content-center"
-													title="{% translate 'Women' %}" data-toggle="tooltip"
-													data-placement="top">
-													<span>F</span>
-												</th>
-												<th class="bg-orange rounded-0 border-sides-0 white-font pointer-event align-content-center"
-													title="{% translate 'Ethnic minorities' %}" data-toggle="tooltip"
-													data-placement="top">
-													<span>ME</span>
-												</th>
-												<th class="bg-green rounded-0 border-sides-0 white-font pointer-event align-content-center"
-													title="{% translate 'Agriculturist' %}" data-toggle="tooltip"
-													data-placement="top">
-													<span>AE</span>
-												</th>
-											</tr>
-											</thead>
-											<tbody>
-											{% for subproject in subprojects %}
-												<tr>
-													<td>{{ subproject.ranking }}{% if subproject.sub_component %} (SC{{ subproject.sub_component }}){% endif %}</td>
-													{% if subproject.title == "Autre" %}
-														<td class="border-sides--light">
-															<a href="" data-container="body" data-toggle="popover"
-															   data-placement="top" data-trigger="hover" data-content="
-																	{% if subproject.description %}{{ subproject.description }}{% else %}-{% endif %}">
-																{{ subproject.title }}
-															</a>
-														</td>
-													{% else %}
-														<td class="border-sides--light">{{ subproject.title }}</td>
-													{% endif %}
-													<td class="border-sides--light">
-														{% if subproject.endorsed_groups.youth %}✓{% endif %}</td>
-													<td class="border-sides--light">
-														{% if subproject.endorsed_groups.chiefs %}✓{% endif %}</td>
-													<td class="border-sides--light">
-														{% if subproject.endorsed_groups.women %}✓{% endif %}</td>
-													<td class="border-sides--light">
-														{% if subproject.endorsed_groups.minorities %}✓{% endif %}</td>
-													<td class="border-sides--light">
-														{% if subproject.endorsed_groups.farmers %}✓{% endif %}</td>
-													<!-- <td class="border-sides--light">{{ subproject.beneficiaries }}</td> -->
-													<td class="border-sides--light">{{ subproject.estimated_cost|intcomma }}</td>
-													<td class="border-sides--light">{{ subproject.funded_by.name }}</td>
-													<td class="border-sides--light">
-														{% if subproject.climate_contribution %}
-															{{ subproject.climate_contribution_text }}{% else %}
-															{% translate "No" %}{% endif %}</td>
-													<td><i class="nav-icon fa fa-bars" data-toggle="modal"
-														   data-target="#exampleModal"></i></td>
-												</tr>
-											{% endfor %}
-											</tbody>
-										</table>
-									</div>
-								{% endif %}
 							</div>
 						</div>
 					</div>
@@ -407,107 +306,13 @@
         });
 	</script>
 
-	<!-- Priorities script -->
 	<script type="text/javascript">
-        $(document).ready(function () {
-            $('[data-toggle="tooltip"]').tooltip();
-
-            function initCantonPrioritiesDT() {
-                // Investment Types table (sub-tab 1)
-                var $typeTable = $('#priorities-investments-type-tab .canton-priorities-dt');
-                if ($typeTable.length && !$.fn.DataTable.isDataTable($typeTable)) {
-                    $typeTable.DataTable({
-                        searching: false,
-                        columnDefs: [{orderable: false, targets: [4, 5, 6, 7, 12]}]
-                    });
-                }
-
-                // Individual Villages table (sub-tab 2)
-                var $villagesTable = $('#priorities-villages-tab .canton-priorities-dt');
-                if ($villagesTable.length && !$.fn.DataTable.isDataTable($villagesTable)) {
-                    $villagesTable.DataTable({
-                        searching: false,
-                        columnDefs: [{orderable: false, targets: [3, 4, 5, 6, 10]}]
-                    });
-                }
+        // Tooltips of the priorities table, which HTMX swaps in after load.
+        document.addEventListener('htmx:afterSwap', function (evt) {
+            if (evt.detail.target.id === 'locality-priorities') {
+                $('#locality-priorities [data-toggle="tooltip"]').tooltip();
             }
-
-            if ($('#priorities').hasClass('active')) {
-                initCantonPrioritiesDT();
-            }
-
-            $('a[data-toggle="tab"][href="#priorities"]').on('shown.bs.tab', function () {
-                initCantonPrioritiesDT();
-            });
-
-            $('button[data-toggle="pill"]').on('shown.bs.tab', function () {
-                initCantonPrioritiesDT();
-            });
-
-            document.addEventListener('htmx:afterOnLoad', function (evt) {
-                if (evt.detail.target.id === 'priorities') {
-                    var activeTabId = localStorage.getItem('activePriorityTab');
-                    if (activeTabId) {
-                        var $tabButton = $('#' + activeTabId);
-                        if ($tabButton.length) {
-                            $('#priorities .nav-link, #priorities .nav-item button').removeClass('active').attr('aria-selected', 'false');
-                            $('#priorities .tab-pane').removeClass('show active');
-
-                            $tabButton.addClass('active').attr('aria-selected', 'true');
-                            var target = $tabButton.attr('data-target') || $tabButton.attr('href');
-                            $(target).addClass('show active');
-                        }
-                    }
-
-                    initCantonPrioritiesDT();
-                    $('[data-toggle="tooltip"]').tooltip();
-                }
-            });
-
-            $(document).on('shown.bs.tab', '#priorities button[data-toggle="pill"]', function (e) {
-                localStorage.setItem('activePriorityTab', e.target.id);
-            });
-
-            $('.submit-reset').on('click', function () {
-                $('#reset-hidden-id').attr('value', 'true');
-                $('#filter-form').submit();
-            });
-
-            // Loading feedback while the filter triggers a full-page reload (S17).
-            $(document).on('submit', '#filter-form', function () {
-                $('#priorities-loading').css('opacity', 1);
-                $('#filter-form').find('input[type="submit"], .submit-reset').prop('disabled', true);
-            });
-
-            $('#category-select-id').on('change', function () {
-                change_sectors_selects($(this), $('#sector-select-id'), [])
-            });
-
-            function change_sectors_selects(select_input, select_to_fill) {
-                let selected_value = select_input.find(":selected").val();
-
-                if (selected_value != '') {
-                    let base_url = "{% url 'investments:home_investments' %}";
-                    $.ajax({
-                        type: "POST",
-                        url: base_url + "ajax/sectors",
-                        data: {
-                            value: selected_value,
-                            csrfmiddlewaretoken: '{{ csrf_token }}',
-                        },
-                        success: function (response) {
-                            select_to_fill.html("<option selected value=''>" + select_to_fill.attr('empty-option') + "</option>");
-                            response.values.forEach((element) => {
-                                select_to_fill.html(select_to_fill.html() + "<option value='" + element.id + "'>" + element.name + "</option>");
-                            })
-                        }
-                    });
-                    select_to_fill.prop('disabled', false);
-                } else {
-                    select_to_fill.prop('disabled', 'disabled');
-                    select_to_fill.html("<option selected value=''>" + select_to_fill.attr('empty-option') + "</option>");
-                }
-            };        });
+        });
 	</script>
 
 	<script>

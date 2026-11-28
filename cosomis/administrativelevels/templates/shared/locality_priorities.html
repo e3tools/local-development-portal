@@ -1,0 +1,238 @@
+{% load i18n humanize %}
+{% comment %}
+Priorities of every village below a locality (arrondissement, commune,
+department, country). Rendered by LocalityPrioritiesView and swapped into
+#locality-priorities by HTMX; every filter is a GET parameter.
+{% endcomment %}
+{% url 'administrativelevels:locality_priorities' level.id as partial_url %}
+
+<form id="lp-filters" class="lp-filters mb-3" hx-get="{{ partial_url }}"
+      hx-target="#locality-priorities" hx-swap="innerHTML" hx-indicator="#lp-loading"
+      hx-trigger="submit, keyup changed delay:500ms from:#lp-search">
+
+	<div class="form-row">
+		{% for select in adm_selects %}
+			<div class="col-6 col-md-4 col-lg-3 form-group mb-2">
+				<label class="small font-weight-bold mb-1" for="lp-{{ select.name }}">{{ select.label }}</label>
+				<select class="form-control form-control-sm lp-select" name="{{ select.name }}" id="lp-{{ select.name }}">
+					<option value="">{% translate 'All' %}</option>
+					{% for option in select.options %}
+						<option value="{{ option.id }}" {% if option.id == select.selected %}selected{% endif %}>{{ option.name }}</option>
+					{% endfor %}
+				</select>
+			</div>
+		{% endfor %}
+	</div>
+
+	<div class="form-row">
+		<div class="col-12 col-md-4 col-lg-3 form-group mb-2">
+			<label class="small font-weight-bold mb-1" for="lp-search">{% translate 'Search' %}</label>
+			<input type="search" class="form-control form-control-sm" name="q" id="lp-search"
+			       value="{{ params.q|default:'' }}" placeholder="{% translate 'Need title…' %}">
+		</div>
+		<div class="col-6 col-md-4 col-lg-3 form-group mb-2">
+			<label class="small font-weight-bold mb-1" for="lp-status">{% translate 'Funding status' %}</label>
+			<select class="form-control form-control-sm lp-select" name="status" id="lp-status" multiple data-placeholder="{% translate 'All' %}">
+				{% for value, label in funding_statuses %}
+					<option value="{{ value }}" {% if value in selected.status %}selected{% endif %}>{{ label }}</option>
+				{% endfor %}
+			</select>
+		</div>
+		<div class="col-6 col-md-4 col-lg-3 form-group mb-2">
+			<label class="small font-weight-bold mb-1" for="lp-category">{% translate 'Sector' %}</label>
+			<select class="form-control form-control-sm lp-select" name="category" id="lp-category" multiple data-placeholder="{% translate 'All' %}">
+				{% for category in categories %}
+					<option value="{{ category.id }}" {% if category.id|stringformat:"s" in selected.category %}selected{% endif %}>{{ category.name }}</option>
+				{% endfor %}
+			</select>
+		</div>
+		<div class="col-6 col-md-4 col-lg-3 form-group mb-2">
+			<label class="small font-weight-bold mb-1" for="lp-sector">{% translate 'Type' %}</label>
+			<select class="form-control form-control-sm lp-select" name="sector" id="lp-sector" multiple
+			        data-placeholder="{% if sectors %}{% translate 'All' %}{% else %}{% translate 'Choose a sector first' %}{% endif %}"
+			        {% if not sectors %}disabled{% endif %}>
+				{% for sector in sectors %}
+					<option value="{{ sector.id }}" {% if sector.id|stringformat:"s" in selected.sector %}selected{% endif %}>{{ sector.name }}</option>
+				{% endfor %}
+			</select>
+		</div>
+		<div class="col-6 col-md-4 col-lg-3 form-group mb-2">
+			<label class="small font-weight-bold mb-1" for="lp-endorsed">{% translate 'Endorsed by' %}</label>
+			<select class="form-control form-control-sm lp-select" name="endorsed" id="lp-endorsed" multiple data-placeholder="{% translate 'All' %}">
+				{% for value, label in subpopulations %}
+					<option value="{{ value }}" {% if value in selected.endorsed %}selected{% endif %}>{{ label }}</option>
+				{% endfor %}
+			</select>
+		</div>
+		<div class="col-6 col-md-4 col-lg-3 form-group mb-2">
+			<label class="small font-weight-bold mb-1" for="lp-ranking">{% translate 'Ranking' %}</label>
+			<select class="form-control form-control-sm lp-select" name="ranking" id="lp-ranking">
+				<option value="">{% translate 'All' %}</option>
+				{% for value, label in rankings %}
+					<option value="{{ value }}" {% if params.ranking == value %}selected{% endif %}>{{ label }}</option>
+				{% endfor %}
+			</select>
+		</div>
+		<div class="col-6 col-md-4 col-lg-3 form-group mb-2">
+			<label class="small font-weight-bold mb-1" for="lp-climate">{% translate 'Climate contribution' %}</label>
+			<select class="form-control form-control-sm lp-select" name="climate" id="lp-climate">
+				<option value="">{% translate 'All' %}</option>
+				<option value="yes" {% if params.climate == 'yes' %}selected{% endif %}>{% translate 'Yes' %}</option>
+				<option value="no" {% if params.climate == 'no' %}selected{% endif %}>{% translate 'No' %}</option>
+			</select>
+		</div>
+	</div>
+</form>
+<script>
+	// Same select2 widgets as the investments page. select2 fires jQuery events
+	// that HTMX does not hear, so a change re-submits the form explicitly.
+	(function () {
+		var form = document.getElementById('lp-filters');
+		if (!form || !window.jQuery || !jQuery.fn.select2) { return; }
+		jQuery(form).find('select.lp-select').each(function () {
+			var options = {language: '{{ LANGUAGE_CODE|default:"fr" }}', width: '100%'};
+			// Single selects show their "All" option; multiple ones a placeholder.
+			if (this.multiple) { options.placeholder = jQuery(this).data('placeholder') || ''; }
+			jQuery(this).select2(options);
+		}).on('change', function () {
+			htmx.trigger(form, 'submit');
+		});
+	})();
+</script>
+
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-2">
+	<div class="lp-totals small text-muted" aria-live="polite">
+		{% blocktranslate trimmed count counter=totals.count with count_fmt=totals.count|intcomma villages=totals.villages|intcomma %}
+			<strong>{{ count_fmt }}</strong> need in {{ villages }} village(s)
+		{% plural %}
+			<strong>{{ count_fmt }}</strong> needs in {{ villages }} village(s)
+		{% endblocktranslate %}
+		· {% translate 'Estimated cost' %} <strong>{{ totals.cost|default:0|intcomma }} FCFA</strong>
+		· {% translate 'Funded' %} <strong>{{ totals.funded|intcomma }}</strong>
+		<span id="lp-loading" class="htmx-indicator ml-2"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> {% translate 'Loading…' %}</span>
+	</div>
+	{% if active_filter_count %}
+		<button type="button" class="btn btn-sm btn-outline-secondary"
+		        hx-get="{{ partial_url }}" hx-target="#locality-priorities" hx-swap="innerHTML">
+			<i class="fas fa-times" aria-hidden="true"></i>
+			{% blocktranslate trimmed count counter=active_filter_count %}Clear {{ counter }} filter{% plural %}Clear {{ counter }} filters{% endblocktranslate %}
+		</button>
+	{% endif %}
+</div>
+
+{% if not page_obj.object_list %}
+	{% if active_filter_count %}
+		{% translate 'No need matches these filters' as empty_title %}
+		{% translate 'Change or clear the filters to see more needs.' as empty_message %}
+	{% else %}
+		{% translate 'No priorities yet' as empty_title %}
+		{% translate 'No investment priorities have been recorded here yet.' as empty_message %}
+	{% endif %}
+	{% include 'common/empty_state.html' with title=empty_title message=empty_message icon='fas fa-list-ul' %}
+{% else %}
+	<div class="table-responsive">
+		<table class="table table-bordered table-sm lp-table mb-2">
+			<thead>
+			<tr>
+				<th class="align-middle" rowspan="2">{% translate 'Village' %}</th>
+				<th class="align-middle" rowspan="2">{% translate 'Need' %}</th>
+				<th class="align-middle" rowspan="2">{% translate 'Sector' %}</th>
+				<th class="align-middle text-center" colspan="5">{% translate 'Prioritized by' %}</th>
+				<th class="align-middle text-center" rowspan="2" title="{% translate 'Rank of the need in the village' %}">{% translate 'Rank' %}</th>
+				<th class="align-middle text-right" rowspan="2">{% translate 'Estimated cost' %}</th>
+				<th class="align-middle" rowspan="2">{% translate 'Status' %}</th>
+				<th class="align-middle" rowspan="2"><span class="sr-only">{% translate 'Actions' %}</span></th>
+			</tr>
+			<tr>
+				<th class="bg-green rounded-0 white-font text-center" title="{% translate 'Youth' %}" data-toggle="tooltip">J</th>
+				<th class="bg-yellow rounded-0 white-font text-center" title="{% translate 'Notables & Chefferie' %}" data-toggle="tooltip">N&amp;C</th>
+				<th class="bg-blue rounded-0 white-font text-center" title="{% translate 'Women' %}" data-toggle="tooltip">F</th>
+				<th class="bg-orange rounded-0 white-font text-center" title="{% translate 'Ethnic minorities' %}" data-toggle="tooltip">ME</th>
+				<th class="bg-green rounded-0 white-font text-center" title="{% translate 'Agriculturist' %}" data-toggle="tooltip">AE</th>
+			</tr>
+			</thead>
+			<tbody>
+			{% for investment in page_obj %}
+				{% with village=investment.administrative_level %}
+				<tr>
+					<td>
+						<a href="{% url 'administrativelevels:village_detail' village.id %}">{{ village.name }}</a>
+						{% if show_arrondissement and village.parent %}
+							<div class="small text-muted">
+								{{ village.parent.name }}{% if show_commune and village.parent.parent %} · {{ village.parent.parent.name }}{% endif %}
+							</div>
+						{% endif %}
+					</td>
+					<td>
+						{{ investment.title|default:"—" }}
+						{% if investment.climate_contribution %}
+							<span class="badge badge-success ml-1" title="{{ investment.climate_contribution_text|default:'' }}">
+								<i class="fas fa-leaf" aria-hidden="true"></i> {% translate 'Climate' %}
+							</span>
+						{% endif %}
+					</td>
+					<td>
+						{{ investment.sector.category.name|default:"—" }}
+						{% if investment.sector %}<div class="small text-muted">{{ investment.sector.name }}</div>{% endif %}
+					</td>
+					<td class="text-center">{% if investment.endorsed_by_youth %}✓{% endif %}</td>
+					<td class="text-center">{% if investment.endorsed_by_chiefs %}✓{% endif %}</td>
+					<td class="text-center">{% if investment.endorsed_by_women %}✓{% endif %}</td>
+					<td class="text-center">{% if investment.endorsed_by_pastoralist %}✓{% endif %}</td>
+					<td class="text-center">{% if investment.endorsed_by_agriculturist %}✓{% endif %}</td>
+					<td class="text-center">{{ investment.ranking|default:"—" }}{% if investment.sub_component %} <span class="small text-muted">(SC{{ investment.sub_component }})</span>{% endif %}</td>
+					<td class="text-right text-nowrap">{{ investment.estimated_cost|intcomma }}</td>
+					<td>
+						{% if investment.project_status == investment.NOT_FUNDED %}
+							<span class="text-muted">{{ investment.get_project_status_display }}</span>
+						{% else %}
+							<span class="text-success">{{ investment.get_project_status_display }}</span>
+							{% if investment.funded_by %}<div class="small text-muted">{{ investment.funded_by.name }}</div>{% endif %}
+						{% endif %}
+					</td>
+					<td class="text-nowrap">
+						{% if investment.project_status == investment.NOT_FUNDED %}
+							<form hx-post="{{ partial_url }}?{{ querystring }}{% if page_obj.number > 1 %}&amp;page={{ page_obj.number }}{% endif %}"
+							      hx-target="#locality-priorities" hx-swap="innerHTML" class="m-0">
+								{% csrf_token %}
+								<input type="hidden" name="cart-toggle" value="{{ investment.id }}">
+								{% if investment.id in cart_items_id %}
+									<button type="submit" class="btn btn-sm btn-danger" title="{% translate 'Remove from cart' %}" data-toggle="tooltip">
+										<i class="fas fa-cart-arrow-down" aria-hidden="true"></i><span class="sr-only">{% translate 'Remove from cart' %}</span>
+									</button>
+								{% else %}
+									<button type="submit" class="btn btn-sm btn-outline-primary" title="{% translate 'Add to cart' %}" data-toggle="tooltip">
+										<i class="fas fa-cart-plus" aria-hidden="true"></i><span class="sr-only">{% translate 'Add to cart' %}</span>
+									</button>
+								{% endif %}
+							</form>
+						{% endif %}
+					</td>
+				</tr>
+				{% endwith %}
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+
+	{% if page_obj.has_other_pages %}
+		<nav aria-label="{% translate 'Pagination' %}" class="d-flex flex-wrap align-items-center justify-content-between">
+			<span class="small text-muted mb-2">
+				{% blocktranslate trimmed with start=page_obj.start_index end=page_obj.end_index total=page_obj.paginator.count|intcomma %}
+					{{ start }}–{{ end }} of {{ total }}
+				{% endblocktranslate %}
+			</span>
+			<ul class="pagination pagination-sm mb-2">
+				{% if page_obj.has_previous %}
+					<li class="page-item"><a class="page-link" href="#" hx-get="{{ partial_url }}?{{ querystring }}&amp;page=1" hx-target="#locality-priorities" aria-label="{% translate 'First page' %}">«</a></li>
+					<li class="page-item"><a class="page-link" href="#" hx-get="{{ partial_url }}?{{ querystring }}&amp;page={{ page_obj.previous_page_number }}" hx-target="#locality-priorities" aria-label="{% translate 'Previous page' %}">‹</a></li>
+				{% endif %}
+				<li class="page-item active" aria-current="page"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+				{% if page_obj.has_next %}
+					<li class="page-item"><a class="page-link" href="#" hx-get="{{ partial_url }}?{{ querystring }}&amp;page={{ page_obj.next_page_number }}" hx-target="#locality-priorities" aria-label="{% translate 'Next page' %}">›</a></li>
+					<li class="page-item"><a class="page-link" href="#" hx-get="{{ partial_url }}?{{ querystring }}&amp;page={{ page_obj.paginator.num_pages }}" hx-target="#locality-priorities" aria-label="{% translate 'Last page' %}">»</a></li>
+				{% endif %}
+			</ul>
+		</nav>
+	{% endif %}
+{% endif %}

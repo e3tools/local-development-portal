@@ -42,8 +42,7 @@ class ArrondissementUrlTest(BeninTreeMixin, TestCase):
         cls.make_tree()
 
     def test_profile_url_uses_arrondissement(self):
-        for name in ("canton_detail", "canton_planning_summary", "canton_map",
-                     "canton_priorities_partial"):
+        for name in ("canton_detail", "canton_planning_summary", "canton_map"):
             url = reverse(f"administrativelevels:{name}", args=[self.arr.id])
             self.assertIn(f"/arrondissement/{self.arr.id}/", url)
             self.assertNotIn("canton", url)
@@ -56,7 +55,7 @@ class ArrondissementUrlTest(BeninTreeMixin, TestCase):
         self.assertEqual(response["Location"], new + "?tab=map")
 
     def test_old_canton_subpages_redirect(self):
-        for name in ("canton_planning_summary", "canton_map", "canton_priorities_partial"):
+        for name in ("canton_planning_summary", "canton_map"):
             new = reverse(f"administrativelevels:{name}", args=[self.arr.id])
             response = self.client.get(new.replace("/arrondissement/", "/canton/"))
             self.assertEqual(response.status_code, 301, name)

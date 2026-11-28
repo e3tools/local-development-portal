@@ -12,7 +12,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
-from django.db.models import QuerySet, Sum, Count, Subquery, Q, Case, When, F, IntegerField, Value, Prefetch
+from django.db.models import QuerySet, Sum, Count, Subquery, Q, Case, When, F, IntegerField, Value
 from django.db.models.functions import Coalesce
 from django.http import HttpResponse
 from django.shortcuts import redirect
@@ -32,10 +32,12 @@ from administrativelevels.forms import (
     UpdateInvestmentForm,
     VillageSearchForm,
 )
-from administrativelevels.models import AdministrativeLevel, Phase, Task, Project, Category, Sector, Activity
+from administrativelevels.models import AdministrativeLevel, Phase, Task, Project, Activity
 from administrativelevels.services.canton_map_service import CantonMapService
 from administrativelevels.services.canton_planning_service import CantonPlanningService
 from administrativelevels.services.canton_summary_service import CantonSummaryService
+from administrativelevels.locality_priorities import LocalityPriorities, descendant_village_ids
+from administrativelevels.locality_stats import needs_summary, planning_completion
 from cosomis.constants import IMAGE_EXTENSIONS
 from cosomis.mixins import PageMixin, LoginRequiredApproveRequiredMixin
 from cosomis.utils_functions import get_api_datas
@@ -304,9 +306,10 @@ class AdministrativeLevelDetailView(PageMixin, LoginRequiredApproveRequiredMixin
         # Always display village priorities in ranking order, regardless of
         # funding state. NULL rankings sink to the bottom so legacy rows
         # without a ranking don't jump to the top.
-        context["investments"] = self.__investment_repository.find_by_criteria(
-            InvestmentCriteria(administrative_level=self.object)
-        ).order_by(F('ranking').asc(nulls_last=True), 'id')
+        if admin_level.is_village():
+            context["investments"] = self.__investment_repository.find_by_criteria(
+                InvestmentCriteria(administrative_level=self.object)
+            ).order_by(F('ranking').asc(nulls_last=True), 'id')
 
         # Non-village levels (region/prefecture/etc.) have no direct
         # population, planning, or investment rows of their own — every
@@ -384,20 +387,9 @@ class AdministrativeLevelDetailView(PageMixin, LoginRequiredApproveRequiredMixin
                 child.computed_village_count = s["village_count"]
                 child.computed_total_population = s["total_population"]
             context["children_list"] = children
+            # Priorities are loaded by LocalityPrioritiesView (shared tab).
 
-            context["investments"] = Investment.objects.filter(
-                administrative_level_id__in=descendant_village_ids
-            ).select_related('administrative_level', 'funded_by').annotate(
-                status_order=Case(
-                    When(project_status=Investment.NOT_FUNDED, then=0),
-                    When(project_status=Investment.PAUSED, then=1),
-                    When(project_status=Investment.FUNDED, then=2),
-                    When(project_status=Investment.IN_PROGRESS, then=3),
-                    When(project_status=Investment.COMPLETED, then=4),
-                    output_field=IntegerField(),
-                )
-            ).order_by('status_order', 'ranking')
-
+        context["needs"] = needs_summary(admin_level)
         context["mapbox_access_token"] = os.environ.get("MAPBOX_ACCESS_TOKEN")
 
         context['children_coordinates'] = json.dumps(self.object.get_villages_coordinates())
@@ -569,222 +561,7 @@ class AdministrativeLevelInfrastructureDistributionDetailView(
         return has_it, villages
 
 
-class CommunePrioritiesMixin:
-
-    def _get_params(self):
-        """Unified method to get params from GET or POST for HTMX requests."""
-        if self.request.htmx and self.request.method == 'POST':
-            return self.request.POST
-        return self.request.GET
-
-    def _get_priorities_filters(self):
-        context = {}
-        params = self._get_params()
-
-        context["categories"] = Category.objects.all()
-        if params.get("category-filter"):
-            context["sectors"] = Sector.objects.filter(
-                category=params["category-filter"]
-            )
-        else:
-            context["sectors"] = Sector.objects.none()
-
-        context["subpopulations"] = [
-            {"id": "endorsed_by_youth", "name": _("Endorsed by youth")},
-            {"id": "endorsed_by_women", "name": _("Endorsed by women")},
-            {"id": "endorsed_by_agriculturist", "name": _("Endorsed by agriculturist")},
-            {"id": "endorsed_by_pastoralist", "name": _("Endorsed by ethnic minorities")},
-        ]
-
-        context["funding_statuses"] = [
-            {"id": Investment.FUNDED, "name": _("Funded")},
-            {"id": Investment.NOT_FUNDED, "name": _("Not Funded")},
-        ]
-
-        package = Package.objects.get_active_cart(user=self.request.user)
-        context["cart_items_id"] = [inv.id for inv in package.funded_investments.all()]
-        return context
-
-    def _get_queryset(self, queryset):
-        empty = ["", None]
-        params = self._get_params()
-
-        if params.get("category-filter") not in empty:
-            queryset = queryset.filter(sector__category__id=params["category-filter"])
-
-        if params.get("sector-filter") not in empty:
-            queryset = queryset.filter(sector__id=params["sector-filter"])
-
-        if params.get("subpopulation-filter") not in empty:
-            queryset = queryset.filter(**{params["subpopulation-filter"]: True})
-
-        climate_val = params.get("climate-contribution-filter", "")
-        if climate_val == "True":
-            queryset = queryset.filter(climate_contribution=True)
-        elif climate_val == "False":
-            queryset = queryset.filter(climate_contribution=False)
-
-        if params.get("funding-status-filter") not in empty:
-            if params["funding-status-filter"] == Investment.FUNDED:
-                queryset = queryset.filter(
-                    project_status__in=[
-                        Investment.FUNDED, Investment.IN_PROGRESS, Investment.PAUSED, Investment.COMPLETED
-                    ]
-                )
-            else:
-                queryset = queryset.filter(project_status=Investment.NOT_FUNDED)
-
-        return queryset
-
-    def _build_investments_qs(self, admin_level):
-        """QuerySet base de investments de la commune, con filtros aplicados."""
-        base_qs = Investment.objects.filter(
-            administrative_level__in=Subquery(
-                AdministrativeLevel.objects.filter(
-                    parent__parent=admin_level
-                ).values_list("id", flat=True)
-            )
-        ).select_related("sector__category", "administrative_level__parent")
-        return self._get_queryset(base_qs)
-
-    def _build_priorities_context(self, admin_level):
-        """Contexto completo para priorities.html."""
-        context = self._get_priorities_filters()
-        context["investments"] = self._build_investments_qs(admin_level)
-
-        params = self._get_params()
-        context["query_strings_raw"] = {
-            k: v[0] if isinstance(v, list) and v else v
-            for k, v in params.lists()
-        }
-
-        context["commune_post_url"] = reverse(
-            "administrativelevels:commune_detail",
-            args=[admin_level.pk],
-        )
-
-        context["priorities_partial_url"] = reverse(
-            "administrativelevels:commune_priorities_partial",
-            args=[admin_level.pk],
-        )
-        return context
-
-
-class CantonPrioritiesMixin:
-
-    def _get_params(self):
-        """Unified method to get params from GET or POST for HTMX requests."""
-        if self.request.htmx and self.request.method == 'POST':
-            return self.request.POST
-        return self.request.GET
-
-    def _get_priorities_filters(self):
-        context = {}
-        params = self._get_params()
-
-        context["categories"] = Category.objects.all()
-        if params.get("category-filter"):
-            context["sectors"] = Sector.objects.filter(
-                category=params["category-filter"]
-            )
-        else:
-            context["sectors"] = Sector.objects.none()
-
-        context["subpopulations"] = [
-            {"id": "endorsed_by_youth", "name": _("Endorsed by youth")},
-            {"id": "endorsed_by_women", "name": _("Endorsed by women")},
-            {"id": "endorsed_by_agriculturist", "name": _("Endorsed by agriculturist")},
-            {"id": "endorsed_by_pastoralist", "name": _("Endorsed by ethnic minorities")},
-        ]
-
-        context["priorities"] = [
-            {"id": 1, "name": _("Priority 1")},
-            {"id": 2, "name": _("Priorities 1 and 2")},
-            {"id": 3, "name": _("All priorities")}
-        ]
-
-        package = Package.objects.get_active_cart(user=self.request.user)
-        context["cart_items_id"] = [inv.id for inv in package.funded_investments.all()]
-        return context
-
-    def _get_queryset(self, queryset):
-        empty = ["", None]
-        params = self._get_params()
-
-        if params.get("category-filter") not in empty:
-            queryset = queryset.filter(sector__category__id=params["category-filter"])
-
-        if params.get("sector-filter") not in empty:
-            queryset = queryset.filter(sector__id=params["sector-filter"])
-
-        if params.get("subpopulation-filter") not in empty:
-            queryset = queryset.filter(**{params["subpopulation-filter"]: True})
-
-        if params.get("priorities-filter") not in empty:
-            priorities = [1]
-            if params["priorities-filter"] in ["2", "3"]:
-                priorities = [1, 2]
-            if params["priorities-filter"] == "3":
-                pass
-            else:
-                queryset = queryset.filter(ranking__in=priorities)
-
-        climate_val = params.get("climate-contribution-filter", "")
-        if climate_val == "True":
-            queryset = queryset.filter(climate_contribution=True)
-        elif climate_val == "False":
-            queryset = queryset.filter(climate_contribution=False)
-
-        return queryset
-
-    def _build_investments_qs(self, admin_level):
-        """QuerySet base de investments del canton, con filtros aplicados."""
-        base_qs = Investment.objects.filter(
-            administrative_level__parent=admin_level,
-            administrative_level__type=AdministrativeLevel.VILLAGE,
-        ).select_related(
-            "administrative_level",
-            "sector__category",
-            "funded_by",
-        ).annotate(
-            funding_order=Case(
-                When(project_status=Investment.NOT_FUNDED, then=Value(0)),
-                When(project_status=Investment.PAUSED, then=Value(1)),
-                When(project_status=Investment.FUNDED, then=Value(2)),
-                When(project_status=Investment.IN_PROGRESS, then=Value(3)),
-                When(project_status=Investment.COMPLETED, then=Value(4)),
-                default=Value(5),
-                output_field=IntegerField(),
-            ),
-            total_beneficiaries=Sum('administrative_level__total_population')
-        ).order_by("funding_order", "ranking", "administrative_level__name")
-        print("qs------------- : ", base_qs)
-        return self._get_queryset(base_qs)
-
-    def _build_priorities_context(self, admin_level):
-        """Contexto completo para priorities.html del canton."""
-        context = self._get_priorities_filters()
-        context["all_canton_priorities"] = self._build_investments_qs(admin_level)
-
-        params = self._get_params()
-        context["query_strings_raw"] = {
-            k: v[0] if isinstance(v, list) and v else v
-            for k, v in params.lists()
-        }
-
-        context["canton_post_url"] = reverse(
-            "administrativelevels:canton_detail",
-            args=[admin_level.pk],
-        )
-
-        context["priorities_partial_url"] = reverse(
-            "administrativelevels:canton_priorities_partial",
-            args=[admin_level.pk],
-        )
-        return context
-
-
-class CommuneDetailView(PageMixin, LoginRequiredApproveRequiredMixin, CommunePrioritiesMixin, DetailView):
+class CommuneDetailView(PageMixin, LoginRequiredApproveRequiredMixin, DetailView):
     model = AdministrativeLevel
     template_name = "commune/commune_detail.html"
     active_level1 = "administrative_levels"
@@ -792,50 +569,6 @@ class CommuneDetailView(PageMixin, LoginRequiredApproveRequiredMixin, CommunePri
     def __init__(self):
         super().__init__()
         self.__investment_repository = DbInvestmentRepository()
-
-    def post(self, request, *args, **kwargs):
-        self.object = self.get_object()
-        if 'cart-toggle' in request.POST:
-            investment = Investment.objects.get(id=request.POST['cart-toggle'])
-            if investment.project_status == Investment.NOT_FUNDED:
-                package = Package.objects.get_active_cart(user=self.request.user)
-                if package.funded_investments.filter(id=investment.id).exists():
-                    package.funded_investments.remove(investment)
-                    track_user_activity(request, 'RemoveInvestmentInPackage')
-                else:
-                    package.funded_investments.add(investment)
-                    track_user_activity(request, 'AddInvestmentInPackage')
-
-            if request.headers.get('x-hx-request'):
-                context = self.get_context_data(**kwargs)
-                return self.render_to_response(context)
-            return super().get(request, *args, **kwargs)
-
-        obj = self.get_object()
-        url = reverse("administrativelevels:commune_detail", args=[obj.id])
-        final_querystring = request.GET.copy()
-
-        for key, value in request.GET.items():
-            if (
-                    key in request.POST
-                    and value != request.POST[key]
-                    and request.POST[key] != ""
-            ):
-                final_querystring.pop(key)
-
-        post_dict = request.POST.copy()
-        post_dict.update(final_querystring)
-        post_dict.pop("csrfmiddlewaretoken")
-        if "reset-hidden" in post_dict and post_dict["reset-hidden"] == "true":
-            return redirect(url)
-
-        for key, value in request.POST.items():
-            if value == "":
-                post_dict.pop(key)
-        final_querystring.update(post_dict)
-        if final_querystring:
-            url = "{}?{}".format(url, urlencode(final_querystring))
-        return redirect(url)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -911,8 +644,12 @@ class CommuneDetailView(PageMixin, LoginRequiredApproveRequiredMixin, CommunePri
             agg_population_agriculturist=Coalesce(Sum('population_agriculturist'), 0),
             agg_population_pastoralist=Coalesce(Sum('population_pastoralist'), 0),
             agg_population_minorities=Coalesce(Sum('population_minorities'), 0),
-            agg_total_estimated_cost=Coalesce(Sum('investments__estimated_cost'), 0),
         )
+        # Separate query: summing investments in the aggregate above would join
+        # them and count each village's population once per investment.
+        total_estimated_cost = Investment.objects.filter(
+            administrative_level__in=descendant_villages
+        ).aggregate(total=Coalesce(Sum('estimated_cost'), 0))['total']
         context["population"] = {
             "total": population_aggregation['agg_total_population'],
             "men": population_aggregation['agg_population_men'],
@@ -923,7 +660,7 @@ class CommuneDetailView(PageMixin, LoginRequiredApproveRequiredMixin, CommunePri
             "agriculturist": population_aggregation['agg_population_agriculturist'],
             "pastoralist": population_aggregation['agg_population_pastoralist'],
             "minorities": population_aggregation['agg_population_minorities'],
-            "total_estimated_cost": population_aggregation['agg_total_estimated_cost'],
+            "total_estimated_cost": total_estimated_cost,
             "village_count": descendant_villages.count(),
             "canton_count": child_cantons.count(),
         }
@@ -937,7 +674,7 @@ class CommuneDetailView(PageMixin, LoginRequiredApproveRequiredMixin, CommunePri
             total_founded=Coalesce(
                 Sum(
                     Case(
-                        When(investments__project_status=Investment.FUNDED, then=F('investments__estimated_cost')),
+                        When(investments__project_status__in=Investment.FUNDED_STATUSES, then=F('investments__estimated_cost')),
                         default=0,
                         output_field=IntegerField(),
                     )
@@ -956,146 +693,21 @@ class CommuneDetailView(PageMixin, LoginRequiredApproveRequiredMixin, CommunePri
             )
         )
 
-        context["subprojects"] = Investment.objects.filter(
-            administrative_level__in=Subquery(
-                AdministrativeLevel.objects.filter(
-                    parent__parent=admin_level
-                ).values_list('id', flat=True)
-            )
-        ).exclude(project_status=Investment.NOT_FUNDED)
-
-        # Add planning status information
-        tasks_qs = Task.objects.filter(activity__phase__village=admin_level)
-        current_task = admin_level.get_current_task()
-        current_activity = current_task.activity if current_task else None
-        current_phase = current_activity.phase if current_activity else None
-
-        task_number = tasks_qs.count()
-        tasks_done = tasks_qs.filter(status=Task.COMPLETED).count()
+        # The planning cycle runs in the villages: aggregate their tasks.
+        village_ids = list(descendant_villages.values_list('id', flat=True))
         context["planning_status"] = {
-            "current_phase": current_phase,
-            "current_activity": current_activity,
-            "current_task": current_task,
-            "completed": round(float(tasks_done) * 100 / float(task_number), 2) if task_number != 0 else '-',
-            "priorities_identified": context["object"].identified_priority,
-            "village_development_plan_date": "",
-            "facilitator": "",
+            "completed": planning_completion(village_ids),
         }
+        context["needs"] = needs_summary(admin_level, village_ids)
 
-        phases = self._get_planning_cycle()
-        context["development_plan"] = self._get_development_plan(phases)
 
         context["mapbox_access_token"] = os.environ.get("MAPBOX_ACCESS_TOKEN")
         context['children_coordinates'] = json.dumps(self.object.get_villages_coordinates())
 
-        context.update(self._build_priorities_context(admin_level))
-
-        return context
-
-    def _get_planning_cycle(self):
-        phases = list()
-        admin_level = self.object
-
-        # Optimize phases query with selective fields and prefetch
-        phases_qs = admin_level.phases.all().only(
-            "id", "name", "order"
-        ).prefetch_related(
-            Prefetch(
-                "activities",
-                queryset=Activity.objects.all().only("id", "name", "order", "phase_id").prefetch_related(
-                    Prefetch(
-                        "tasks",
-                        queryset=Task.objects.all().only("id", "name", "order", "status", "activity_id")
-                    )
-                )
-            )
-        )
-
-        for phase in phases_qs:
-            phase_node = {
-                "id": phase.id,
-                "name": phase.name,
-                "order": phase.order,
-                "activities": list(),
-            }
-            activities_status = None
-            for activity in phase.activities.all():
-                activity_node = {
-                    "id": activity.id,
-                    "name": activity.name,
-                    "order": activity.order,
-                    "tasks": list(),
-                }
-                tasks_status = None
-                for task in activity.tasks.all():
-                    task_node = {
-                        "id": task.id,
-                        "name": task.name,
-                        "order": task.order,
-                        "status": task.status,
-                    }
-                    activity_node["tasks"].append(task_node)
-
-                    t_status = task.status
-                    if tasks_status is None:
-                        tasks_status = t_status
-
-                    if t_status == Task.ERROR:
-                        tasks_status = Task.ERROR
-                    elif tasks_status == Task.COMPLETED and t_status == Task.IN_PROGRESS:
-                        tasks_status = Task.IN_PROGRESS
-
-                activity_node["status"] = tasks_status
-                phase_node["activities"].append(activity_node)
-
-                if activities_status is None:
-                    activities_status = tasks_status
-
-                if activity_node["status"] == Task.ERROR:
-                    activities_status = Task.ERROR
-                elif activities_status == Task.COMPLETED and activity_node["status"] == Task.IN_PROGRESS:
-                    activities_status = Task.IN_PROGRESS
-
-            phase_node["status"] = activities_status
-            phases.append(phase_node)
-        return phases
-
-    def _get_development_plan(self, phases):
-        phase = next((phase for phase in phases if phase['order'] == 3), None)
-        if phase is not None:
-            activity = next((activity for activity in phase['activities'] if activity['order'] == 2), None)
-            if activity is not None:
-                task = next((task for task in activity['tasks'] if task['order'] == 1), None)
-                if task is not None:
-                    task_obj = Task.objects.get(id=task['id'])
-                    return task_obj.attachments.filter(
-                        Q(type__icontains='pdf') |
-                        Q(type__icontains='Document')
-                    ).first()
-        return None
-
-
-class CommunePrioritiesPartialView(LoginRequiredApproveRequiredMixin, CommunePrioritiesMixin, DetailView):
-    model = AdministrativeLevel
-    template_name = "commune/tabs/priorities.html"
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context.update(self._build_priorities_context(self.object))
         return context
 
 
-class CantonPrioritiesPartialView(LoginRequiredApproveRequiredMixin, CantonPrioritiesMixin, DetailView):
-    model = AdministrativeLevel
-    template_name = "canton/tabs/priorities.html"
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context.update(self._build_priorities_context(self.object))
-        return context
-
-
-class CantonDetailView(PageMixin, LoginRequiredApproveRequiredMixin, CantonPrioritiesMixin, DetailView):
+class CantonDetailView(PageMixin, LoginRequiredApproveRequiredMixin, DetailView):
     model = AdministrativeLevel
     template_name = "canton/canton_detail.html"
     active_level1 = "administrative_levels"
@@ -1103,50 +715,6 @@ class CantonDetailView(PageMixin, LoginRequiredApproveRequiredMixin, CantonPrior
     def __init__(self):
         super().__init__()
         self.__investment_repository = DbInvestmentRepository()
-
-    def post(self, request, *args, **kwargs):
-        self.object = self.get_object()
-        if 'cart-toggle' in request.POST:
-            investment = Investment.objects.get(id=request.POST['cart-toggle'])
-            if investment.project_status == Investment.NOT_FUNDED:
-                package = Package.objects.get_active_cart(user=self.request.user)
-                if package.funded_investments.filter(id=investment.id).exists():
-                    package.funded_investments.remove(investment)
-                    track_user_activity(request, 'RemoveInvestmentInPackage')
-                else:
-                    package.funded_investments.add(investment)
-                    track_user_activity(request, 'AddInvestmentInPackage')
-
-            if request.headers.get('x-hx-request'):
-                context = self.get_context_data(**kwargs)
-                return self.render_to_response(context)
-            return super().get(request, *args, **kwargs)
-
-        obj = self.get_object()
-        url = reverse("administrativelevels:canton_detail", args=[obj.id])
-        final_querystring = request.GET.copy()
-
-        for key, value in request.GET.items():
-            if (
-                    key in request.POST
-                    and value != request.POST[key]
-                    and request.POST[key] != ""
-            ):
-                final_querystring.pop(key)
-
-        post_dict = request.POST.copy()
-        post_dict.update(final_querystring)
-        post_dict.pop("csrfmiddlewaretoken")
-        if "reset-hidden" in post_dict and post_dict["reset-hidden"] == "true":
-            return redirect(url)
-
-        for key, value in request.POST.items():
-            if value == "":
-                post_dict.pop(key)
-        final_querystring.update(post_dict)
-        if final_querystring:
-            url = "{}?{}".format(url, urlencode(final_querystring))
-        return redirect(url)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -1170,6 +738,7 @@ class CantonDetailView(PageMixin, LoginRequiredApproveRequiredMixin, CantonPrior
 
         # New: Villages Summary card
         context["villages_summary"] = summary_service.get_villages_summary()
+        context["needs"] = needs_summary(canton)
 
         # Keep existing villages queryset for the Villages tab
         context["villages"] = AdministrativeLevel.objects.filter(
@@ -1180,7 +749,7 @@ class CantonDetailView(PageMixin, LoginRequiredApproveRequiredMixin, CantonPrior
             total_estimated_cost=Coalesce(Sum('investments__estimated_cost'), 0),
             total_founded=Coalesce(
                 Sum(Case(
-                    When(investments__project_status=Investment.FUNDED,
+                    When(investments__project_status__in=Investment.FUNDED_STATUSES,
                          then=F('investments__estimated_cost')),
                     default=0,
                     output_field=IntegerField(),
@@ -1188,126 +757,10 @@ class CantonDetailView(PageMixin, LoginRequiredApproveRequiredMixin, CantonPrior
             )
         )
 
-        context.update(self._build_priorities_context(canton))
-        context["investments"] = self._get_queryset(
-            Investment.objects.filter(
-                project_status=Investment.NOT_FUNDED,
-                administrative_level__parent=canton,
-            ).filter(
-                AdministrativeLevel.type_filter_q(
-                    AdministrativeLevel.VILLAGE,
-                    field="administrative_level__type",
-                ),
-            ).only(
-                "id", "ranking", "title", "description",
-                "endorsed_by_youth", "endorsed_by_women",
-                "endorsed_by_pastoralist", "endorsed_by_agriculturist",
-                "estimated_cost", "project_status", "sector", "administrative_level",
-            )
-        )
-
-        context["subprojects"] = Investment.objects.filter(
-            administrative_level__parent=canton,
-        ).filter(
-            AdministrativeLevel.type_filter_q(
-                AdministrativeLevel.VILLAGE,
-                field="administrative_level__type",
-            ),
-        ).exclude(project_status=Investment.NOT_FUNDED).only(
-            "id", "ranking", "title", "description",
-            "endorsed_by_youth", "endorsed_by_women",
-            "endorsed_by_pastoralist", "endorsed_by_agriculturist",
-            "estimated_cost", "project_status", "funded_by",
-            "climate_contribution", "climate_contribution_text",
-            "administrative_level",
-        )
         context["mapbox_access_token"] = os.environ.get("MAPBOX_ACCESS_TOKEN")
         context['children_coordinates'] = json.dumps(self.object.get_villages_coordinates())
 
         return context
-
-    def _get_planning_cycle(self):
-        phases = list()
-        admin_level = self.object
-
-        # Optimize phases query with selective fields and prefetch
-        phases_qs = admin_level.phases.all().only(
-            "id", "name", "order"
-        ).prefetch_related(
-            Prefetch(
-                "activities",
-                queryset=Activity.objects.all().only("id", "name", "order", "phase_id").prefetch_related(
-                    Prefetch(
-                        "tasks",
-                        queryset=Task.objects.all().only("id", "name", "order", "status", "activity_id")
-                    )
-                )
-            )
-        )
-
-        for phase in phases_qs:
-            phase_node = {
-                "id": phase.id,
-                "name": phase.name,
-                "order": phase.order,
-                "activities": list(),
-            }
-            activities_status = None
-            for activity in phase.activities.all():
-                activity_node = {
-                    "id": activity.id,
-                    "name": activity.name,
-                    "order": activity.order,
-                    "tasks": list(),
-                }
-                tasks_status = None
-                for task in activity.tasks.all():
-                    task_node = {
-                        "id": task.id,
-                        "name": task.name,
-                        "order": task.order,
-                        "status": task.status,
-                    }
-                    activity_node["tasks"].append(task_node)
-
-                    t_status = task.status
-                    if tasks_status is None:
-                        tasks_status = t_status
-
-                    if t_status == Task.ERROR:
-                        tasks_status = Task.ERROR
-                    elif tasks_status == Task.COMPLETED and t_status == Task.IN_PROGRESS:
-                        tasks_status = Task.IN_PROGRESS
-
-                activity_node["status"] = tasks_status
-                phase_node["activities"].append(activity_node)
-
-                if activities_status is None:
-                    activities_status = tasks_status
-
-                if activity_node["status"] == Task.ERROR:
-                    activities_status = Task.ERROR
-                elif activities_status == Task.COMPLETED and activity_node["status"] == Task.IN_PROGRESS:
-                    activities_status = Task.IN_PROGRESS
-
-            phase_node["status"] = activities_status
-            phases.append(phase_node)
-        return phases
-
-    def _get_development_plan(self, phases):
-        phase = next((phase for phase in phases if phase['order'] == 3), None)
-        if phase is not None:
-            activity = next((activity for activity in phase['activities'] if activity['order'] == 2), None)
-            if activity is not None:
-                task = next((task for task in activity['tasks'] if task['order'] == 1), None)
-                if task is not None:
-                    task_obj = Task.objects.get(id=task['id'])
-                    return task_obj.attachments.filter(
-                        Q(type__icontains='pdf') |
-                        Q(type__icontains='Document')
-                    ).first()
-        return None
-
 
 
 class CantonPlanningSummaryView(LoginRequiredApproveRequiredMixin, DetailView):
@@ -1334,6 +787,41 @@ class CantonMapView(LoginRequiredApproveRequiredMixin, DetailView):
         map_service = CantonMapService(canton)
         villages_map_data = map_service.get_villages_geo_data()
         context["villages_map_data_json"] = json.dumps(villages_map_data, default=str)
+        return context
+
+
+class LocalityPrioritiesView(LoginRequiredApproveRequiredMixin, DetailView):
+    """HTMX partial: the needs of every village below a locality, with a
+    cascading administrative filter (see administrativelevels/locality_priorities.py).
+    POST toggles a not-funded investment in the user's cart and re-renders."""
+
+    model = AdministrativeLevel
+    template_name = "shared/locality_priorities.html"
+
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        investment_id = request.POST.get("cart-toggle", "")
+        if investment_id.isdigit():
+            investment = Investment.objects.filter(
+                id=investment_id,
+                project_status=Investment.NOT_FUNDED,
+                administrative_level_id__in=descendant_village_ids(self.object),
+            ).first()
+            if investment:
+                package = Package.objects.get_active_cart(user=request.user)
+                if package.funded_investments.filter(id=investment.id).exists():
+                    package.funded_investments.remove(investment)
+                    track_user_activity(request, 'RemoveInvestmentInPackage')
+                else:
+                    package.funded_investments.add(investment)
+                    track_user_activity(request, 'AddInvestmentInPackage')
+        return self.render_to_response(self.get_context_data())
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update(LocalityPriorities(self.object, self.request.GET).get_context())
+        package = Package.objects.get_active_cart(user=self.request.user)
+        context["cart_items_id"] = set(package.funded_investments.values_list("id", flat=True))
         return context
 
 

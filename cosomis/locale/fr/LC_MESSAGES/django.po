@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 11:16+0000\n"
+"POT-Creation-Date: 2026-11-28 12:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,8 +26,8 @@ msgid "End Date"
 msgstr "Date de fin"
 
 #: administrativelevels/forms.py:36 administrativelevels/models.py:74
-#: administrativelevels/templates/canton/canton_detail.html:185
-#: administrativelevels/templates/commune/commune_detail.html:204
+#: administrativelevels/templates/canton/canton_detail.html:173
+#: administrativelevels/templates/commune/commune_detail.html:176
 #: administrativelevels/templates/components/download.html:39
 #: administrativelevels/templates/components/priorities_list.html:24
 #: administrativelevels/templates/components/subprojects_list.html:26
@@ -48,7 +48,6 @@ msgstr "Nom"
 
 #: administrativelevels/forms.py:37 administrativelevels/models.py:267
 #: administrativelevels/models.py:383
-#: administrativelevels/templates/canton/tabs/priorities.html:266
 #: administrativelevels/templates/priorities/goals.html:36
 #: administrativelevels/templates/priorities/goals.html:66
 #: administrativelevels/templates/priorities/obstacles.html:35
@@ -89,15 +88,9 @@ msgid "Total Amount"
 msgstr "Total des fonds"
 
 #: administrativelevels/forms.py:42
-#: administrativelevels/templates/canton/tabs/priorities.html:35
-#: administrativelevels/templates/canton/tabs/priorities.html:38
-#: administrativelevels/templates/canton/tabs/priorities.html:53
-#: administrativelevels/templates/canton/tabs/priorities.html:366
 #: administrativelevels/templates/canton_detail copy.html:409
-#: administrativelevels/templates/commune/tabs/priorities.html:38
-#: administrativelevels/templates/commune/tabs/priorities.html:41
-#: administrativelevels/templates/commune/tabs/priorities.html:173
-#: administrativelevels/templates/commune/tabs/priorities.html:256
+#: administrativelevels/templates/shared/locality_priorities.html:42
+#: administrativelevels/templates/shared/locality_priorities.html:141
 #: dashboard/templates/dashboard_summary.html:87
 #: dashboard/templates/dashboard_summary.html:90 investments/export/views.py:27
 #: investments/templates/investments/list.html:661
@@ -211,12 +204,12 @@ msgstr "Commune"
 #: administrativelevels/forms.py:214 administrativelevels/models.py:44
 #: administrativelevels/models.py:192
 #: administrativelevels/templates/administrative_level/list.html:408
-#: administrativelevels/templates/commune/commune_detail.html:208
+#: administrativelevels/templates/commune/commune_detail.html:180
 #: administrativelevels/templates/components/download.html:34
 #: administrativelevels/templates/cvds_list.html:64
 #: administrativelevels/templates/geographical_unit_list.html:58
 #: administrativelevels/templates/project/detail.html:118
-#: administrativelevels/views.py:182
+#: administrativelevels/views.py:184
 #: dashboard/templates/dashboard_administrativelevels.html:331
 #: dashboard/templates/dashboard_subprojects.html:367
 #: investments/templates/investments/cart.html:199
@@ -231,13 +224,13 @@ msgstr "Arrondissement"
 
 #: administrativelevels/forms.py:249
 #: administrativelevels/templates/attachments/_grid.html:36
-#: administrativelevels/views.py:1812 investments/models.py:307
+#: administrativelevels/views.py:1300 investments/models.py:317
 msgid "Photo"
 msgstr "Photo"
 
 #: administrativelevels/forms.py:250
 #: administrativelevels/templates/attachments/_grid.html:47
-#: administrativelevels/views.py:1812 investments/models.py:307
+#: administrativelevels/views.py:1300 investments/models.py:317
 msgid "Document"
 msgstr "Document"
 
@@ -246,14 +239,9 @@ msgid "Both"
 msgstr "Les deux"
 
 #: administrativelevels/forms.py:253 administrativelevels/models.py:66
-#: administrativelevels/templates/canton/tabs/priorities.html:51
-#: administrativelevels/templates/canton/tabs/priorities.html:55
-#: administrativelevels/templates/canton/tabs/priorities.html:206
-#: administrativelevels/templates/canton/tabs/priorities.html:217
-#: administrativelevels/templates/commune/tabs/priorities.html:57
-#: administrativelevels/templates/commune/tabs/priorities.html:60
 #: administrativelevels/templates/shared/children_list_table.html:8
-#: administrativelevels/views.py:1815
+#: administrativelevels/templates/shared/locality_priorities.html:50
+#: administrativelevels/views.py:1303
 #: dashboard/templates/dashboard_summary.html:97
 #: dashboard/templates/dashboard_summary.html:100
 #: dashboard/views_subprojects.py:47 dashboard/views_subprojects.py:65
@@ -270,33 +258,105 @@ msgstr "Type"
 #: administrativelevels/forms.py:254
 #: administrativelevels/templates/administrative_level/detail/index.html:119
 #: administrativelevels/templates/attachments/attachments.html:563
-#: administrativelevels/templates/commune/commune_detail.html:95
 #: administrativelevels/templates/components/administrative_level_planning_status.html:9
-#: administrativelevels/views.py:1840
+#: administrativelevels/views.py:1328
 msgid "Phase"
 msgstr "Phase"
 
 #: administrativelevels/forms.py:255
 #: administrativelevels/templates/administrative_level/detail/index.html:123
 #: administrativelevels/templates/attachments/attachments.html:580
-#: administrativelevels/templates/commune/commune_detail.html:99
 #: administrativelevels/templates/components/administrative_level_planning_status.html:18
-#: administrativelevels/views.py:1845
+#: administrativelevels/views.py:1333
 msgid "Activity"
 msgstr "Activité"
 
 #: administrativelevels/forms.py:256
 #: administrativelevels/templates/administrative_level/detail/index.html:127
 #: administrativelevels/templates/attachments/attachments.html:590
-#: administrativelevels/templates/commune/commune_detail.html:103
 #: administrativelevels/templates/components/administrative_level_planning_status.html:27
-#: administrativelevels/views.py:1846 administrativelevels/views.py:1847
+#: administrativelevels/views.py:1334 administrativelevels/views.py:1335
 msgid "Task"
 msgstr "Tâche"
 
 #: administrativelevels/forms.py:261 administrativelevels/models.py:264
 msgid "Administrative level"
 msgstr "Niveau administrative"
+
+#: administrativelevels/locality_priorities.py:31
+#: administrativelevels/templates/shared/locality_priorities.html:149
+#: administrativelevels/templates/shared/priorities_table.html:18
+#: investments/serializers.py:112
+msgid "Youth"
+msgstr "Jeunes"
+
+#: administrativelevels/locality_priorities.py:32
+#: administrativelevels/templates/shared/locality_priorities.html:150
+#: administrativelevels/templates/shared/priorities_table.html:23
+msgid "Notables & Chefferie"
+msgstr "Notables & Chefferie"
+
+#: administrativelevels/locality_priorities.py:33
+#: administrativelevels/templates/administrative_level/detail/index.html:87
+#: administrativelevels/templates/canton/canton_detail.html:75
+#: administrativelevels/templates/canton_detail copy.html:323
+#: administrativelevels/templates/commune/commune_detail.html:56
+#: administrativelevels/templates/components/administrative_level_overview.html:32
+#: administrativelevels/templates/prefecture/prefecture_detail.html:47
+#: administrativelevels/templates/region/region_detail.html:46
+#: administrativelevels/templates/shared/locality_priorities.html:151
+#: administrativelevels/templates/shared/priorities_table.html:28
+#: investments/serializers.py:114
+msgid "Women"
+msgstr "Femmes"
+
+#: administrativelevels/locality_priorities.py:34
+#: administrativelevels/templates/canton_detail copy.html:368
+#: administrativelevels/templates/components/administrative_level_overview.html:77
+#: administrativelevels/templates/shared/locality_priorities.html:152
+#: administrativelevels/templates/shared/priorities_table.html:33
+msgid "Ethnic minorities"
+msgstr "Minorités ethniques"
+
+#: administrativelevels/locality_priorities.py:35
+#: administrativelevels/templates/shared/locality_priorities.html:153
+#: administrativelevels/templates/shared/priorities_table.html:38
+msgid "Agriculturist"
+msgstr "Agriculteurs"
+
+#: administrativelevels/locality_priorities.py:40 dashboard/views_summary.py:30
+#: investments/templates/investments/list.html:748
+msgid "Unfunded needs"
+msgstr "Non financé"
+
+#: administrativelevels/locality_priorities.py:41 investments/models.py:42
+#: investments/templates/investments/list.html:749
+msgid "Funded — not started"
+msgstr "Financé — non démarré"
+
+#: administrativelevels/locality_priorities.py:42 dashboard/views_summary.py:31
+#: investments/templates/investments/list.html:750
+msgid "Funded — in progress"
+msgstr "Financé — en cours"
+
+#: administrativelevels/locality_priorities.py:43 dashboard/views_summary.py:32
+#: investments/templates/investments/list.html:751
+msgid "Funded — completed"
+msgstr "Financé — achevé"
+
+#: administrativelevels/locality_priorities.py:47 investments/views.py:205
+#: investments/views.py:339
+msgid "Priority 1"
+msgstr "Priorité 1"
+
+#: administrativelevels/locality_priorities.py:48 investments/views.py:206
+#: investments/views.py:341
+msgid "Priorities 1 and 2"
+msgstr "Priorité 1 et 2"
+
+#: administrativelevels/locality_priorities.py:49
+msgid "Priorities 1 to 3"
+msgstr "Priorités 1 à 3"
 
 #: administrativelevels/models.py:19
 msgid "Lime Green"
@@ -333,12 +393,11 @@ msgstr "Bloqué"
 #: administrativelevels/models.py:43 administrativelevels/models.py:192
 #: administrativelevels/templates/canton/tabs/planning_cycle.html:61
 #: administrativelevels/templates/canton/tabs/planning_cycle.html:117
-#: administrativelevels/templates/canton/tabs/priorities.html:265
-#: administrativelevels/templates/commune/tabs/priorities.html:254
 #: administrativelevels/templates/components/download.html:35
 #: administrativelevels/templates/components/villages_overview_under_canton.html:24
 #: administrativelevels/templates/project/detail.html:117
-#: administrativelevels/views.py:180
+#: administrativelevels/templates/shared/locality_priorities.html:139
+#: administrativelevels/views.py:182
 #: dashboard/templates/dashboard_administrativelevels.html:335
 #: dashboard/templates/dashboard_subprojects.html:371
 #: investments/templates/investments/cart.html:198
@@ -371,7 +430,7 @@ msgstr "Unité géographique"
 #: administrativelevels/models.py:297 administrativelevels/models.py:299
 #: administrativelevels/models.py:301
 #: administrativelevels/templates/project/detail.html:302
-#: investments/export/views.py:38 investments/models.py:111
+#: investments/export/views.py:38 investments/models.py:121
 msgid "Latitude"
 msgstr "Latitude"
 
@@ -379,7 +438,7 @@ msgstr "Latitude"
 #: administrativelevels/models.py:298 administrativelevels/models.py:300
 #: administrativelevels/models.py:302
 #: administrativelevels/templates/project/detail.html:310
-#: investments/export/views.py:38 investments/models.py:112
+#: investments/export/views.py:38 investments/models.py:122
 msgid "Longitude"
 msgstr "Longitude"
 
@@ -447,7 +506,7 @@ msgstr "Partenaire de mise en œuvre"
 
 #: administrativelevels/templates/administrative_level/create.html:11
 #: administrativelevels/templates/administrativelevel_village_list.html:11
-#: administrativelevels/views.py:59 administrativelevels/views.py:138
+#: administrativelevels/views.py:61 administrativelevels/views.py:140
 msgid "Administrative levels"
 msgstr "Niveaux administratifs"
 
@@ -478,9 +537,9 @@ msgstr "Chargement des images…"
 
 #: administrativelevels/templates/administrative_level/detail/index.html:68
 #: administrativelevels/templates/canton/canton_detail.html:61
-#: administrativelevels/templates/canton/canton_detail.html:186
+#: administrativelevels/templates/canton/canton_detail.html:174
 #: administrativelevels/templates/commune/commune_detail.html:38
-#: administrativelevels/templates/commune/commune_detail.html:210
+#: administrativelevels/templates/commune/commune_detail.html:182
 #: administrativelevels/templates/components/villages_overview_under_canton.html:25
 #: administrativelevels/templates/shared/children_list_table.html:10
 msgid "Population"
@@ -525,24 +584,6 @@ msgstr "Total"
 msgid "Men"
 msgstr "Hommes"
 
-#: administrativelevels/templates/administrative_level/detail/index.html:87
-#: administrativelevels/templates/canton/canton_detail.html:75
-#: administrativelevels/templates/canton/canton_detail.html:264
-#: administrativelevels/templates/canton/tabs/priorities.html:284
-#: administrativelevels/templates/canton/tabs/priorities.html:383
-#: administrativelevels/templates/canton_detail copy.html:323
-#: administrativelevels/templates/commune/commune_detail.html:56
-#: administrativelevels/templates/commune/commune_detail.html:279
-#: administrativelevels/templates/commune/tabs/priorities.html:189
-#: administrativelevels/templates/commune/tabs/priorities.html:272
-#: administrativelevels/templates/components/administrative_level_overview.html:32
-#: administrativelevels/templates/prefecture/prefecture_detail.html:47
-#: administrativelevels/templates/region/region_detail.html:46
-#: administrativelevels/templates/shared/priorities_table.html:28
-#: investments/serializers.py:114
-msgid "Women"
-msgstr "Femmes"
-
 #: administrativelevels/templates/administrative_level/detail/index.html:91
 #: administrativelevels/templates/canton/canton_detail.html:79
 #: administrativelevels/templates/canton_detail copy.html:332
@@ -582,52 +623,39 @@ msgid "Ethnic groups"
 msgstr "Groupes ethniques"
 
 #: administrativelevels/templates/administrative_level/detail/index.html:112
-#: administrativelevels/templates/administrative_level/detail/index.html:196
-#: administrativelevels/templates/canton/canton_detail.html:156
+#: administrativelevels/templates/administrative_level/detail/index.html:190
+#: administrativelevels/templates/canton/canton_detail.html:149
 #: administrativelevels/templates/commune/commune_detail.html:89
 msgid "Planning Cycle"
 msgstr "Cycle de Planification"
 
 #: administrativelevels/templates/administrative_level/detail/index.html:131
-#: administrativelevels/templates/administrative_level/detail/index.html:154
+#: administrativelevels/templates/administrative_level/detail/index.html:151
 #: administrativelevels/templates/administrative_level/detail/tabs/planning_cycle.html:319
 #: administrativelevels/templates/canton/tabs/map_tab.html:120
 #: administrativelevels/templates/canton/tabs/planning_cycle.html:12
-#: administrativelevels/templates/commune/commune_detail.html:107
+#: administrativelevels/templates/commune/commune_detail.html:95
 #: cdd_funnel/services.py:100 cdd_funnel/templates/cdd_funnel.html:185
 #: cdd_funnel/views.py:19 cdd_funnel/views.py:34 cosomis/constants.py:46
 #: cosomis/templates/common/progress_bar.html:6 investments/models.py:40
 msgid "Completed"
 msgstr "Achevé"
 
-#: administrativelevels/templates/administrative_level/detail/index.html:135
-#: administrativelevels/templates/administrative_level/detail/index.html:160
-#: administrativelevels/templates/canton/canton_detail.html:122
-#: administrativelevels/templates/canton/tabs/planning_cycle.html:124
-#: administrativelevels/templates/commune/commune_detail.html:110
-#: administrativelevels/templates/commune/commune_detail.html:154
-#: cdd_funnel/services.py:79
-msgid "Priorities Identified"
-msgstr "Priorités identifiées"
-
-#: administrativelevels/templates/administrative_level/detail/index.html:140
+#: administrativelevels/templates/administrative_level/detail/index.html:137
 #: administrativelevels/templates/administrativelevel_detail.html:347
-#: administrativelevels/templates/commune/commune_detail.html:114
 #: administrativelevels/templates/village_detail copy.html:347
 msgid "Village Development Plan"
 msgstr "Plan de Développement du Village"
 
-#: administrativelevels/templates/administrative_level/detail/index.html:142
+#: administrativelevels/templates/administrative_level/detail/index.html:139
 #: administrativelevels/templates/attachments/attachments.html:719
-#: administrativelevels/templates/commune/commune_detail.html:117
 #: dashboard/views_excel.py:21
 msgid "Download"
 msgstr "Télécharger"
 
-#: administrativelevels/templates/administrative_level/detail/index.html:148
+#: administrativelevels/templates/administrative_level/detail/index.html:145
 #: administrativelevels/templates/administrativelevel_detail.html:43
 #: administrativelevels/templates/canton_detail copy.html:128
-#: administrativelevels/templates/commune/commune_detail.html:124
 #: administrativelevels/templates/components/administrative_level_planning_status.html:81
 #: administrativelevels/templates/cvd_detail.html:43
 #: administrativelevels/templates/geographical_unit_detail.html:43
@@ -635,25 +663,12 @@ msgstr "Télécharger"
 msgid "Facilitator"
 msgstr "Animateur(trice)"
 
-#: administrativelevels/templates/administrative_level/detail/index.html:180
-#: administrativelevels/templates/administrative_level/partials/summary_card.html:19
-msgid "Children"
-msgstr "Enfants"
-
-#: administrativelevels/templates/administrative_level/detail/index.html:186
-#: administrativelevels/templates/canton/canton_detail.html:146
-#: administrativelevels/templates/canton/canton_detail.html:243
+#: administrativelevels/templates/administrative_level/detail/index.html:173
+#: administrativelevels/templates/canton/canton_detail.html:139
 #: administrativelevels/templates/canton/tabs/map_tab.html:23
-#: administrativelevels/templates/canton/tabs/priorities.html:102
-#: administrativelevels/templates/canton/tabs/priorities.html:104
-#: administrativelevels/templates/canton/tabs/priorities.html:105
-#: administrativelevels/templates/canton/tabs/priorities.html:267
-#: administrativelevels/templates/canton/tabs/priorities.html:367
 #: administrativelevels/templates/canton_detail copy.html:168
 #: administrativelevels/templates/canton_detail.html:100
-#: administrativelevels/templates/commune/commune_detail.html:183
-#: administrativelevels/templates/commune/commune_detail.html:259
-#: administrativelevels/templates/commune/tabs/priorities.html:175
+#: administrativelevels/templates/commune/commune_detail.html:158
 #: administrativelevels/templates/prefecture/prefecture_detail.html:87
 #: administrativelevels/templates/region/region_detail.html:86
 #: administrativelevels/templates/shared/priorities_table.html:10
@@ -663,34 +678,40 @@ msgstr "Enfants"
 msgid "Priorities"
 msgstr "Priorités"
 
-#: administrativelevels/templates/administrative_level/detail/index.html:193
+#: administrativelevels/templates/administrative_level/detail/index.html:178
+#: administrativelevels/templates/administrative_level/partials/summary_card.html:19
+msgid "Children"
+msgstr "Enfants"
+
+#: administrativelevels/templates/administrative_level/detail/index.html:187
 #: administrativelevels/templates/canton_detail.html:194
 msgid "Infrastructure and Services"
 msgstr "L'infrastructure et Services"
 
-#: administrativelevels/templates/administrative_level/detail/index.html:199
-#: administrativelevels/templates/canton/canton_detail.html:166
-#: administrativelevels/templates/commune/commune_detail.html:190
+#: administrativelevels/templates/administrative_level/detail/index.html:193
+#: administrativelevels/templates/canton/canton_detail.html:159
+#: administrativelevels/templates/commune/commune_detail.html:165
 #: administrativelevels/templates/prefecture/prefecture_detail.html:89
 #: administrativelevels/templates/region/region_detail.html:88
+#: administrativelevels/templates/shared/locality_priorities.html:172
 #: investments/templates/investments/list.html:899
 msgid "Climate"
 msgstr "Climat"
 
-#: administrativelevels/templates/administrative_level/detail/index.html:215
+#: administrativelevels/templates/administrative_level/detail/index.html:213
 #: administrativelevels/templates/canton_detail.html:138
 #: administrativelevels/templates/canton_detail.html:231
 #: administrativelevels/templates/canton_detail.html:234
 #: administrativelevels/templates/canton_detail.html:241
-#: administrativelevels/templates/commune/commune_detail.html:244
+#: administrativelevels/templates/commune/commune_detail.html:216
 msgid "In construction"
 msgstr "En construction"
 
-#: administrativelevels/templates/administrative_level/detail/index.html:264
+#: administrativelevels/templates/administrative_level/detail/index.html:262
 msgid "Coming soon"
 msgstr "Bientôt disponible"
 
-#: administrativelevels/templates/administrative_level/detail/index.html:266
+#: administrativelevels/templates/administrative_level/detail/index.html:264
 msgid ""
 "We're building the Infrastructure and Services view for this village. Check "
 "back shortly."
@@ -698,17 +719,17 @@ msgstr ""
 "Nous préparons la vue Infrastructures et services de ce village. Revenez "
 "bientôt."
 
-#: administrativelevels/templates/administrative_level/detail/index.html:330
+#: administrativelevels/templates/administrative_level/detail/index.html:328
 #: administrativelevels/templates/canton/canton_detail.html:40
 #, python-format
 msgid "Photo of %(name)s"
 msgstr "Photo de %(name)s"
 
-#: administrativelevels/templates/administrative_level/detail/index.html:331
+#: administrativelevels/templates/administrative_level/detail/index.html:329
 msgid "Image unavailable"
 msgstr "Image indisponible"
 
-#: administrativelevels/templates/administrative_level/detail/index.html:349
+#: administrativelevels/templates/administrative_level/detail/index.html:347
 #: administrativelevels/templates/canton/canton_detail.html:54
 #, python-format
 msgid "No photo available for %(name)s"
@@ -836,10 +857,10 @@ msgstr "Impossible de charger le résumé."
 
 #: administrativelevels/templates/administrative_level/partials/summary_card.html:26
 #: administrativelevels/templates/canton/canton_detail.html:108
-#: administrativelevels/templates/canton/canton_detail.html:151
+#: administrativelevels/templates/canton/canton_detail.html:144
 #: administrativelevels/templates/canton_detail copy.html:314 copy.html:437
-#: administrativelevels/templates/commune/commune_detail.html:146
-#: administrativelevels/templates/commune/commune_detail.html:185
+#: administrativelevels/templates/commune/commune_detail.html:121
+#: administrativelevels/templates/commune/commune_detail.html:160
 #: administrativelevels/templates/components/administrative_level_overview.html:22
 #: administrativelevels/templates/cvd_detail.html:127
 #: administrativelevels/templates/geographical_unit_detail.html:184
@@ -947,10 +968,8 @@ msgid "Calendar"
 msgstr "Calendrier"
 
 #: administrativelevels/templates/administrativelevel_detail.html:193
-#: administrativelevels/templates/canton/canton_detail.html:171
 #: administrativelevels/templates/canton/tabs/map_tab.html:27
 #: administrativelevels/templates/canton_detail copy.html:173 copy.html:410
-#: administrativelevels/templates/commune/commune_detail.html:192
 #: administrativelevels/templates/cvd_detail.html:165
 #: administrativelevels/templates/village_detail copy.html:193
 msgid "Subprojects"
@@ -993,10 +1012,16 @@ msgid "Attachment type"
 msgstr "Type de pièce jointe"
 
 #: administrativelevels/templates/attachments/attachments.html:399
-#: administrativelevels/templates/commune/tabs/priorities.html:104
 #: administrativelevels/templates/components/download.html:30
 #: administrativelevels/templates/cvds_list.html:29
 #: administrativelevels/templates/geographical_unit_list.html:30
+#: administrativelevels/templates/shared/locality_priorities.html:18
+#: administrativelevels/templates/shared/locality_priorities.html:35
+#: administrativelevels/templates/shared/locality_priorities.html:43
+#: administrativelevels/templates/shared/locality_priorities.html:52
+#: administrativelevels/templates/shared/locality_priorities.html:61
+#: administrativelevels/templates/shared/locality_priorities.html:70
+#: administrativelevels/templates/shared/locality_priorities.html:79
 #: dashboard/forms.py:19 dashboard/views_administrativelevels.py:499
 #: dashboard/views_subprojects.py:88
 msgid "All"
@@ -1045,8 +1070,6 @@ msgid "Choose attachments to view"
 msgstr "Choisir les documents à visualiser"
 
 #: administrativelevels/templates/attachments/attachments.html:601
-#: administrativelevels/templates/canton/tabs/priorities.html:118
-#: administrativelevels/templates/commune/tabs/priorities.html:144
 #: investments/templates/investments/category_review/page.html:155
 #: investments/templates/investments/list.html:761
 #: investments/templates/investments/list.html:882
@@ -1114,156 +1137,35 @@ msgstr "Eleveurs"
 msgid "Number of Villages"
 msgstr "Nombre de villages"
 
-#: administrativelevels/templates/canton/canton_detail.html:118
+#: administrativelevels/templates/canton/canton_detail.html:119
 msgid "Number of CVDs"
 msgstr "Nombre de CVD"
 
-#: administrativelevels/templates/canton/canton_detail.html:126
-msgid "Total Estimated Cost"
-msgstr "Coût total estimé"
-
-#: administrativelevels/templates/canton/canton_detail.html:161
+#: administrativelevels/templates/canton/canton_detail.html:154
 msgid "Map"
 msgstr "Carte"
 
-#: administrativelevels/templates/canton/canton_detail.html:187
-#: administrativelevels/templates/canton/canton_detail.html:250
-#: administrativelevels/templates/canton/tabs/priorities.html:272
-#: administrativelevels/templates/canton/tabs/priorities.html:371
-#: administrativelevels/templates/commune/commune_detail.html:215
-#: administrativelevels/templates/commune/commune_detail.html:265
-#: administrativelevels/templates/commune/tabs/priorities.html:177
-#: administrativelevels/templates/commune/tabs/priorities.html:260
+#: administrativelevels/templates/canton/canton_detail.html:175
+#: administrativelevels/templates/commune/commune_detail.html:187
 #: administrativelevels/templates/project/detail.html:126
 #: administrativelevels/templates/project/detail.html:199
+#: administrativelevels/templates/shared/locality_priorities.html:146
 #: administrativelevels/templates/shared/priorities_table.html:14
 msgid "Actions"
 msgstr "Actions"
 
-#: administrativelevels/templates/canton/canton_detail.html:212
-#: administrativelevels/templates/canton/canton_detail.html:223
+#: administrativelevels/templates/canton/canton_detail.html:200
+#: administrativelevels/templates/canton/canton_detail.html:211
 msgid "Loading..."
 msgstr "Chargement..."
 
-#: administrativelevels/templates/canton/canton_detail.html:214
+#: administrativelevels/templates/canton/canton_detail.html:202
 msgid "Loading planning cycle data..."
 msgstr "Chargement des données du cycle de planification..."
 
-#: administrativelevels/templates/canton/canton_detail.html:225
+#: administrativelevels/templates/canton/canton_detail.html:213
 msgid "Loading map data..."
 msgstr "Chargement des données de la carte..."
-
-#: administrativelevels/templates/canton/canton_detail.html:234
-#: administrativelevels/templates/commune/commune_detail.html:251
-msgid "You have no Sub-projects"
-msgstr "Vous n'avez pas de sous-projets"
-
-#: administrativelevels/templates/canton/canton_detail.html:240
-#: administrativelevels/templates/canton/tabs/priorities.html:263
-#: administrativelevels/templates/commune/commune_detail.html:256
-#: administrativelevels/templates/shared/priorities_table.html:8
-#: investments/export/views.py:25
-msgid "Ranking"
-msgstr "Classement"
-
-#: administrativelevels/templates/canton/canton_detail.html:242
-#: administrativelevels/templates/canton/tabs/priorities.html:264
-#: administrativelevels/templates/commune/commune_detail.html:258
-#: administrativelevels/templates/shared/priorities_table.html:9
-msgid "Sub-project priorities"
-msgstr "Priorités des sous-projets"
-
-#: administrativelevels/templates/canton/canton_detail.html:244
-#: administrativelevels/templates/canton/tabs/priorities.html:268
-#: administrativelevels/templates/canton_detail copy.html:438
-#: administrativelevels/templates/commune/commune_detail.html:260
-msgid "Beneficiaries"
-msgstr "Bénéficiaires"
-
-#: administrativelevels/templates/canton/canton_detail.html:246
-#: administrativelevels/templates/canton/tabs/priorities.html:269
-#: administrativelevels/templates/commune/commune_detail.html:261
-#: administrativelevels/templates/shared/priorities_table.html:11
-#: dashboard/views_subprojects.py:326 dashboard/views_subprojects.py:353
-msgid "Estimated cost"
-msgstr "Coût estimé"
-
-#: administrativelevels/templates/canton/canton_detail.html:247
-#: administrativelevels/templates/canton/tabs/priorities.html:270
-#: administrativelevels/templates/commune/commune_detail.html:262
-#: administrativelevels/templates/shared/priorities_table.html:12
-msgid "Funded by"
-msgstr "Financé par"
-
-#: administrativelevels/templates/canton/canton_detail.html:249
-#: administrativelevels/templates/canton/tabs/priorities.html:84
-#: administrativelevels/templates/canton/tabs/priorities.html:86
-#: administrativelevels/templates/canton/tabs/priorities.html:88
-#: administrativelevels/templates/canton/tabs/priorities.html:271
-#: administrativelevels/templates/commune/commune_detail.html:264
-#: administrativelevels/templates/commune/tabs/priorities.html:98
-#: administrativelevels/templates/shared/priorities_table.html:13
-#: investments/templates/investments/list.html:958
-msgid "Climate contribution"
-msgstr "Contribution climatique"
-
-#: administrativelevels/templates/canton/canton_detail.html:254
-#: administrativelevels/templates/canton/tabs/priorities.html:276
-#: administrativelevels/templates/canton/tabs/priorities.html:375
-#: administrativelevels/templates/commune/commune_detail.html:269
-#: administrativelevels/templates/commune/tabs/priorities.html:181
-#: administrativelevels/templates/commune/tabs/priorities.html:264
-#: administrativelevels/templates/shared/priorities_table.html:18
-#: investments/serializers.py:112
-msgid "Youth"
-msgstr "Jeunes"
-
-#: administrativelevels/templates/canton/canton_detail.html:259
-#: administrativelevels/templates/canton/tabs/priorities.html:280
-#: administrativelevels/templates/canton/tabs/priorities.html:379
-#: administrativelevels/templates/commune/commune_detail.html:274
-#: administrativelevels/templates/commune/tabs/priorities.html:185
-#: administrativelevels/templates/commune/tabs/priorities.html:268
-#: administrativelevels/templates/shared/priorities_table.html:23
-msgid "Notables & Chefferie"
-msgstr "Notables & Chefferie"
-
-#: administrativelevels/templates/canton/canton_detail.html:269
-#: administrativelevels/templates/canton/tabs/priorities.html:288
-#: administrativelevels/templates/canton/tabs/priorities.html:387
-#: administrativelevels/templates/canton_detail copy.html:368
-#: administrativelevels/templates/commune/commune_detail.html:284
-#: administrativelevels/templates/commune/tabs/priorities.html:192
-#: administrativelevels/templates/commune/tabs/priorities.html:275
-#: administrativelevels/templates/components/administrative_level_overview.html:77
-#: administrativelevels/templates/shared/priorities_table.html:33
-msgid "Ethnic minorities"
-msgstr "Minorités ethniques"
-
-#: administrativelevels/templates/canton/canton_detail.html:274
-#: administrativelevels/templates/canton/tabs/priorities.html:292
-#: administrativelevels/templates/canton/tabs/priorities.html:391
-#: administrativelevels/templates/commune/commune_detail.html:289
-#: administrativelevels/templates/commune/tabs/priorities.html:195
-#: administrativelevels/templates/commune/tabs/priorities.html:278
-#: administrativelevels/templates/shared/priorities_table.html:38
-msgid "Agriculturist"
-msgstr "Agriculteurs"
-
-#: administrativelevels/templates/canton/canton_detail.html:311
-#: administrativelevels/templates/canton/tabs/priorities.html:94
-#: administrativelevels/templates/canton/tabs/priorities.html:320
-#: administrativelevels/templates/commune/commune_detail.html:326
-#: administrativelevels/templates/commune/tabs/priorities.html:112
-#: administrativelevels/templates/components/administrative_level_planning_status.html:43
-#: administrativelevels/templates/components/administrative_level_planning_status.html:58
-#: administrativelevels/templates/components/administrative_level_planning_status.html:73
-#: administrativelevels/templates/shared/priorities_table.html:89
-#: investments/templates/investments/list.html:952
-#: investments/templates/investments/list.html:955
-#: investments/templates/investments/list.html:960 investments/views.py:335
-msgid "No"
-msgstr "Non"
 
 #: administrativelevels/templates/canton/tabs/map_tab.html:17
 msgid "Geographic Distribution"
@@ -1343,7 +1245,7 @@ msgstr "Sous-projet"
 
 #: administrativelevels/templates/canton/tabs/map_tab.html:126
 #: administrativelevels/templates/priorities/priorities.html:22
-#: investments/models.py:48
+#: investments/models.py:58
 msgid "Priority"
 msgstr "Priorité"
 
@@ -1379,123 +1281,14 @@ msgstr "Aucun village trouvé pour cet arrondissement."
 msgid "Phase Breakdown per Village"
 msgstr "Répartition des phases par village"
 
+#: administrativelevels/templates/canton/tabs/planning_cycle.html:124
+#: cdd_funnel/services.py:79
+msgid "Priorities Identified"
+msgstr "Priorités identifiées"
+
 #: administrativelevels/templates/canton/tabs/planning_cycle.html:158
 msgid "No data available."
 msgstr "Aucune donnée disponible."
-
-#: administrativelevels/templates/canton/tabs/priorities.html:6
-#: administrativelevels/templates/commune/tabs/priorities.html:7
-#: administrativelevels/templates/commune/tabs/priorities.html:157
-msgid "Loading…"
-msgstr "Chargement…"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:16
-#: administrativelevels/templates/commune/tabs/priorities.html:17
-msgid "Investment Types"
-msgstr "Types d'investissement"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:24
-#: administrativelevels/templates/commune/tabs/priorities.html:25
-msgid "Individual Villages"
-msgstr "Villages individuels"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:37
-#: administrativelevels/templates/shared/grm_table.html:16
-#: investments/templates/investments/category_review/page.html:102
-#: investments/templates/investments/moderator/package_review.html:47
-msgid "Category"
-msgstr "Catégorie"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:68
-#: administrativelevels/templates/canton/tabs/priorities.html:71
-#: administrativelevels/templates/commune/tabs/priorities.html:79
-#: investments/templates/investments/list.html:689
-#: investments/templates/investments/list.html:694
-#: investments/templates/investments/moderator/package_review.html:85
-#: investments/templates/investments/moderator/package_review.html:88
-msgid "Endorsed by"
-msgstr "Soutenu par"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:91
-#: administrativelevels/templates/climate/tabs/mapbox.html:70
-#: administrativelevels/templates/commune/tabs/priorities.html:108
-#: administrativelevels/templates/components/administrative_level_planning_status.html:41
-#: administrativelevels/templates/components/administrative_level_planning_status.html:56
-#: administrativelevels/templates/components/administrative_level_planning_status.html:71
-#: investments/templates/investments/list.html:951
-#: investments/templates/investments/list.html:954
-#: investments/templates/investments/list.html:959 investments/views.py:335
-msgid "Yes"
-msgstr "Oui"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:121
-#: administrativelevels/templates/commune/tabs/priorities.html:147
-#: dashboard/templates/dashboard_summary.html:191
-#: investments/templates/investments/category_review/page.html:156
-#: investments/templates/investments/list.html:762
-#: investments/templates/investments/list.html:883
-#: investments/templates/investments/list.html:1038
-#: investments/templates/investments/moderator/package_review.html:109
-#: investments/templates/investments/moderator/package_review.html:242
-msgid "Reset"
-msgstr "Réinitialiser"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:255
-#: administrativelevels/templates/canton/tabs/priorities.html:356
-msgid "No priorities yet"
-msgstr "Pas encore de priorités"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:256
-#: administrativelevels/templates/canton/tabs/priorities.html:357
-msgid "No investment priorities have been recorded here yet."
-msgstr "Aucune priorité d’investissement n’a encore été enregistrée ici."
-
-#: administrativelevels/templates/canton/tabs/priorities.html:332
-#: administrativelevels/templates/canton/tabs/priorities.html:435
-#: administrativelevels/templates/commune/tabs/priorities.html:228
-#: administrativelevels/templates/commune/tabs/priorities.html:313
-#: administrativelevels/templates/shared/priorities_table.html:95
-msgid "Add to cart"
-msgstr "Ajouter au panier"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:335
-#: administrativelevels/templates/canton/tabs/priorities.html:438
-#: administrativelevels/templates/commune/tabs/priorities.html:231
-#: administrativelevels/templates/commune/tabs/priorities.html:316
-#: administrativelevels/templates/shared/priorities_table.html:97
-#: investments/templates/investments/cart.html:242
-msgid "Remove from cart"
-msgstr "Retirer du panier"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:340
-#: administrativelevels/templates/commune/tabs/priorities.html:216
-#: administrativelevels/views.py:600 cdd_funnel/services.py:86
-#: cdd_funnel/views.py:32 dashboard/templates/dashboard_summary.html:280
-#: investments/models.py:38
-msgid "Funded"
-msgstr "Financé"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:364
-msgid "Village Name"
-msgstr "Nom du village"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:365
-msgid "Sub-Project"
-msgstr "Sous-projet"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:368
-msgid "Village Priority"
-msgstr "Priorité du village"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:369
-#: administrativelevels/templates/commune/tabs/priorities.html:174
-msgid "Funding Needed"
-msgstr "Financement nécessaire"
-
-#: administrativelevels/templates/canton/tabs/priorities.html:370
-#: investments/export/views.py:38
-msgid "Funded By"
-msgstr "Financé Par"
 
 #: administrativelevels/templates/canton_detail copy.html:100
 #: administrativelevels/templates/canton_detail.html:38
@@ -1524,7 +1317,7 @@ msgstr "MGP"
 
 #: administrativelevels/templates/canton_detail copy.html:174
 #: administrativelevels/templates/canton_detail.html:107
-#: administrativelevels/templates/commune/commune_detail.html:188
+#: administrativelevels/templates/commune/commune_detail.html:163
 msgid "Diagnostics"
 msgstr "Diagnostics"
 
@@ -1564,6 +1357,10 @@ msgstr "Intitulé"
 #: dashboard/views_administrativelevels.py:155
 msgid "CVD"
 msgstr "CVD"
+
+#: administrativelevels/templates/canton_detail copy.html:438
+msgid "Beneficiaries"
+msgstr "Bénéficiaires"
 
 #: administrativelevels/templates/canton_detail copy.html:439
 msgid "Estimated unit cost"
@@ -1679,6 +1476,17 @@ msgstr "Type d'investissement"
 msgid "Current climate related investments"
 msgstr "Investissements actuels liés au climat"
 
+#: administrativelevels/templates/climate/tabs/mapbox.html:70
+#: administrativelevels/templates/components/administrative_level_planning_status.html:41
+#: administrativelevels/templates/components/administrative_level_planning_status.html:56
+#: administrativelevels/templates/components/administrative_level_planning_status.html:71
+#: administrativelevels/templates/shared/locality_priorities.html:80
+#: investments/templates/investments/list.html:951
+#: investments/templates/investments/list.html:954
+#: investments/templates/investments/list.html:959 investments/views.py:335
+msgid "Yes"
+msgstr "Oui"
+
 #: administrativelevels/templates/climate/tabs/mapbox.html:74
 msgid "No climate related investments identified."
 msgstr "Aucun investissement lié au climat identifié."
@@ -1691,7 +1499,11 @@ msgstr "arrondissements"
 msgid "Agriculture"
 msgstr "Agriculteurs"
 
-#: administrativelevels/templates/commune/commune_detail.html:138
+#: administrativelevels/templates/commune/commune_detail.html:98
+msgid "tasks of the villages"
+msgstr "tâches des villages"
+
+#: administrativelevels/templates/commune/commune_detail.html:113
 #: dashboard/views_administrativelevels.py:390
 #: dashboard/views_administrativelevels.py:413
 #: dashboard/views_administrativelevels.py:466
@@ -1699,85 +1511,54 @@ msgstr "Agriculteurs"
 msgid "Arrondissements"
 msgstr "Arrondissements"
 
-#: administrativelevels/templates/commune/commune_detail.html:170
+#: administrativelevels/templates/commune/commune_detail.html:129
+#: administrativelevels/templates/shared/needs_summary_rows.html:5
+msgid "Needs identified"
+msgstr "Besoins identifiés"
+
+#: administrativelevels/templates/commune/commune_detail.html:138
+msgid "bn"
+msgstr "Md"
+
+#: administrativelevels/templates/commune/commune_detail.html:140
+msgctxt "million"
+msgid "M"
+msgstr "M"
+
+#: administrativelevels/templates/commune/commune_detail.html:145
 msgid "Total Estimated Cost (FCFA)"
 msgstr "Coût total estimé (FCFA)"
 
-#: administrativelevels/templates/commune/commune_detail.html:211
+#: administrativelevels/templates/commune/commune_detail.html:183
 msgid "Invested Capital"
 msgstr "Capital Investi"
 
-#: administrativelevels/templates/commune/commune_detail.html:212
+#: administrativelevels/templates/commune/commune_detail.html:184
 msgid "Required Capital"
 msgstr "Capital Requis"
 
-#: administrativelevels/templates/commune/commune_detail.html:213
+#: administrativelevels/templates/commune/commune_detail.html:185
 msgid "Per Capita Invested"
 msgstr "Investissement par Habitant"
 
-#: administrativelevels/templates/commune/commune_detail.html:214
+#: administrativelevels/templates/commune/commune_detail.html:186
 msgid "Per Capita Required"
 msgstr "Montant requis par habitant"
-
-#: administrativelevels/templates/commune/tabs/priorities.html:42
-msgid "All Sectors"
-msgstr "Tous les secteurs"
-
-#: administrativelevels/templates/commune/tabs/priorities.html:62
-#: administrativelevels/templates/commune/tabs/priorities.html:411
-#: administrativelevels/templates/commune/tabs/priorities.html:422
-msgid "All Types"
-msgstr "Tous les types"
-
-#: administrativelevels/templates/commune/tabs/priorities.html:83
-msgid "All Groups"
-msgstr "Tous les groupes"
-
-#: administrativelevels/templates/commune/tabs/priorities.html:122
-#: administrativelevels/templates/commune/tabs/priorities.html:176
-#: administrativelevels/templates/project/detail.html:125
-#: administrativelevels/templates/project/detail.html:195
-#: administrativelevels/templates/project/detail.html:198
-#: investments/templates/investments/investor/approvals_list.html:65
-#: investments/templates/investments/moderator/package_review.html:362
-#: investments/templates/investments/moderator/package_review.html:405
-#: investments/templates/investments/package.html:80
-msgid "Status"
-msgstr "Statut"
-
-#: administrativelevels/templates/commune/tabs/priorities.html:128
-#: dashboard/templates/dashboard_summary.html:209
-msgid "All Statuses"
-msgstr "Tous les statuts"
-
-#: administrativelevels/templates/commune/tabs/priorities.html:167
-#: administrativelevels/templates/commune/tabs/priorities.html:249
-msgid "No priorities match the selected filters."
-msgstr "Aucune priorité ne correspond aux filtres sélectionnés."
-
-#: administrativelevels/templates/commune/tabs/priorities.html:172
-msgid "Investment Type"
-msgstr "Type d'investissement"
-
-#: administrativelevels/templates/commune/tabs/priorities.html:255
-msgid "Besoin"
-msgstr "Besoin"
-
-#: administrativelevels/templates/commune/tabs/priorities.html:257
-msgid "Priorisé par"
-msgstr "Priorisé par"
-
-#: administrativelevels/templates/commune/tabs/priorities.html:258
-msgid "Village Rank"
-msgstr "Classement du village"
-
-#: administrativelevels/templates/commune/tabs/priorities.html:259
-msgid "Est. Cost"
-msgstr "Coût Estimé"
 
 #: administrativelevels/templates/components/administrative_level_planning_status.html:36
 msgid "Completed "
 msgstr "Achevée"
+
+#: administrativelevels/templates/components/administrative_level_planning_status.html:43
+#: administrativelevels/templates/components/administrative_level_planning_status.html:58
+#: administrativelevels/templates/components/administrative_level_planning_status.html:73
+#: administrativelevels/templates/shared/locality_priorities.html:81
+#: administrativelevels/templates/shared/priorities_table.html:89
+#: investments/templates/investments/list.html:952
+#: investments/templates/investments/list.html:955
+#: investments/templates/investments/list.html:960 investments/views.py:335
+msgid "No"
+msgstr "Non"
 
 #: administrativelevels/templates/components/administrative_level_planning_status.html:51
 msgid "Identified priorities"
@@ -1966,6 +1747,7 @@ msgstr "Groupement Féminin"
 #: administrativelevels/templates/components/subprojects_list.html:10
 #: administrativelevels/templates/cvds_list.html:23
 #: administrativelevels/templates/geographical_unit_list.html:24
+#: administrativelevels/templates/shared/locality_priorities.html:29
 #: dashboard/templates/components/summary_table.html:23
 #: static/config/datatable.py:16
 msgid "Search"
@@ -2223,7 +2005,7 @@ msgstr "Ce fichier dépasse 5 Mo. Veuillez le scinder ou le compresser."
 #: administrativelevels/templates/project/create/index.html:48
 #: administrativelevels/templates/project/list.html:9
 #: administrativelevels/templates/project/list.html:126
-#: administrativelevels/views.py:1510
+#: administrativelevels/views.py:998
 msgid "Create Project"
 msgstr "Créer un projet"
 
@@ -2287,6 +2069,17 @@ msgstr "Taux d'exécution physique"
 #: administrativelevels/templates/project/detail.html:124
 msgid "Package status"
 msgstr "Statut du colis"
+
+#: administrativelevels/templates/project/detail.html:125
+#: administrativelevels/templates/project/detail.html:195
+#: administrativelevels/templates/project/detail.html:198
+#: administrativelevels/templates/shared/locality_priorities.html:145
+#: investments/templates/investments/investor/approvals_list.html:65
+#: investments/templates/investments/moderator/package_review.html:362
+#: investments/templates/investments/moderator/package_review.html:405
+#: investments/templates/investments/package.html:80
+msgid "Status"
+msgstr "Statut"
 
 #: administrativelevels/templates/project/detail.html:135
 #: administrativelevels/templates/shared/priorities_table.html:77
@@ -2435,6 +2228,12 @@ msgstr ""
 msgid "You have no complaints"
 msgstr "Vous n'avez aucune plainte"
 
+#: administrativelevels/templates/shared/grm_table.html:16
+#: investments/templates/investments/category_review/page.html:102
+#: investments/templates/investments/moderator/package_review.html:47
+msgid "Category"
+msgstr "Catégorie"
+
 #: administrativelevels/templates/shared/grm_table.html:17
 msgid "Date of complaint"
 msgstr "Date de la plainte"
@@ -2443,12 +2242,172 @@ msgstr "Date de la plainte"
 msgid "Report date"
 msgstr "Date du rapport"
 
+#: administrativelevels/templates/shared/locality_priorities.html:31
+msgid "Need title…"
+msgstr "Intitulé du besoin…"
+
+#: administrativelevels/templates/shared/locality_priorities.html:34
+msgid "Funding status"
+msgstr "Statut de financement"
+
+#: administrativelevels/templates/shared/locality_priorities.html:52
+msgid "Choose a sector first"
+msgstr "Choisissez d'abord un secteur"
+
+#: administrativelevels/templates/shared/locality_priorities.html:60
+#: investments/templates/investments/list.html:689
+#: investments/templates/investments/list.html:694
+#: investments/templates/investments/moderator/package_review.html:85
+#: investments/templates/investments/moderator/package_review.html:88
+msgid "Endorsed by"
+msgstr "Soutenu par"
+
+#: administrativelevels/templates/shared/locality_priorities.html:68
+#: administrativelevels/templates/shared/priorities_table.html:8
+#: investments/export/views.py:25
+msgid "Ranking"
+msgstr "Classement"
+
+#: administrativelevels/templates/shared/locality_priorities.html:77
+#: administrativelevels/templates/shared/priorities_table.html:13
+#: investments/templates/investments/list.html:958
+msgid "Climate contribution"
+msgstr "Contribution climatique"
+
+#: administrativelevels/templates/shared/locality_priorities.html:107
+#, python-format
+msgid "<strong>%(count_fmt)s</strong> need in %(villages)s village(s)"
+msgid_plural "<strong>%(count_fmt)s</strong> needs in %(villages)s village(s)"
+msgstr[0] "<strong>%(count_fmt)s</strong> besoin dans %(villages)s village(s)"
+msgstr[1] "<strong>%(count_fmt)s</strong> besoins dans %(villages)s village(s)"
+
+#: administrativelevels/templates/shared/locality_priorities.html:112
+#: administrativelevels/templates/shared/locality_priorities.html:144
+#: administrativelevels/templates/shared/priorities_table.html:11
+#: dashboard/views_subprojects.py:326 dashboard/views_subprojects.py:353
+msgid "Estimated cost"
+msgstr "Coût estimé"
+
+#: administrativelevels/templates/shared/locality_priorities.html:113
+#: cdd_funnel/services.py:86 cdd_funnel/views.py:32
+#: dashboard/templates/dashboard_summary.html:280 investments/models.py:38
+msgid "Funded"
+msgstr "Financé"
+
+#: administrativelevels/templates/shared/locality_priorities.html:114
+#: administrativelevels/templates/shared/locality_priorities_container.html:7
+msgid "Loading…"
+msgstr "Chargement…"
+
+#: administrativelevels/templates/shared/locality_priorities.html:120
+#, python-format
+msgid "Clear %(counter)s filter"
+msgid_plural "Clear %(counter)s filters"
+msgstr[0] "Effacer %(counter)s filtre"
+msgstr[1] "Effacer %(counter)s filtres"
+
+#: administrativelevels/templates/shared/locality_priorities.html:127
+msgid "No need matches these filters"
+msgstr "Aucun besoin ne correspond à ces filtres"
+
+#: administrativelevels/templates/shared/locality_priorities.html:128
+msgid "Change or clear the filters to see more needs."
+msgstr "Modifiez ou effacez les filtres pour voir plus de besoins."
+
+#: administrativelevels/templates/shared/locality_priorities.html:130
+msgid "No priorities yet"
+msgstr "Pas encore de priorités"
+
+#: administrativelevels/templates/shared/locality_priorities.html:131
+msgid "No investment priorities have been recorded here yet."
+msgstr "Aucune priorité d’investissement n’a encore été enregistrée ici."
+
+#: administrativelevels/templates/shared/locality_priorities.html:140
+msgid "Need"
+msgstr "Besoin"
+
+#: administrativelevels/templates/shared/locality_priorities.html:142
+msgid "Prioritized by"
+msgstr "Priorisé par"
+
+#: administrativelevels/templates/shared/locality_priorities.html:143
+msgid "Rank of the need in the village"
+msgstr "Rang du besoin dans le village"
+
+#: administrativelevels/templates/shared/locality_priorities.html:143
+msgid "Rank"
+msgstr "Rang"
+
+#: administrativelevels/templates/shared/locality_priorities.html:202
+#: administrativelevels/templates/shared/locality_priorities.html:203
+#: administrativelevels/templates/shared/priorities_table.html:97
+#: investments/templates/investments/cart.html:242
+msgid "Remove from cart"
+msgstr "Retirer du panier"
+
+#: administrativelevels/templates/shared/locality_priorities.html:206
+#: administrativelevels/templates/shared/locality_priorities.html:207
+#: administrativelevels/templates/shared/priorities_table.html:95
+msgid "Add to cart"
+msgstr "Ajouter au panier"
+
+#: administrativelevels/templates/shared/locality_priorities.html:221
+#: investments/templates/investments/category_review/_results.html:49
+msgid "Pagination"
+msgstr "Pagination"
+
+#: administrativelevels/templates/shared/locality_priorities.html:223
+#, python-format
+msgid "%(start)s–%(end)s of %(total)s"
+msgstr "%(start)s–%(end)s sur %(total)s"
+
+#: administrativelevels/templates/shared/locality_priorities.html:229
+msgid "First page"
+msgstr "Première page"
+
+#: administrativelevels/templates/shared/locality_priorities.html:230
+msgid "Previous page"
+msgstr "Page précédente"
+
+#: administrativelevels/templates/shared/locality_priorities.html:234
+msgid "Next page"
+msgstr "Page suivante"
+
+#: administrativelevels/templates/shared/locality_priorities.html:235
+msgid "Last page"
+msgstr "Dernière page"
+
+#: administrativelevels/templates/shared/locality_priorities_container.html:8
+msgid "Loading priorities…"
+msgstr "Chargement des priorités…"
+
+#: administrativelevels/templates/shared/needs_summary_rows.html:10
+#, python-format
+msgid "in %(with_needs)s of %(total)s villages"
+msgstr "dans %(with_needs)s villages sur %(total)s"
+
+#: administrativelevels/templates/shared/needs_summary_rows.html:18
+msgid "Needs funded"
+msgstr "Besoins financés"
+
+#: administrativelevels/templates/shared/needs_summary_rows.html:25
+msgid "Total Estimated Cost"
+msgstr "Coût total estimé"
+
 #: administrativelevels/templates/shared/priorities_table.html:3
 msgid "You have no priorities"
 msgstr "Priorités identifiées"
 
+#: administrativelevels/templates/shared/priorities_table.html:9
+msgid "Sub-project priorities"
+msgstr "Priorités des sous-projets"
+
+#: administrativelevels/templates/shared/priorities_table.html:12
+msgid "Funded by"
+msgstr "Financé par"
+
 #: administrativelevels/templates/shared/priorities_table.html:85
-#: administrativelevels/views.py:601 investments/models.py:37
+#: investments/models.py:37
 msgid "Not Funded"
 msgstr "Non financé"
 
@@ -2485,7 +2444,7 @@ msgid "Project tracking"
 msgstr "Suivi des projets"
 
 #: administrativelevels/templatetags/custom_tags.py:139
-#: administrativelevels/views.py:1595 cosomis/templates/layouts/sidebar.html:77
+#: administrativelevels/views.py:1083 cosomis/templates/layouts/sidebar.html:77
 msgid "Gallery"
 msgstr "Galerie"
 
@@ -2557,57 +2516,19 @@ msgstr "Infrastructure"
 msgid "and"
 msgstr "et"
 
-#: administrativelevels/views.py:95
+#: administrativelevels/views.py:97
 msgid "Create Administrative level"
 msgstr "Créer niveau administratif"
 
-#: administrativelevels/views.py:593 administrativelevels/views.py:694
-#: dashboard/views_summary.py:92 investments/views.py:82
-#: investments/views.py:789
-msgid "Endorsed by youth"
-msgstr "Soutenu par les jeunes"
-
-#: administrativelevels/views.py:594 administrativelevels/views.py:695
-#: dashboard/views_summary.py:93 investments/views.py:83
-#: investments/views.py:790
-msgid "Endorsed by women"
-msgstr "Soutenu pas le femmes"
-
-#: administrativelevels/views.py:595 administrativelevels/views.py:696
-#: dashboard/views_summary.py:94 investments/views.py:84
-#: investments/views.py:791
-msgid "Endorsed by agriculturist"
-msgstr "Soutenu par les agriculteurs et éléveurs"
-
-#: administrativelevels/views.py:596 administrativelevels/views.py:697
-#: dashboard/views_summary.py:95 investments/views.py:85
-msgid "Endorsed by ethnic minorities"
-msgstr "Soutenu par les minorités ethniques"
-
-#: administrativelevels/views.py:701 investments/views.py:205
-#: investments/views.py:339
-msgid "Priority 1"
-msgstr "Priorité 1"
-
-#: administrativelevels/views.py:702 investments/views.py:206
-#: investments/views.py:341
-msgid "Priorities 1 and 2"
-msgstr "Priorité 1 et 2"
-
-#: administrativelevels/views.py:703 investments/views.py:207
-#: investments/views.py:343
-msgid "All priorities"
-msgstr "Toutes les priorités"
-
-#: administrativelevels/views.py:1344
+#: administrativelevels/views.py:832
 msgid "Projects"
 msgstr "Projets"
 
-#: administrativelevels/views.py:1392
+#: administrativelevels/views.py:880
 msgid "Investment image uploaded."
 msgstr "Image de l’investissement téléversée."
 
-#: administrativelevels/views.py:1400
+#: administrativelevels/views.py:888
 #, python-format
 msgid ""
 "The image could not be uploaded. Please use a JPG or PNG under 5 MB and try "
@@ -2616,19 +2537,19 @@ msgstr ""
 "L’image n’a pas pu être téléversée. Veuillez utiliser un JPG ou PNG de moins "
 "de 5 Mo et réessayer. (Détail technique : %(reason)s)"
 
-#: administrativelevels/views.py:1414
+#: administrativelevels/views.py:902
 msgid "Investment updated."
 msgstr "Investissement mis à jour."
 
-#: administrativelevels/views.py:1417
+#: administrativelevels/views.py:905
 msgid "Investment could not be updated."
 msgstr "L'investissement n'a pas pu être mis à jour."
 
-#: administrativelevels/views.py:1487
+#: administrativelevels/views.py:975
 msgid "Project updated."
 msgstr "Projet mis à jour."
 
-#: administrativelevels/views.py:1541
+#: administrativelevels/views.py:1029
 #, python-format
 msgid "Successfully imported %(count)s investment(s) into the project."
 msgstr "%(count)s investissement(s) importé(s) dans le projet."
@@ -2933,7 +2854,7 @@ msgstr "Identifié"
 msgid "Not approved"
 msgstr "Non approuvé"
 
-#: cosomis/constants.py:38 investments/models.py:203 investments/models.py:251
+#: cosomis/constants.py:38 investments/models.py:213 investments/models.py:261
 #: investments/templates/investments/investor/approvals_list.html:16
 #: investments/templates/investments/investor/approvals_list.html:83
 #: investments/templates/investments/moderator/approvals_list.html:146
@@ -3272,9 +3193,23 @@ msgstr "Montant de sous-projets par niveau administratif, secteur et étape"
 msgid "Choose a %(level)s first to enable this filter."
 msgstr "Choisissez d'abord un %(level)s pour activer ce filtre."
 
+#: dashboard/templates/dashboard_summary.html:191
+#: investments/templates/investments/category_review/page.html:156
+#: investments/templates/investments/list.html:762
+#: investments/templates/investments/list.html:883
+#: investments/templates/investments/list.html:1038
+#: investments/templates/investments/moderator/package_review.html:109
+#: investments/templates/investments/moderator/package_review.html:242
+msgid "Reset"
+msgstr "Réinitialiser"
+
 #: dashboard/templates/dashboard_summary.html:206
 msgid "Sub-Project Status"
 msgstr "Statut du sous-projet"
+
+#: dashboard/templates/dashboard_summary.html:209
+msgid "All Statuses"
+msgstr "Tous les statuts"
 
 #: dashboard/templates/dashboard_summary.html:233
 msgid "Total Priorities"
@@ -3536,20 +3471,24 @@ msgstr "Nombre"
 msgid "Step°"
 msgstr "Etape°"
 
-#: dashboard/views_summary.py:30
-#: investments/templates/investments/list.html:748
-msgid "Unfunded needs"
-msgstr "Non financé"
+#: dashboard/views_summary.py:92 investments/views.py:82
+#: investments/views.py:789
+msgid "Endorsed by youth"
+msgstr "Soutenu par les jeunes"
 
-#: dashboard/views_summary.py:31
-#: investments/templates/investments/list.html:750
-msgid "Funded — in progress"
-msgstr "Financé — en cours"
+#: dashboard/views_summary.py:93 investments/views.py:83
+#: investments/views.py:790
+msgid "Endorsed by women"
+msgstr "Soutenu pas le femmes"
 
-#: dashboard/views_summary.py:32
-#: investments/templates/investments/list.html:751
-msgid "Funded — completed"
-msgstr "Financé — achevé"
+#: dashboard/views_summary.py:94 investments/views.py:84
+#: investments/views.py:791
+msgid "Endorsed by agriculturist"
+msgstr "Soutenu par les agriculteurs et éléveurs"
+
+#: dashboard/views_summary.py:95 investments/views.py:85
+msgid "Endorsed by ethnic minorities"
+msgstr "Soutenu par les minorités ethniques"
 
 #: investments/export/views.py:25
 msgid "Responsible Structure"
@@ -3626,6 +3565,10 @@ msgid "Climate Contribution Text"
 msgstr "Texte de Contribution au Climat"
 
 #: investments/export/views.py:38
+msgid "Funded By"
+msgstr "Financé Par"
+
+#: investments/export/views.py:38
 msgid "NoSQL ID"
 msgstr "NoSQL ID"
 
@@ -3647,58 +3590,54 @@ msgstr ""
 "verra les investissements signalés. Veuillez laisser des commentaires pour "
 "faciliter une nouvelle soumission."
 
-#: investments/models.py:42 investments/templates/investments/list.html:749
-msgid "Funded — not started"
-msgstr "Financé — non démarré"
-
-#: investments/models.py:49
+#: investments/models.py:59
 msgid "SubProject"
 msgstr "Sous-projet"
 
-#: investments/models.py:57
+#: investments/models.py:67
 msgid "1.1"
 msgstr "1.1"
 
-#: investments/models.py:58
+#: investments/models.py:68
 msgid "1.2a"
 msgstr "1.2a"
 
-#: investments/models.py:59
+#: investments/models.py:69
 msgid "1.2b"
 msgstr "1.2b"
 
-#: investments/models.py:60
+#: investments/models.py:70
 msgid "1.3"
 msgstr "1.3"
 
-#: investments/models.py:68
+#: investments/models.py:78
 msgid "Sub Component"
 msgstr "Composante"
 
-#: investments/models.py:91 investments/models.py:92
+#: investments/models.py:101 investments/models.py:102
 msgid "In days"
 msgstr "En quelques jours"
 
-#: investments/models.py:93 investments/models.py:95
+#: investments/models.py:103 investments/models.py:105
 msgid "Percentage"
 msgstr "Pourcentage"
 
-#: investments/models.py:185
+#: investments/models.py:195
 msgid "Sector change"
 msgstr "Changement de sous-catégorie"
 
-#: investments/models.py:186
+#: investments/models.py:196
 msgid "Sector changes"
 msgstr "Changements de sous-catégorie"
 
-#: investments/models.py:201
+#: investments/models.py:211
 #: investments/templates/investments/investor/approvals_list.html:79
 #: investments/templates/investments/moderator/approvals_list.html:142
 #: investments/templates/investments/moderator/package_review.html:364
 msgid "Pending Submission"
 msgstr "En attente de soumission"
 
-#: investments/models.py:202 investments/models.py:250
+#: investments/models.py:212 investments/models.py:260
 #: investments/templates/investments/investor/approvals_list.html:81
 #: investments/templates/investments/moderator/approvals_list.html:144
 #: investments/templates/investments/moderator/package_review.html:366
@@ -3706,7 +3645,7 @@ msgstr "En attente de soumission"
 msgid "Pending Approval"
 msgstr "En attente d'approbation"
 
-#: investments/models.py:204 investments/models.py:252
+#: investments/models.py:214 investments/models.py:262
 #: investments/templates/investments/investor/approvals_list.html:20
 #: investments/templates/investments/investor/approvals_list.html:85
 #: investments/templates/investments/moderator/approvals_list.html:148
@@ -3715,43 +3654,43 @@ msgstr "En attente d'approbation"
 msgid "Rejected"
 msgstr "Rejeté"
 
-#: investments/models.py:205
+#: investments/models.py:215
 #: investments/templates/investments/investor/approvals_list.html:87
 #: investments/templates/investments/moderator/approvals_list.html:150
 #: investments/templates/investments/moderator/package_review.html:372
 msgid "Under Execution"
 msgstr "En construction"
 
-#: investments/models.py:206
+#: investments/models.py:216
 msgid "Partially Approved"
 msgstr "Approbation Partielle"
 
-#: investments/models.py:207
+#: investments/models.py:217
 msgid "Selected by Government"
 msgstr "Sélectionné par le gouvernement"
 
-#: investments/models.py:222
+#: investments/models.py:232
 msgid "Source of the funding, e.g., a particular organization or grant"
 msgstr ""
 "Source de financement, par exemple une organisation ou une subvention "
 "particulière"
 
-#: investments/models.py:232
+#: investments/models.py:242
 msgid ""
 "User who reviews the status of the Package. This user must be a moderator."
 msgstr ""
 "Utilisateur qui examine le statut du dossier. Cet utilisateur doit être un "
 "modérateur."
 
-#: investments/models.py:314
+#: investments/models.py:324
 msgid "Community Process"
 msgstr "Processus communautaire"
 
-#: investments/models.py:315
+#: investments/models.py:325
 msgid "Infrastructure in Progress"
 msgstr "L'infrastructure et Services"
 
-#: investments/models.py:316
+#: investments/models.py:326
 msgid "Completed Infrastructure"
 msgstr "Nombre d'infrastuctures"
 
@@ -3963,10 +3902,6 @@ msgid "Validate the %(counter)s investment shown"
 msgid_plural "Validate the %(counter)s investments shown"
 msgstr[0] "Valider le besoin affiché"
 msgstr[1] "Valider les %(counter)s besoins affichés"
-
-#: investments/templates/investments/category_review/_results.html:49
-msgid "Pagination"
-msgstr "Pagination"
 
 #: investments/templates/investments/category_review/_results.html:76
 msgid "Everything matching these filters has been verified."
@@ -4218,7 +4153,9 @@ msgstr ""
 msgid ""
 "Village, arrondissement, commune and department names are clickable — they "
 "open the corresponding profile in a new tab."
-msgstr "Les noms de village, arrondissement, commune et département sont cliquables — ils ouvrent le profil correspondant dans un nouvel onglet."
+msgstr ""
+"Les noms de village, arrondissement, commune et département sont cliquables "
+"— ils ouvrent le profil correspondant dans un nouvel onglet."
 
 #: investments/templates/investments/list.html:1235
 msgid ""
@@ -4449,6 +4386,10 @@ msgstr "Investissements"
 #: investments/views.py:86
 msgid "Endorsed by chiefs"
 msgstr "Soutenu par les Notables & Chefferie"
+
+#: investments/views.py:207 investments/views.py:343
+msgid "All priorities"
+msgstr "Toutes les priorités"
 
 #: investments/views.py:293 investments/views.py:800
 msgid "Countries"
@@ -4890,6 +4831,57 @@ msgstr "Le mot de passe actuel ne correspond pas."
 #: usermanager/views_change_password.py:131
 msgid "The password has been successfully changed."
 msgstr "Le mot de passe a été changé avec succès."
+
+#~ msgid "Funded (all statuses)"
+#~ msgstr "Financé (tous statuts)"
+
+#~ msgid "You have no Sub-projects"
+#~ msgstr "Vous n'avez pas de sous-projets"
+
+#~ msgid "Investment Types"
+#~ msgstr "Types d'investissement"
+
+#~ msgid "Individual Villages"
+#~ msgstr "Villages individuels"
+
+#~ msgid "Village Name"
+#~ msgstr "Nom du village"
+
+#~ msgid "Sub-Project"
+#~ msgstr "Sous-projet"
+
+#~ msgid "Village Priority"
+#~ msgstr "Priorité du village"
+
+#~ msgid "Funding Needed"
+#~ msgstr "Financement nécessaire"
+
+#~ msgid "All Sectors"
+#~ msgstr "Tous les secteurs"
+
+#~ msgid "All Types"
+#~ msgstr "Tous les types"
+
+#~ msgid "All Groups"
+#~ msgstr "Tous les groupes"
+
+#~ msgid "No priorities match the selected filters."
+#~ msgstr "Aucune priorité ne correspond aux filtres sélectionnés."
+
+#~ msgid "Investment Type"
+#~ msgstr "Type d'investissement"
+
+#~ msgid "Besoin"
+#~ msgstr "Besoin"
+
+#~ msgid "Priorisé par"
+#~ msgstr "Priorisé par"
+
+#~ msgid "Village Rank"
+#~ msgstr "Classement du village"
+
+#~ msgid "Est. Cost"
+#~ msgstr "Coût Estimé"
 
 #~ msgid "All regions"
 #~ msgstr "Toutes les régions"

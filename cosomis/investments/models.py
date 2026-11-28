@@ -41,6 +41,16 @@ class Investment(BaseModel): # Investment module
         (PAUSED, _("Paused")),
         (FUNDED_NOT_STARTED, _("Funded — not started")),
     )
+    # Every status that means the investment has a funder.
+    FUNDED_STATUSES = (FUNDED, FUNDED_NOT_STARTED, IN_PROGRESS, PAUSED, COMPLETED)
+    # Funding filter of the investments page and of the locality "Priorities"
+    # tab: querystring value -> project_status.
+    FUNDING_FILTER_STATUSES = {
+        "not_funded": NOT_FUNDED,
+        "funded_not_started": FUNDED_NOT_STARTED,
+        "in_progress": IN_PROGRESS,
+        "completed": COMPLETED,
+    }
 
     PRIORITY = "p"
     SUBPROJECT = "s"

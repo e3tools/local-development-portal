@@ -89,19 +89,19 @@
                         </tr>
                         <tr>
                             <td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Young" %}</td>
-                            <td class="border-0 p-0 pr-2 text-right">{{ population.young|default:object.population_young|intcomma }}</td>
+                            <td class="border-0 p-0 pr-2 text-right">{{ population.young|default:object.population_young|default:"—"|intcomma }}</td>
                         </tr>
                         <tr>
                             <td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Elder" %}</td>
-                            <td class="border-0 p-0 pr-2 text-right">{{ population.elder|default:object.population_elder|intcomma }}</td>
+                            <td class="border-0 p-0 pr-2 text-right">{{ population.elder|default:object.population_elder|default:"—"|intcomma }}</td>
                         </tr>
                         <tr>
                             <td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Persons with disabilities" %}</td>
-                            <td class="border-0 p-0 pr-2 text-right">{{ population.handicap|default:object.population_handicap|intcomma }}</td>
+                            <td class="border-0 p-0 pr-2 text-right">{{ population.handicap|default:object.population_handicap|default:"—"|intcomma }}</td>
                         </tr>
                         <tr>
                             <td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Ethnic groups" %}</td>
-                            <td class="border-0 p-0 pr-2 text-right">{{ population.minorities|default:object.population_minorities|intcomma }}</td>
+                            <td class="border-0 p-0 pr-2 text-right">{{ population.minorities|default:object.population_minorities|default:"—"|intcomma }}</td>
                         </tr>
                         </tbody>
                     </table>
@@ -131,10 +131,7 @@
                                 <td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Completed" %}</td>
                                 <td class="border-0 p-0 pr-2 text-right">{{ planning_status.completed|intcomma }} %</td>
                             </tr>
-                            <tr>
-                                <td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Priorities Identified" %}</td>
-                                <td class="border-0 p-0 pr-2 text-right">{{ object.identified_priority }}</td>
-                            </tr>
+                            {% include 'shared/needs_summary_rows.html' %}
                             {% if development_plan %}
                                 <tr>
                                     <td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Village Development Plan" %}</td>
@@ -156,10 +153,7 @@
                                     {% if planning_status.completed != '-' %}{{ planning_status.completed|intcomma }} %{% else %}-{% endif %}
                                 </td>
                             </tr>
-                            <tr>
-                                <td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Priorities Identified" %}</td>
-                                <td class="border-0 p-0 pr-2 text-right">{{ planning_status.priorities_identified|default:"-" }}</td>
-                            </tr>
+                            {% include 'shared/needs_summary_rows.html' %}
                         {% endif %}
                         </tbody>
                     </table>
@@ -174,17 +168,17 @@
                 <div class="card-body">
                     <div class="col-12">
                         <ul class="nav nav-tabs">
+                            <li class="nav-item btn p-0">
+                                <a class="nav-link active" data-toggle="tab"
+                                   href="#priorities">{% translate "Priorities" %}</a>
+                            </li>
                             {% if not object.is_village %}
-                                <li class="nav-item btn p-0">
-                                    <a class="nav-link active" data-toggle="tab" href="#children">
+                                <li class="nav-item btn p-0 pl-2 pr-2">
+                                    <a class="nav-link" data-toggle="tab" href="#children">
                                         {% if children_list.0.type %}{{ children_list.0.type|title }}{% else %}{% translate 'Children' %}{% endif %}
                                     </a>
                                 </li>
                             {% endif %}
-                            <li class="nav-item btn p-0 pl-2 pr-2">
-                                <a class="nav-link {% if object.is_village %}active{% endif %}" data-toggle="tab"
-                                   href="#priorities">{% translate "Priorities" %}</a>
-                            </li>
 {#                            <li class="nav-item btn p-0 pl-2 pr-2"><a class="nav-link" data-toggle="tab"#}
 {#                                                                      href="#village_population">{% translate "Village population" %}</a>#}
 {#                            </li>#}
@@ -202,14 +196,18 @@
 
                         <div class="tab-content mt-3">
                             {% if not object.is_village %}
-                                <div id="children" class="tab-pane active">
+                                <div id="children" class="tab-pane fade">
                                     {% include 'shared/children_list_table.html' %}
                                 </div>
                             {% endif %}
-                            <div id="priorities" class="tab-pane {% if object.is_village %}active{% endif %}">
+                            <div id="priorities" class="tab-pane active">
+                                {% if object.is_village %}
 								<div class="table-responsive">
 									{% include 'shared/priorities_table.html' %}
 								</div>
+                                {% else %}
+                                    {% include 'shared/locality_priorities_container.html' %}
+                                {% endif %}
                             </div>
                             <div id="village_population" class="tab-pane fade">
                                 <h5>{% translate "In construction" %}</h5>

@@ -148,6 +148,15 @@ class AdministrativeLevel(BaseModel):
         return q
 
     @classmethod
+    def label_for_type(cls, stored_type):
+        """Translated label of a stored type ("country" -> "Pays" in French);
+        a type matching no known level is shown as stored."""
+        for canonical, label in cls.TYPE:
+            if cls.matches_type(stored_type, canonical):
+                return label
+        return (stored_type or "").strip().capitalize()
+
+    @classmethod
     def get_hierarchy_labels(cls):
         """Return the dataset's actual level names, root-first.
 
@@ -164,17 +173,8 @@ class AdministrativeLevel(BaseModel):
         labels = []
         cur = root
         seen = set()
-        type_labels = dict(cls.TYPE)
         while cur and cur.id not in seen:
-            # A type matching a known level gets that level's translated label
-            # ("country" -> "Pays" in French); unknown types are shown as stored.
-            canonical = next(
-                (c for c in type_labels if cls.matches_type(cur.type, c)), None
-            )
-            labels.append(
-                type_labels[canonical] if canonical
-                else (cur.type or "").strip().capitalize()
-            )
+            labels.append(cls.label_for_type(cur.type))
             seen.add(cur.id)
             cur = cur.children.first()
         return labels

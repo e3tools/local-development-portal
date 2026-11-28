@@ -1,0 +1,9 @@
+{% load i18n %}
+{% comment %}Loads the shared "Priorities" partial (shared/locality_priorities.html) for `object`.{% endcomment %}
+<div id="locality-priorities" class="pt-2"
+     hx-get="{% url 'administrativelevels:locality_priorities' object.id %}" hx-trigger="load" hx-swap="innerHTML">
+	<div class="text-center py-5">
+		<div class="spinner-border text-primary" role="status"><span class="sr-only">{% translate 'Loading…' %}</span></div>
+		<p class="mt-2 text-muted">{% translate 'Loading priorities…' %}</p>
+	</div>
+</div>

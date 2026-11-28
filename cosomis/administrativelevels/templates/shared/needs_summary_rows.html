@@ -1,0 +1,26 @@
+{% load i18n humanize %}
+{% comment %}Rows of a stats card (table) built from locality_stats.needs_summary (`needs`).{% endcomment %}
+<tr>
+	<td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Needs identified" %}</td>
+	<td class="border-0 p-0 pr-2 text-right">
+		{{ needs.needs|intcomma }}
+		{% if needs.is_aggregate %}
+			<small class="text-muted d-block">
+				{% blocktranslate trimmed with with_needs=needs.villages_with_needs|intcomma total=needs.village_count|intcomma %}
+					in {{ with_needs }} of {{ total }} villages
+				{% endblocktranslate %}
+			</small>
+		{% endif %}
+	</td>
+</tr>
+<tr>
+	<td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Needs funded" %}</td>
+	<td class="border-0 p-0 pr-2 text-right">
+		{{ needs.funded|intcomma }}
+		{% if needs.funded_cost %}<small class="text-muted d-block">{{ needs.funded_cost|intcomma }} FCFA</small>{% endif %}
+	</td>
+</tr>
+<tr>
+	<td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Total Estimated Cost" %}</td>
+	<td class="border-0 p-0 pr-2 text-right">{{ needs.cost|intcomma }} FCFA</td>
+</tr>

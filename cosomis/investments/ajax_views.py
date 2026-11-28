@@ -108,12 +108,7 @@ class InvestmentModelViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsApprovedUser]
 
     # "is-funded-filter" querystring value -> Investment.project_status
-    FUNDED_FILTER_STATUSES = {
-        "not_funded": Investment.NOT_FUNDED,
-        "funded_not_started": Investment.FUNDED_NOT_STARTED,
-        "in_progress": Investment.IN_PROGRESS,
-        "completed": Investment.COMPLETED,
-    }
+    FUNDED_FILTER_STATUSES = Investment.FUNDING_FILTER_STATUSES
 
     # (querystring key, canonical level, path from Investment to that level)
     ADM_LEVEL_FILTERS = (

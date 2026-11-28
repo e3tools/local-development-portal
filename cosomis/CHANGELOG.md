@@ -3,6 +3,57 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (locality profiles: single "Priorities" tab)
+
+### Changed
+
+- **One "Priorities" tab** on the arrondissement, commune, department and
+  country profiles, first tab of the page. It lists the needs of every village
+  below the level, funded or not (the separate "Sub-projects" tab, which showed
+  the funded subset of the same rows, is gone), with:
+  - a **cascading administrative filter** limited to the profile's subtree
+    (country: department → commune → arrondissement → village);
+  - sector → type, funding status (incl. "funded — not started"), village
+    ranking, endorsed-by group, climate contribution and a title search;
+  - totals for the current filters (needs, villages, estimated cost, funded),
+    server-side pagination (25 per page) and add/remove-from-cart in place.
+  Shared code: `administrativelevels/locality_priorities.py`,
+  `LocalityPrioritiesView` (`/administrative-levels/<id>/priorities/`, HTMX
+  partial), `shared/locality_priorities.html`. Village profiles are unchanged.
+- Removed `CommunePrioritiesMixin`, `CantonPrioritiesMixin`, their partial
+  views/URLs/templates and the cart/filter POST handlers of the commune and
+  arrondissement detail views (now handled by the shared partial).
+- Department and country pages no longer load every investment of the
+  subtree into the page (13,572 rows for the country).
+- `AdministrativeLevel.label_for_type()`; `Investment.FUNDED_STATUSES`.
+- **Filters aligned with the investments page**: funding status, sector, type
+  and endorsed-by are select2 multi-selects (OR within a filter). Funding uses
+  the same four choices and status mapping as `/investments/`
+  (`Investment.FUNDING_FILTER_STATUSES`, now shared): unfunded, funded — not
+  started, funded — in progress, funded — completed. The previous single
+  "Funded" option matched the `F` status, which no Benin investment has.
+- **Profile stats** (`administrativelevels/locality_stats.py`), computed from
+  the villages of the subtree on every level: "Needs identified" (with "in X of
+  Y villages" above the village level), "Needs funded" (count and amount) and
+  total estimated cost replace "Priorities identified", which read
+  `identified_priority` — a date never filled, so it showed 0 / 0/848.
+  The commune planning card shows the completion of its villages' tasks
+  (it read the commune's own tasks: "- %"); its empty phase/activity/task rows
+  are gone. The 4th commune tile is "Needs identified" again.
+- Population breakdowns that are not recorded (all 0 in the data: young,
+  elder, disabilities, …) show "—" instead of 0. The CVD row of the
+  arrondissement is hidden when there is none.
+
+### Fixed
+
+- Arrondissement priorities query filtered on the literal type `'Village'`
+  and returned nothing on the Benin data (the tab was also commented out).
+- Commune population was multiplied by the number of investments per village
+  (investments joined in the same aggregate): Kouandé showed 1,752,397 people
+  instead of 143,231.
+- "Invested capital" in the villages tabs only counted the `FUNDED` status;
+  it now counts every funded status (in progress, completed, …).
+
 ## [Unreleased] — 2026-11-28 (Benin level vocabulary)
 
 ### Changed

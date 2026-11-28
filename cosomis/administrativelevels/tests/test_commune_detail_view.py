@@ -163,6 +163,18 @@ class CommuneDetailViewPopulationTest(CommuneDetailViewBaseTest):
         self.assertEqual(pop['village_count'], 2)
         self.assertEqual(pop['canton_count'], 1)
 
+    def test_population_not_multiplied_by_investments(self):
+        # Several investments per village used to inflate the population sums
+        # (investments joined in the same aggregate).
+        for _ in range(3):
+            _make_investment(self.village_1, self.sector, cost=1000)
+        _make_investment(self.village_2, self.sector, cost=500)
+        self._login()
+        pop = self.client.get(self.url).context['population']
+        self.assertEqual(pop['total'], 1500)
+        self.assertEqual(pop['men'], 750)
+        self.assertEqual(pop['total_estimated_cost'], 3500)
+
 
 # ---------------------------------------------------------------------------
 # Test Group 3 — Carousel Images
@@ -189,61 +201,21 @@ class CommuneDetailViewCarouselTest(CommuneDetailViewBaseTest):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 4 — HTMX Cart
-# ---------------------------------------------------------------------------
-
-class CommuneDetailViewCartTest(CommuneDetailViewBaseTest):
-    def test_toggle_cart_item(self):
-        inv = _make_investment(self.village_1, self.sector)
-        self._login()
-        
-        # Add
-        self.client.post(self.url, {'cart-toggle': inv.id})
-        package = Package.objects.get_active_cart(user=self.user)
-        self.assertTrue(package.funded_investments.filter(id=inv.id).exists())
-        
-        # Remove
-        self.client.post(self.url, {'cart-toggle': inv.id})
-        self.assertFalse(package.funded_investments.filter(id=inv.id).exists())
-
-    def test_toggle_cart_htmx(self):
-        inv = _make_investment(self.village_1, self.sector)
-        self._login()
-        response = self.client.post(self.url, {'cart-toggle': inv.id}, HTTP_X_HX_REQUEST='true')
-        self.assertEqual(response.status_code, 200)
-        package = Package.objects.get_active_cart(user=self.user)
-        self.assertTrue(package.funded_investments.filter(id=inv.id).exists())
-
-
-# ---------------------------------------------------------------------------
-# Test Group 5 — Priorities and Annotations
-# ---------------------------------------------------------------------------
-
-class CommuneDetailViewPrioritiesTest(CommuneDetailViewBaseTest):
-    def test_priorities_in_context(self):
-        inv1 = _make_investment(self.village_1, self.sector, cost=1000)
-        inv2 = _make_investment(self.village_2, self.sector, cost=2000)
-        
-        self._login()
-        with patch('investments.models.PackageQuerySet.get_active_cart') as mock_cart:
-            mock_cart.return_value = MagicMock(funded_investments=MagicMock(all=lambda: []))
-            response = self.client.get(self.url)
-        
-        # Priorities context is built by CommunePrioritiesMixin
-        # The key used in _build_priorities_context is 'investments'
-        self.assertIn('investments', response.context)
-        
-        # Check if investments are included
-        investments_qs = response.context['investments']
-        p_ids = [p.id for p in investments_qs]
-        self.assertIn(inv1.id, p_ids)
-        self.assertIn(inv2.id, p_ids)
-        
-# ---------------------------------------------------------------------------
 # Test Group 6 — Per Capita Annotations
 # ---------------------------------------------------------------------------
 
 class CommuneDetailViewPerCapitaTest(CommuneDetailViewBaseTest):
+    def test_invested_capital_counts_every_funded_status(self):
+        _make_investment(self.village_1, self.sector, cost=1000, status=Investment.IN_PROGRESS)
+        _make_investment(self.village_1, self.sector, cost=2000, status=Investment.COMPLETED)
+        _make_investment(self.village_1, self.sector, cost=4000, status=Investment.FUNDED_NOT_STARTED)
+        _make_investment(self.village_1, self.sector, cost=8000, status=Investment.NOT_FUNDED)
+        self._login()
+        villages = self.client.get(self.url).context['villages']
+        v1 = next(v for v in villages if v.id == self.village_1.id)
+        self.assertEqual(v1.total_founded, 7000)
+        self.assertEqual(v1.total_estimated_cost, 15000)
+
     def test_per_capita_calculations(self):
         # Village 1: pop 1000
         # Investment 1: funded, cost 10000 -> per_capita_invested = 10000/1000 = 10
