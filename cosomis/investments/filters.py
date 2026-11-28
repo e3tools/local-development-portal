@@ -19,6 +19,15 @@ SUBPOPULATIONS = (
 )
 SUBPOPULATION_FIELDS = tuple(field for field, _label in SUBPOPULATIONS)
 
+# Dashboard charts "needs by sector for each group": chart key -> field.
+DASHBOARD_GROUPS = {
+    "youth": "endorsed_by_youth",
+    "women": "endorsed_by_women",
+    "farmers": "endorsed_by_agriculturist",
+    "minorities": "endorsed_by_pastoralist",
+    "chiefs": "endorsed_by_chiefs",
+}
+
 # Funding status: querystring value -> label; statuses in
 # Investment.FUNDING_FILTER_STATUSES.
 FUNDING_STATUSES = (

@@ -131,6 +131,8 @@ Elles créent notamment le groupe « Partenaire ».
 2. *Gestion des partenaires → Créer un compte partenaire* : créer un compte de démonstration et vérifier la vue partenaire dans une fenêtre privée (menu réduit, panier, pages internes refusées).
 3. Vérifier que l'export Excel (`/fr/investments/export/excel/`) demande une connexion.
 4. Les URL `/fr/administrative-levels/canton/<id>/` redirigent vers `/arrondissement/<id>/`.
+5. Cocher les cases « porté par » manquantes, que le tableau de bord utilise désormais pour ses graphiques par groupe (sans effet sur les besoins déjà cochés ; vérifier d'abord avec `--dry-run`) :
+   `sudo docker compose run --rm <service-app> django populate_endorsed_booleans --dry-run`
 
 **Image** : faire les vérifications de la section 3 avant le push.
 

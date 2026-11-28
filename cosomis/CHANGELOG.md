@@ -3,6 +3,21 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (dashboard groups)
+
+### Fixed
+
+- Dashboard, "needs by sector" charts per group (youth, women, farmers,
+  ethnic minorities, chiefdom): they counted a keyword in the description
+  and now count the "endorsed by" boxes, like the filters of the other pages
+  (`investments/filters.py`, `DASHBOARD_GROUPS`). The description only holds
+  the name of the group and is empty for ~1,700 needs: 730 needs that carry
+  a group were missing from the charts (youth 3,441 → 3,570, women
+  3,283 → 3,370, farmers 2,240 → 2,597, chiefdom 1,621 → 1,778).
+- 23 "ethnic minorities" needs imported after the last run of
+  `populate_endorsed_booleans` had no box ticked; to run in production
+  after deployment (`docs/deploiement-prod.md`).
+
 ## [Unreleased] — 2026-11-28 (query tuning)
 
 ### Changed

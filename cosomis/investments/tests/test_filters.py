@@ -44,3 +44,26 @@ class PagesUseSharedFiltersTest(TestCase):
     def test_dashboard_offers_funded_not_started(self):
         statuses = dict(self.client.get(reverse("dashboard:dashboard_summary")).context["project_statuses"])
         self.assertIn("funded_not_started", statuses)
+
+
+class DashboardGroupsTest(TestCase):
+    """The dashboard charts by group count the "endorsed by" boxes, as the filters do."""
+
+    def test_groups_are_subpopulation_fields(self):
+        self.assertTrue(set(filters.DASHBOARD_GROUPS.values()) <= set(filters.SUBPOPULATION_FIELDS))
+
+    def test_need_without_description_is_counted(self):
+        from administrativelevels.models import AdministrativeLevel, Category, Sector
+        village = AdministrativeLevel.objects.create(name="V", type="village")
+        sector = Sector.objects.create(name="Eau", category=Category.objects.create(name="Hydraulique"))
+        Investment.objects.create(title="Forage", administrative_level=village, sector=sector, ranking=1,
+                                  estimated_cost=1, endorsed_by_women=True, description=None, duration=30,
+                                  delays_consumed=0, physical_execution_rate=0, financial_implementation_rate=0,
+                                  no_sql_id="test-id")
+        user = User.objects.create_user(email="d@example.org", username="d@example.org", password="x",
+                                        is_approved=True)
+        self.client.force_login(user)
+        data = self.client.get(reverse("dashboard:statistics")).json()
+        groups = data["subprojects_by_sector_and_group"]
+        self.assertEqual(sum(row["total"] for row in groups["women"]), 1)
+        self.assertEqual(groups["youth"], [])
