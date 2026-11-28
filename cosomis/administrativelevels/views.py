@@ -37,9 +37,11 @@ from administrativelevels.models import AdministrativeLevel, Phase, Task, Projec
 from administrativelevels.services.canton_map_service import CantonMapService
 from administrativelevels.services.canton_planning_service import CantonPlanningService
 from administrativelevels.services.canton_summary_service import CantonSummaryService
-from administrativelevels.locality_priorities import LocalityPriorities, descendant_village_ids
+from administrativelevels.locality_priorities import (
+    LocalityPriorities, descendant_ids_by_depth, descendant_village_ids,
+)
 from administrativelevels.locality_stats import needs_summary, planning_completion
-from administrativelevels.carousel import images_context
+from administrativelevels.carousel import PROCESS_ORDER, images_context
 from cosomis.mixins import PageMixin, LoginRequiredApproveRequiredMixin
 from cosomis.utils_functions import get_api_datas
 from investments.domain.investment_criteria import InvestmentCriteria
@@ -1115,15 +1117,11 @@ class AttachmentListView(PageMixin, LoginRequiredApproveRequiredMixin, ListView)
     def __build_db_filter(self) -> Paginator:
         query: QuerySet = self.get_queryset()
 
-        query = query.order_by("created_date").annotate(
-            process_order=Case(
-                When(process_moment=Attachment.COMPLETED_INFRASTRUCTURE, then=Value(1)),
-                When(process_moment=Attachment.INFRASTRUCTURE_IN_PROGRESS, then=Value(2)),
-                When(process_moment=Attachment.COMMUNITY_PROCESS, then=Value(3)),
-                default=Value(4),
-                output_field=IntegerField(),
-            )
-        ).order_by("process_order")
+        # Same order as the profile carousels; the village and the task of each
+        # card are loaded with it (they were fetched one card at a time).
+        query = query.select_related("adm", "task").annotate(
+            process_order=PROCESS_ORDER
+        ).order_by("process_order", "-created_date", "-id")
         paginator = Paginator(query, self.GALLERY_PAGE_SIZE)
 
         return paginator
@@ -1281,15 +1279,17 @@ class AttachmentListView(PageMixin, LoginRequiredApproveRequiredMixin, ListView)
         adm_type = adm_list[0] if adm_list else None
 
         if adm_type and request_get[adm_type] not in empty_list:
-            administrative_levels = AdministrativeLevel.objects.get(id=request_get[adm_type])
-            descendants = administrative_levels.get_all_descendants()
-            queryset = queryset.filter(adm__id__in=[decs.id for decs in descendants] + [administrative_levels.id])
+            level = AdministrativeLevel.objects.get(id=request_get[adm_type])
+            subtree = [level.id] + [i for depth in descendant_ids_by_depth(level) for i in depth]
+            queryset = queryset.filter(adm__id__in=subtree)
 
         ordering = self.get_ordering()
         if ordering:
             if isinstance(ordering, str):
                 ordering = (ordering,)
             queryset = queryset.order_by(*ordering)
+        elif not queryset.ordered:
+            queryset = queryset.order_by("-created_date", "-id")  # stable pagination
 
         return queryset
 

@@ -3,6 +3,21 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (gallery queries, stable pagination)
+
+### Performance
+
+- Gallery: the village and the task of each card are loaded with the
+  attachments (59 → 23 queries); filtering by a locality collects its
+  subtree with one query per level instead of one per node
+  (`get_all_descendants`). Cards keep the carousel order (completed
+  sub-projects first, newest first) with a stable tie-break.
+- Stable default ordering for the gallery and the investments API
+  pagination (Django's "unordered object_list" warning is gone); the
+  DataTables column sort still applies.
+- The investments page was measured at 56 ms once warm (12 ms of SQL): the
+  ~390 ms seen before was the first request compiling the templates.
+
 ## [Unreleased] — 2026-11-28 (profile pages: SQL queries)
 
 ### Performance

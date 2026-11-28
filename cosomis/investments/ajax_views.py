@@ -80,9 +80,10 @@ class InvestmentModelViewSet(ReadOnlyModelViewSet):
     # ).exclude(
     #     id__in=PackageFundedInvestment.objects.values_list("investment_id", flat=True)
     # )
+    # Default order for stable pagination; the DataTables column sort replaces it.
     queryset = Investment.objects.filter(
         investment_status__in=[Investment.PRIORITY, Investment.SUBPROJECT]
-    ).select_related(
+    ).order_by('id').select_related(
         'administrative_level',
         'administrative_level__parent',
         'administrative_level__parent__parent',
