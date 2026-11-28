@@ -3,6 +3,20 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-28 (error pages)
+
+### Changed
+
+- **Custom error pages are active**: `400.html`, `403.html`, `404.html` and
+  `500.html` at the template root (where Django looks for them), on a shared
+  `layouts/base_error.html` with the programme name and links back to the
+  home page / previous page. The former root `403.html` said "your user is
+  still under validation", which no longer applies (pending accounts get
+  their own page; partners get a 403 on staff pages): the 403 now says the
+  page is not available, with a specific message for partners. The unused
+  `common/*.html` pages are removed (listed in `docs/code-supprime.md`).
+  Visible when `DEBUG=False` (production).
+
 ## [Unreleased] — 2026-11-28 (dead templates)
 
 ### Removed

@@ -56,6 +56,10 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | `administrativelevels/templates/components/administrative_level_planning_status.html` | Composant inclus uniquement par des gabarits supprimés | benin/chore-templates-morts |
 | `administrativelevels/templates/components/priorities_list.html` | Composant inclus uniquement par des gabarits supprimés | benin/chore-templates-morts |
 | `administrativelevels/templates/components/subprojects_list.html` | Composant inclus uniquement par des gabarits supprimés | benin/chore-templates-morts |
+| `cosomis/templates/common/400.html` | Jamais utilisée (Django cherche `400.html` à la racine) ; remplacée par `cosomis/templates/400.html` | benin/feat-pages-erreur |
+| `cosomis/templates/common/403.html` | Jamais utilisée (Django cherche `403.html` à la racine) ; remplacée par `cosomis/templates/403.html` | benin/feat-pages-erreur |
+| `cosomis/templates/common/404.html` | Jamais utilisée (Django cherche `404.html` à la racine) ; remplacée par `cosomis/templates/404.html` | benin/feat-pages-erreur |
+| `cosomis/templates/common/500.html` | Jamais utilisée (Django cherche `500.html` à la racine) ; remplacée par `cosomis/templates/500.html` | benin/feat-pages-erreur |
 
 ## Routes (noms d'URL)
 

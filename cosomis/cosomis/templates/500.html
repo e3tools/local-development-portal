@@ -1,0 +1,4 @@
+{% extends "layouts/base_error.html" %}{% load i18n %}
+{% block title %}500{% endblock %}{% block code_class %}text-danger{% endblock %}{% block code %}500{% endblock %}
+{% block heading %}{% translate "Something went wrong" %}{% endblock %}
+{% block message %}{% translate "An error occurred on our side. Try again in a few moments; if the problem persists, contact the programme team." %}{% endblock %}
