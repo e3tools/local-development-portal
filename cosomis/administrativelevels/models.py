@@ -167,16 +167,20 @@ class AdministrativeLevel(BaseModel):
         Commune / Canton / Village for Togo, etc.) so UI labels can be driven
         by the data instead of being hard-coded.
         """
-        root = cls.objects.filter(parent__isnull=True).first()
-        if not root:
-            return []
-        labels = []
-        cur = root
-        seen = set()
-        while cur and cur.id not in seen:
-            labels.append(cls.label_for_type(cur.type))
-            seen.add(cur.id)
-            cur = cur.children.first()
+        # One query (a few hundred short rows) instead of one per depth;
+        # "first" = lowest id, as with .first().
+        root, first_child, types = None, {}, {}
+        for node_id, parent_id, node_type in cls.objects.order_by("id").values_list("id", "parent_id", "type"):
+            types[node_id] = node_type
+            if parent_id is None:
+                root = root or node_id
+            else:
+                first_child.setdefault(parent_id, node_id)
+        labels, seen, cur = [], set(), root
+        while cur is not None and cur not in seen:
+            labels.append(cls.label_for_type(types[cur]))
+            seen.add(cur)
+            cur = first_child.get(cur)
         return labels
 
     @classmethod
