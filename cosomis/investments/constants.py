@@ -18,6 +18,7 @@ SECTOR_ESTIMATED_COSTS = {
         "Système d'alimentation en eau potable (SAEP)": 50_000_000,
         "Forage simple": 35_000_000,
         "Forage + abreuvoir": 42_000_000,
+        "Retenue d'eau / surcreusement": 32_000_000,
     },
     "Infrastructure marchande": {
         # A need is one hangar in a village market; the market-wide
@@ -29,6 +30,8 @@ SECTOR_ESTIMATED_COSTS = {
         "Passage d'accès à l'intérieur d'un marché": 17_000_000,
         "Magasin de stockage": 37_000_000,
         "Marché de bétail": 80_500_000,
+        # One per arrondissement (sub-component 1.2a), the whole market.
+        "Réhabilitation de marché d'arrondissement": 90_000_000,
     },
     "Transport rural (connectivité)": {
         "Piste de desserte rurale": 40_000_000,
@@ -77,12 +80,13 @@ SECTOR_ESTIMATED_COSTS = {
         "Aménagement": 40_000_000,
     },
     "Production animale": {
-        # Mostly group support (1.2b); the pastoral infrastructure filed here
-        # (corridors, dug ponds) is to be moved to dedicated sectors.
+        # Mostly group support (1.2b); corridors and dug ponds filed here are
+        # moved to their own sectors by reclassify_sectors_bj.
         "Aménagement": 3_000_000,
         "Alimentation": 28_000_000,
         "Parc de vaccination": 45_000_000,
         "Pharmacie vétérinaire": 16_000_000,
+        "Couloir de passage / aire de pâturage": 32_000_000,
     },
     "Transformation": {
         "Atelier": 3_000_000,

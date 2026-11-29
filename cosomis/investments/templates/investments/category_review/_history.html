@@ -4,7 +4,7 @@
         <li>
             <div class="when">
                 {{ change.changed_at|date:"SHORT_DATETIME_FORMAT" }}
-                · {{ change.changed_by.get_full_name|default:change.changed_by.email|default:_("unknown user") }}
+                {% if change.changed_by %}· {{ change.changed_by.get_full_name|default:change.changed_by.email }}{% else %}· <em>{% translate "automatic reclassification" %}</em>{% endif %}
                 {% if change.undoes_id %}· <strong>{% translate "undo" %}</strong>{% endif %}
             </div>
             <div>
