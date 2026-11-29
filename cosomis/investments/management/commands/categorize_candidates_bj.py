@@ -10,7 +10,7 @@ Never writes to the database. Reads the stage-3 JSON and adds a
   - confidence: "exact" (historical priority_to_sector_mapping.json hit),
     "high"/"medium" (keyword rule), or "low" (no rule matched — Autre).
   - estimated_cost: real Excel cost for funded rows, else
-    SECTOR_ESTIMATED_COSTS[sector] (same table as
+    estimated_cost_for(category, sector) (same table as
     update_investment_estimated_costs_by_sector_bj), else DEFAULT_ESTIMATED_COST.
 
 Rows still sitting in MATCH/REVIEW/CONFLICT from stage 2 (already-in-DB
@@ -29,7 +29,7 @@ import unicodedata
 from django.core.management.base import BaseCommand
 
 from administrativelevels.models import Sector
-from investments.constants import SECTOR_ESTIMATED_COSTS, DEFAULT_ESTIMATED_COST
+from investments.constants import estimated_cost_for
 
 
 def _norm_apos(s):
@@ -185,10 +185,10 @@ class Command(BaseCommand):
             key = (sector_name, category_name)
             if key in sector_cache:
                 return sector_cache[key]
-            qs = Sector.objects.filter(name=sector_name)
+            qs = Sector.objects.select_related("category").filter(name=sector_name)
             if category_name:
                 qs = qs.filter(category__name=category_name)
-            sector = qs.first() or Sector.objects.filter(name="Autre").first()
+            sector = qs.first() or Sector.objects.select_related("category").filter(name="Autre").first()
             sector_cache[key] = sector
             return sector
 
@@ -231,9 +231,9 @@ class Command(BaseCommand):
                 try:
                     estimated_cost = int(float(str(em["cost"]).replace(" ", "").replace("\xa0", "")))
                 except (ValueError, TypeError):
-                    estimated_cost = SECTOR_ESTIMATED_COSTS.get(sector.name, DEFAULT_ESTIMATED_COST)
+                    estimated_cost = estimated_cost_for(sector.category.name, sector.name)
             else:
-                estimated_cost = SECTOR_ESTIMATED_COSTS.get(sector.name, DEFAULT_ESTIMATED_COST)
+                estimated_cost = estimated_cost_for(sector.category.name, sector.name)
 
             out_rows.append({
                 **row,

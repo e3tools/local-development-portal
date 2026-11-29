@@ -53,7 +53,7 @@ lecture seule sauf la dernière.
 | `populate_endorsed_booleans` | Coche les cases « porté par » à partir de la description |
 | `update_investment_sectors` | Met à jour catégories / secteurs depuis les fichiers de classification |
 | `extract_other_sector_investments` | Exporte les besoins du secteur « Autre » à reclasser |
-| `update_investment_estimated_costs_by_sector_bj` | Recalcule le coût estimé des besoins selon leur secteur |
+| `update_investment_estimated_costs_by_sector_bj` | Applique à tous les investissements le coût forfaitaire de leur catégorie / secteur (`investments/constants.py`) ; `--dry-run` affiche ancien → nouveau coût par secteur |
 | `deduplicate_investments` | Supprime les doublons créés par un import |
 
 ## 5. Géographie et exports

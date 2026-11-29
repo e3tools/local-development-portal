@@ -3,6 +3,25 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-29 (estimated costs)
+
+### Changed
+
+- Flat estimated cost per sector revised from the median budget of the
+  sub-projects COSO funded (dashboard 06/2026) and public Beninese
+  benchmarks: group-support sectors drop (Production animale / Aménagement
+  58.3 M → 3 M, Atelier 35 M → 3 M, Sport / Infrastructure 10 M → 3 M),
+  under-priced works rise (Forage simple 12 M → 35 M, Forage + abreuvoir
+  28 M → 42 M, Lits de maternité 10 M → 35 M, Éclairage public 15.4 M → 25 M,
+  électrification 13.2 M → 40 M…), Hangar de marché 40 M → 25 M. Total of
+  the needs: 346.9 → 228.8 billion FCFA.
+- `SECTOR_ESTIMATED_COSTS` is keyed by category then sector, so the two
+  "Aménagement" sectors (plant / animal production) get their own cost; look
+  costs up with `estimated_cost_for(category, sector)`, which ignores stray
+  spaces in stored names.
+- `update_investment_estimated_costs_by_sector_bj` only writes the rows that
+  change and its `--dry-run` lists old → new cost per sector with the totals.
+
 ## [Unreleased] — 2026-11-28 (CouchDB code)
 
 ### Changed

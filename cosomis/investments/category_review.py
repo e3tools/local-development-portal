@@ -11,7 +11,7 @@ from django.db.models import Count, Exists, OuterRef, Q
 from django.utils import timezone
 
 from administrativelevels.models import Sector
-from .constants import DEFAULT_ESTIMATED_COST, SECTOR_ESTIMATED_COSTS
+from . import constants
 from .models import Investment, InvestmentSectorChange
 
 # Values of the "verified" filter
@@ -27,7 +27,7 @@ class StaleChangeError(Exception):
 
 def estimated_cost_for(sector):
     """Same rule as update_investment_estimated_costs_by_sector_bj."""
-    return SECTOR_ESTIMATED_COSTS.get(sector.name, DEFAULT_ESTIMATED_COST)
+    return constants.estimated_cost_for(sector.category.name, sector.name)
 
 
 def grouped_sectors():

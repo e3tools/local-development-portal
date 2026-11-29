@@ -25,8 +25,11 @@ from investments.views_category_review import PAGE_SIZE
 
 User = get_user_model()
 
-# Two real sector names from the cost table, so the cost rule is exercised.
-WATER_SECTOR, CLASSROOM_SECTOR = list(SECTOR_ESTIMATED_COSTS)[:2]
+# Real category/sector names from the cost table, so the cost rule is exercised.
+WATER_CATEGORY, CLASSROOM_CATEGORY = "Accès à l'eau", "Education"
+WATER_SECTOR = "Forage simple"
+CLASSROOM_SECTOR = "Module de trois (3) salles de classes + bureau et magasins pour les écoles primaires"
+CLASSROOM_COST = SECTOR_ESTIMATED_COSTS[CLASSROOM_CATEGORY][CLASSROOM_SECTOR]
 
 
 def _user(email, staff=False):
@@ -55,8 +58,8 @@ class ReviewBaseTest(TestCase):
         commune = adm(name="Parakou", type="commune")
         arrondissement = adm(name="Arr 1", type="arrondissement", parent=commune)
         cls.village = adm(name="Sawararou", type="village", parent=arrondissement)
-        cls.water = Category.objects.create(name="Eau")
-        cls.education = Category.objects.create(name="Éducation")
+        cls.water = Category.objects.create(name=WATER_CATEGORY)
+        cls.education = Category.objects.create(name=CLASSROOM_CATEGORY)
         cls.borehole = Sector.objects.create(name=WATER_SECTOR, category=cls.water)
         cls.classroom = Sector.objects.create(name=CLASSROOM_SECTOR, category=cls.education)
         cls.no_cost_sector = Sector.objects.create(name="Sans coût défini", category=cls.education)
@@ -133,7 +136,7 @@ class BrowseTest(ReviewBaseTest):
         self._login()
         html = self.client.get(self.url).content.decode()
         for text in ("Réalisation d'un forage", "Groupe des jeunes", "Sawararou", "Parakou",
-                     "Eau", WATER_SECTOR):
+                     WATER_CATEGORY, WATER_SECTOR):
             self.assertIn(escape(text), html)
 
     def test_pagination_and_constant_query_count(self):
@@ -222,7 +225,7 @@ class FilterTest(ReviewBaseTest):
     def test_page_preselects_the_filters(self):
         self._login()
         html = self.client.get(self.url, {"category-filter": self.water.id, "q": "forage"}).content.decode()
-        self.assertRegex(html, r'<option value="%d" selected>Eau</option>' % self.water.id)
+        self.assertIn('<option value="%d" selected>%s</option>' % (self.water.id, escape(WATER_CATEGORY)), html)
         self.assertIn('value="forage"', html)
 
 
@@ -238,7 +241,7 @@ class CorrectionTest(ReviewBaseTest):
 
     def test_form_lists_grouped_sectors_with_current_selected(self):
         html = self._htmx_get(self.sector_url).content.decode()
-        self.assertIn('<optgroup label="Éducation">', html)
+        self.assertIn('<optgroup label="%s">' % CLASSROOM_CATEGORY, html)
         self.assertRegex(html, r'<option value="%d" selected>' % self.borehole.id)
 
     def test_correction_moves_sector_updates_cost_and_marks_verified(self):
@@ -246,7 +249,7 @@ class CorrectionTest(ReviewBaseTest):
         self.assertEqual(response.status_code, 200)
         self.inv.refresh_from_db()
         self.assertEqual(self.inv.sector, self.classroom)
-        self.assertEqual(self.inv.estimated_cost, SECTOR_ESTIMATED_COSTS[CLASSROOM_SECTOR])
+        self.assertEqual(self.inv.estimated_cost, CLASSROOM_COST)
         self.assertIsNotNone(self.inv.category_verified_at)
         self.assertEqual(self.inv.category_verified_by, self.staff)
 

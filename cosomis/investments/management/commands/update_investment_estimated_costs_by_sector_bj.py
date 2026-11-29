@@ -1,54 +1,76 @@
+from collections import defaultdict
+
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
+from administrativelevels.models import Sector
+from investments.constants import estimated_cost_for, has_estimated_cost
 from investments.models import Investment
-from investments.constants import (
-    SECTOR_ESTIMATED_COSTS,
-    DEFAULT_ESTIMATED_COST,
-)
 
 
 class Command(BaseCommand):
-    help = "Update estimated_cost of investments based on their sector"
+    help = (
+        "Set estimated_cost of every investment (funded or not) to the flat "
+        "cost of its category/sector (investments/constants.py)."
+    )
 
     def add_arguments(self, parser):
         parser.add_argument(
             "--dry-run",
             action="store_true",
-            help="Show changes without updating database",
+            help="Show the changes per sector without writing anything",
         )
 
     def handle(self, *args, **options):
         dry_run = options["dry_run"]
-        updated = 0
+
+        target = {}
         missing = []
+        for sector in Sector.objects.select_related("category"):
+            target[sector.id] = estimated_cost_for(sector.category.name, sector.name)
+            if not has_estimated_cost(sector.category.name, sector.name):
+                missing.append(f"{sector.category.name.strip()} / {sector.name}")
 
-        invests = Investment.objects.select_related("sector")
+        # Per sector: count, old costs seen, rows to change.
+        summary = defaultdict(lambda: {"n": 0, "old": set(), "changed": 0})
+        to_update = []
+        old_total = new_total = 0
+        for inv in Investment.objects.only("id", "sector_id", "estimated_cost").iterator():
+            new_cost = target[inv.sector_id]
+            row = summary[inv.sector_id]
+            row["n"] += 1
+            row["old"].add(inv.estimated_cost)
+            old_total += inv.estimated_cost
+            new_total += new_cost
+            if inv.estimated_cost != new_cost:
+                row["changed"] += 1
+                inv.estimated_cost = new_cost
+                to_update.append(inv)
 
-        with transaction.atomic():
-            for investment in invests:
-                sector_name = investment.sector.name
-                estimated_cost = SECTOR_ESTIMATED_COSTS.get(
-                    sector_name, DEFAULT_ESTIMATED_COST
-                )
+        sectors = {s.id: s for s in Sector.objects.select_related("category")}
+        for sector_id, row in sorted(
+            summary.items(),
+            key=lambda item: (sectors[item[0]].category.name.strip(), sectors[item[0]].name),
+        ):
+            if not row["changed"]:
+                continue
+            sector = sectors[sector_id]
+            old = ", ".join(f"{c:,}" for c in sorted(row["old"]))
+            self.stdout.write(
+                f"  {sector.category.name.strip()} / {sector.name}: "
+                f"{old} -> {target[sector_id]:,}  ({row['changed']}/{row['n']} investments)"
+            )
 
-                if sector_name not in SECTOR_ESTIMATED_COSTS:
-                    missing.append(sector_name)
+        if not dry_run and to_update:
+            with transaction.atomic():
+                Investment.objects.bulk_update(to_update, ["estimated_cost"], batch_size=1000)
 
-                if not dry_run:
-                    investment.estimated_cost = estimated_cost
-                    investment.save(update_fields=["estimated_cost"])
-
-                updated += 1
-
-            if dry_run:
-                transaction.set_rollback(True)
-
+        verb = "would change" if dry_run else "changed"
         self.stdout.write(self.style.SUCCESS(
-            f"{updated} investments processed"
+            f"{len(to_update)} investments {verb}. "
+            f"Total estimated cost: {old_total:,} -> {new_total:,} FCFA"
         ))
-
         if missing:
             self.stdout.write(self.style.WARNING(
-                f"Sectors without explicit cost: {set(missing)}"
+                "Sectors without explicit cost (default applied): " + "; ".join(sorted(missing))
             ))
