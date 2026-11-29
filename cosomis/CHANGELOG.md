@@ -3,6 +3,21 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-29 (sector reclassification)
+
+### Added
+
+- Sectors "Couloir de passage / aire de pâturage" (Production animale,
+  32 M), "Retenue d'eau / surcreusement" (Accès à l'eau, 32 M) and
+  "Réhabilitation de marché d'arrondissement" (Infrastructure marchande,
+  90 M), created by the new `reclassify_sectors_bj` command.
+- `reclassify_sectors_bj` moves the matching needs (title keywords,
+  sub-components 1.1 / 1.2a only) out of catch-all or wrong sectors — about
+  880 on the local dataset. Work done by staff on the category review page
+  is never overwritten (verified investments and any user-made sector change
+  are skipped and counted); each move is logged without user and can be
+  undone from that page. `--dry-run`, `--export file.xlsx`.
+
 ## [Unreleased] — 2026-11-29 (estimated costs)
 
 ### Changed

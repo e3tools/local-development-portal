@@ -135,6 +135,8 @@ Elles créent notamment le groupe « Partenaire ».
    `sudo docker compose run --rm <service-app> django populate_endorsed_booleans --dry-run`
 6. Appliquer la nouvelle grille de coûts estimatifs par secteur (tous les investissements, financés compris). Contrôler d'abord le récapitulatif ancien → nouveau coût par secteur, puis lancer sans `--dry-run` :
    `sudo docker compose run --rm <service-app> django update_investment_estimated_costs_by_sector_bj --dry-run`
+7. Reclasser couloirs de passage, retenues d'eau et réhabilitations de marché dans leurs nouveaux secteurs (après l'étape 6). Les besoins déjà vérifiés ou corrigés par le staff sur la page de catégorisation ne sont pas touchés : le dry-run indique combien sont épargnés. Contrôler le dry-run (et au besoin l'export Excel), puis lancer sans `--dry-run` :
+   `sudo docker compose run --rm <service-app> django reclassify_sectors_bj --dry-run`
 
 **Image** : faire les vérifications de la section 3 avant le push.
 
