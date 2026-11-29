@@ -114,6 +114,15 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | `administrativelevels/management/commands/update_subprojects_attachments_by_api_mis.py` | Import ponctuel déjà appliqué | benin/chore-commandes-gestion |
 | `cdd_client.py` | Client CDD (CouchDB) sans aucun utilisateur ; le client `no_sql_client.py` est conservé | benin/chore-couchdb |
 | `administrativelevels/templates/administrative_level/create.html` | Création de niveau administratif : le portail ne crée pas de localités (elles viennent des imports) ; la page renvoyait une erreur 500 | benin/chore-n6-code-herite |
+| `dashboard/views_subprojects.py` | Anciens tableaux de bord (suivi des sous-projets, niveaux administratifs : vagues, phases, CVD du Togo), hors menu ; remplacés par `dashboard_summary` (les anciennes URL y redirigent) | benin/chore-n6-code-herite |
+| `dashboard/views_administrativelevels.py` | Anciens tableaux de bord (suivi des sous-projets, niveaux administratifs : vagues, phases, CVD du Togo), hors menu ; remplacés par `dashboard_summary` (les anciennes URL y redirigent) | benin/chore-n6-code-herite |
+| `dashboard/views_excel.py` | Anciens tableaux de bord (suivi des sous-projets, niveaux administratifs : vagues, phases, CVD du Togo), hors menu ; remplacés par `dashboard_summary` (les anciennes URL y redirigent) | benin/chore-n6-code-herite |
+| `dashboard/functions.py` | Anciens tableaux de bord (suivi des sous-projets, niveaux administratifs : vagues, phases, CVD du Togo), hors menu ; remplacés par `dashboard_summary` (les anciennes URL y redirigent) | benin/chore-n6-code-herite |
+| `dashboard/forms.py` | Anciens tableaux de bord (suivi des sous-projets, niveaux administratifs : vagues, phases, CVD du Togo), hors menu ; remplacés par `dashboard_summary` (les anciennes URL y redirigent) | benin/chore-n6-code-herite |
+| `dashboard/templates/dashboard_subprojects.html` | Anciens tableaux de bord (suivi des sous-projets, niveaux administratifs : vagues, phases, CVD du Togo), hors menu ; remplacés par `dashboard_summary` (les anciennes URL y redirigent) | benin/chore-n6-code-herite |
+| `dashboard/templates/dashboard_administrativelevels.html` | Anciens tableaux de bord (suivi des sous-projets, niveaux administratifs : vagues, phases, CVD du Togo), hors menu ; remplacés par `dashboard_summary` (les anciennes URL y redirigent) | benin/chore-n6-code-herite |
+| `dashboard/templates/tracking.html` | Anciens tableaux de bord (suivi des sous-projets, niveaux administratifs : vagues, phases, CVD du Togo), hors menu ; remplacés par `dashboard_summary` (les anciennes URL y redirigent) | benin/chore-n6-code-herite |
+| `dashboard/templates/components/summary_table.html` | Anciens tableaux de bord (suivi des sous-projets, niveaux administratifs : vagues, phases, CVD du Togo), hors menu ; remplacés par `dashboard_summary` (les anciennes URL y redirigent) | benin/chore-n6-code-herite |
 
 ## Routes (noms d'URL)
 
@@ -123,6 +132,19 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | `administrativelevels:canton_priorities_partial` | Idem | 6240e16c |
 | `administrativelevels:attachment_download` | Téléchargeait n'importe quelle URL passée dans le chemin ; inutilisée (le téléchargement passe par `attachment_download_by_id`) | e2ed6a2f |
 | `administrativelevels:create` | Création de niveau administratif : le portail ne crée pas de localités | benin/chore-n6-code-herite |
+| `dashboard:dashboard` | Anciens tableaux de bord supprimés (les URL `/dashboard/`, `/dashboard/subprojects/`, `/dashboard/administrativelevels/` redirigent vers `dashboard_summary`) | benin/chore-n6-code-herite |
+| `dashboard:dashboard_subprojects` | Anciens tableaux de bord supprimés (les URL `/dashboard/`, `/dashboard/subprojects/`, `/dashboard/administrativelevels/` redirigent vers `dashboard_summary`) | benin/chore-n6-code-herite |
+| `dashboard:dashboard_administrativelevels` | Anciens tableaux de bord supprimés (les URL `/dashboard/`, `/dashboard/subprojects/`, `/dashboard/administrativelevels/` redirigent vers `dashboard_summary`) | benin/chore-n6-code-herite |
+| `dashboard:dashboard_subprojects_sectors` | Anciens tableaux de bord supprimés (les URL `/dashboard/`, `/dashboard/subprojects/`, `/dashboard/administrativelevels/` redirigent vers `dashboard_summary`) | benin/chore-n6-code-herite |
+| `dashboard:dashboard_subprojects_sectors_amount` | Anciens tableaux de bord supprimés (les URL `/dashboard/`, `/dashboard/subprojects/`, `/dashboard/administrativelevels/` redirigent vers `dashboard_summary`) | benin/chore-n6-code-herite |
+| `dashboard:dashboard_subprojects_sectors_and_steps` | Anciens tableaux de bord supprimés (les URL `/dashboard/`, `/dashboard/subprojects/`, `/dashboard/administrativelevels/` redirigent vers `dashboard_summary`) | benin/chore-n6-code-herite |
+| `dashboard:dashboard_subprojects_steps_already_track` | Anciens tableaux de bord supprimés (les URL `/dashboard/`, `/dashboard/subprojects/`, `/dashboard/administrativelevels/` redirigent vers `dashboard_summary`) | benin/chore-n6-code-herite |
+| `dashboard:dashboard_subprojects_current_steps` | Anciens tableaux de bord supprimés (les URL `/dashboard/`, `/dashboard/subprojects/`, `/dashboard/administrativelevels/` redirigent vers `dashboard_summary`) | benin/chore-n6-code-herite |
+| `dashboard:dashboard_waves` | Anciens tableaux de bord supprimés (les URL `/dashboard/`, `/dashboard/subprojects/`, `/dashboard/administrativelevels/` redirigent vers `dashboard_summary`) | benin/chore-n6-code-herite |
+| `dashboard:dashboard_waves_times` | Anciens tableaux de bord supprimés (les URL `/dashboard/`, `/dashboard/subprojects/`, `/dashboard/administrativelevels/` redirigent vers `dashboard_summary`) | benin/chore-n6-code-herite |
+| `dashboard:dashboard_summary_administrativel_levels_number` | Anciens tableaux de bord supprimés (les URL `/dashboard/`, `/dashboard/subprojects/`, `/dashboard/administrativelevels/` redirigent vers `dashboard_summary`) | benin/chore-n6-code-herite |
+| `dashboard:dashboard_summary_allocation` | Anciens tableaux de bord supprimés (les URL `/dashboard/`, `/dashboard/subprojects/`, `/dashboard/administrativelevels/` redirigent vers `dashboard_summary`) | benin/chore-n6-code-herite |
+| `dashboard:dashboard_download_excel_file` | Anciens tableaux de bord supprimés (les URL `/dashboard/`, `/dashboard/subprojects/`, `/dashboard/administrativelevels/` redirigent vers `dashboard_summary`) | benin/chore-n6-code-herite |
 
 ## Autres suppressions (non vérifiées automatiquement)
 
