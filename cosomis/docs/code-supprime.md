@@ -113,6 +113,7 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | `administrativelevels/management/commands/sync_subprojects_from_api.py` | Import ponctuel déjà appliqué | benin/chore-commandes-gestion |
 | `administrativelevels/management/commands/update_subprojects_attachments_by_api_mis.py` | Import ponctuel déjà appliqué | benin/chore-commandes-gestion |
 | `cdd_client.py` | Client CDD (CouchDB) sans aucun utilisateur ; le client `no_sql_client.py` est conservé | benin/chore-couchdb |
+| `administrativelevels/templates/administrative_level/create.html` | Création de niveau administratif : le portail ne crée pas de localités (elles viennent des imports) ; la page renvoyait une erreur 500 | benin/chore-n6-code-herite |
 
 ## Routes (noms d'URL)
 
@@ -121,6 +122,7 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | `administrativelevels:commune_priorities_partial` | Remplacée par `administrativelevels:locality_priorities` | 6240e16c |
 | `administrativelevels:canton_priorities_partial` | Idem | 6240e16c |
 | `administrativelevels:attachment_download` | Téléchargeait n'importe quelle URL passée dans le chemin ; inutilisée (le téléchargement passe par `attachment_download_by_id`) | e2ed6a2f |
+| `administrativelevels:create` | Création de niveau administratif : le portail ne crée pas de localités | benin/chore-n6-code-herite |
 
 ## Autres suppressions (non vérifiées automatiquement)
 
@@ -136,3 +138,4 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | ~200 lignes de code commenté (anciennes versions de vues, de filtres, d'URL, de signaux CouchDB) | Versions obsolètes conservées en commentaire ; l'historique Git les garde | benin/chore-code-mort |
 | `AdministrativeLevel.get_all_descendants()` | Parcours récursif (une requête par nœud), remplacé par `Locality(level).subtree_ids` | benin/refactor-service-localite |
 | `cosomis/utils.py` : `get_facilitators_village_liste`, `delete_administrative_levels_who_are_not_children`, `delete_administrative_levels_who_are_not_attribute_to_facilitator`, `delete_administrative_levels_who_are_not_id_in_sql_db`, `save_facilitator_assignment_in_mis` | Fonctions animateurs CouchDB / ancien MIS jamais appelées (la dernière référençait un modèle disparu) | benin/chore-couchdb |
+| Vue `AdministrativeLevelCreateView`, formulaire `AdministrativeLevelForm` | Création de niveau administratif : le portail ne crée pas de localités | benin/chore-n6-code-herite |

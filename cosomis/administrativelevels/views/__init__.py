@@ -5,7 +5,6 @@ re-exported here so `urls.py` keeps using `views.<Name>`.
 
 from .search import (
     AdministrativeLevelsListView,
-    AdministrativeLevelCreateView,
     AdministrativeLevelSearchListView,
 )
 
@@ -39,7 +38,6 @@ from .attachments import (
 
 __all__ = [
     "AdministrativeLevelsListView",
-    "AdministrativeLevelCreateView",
     "AdministrativeLevelSearchListView",
     "AdministrativeLevelDetailView",
     "AdministrativeLevelInfrastructureDistributionDetailView",
