@@ -35,7 +35,7 @@ class Command(BaseCommand):
         summary = defaultdict(lambda: {"n": 0, "old": set(), "changed": 0})
         to_update = []
         old_total = new_total = 0
-        for inv in Investment.objects.only("id", "sector_id", "estimated_cost").iterator():
+        for inv in Investment.all_objects.only("id", "sector_id", "estimated_cost").iterator():
             new_cost = target[inv.sector_id]
             row = summary[inv.sector_id]
             row["n"] += 1
@@ -63,7 +63,7 @@ class Command(BaseCommand):
 
         if not dry_run and to_update:
             with transaction.atomic():
-                Investment.objects.bulk_update(to_update, ["estimated_cost"], batch_size=1000)
+                Investment.all_objects.bulk_update(to_update, ["estimated_cost"], batch_size=1000)
 
         verb = "would change" if dry_run else "changed"
         self.stdout.write(self.style.SUCCESS(

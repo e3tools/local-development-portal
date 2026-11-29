@@ -82,7 +82,7 @@ class Command(BaseCommand):
 
         existing_by_position = {}
         existing_by_adm_subcomp = defaultdict(list)
-        for inv in Investment.objects.select_related("administrative_level").all():
+        for inv in Investment.all_objects.select_related("administrative_level").all():
             if inv.ranking is not None:
                 key = (inv.administrative_level_id, inv.sub_component, inv.ranking)
                 existing_by_position[key] = inv.id

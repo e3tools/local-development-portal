@@ -170,6 +170,20 @@ actions out of their reach server-side, not just in the template.
   (non-technical guide, history table at the end) and rebuild the PDF with
   `docs/role-partenaire/build.py`.
 
+### 8. `Investment.objects` hides covered needs
+
+A need already delivered by a funded sub-project (typically the market
+rehabilitation of its arrondissement, sub-component 1.2a) has
+`project_status = Investment.COVERED` and `covered_by` = that sub-project.
+The **default manager `Investment.objects` excludes them**, so every list,
+total, dashboard and partner cart ignores them without extra filtering.
+
+- Use **`Investment.all_objects`** where covered needs must be seen: the
+  admin (already done), **every management command** (imports dedupe on
+  `no_sql_id` — with `objects` they would re-create covered needs), and the
+  village profile (lists them as "Couvert par le sous-projet de …").
+- They are marked / reverted by `mark_covered_needs_bj` (`--revert`).
+
 ## How work usually ships
 
 - **Benin deployment: `benin-main` is the reference branch.** For every task,

@@ -155,7 +155,7 @@ class Command(BaseCommand):
 
                 # Look up the investment
                 try:
-                    investment = Investment.objects.get(pk=investment_id)
+                    investment = Investment.all_objects.get(pk=investment_id)
                 except Investment.DoesNotExist:
                     msg = f"Investment not found: id={investment_id}"
                     self.stdout.write(self.style.WARNING(f"  WARN: {msg}"))

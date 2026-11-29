@@ -90,10 +90,14 @@ class AdministrativeLevelDetailView(PageMixin, LoginRequiredApproveRequiredMixin
         # Always display village priorities in ranking order, regardless of
         # funding state. NULL rankings sink to the bottom so legacy rows
         # without a ranking don't jump to the top.
+        # The village profile also lists its needs covered by a funded
+        # sub-project (hidden everywhere else), with what covers them.
         if admin_level.is_village():
-            context["investments"] = self.__investment_repository.find_by_criteria(
-                InvestmentCriteria(administrative_level=self.object)
-            ).order_by(F('ranking').asc(nulls_last=True), 'id')
+            context["investments"] = (
+                Investment.all_objects.filter(administrative_level=self.object)
+                .select_related("funded_by", "covered_by__administrative_level")
+                .order_by(F('ranking').asc(nulls_last=True), 'id')
+            )
 
         if not admin_level.is_village():
             context["population"] = locality.population()

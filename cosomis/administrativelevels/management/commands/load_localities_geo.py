@@ -292,7 +292,7 @@ class Command(BaseCommand):
 
         investment_updates = []
         investments_missing = 0
-        investments = Investment.objects.select_related(
+        investments = Investment.all_objects.select_related(
             "administrative_level__parent__parent__parent"
         )
         for investment in investments:
@@ -330,7 +330,7 @@ class Command(BaseCommand):
 
         with transaction.atomic():
             AL.objects.bulk_update(to_update, ["latitude", "longitude"], batch_size=500)
-            Investment.objects.bulk_update(
+            Investment.all_objects.bulk_update(
                 investment_updates, ["latitude", "longitude"], batch_size=1000
             )
 
