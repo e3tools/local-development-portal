@@ -192,7 +192,7 @@ class Command(BaseCommand):
                         continue
 
                     try:
-                        investment = Investment.objects.get(id=int(db_id))
+                        investment = Investment.all_objects.get(id=int(db_id))
                     except Investment.DoesNotExist:
                         self.stdout.write(
                             self.style.ERROR(f"  [{source} l{line}] Investment id={db_id} not found — skipped")
@@ -275,7 +275,7 @@ class Command(BaseCommand):
                             f" sub={sub_comp} titre='{title[:50]}' groupe={description}"
                         )
                     else:
-                        Investment.objects.create(
+                        Investment.all_objects.create(
                             title=title,
                             description=description,
                             investment_status=Investment.SUBPROJECT,

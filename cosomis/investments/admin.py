@@ -5,6 +5,13 @@ from .models import Investment, InvestmentSectorChange, Package, Attachment
 class InvestmentAdmin(admin.ModelAdmin):
     list_display = ("title", "get_administrative_level_name", "sector", "funded_by", "investment_status", "project_status")
     search_fields = ("title", "administrative_level__name","investment_status")
+    list_filter = ("project_status",)
+    raw_id_fields = ("covered_by",)
+
+    def get_queryset(self, request):
+        # Covered needs are hidden by the default manager; the admin shows all.
+        return Investment.all_objects.get_queryset()
+
     def get_administrative_level_name(self, obj):
         return obj.administrative_level.name
     get_administrative_level_name.short_description = 'Administrative Level'

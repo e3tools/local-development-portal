@@ -59,7 +59,7 @@ class Command(BaseCommand):
             self.stdout.write(f'  - {sector.name} (ID: {sector.id})')
         
         # Find all investments with these sectors
-        investments = Investment.objects.filter(sector__in=other_sectors).select_related(
+        investments = Investment.all_objects.filter(sector__in=other_sectors).select_related(
             'sector', 
             'sector__category',
             'administrative_level'

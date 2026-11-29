@@ -119,7 +119,7 @@ def update_or_create_priorities_document(priorities_document, priority_to_sector
                     count += 1
                     continue
 
-                exists = Investment.objects.filter(
+                exists = Investment.all_objects.filter(
                     title=priority_name,
                     administrative_level=administrative_level,
                     ranking=idx + 1,
@@ -130,7 +130,7 @@ def update_or_create_priorities_document(priorities_document, priority_to_sector
                 if not exists:
                     sector_name = priority_to_sector_mappings.get(priority_name, 'Autre')
                     sector = Sector.objects.filter(name=sector_name).first()
-                    Investment.objects.create(
+                    Investment.all_objects.create(
                         ranking=idx + 1,
                         title=priority_name,
                         description=priority["groupe"],

@@ -61,7 +61,7 @@ class Command(BaseCommand):
 
         with transaction.atomic():
             # Process all investments that have a non-empty description
-            qs = Investment.objects.exclude(
+            qs = Investment.all_objects.exclude(
                 description__isnull=True
             ).exclude(description='')
 

@@ -121,7 +121,7 @@ Valeurs **non secrètes** à connaître (les mots de passe et clés restent uniq
 *Version en préparation (après les prochaines tâches). Contenu depuis `v1.3.0` : vocabulaire Bénin, onglet « Priorités » unique des profils, statistiques, carrousel, espace partenaire.*
 
 **Migrations** (appliquées automatiquement au démarrage) :
-`administrativelevels` 0036–0037, `investments` 0033–0034, `usermanager` 0011–0013.
+`administrativelevels` 0036–0037, `investments` 0033–0035, `usermanager` 0011–0013.
 Elles créent notamment le groupe « Partenaire ».
 
 **Variables** : vérifier `FRONTEND_URL_ROOT` et `PROGRAM_NAME` ; ajouter `PARTNER_EMAILS_ENABLED=False`.
@@ -137,6 +137,8 @@ Elles créent notamment le groupe « Partenaire ».
    `sudo docker compose run --rm <service-app> django update_investment_estimated_costs_by_sector_bj --dry-run`
 7. Reclasser couloirs de passage, retenues d'eau et réhabilitations de marché dans leurs nouveaux secteurs (après l'étape 6). Les besoins déjà vérifiés ou corrigés par le staff sur la page de catégorisation ne sont pas touchés : le dry-run indique combien sont épargnés. Contrôler le dry-run (et au besoin l'export Excel), puis lancer sans `--dry-run` :
    `sudo docker compose run --rm <service-app> django reclassify_sectors_bj --dry-run`
+8. Marquer les besoins déjà couverts par un sous-projet financé (après l'étape 7, qui crée le secteur « Réhabilitation de marché d'arrondissement »). Contrôler le dry-run, puis lancer sans `--dry-run` ; `--revert` annule tout :
+   `sudo docker compose run --rm <service-app> django mark_covered_needs_bj --dry-run`
 
 **Image** : faire les vérifications de la section 3 avant le push.
 

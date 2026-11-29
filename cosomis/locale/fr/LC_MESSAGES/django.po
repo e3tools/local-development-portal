@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 02:10+0000\n"
+"POT-Creation-Date: 2026-11-29 02:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -55,7 +55,7 @@ msgstr "Description"
 #: administrativelevels/forms.py:36
 #: administrativelevels/templates/project/detail.html:27
 #: dashboard/templates/dashboard_summary.html:107
-#: dashboard/templates/dashboard_summary.html:110 investments/models.py:263
+#: dashboard/templates/dashboard_summary.html:110 investments/models.py:289
 #: investments/templates/investments/profile.html:18
 #: investments/templates/investments/staff_positionings/_positionings.html:8
 #: investments/templates/investments/staff_positionings/page.html:15
@@ -203,13 +203,13 @@ msgstr "Arrondissement"
 
 #: administrativelevels/forms.py:240
 #: administrativelevels/templates/attachments/_grid.html:36
-#: administrativelevels/views/attachments.py:248 investments/models.py:341
+#: administrativelevels/views/attachments.py:248 investments/models.py:367
 msgid "Photo"
 msgstr "Photo"
 
 #: administrativelevels/forms.py:241
 #: administrativelevels/templates/attachments/_grid.html:47
-#: administrativelevels/views/attachments.py:248 investments/models.py:341
+#: administrativelevels/views/attachments.py:248 investments/models.py:367
 msgid "Document"
 msgstr "Document"
 
@@ -331,7 +331,7 @@ msgstr "Unité géographique"
 #: administrativelevels/models.py:283 administrativelevels/models.py:285
 #: administrativelevels/models.py:287
 #: administrativelevels/templates/project/detail.html:302
-#: investments/models.py:130
+#: investments/models.py:147
 msgid "Latitude"
 msgstr "Latitude"
 
@@ -339,7 +339,7 @@ msgstr "Latitude"
 #: administrativelevels/models.py:284 administrativelevels/models.py:286
 #: administrativelevels/models.py:288
 #: administrativelevels/templates/project/detail.html:310
-#: investments/models.py:131
+#: investments/models.py:148
 msgid "Longitude"
 msgstr "Longitude"
 
@@ -395,7 +395,7 @@ msgid "Funding source"
 msgstr "Source de financement"
 
 #: administrativelevels/models.py:394 cosomis/constants.py:38
-#: investments/models.py:222 investments/models.py:280 usermanager/models.py:94
+#: investments/models.py:248 investments/models.py:306 usermanager/models.py:94
 #: usermanager/templates/partners/_projects.html:11
 msgid "Approved"
 msgstr "Approuvé"
@@ -406,8 +406,8 @@ msgstr "Approuvé"
 msgid "Pending review"
 msgstr "En attente de validation"
 
-#: administrativelevels/models.py:396 investments/models.py:223
-#: investments/models.py:281
+#: administrativelevels/models.py:396 investments/models.py:249
+#: investments/models.py:307
 #: investments/templates/investments/partner/_project_badge.html:1
 #: usermanager/models.py:96 usermanager/templates/partners/_projects.html:11
 msgid "Rejected"
@@ -570,7 +570,7 @@ msgstr "Cycle de Planification"
 #: administrativelevels/templates/commune/commune_detail.html:95
 #: cdd_funnel/services.py:100 cdd_funnel/templates/cdd_funnel.html:185
 #: cdd_funnel/views.py:19 cdd_funnel/views.py:34 cosomis/constants.py:46
-#: investments/models.py:49
+#: investments/models.py:65
 msgid "Completed"
 msgstr "Achevé"
 
@@ -1046,7 +1046,7 @@ msgstr "sous-projets actifs"
 
 #: administrativelevels/templates/canton/tabs/map_tab.html:121
 #: administrativelevels/templates/canton/tabs/planning_cycle.html:23
-#: investments/models.py:48
+#: investments/models.py:64
 msgid "In Progress"
 msgstr "En cours"
 
@@ -1068,7 +1068,7 @@ msgid "Subproject"
 msgstr "Sous-projet"
 
 #: administrativelevels/templates/canton/tabs/map_tab.html:126
-#: investments/models.py:67
+#: investments/models.py:84
 msgid "Priority"
 msgstr "Priorité"
 
@@ -1600,7 +1600,7 @@ msgid "Climate contribution"
 msgstr "Contribution climatique"
 
 #: administrativelevels/templates/shared/locality_priorities.html:81
-#: administrativelevels/templates/shared/priorities_table.html:89
+#: administrativelevels/templates/shared/priorities_table.html:96
 #: investments/export/xlsx.py:17 investments/export/xlsx.py:60
 #: investments/templates/investments/list.html:951
 #: investments/templates/investments/list.html:954
@@ -1632,7 +1632,7 @@ msgstr "Coût estimé"
 
 #: administrativelevels/templates/shared/locality_priorities.html:111
 #: cdd_funnel/services.py:86 cdd_funnel/views.py:32
-#: dashboard/templates/dashboard_summary.html:280 investments/models.py:47
+#: dashboard/templates/dashboard_summary.html:280 investments/models.py:63
 msgid "Funded"
 msgstr "Financé"
 
@@ -1725,13 +1725,13 @@ msgstr "Agriculteurs"
 
 #: administrativelevels/templates/shared/locality_priorities.html:206
 #: administrativelevels/templates/shared/locality_priorities.html:207
-#: administrativelevels/templates/shared/priorities_table.html:97
+#: administrativelevels/templates/shared/priorities_table.html:104
 msgid "Remove from cart"
 msgstr "Retirer du panier"
 
 #: administrativelevels/templates/shared/locality_priorities.html:210
 #: administrativelevels/templates/shared/locality_priorities.html:211
-#: administrativelevels/templates/shared/priorities_table.html:95
+#: administrativelevels/templates/shared/priorities_table.html:102
 msgid "Add to cart"
 msgstr "Ajouter au panier"
 
@@ -1796,12 +1796,21 @@ msgstr "Priorités des sous-projets"
 msgid "Funded by"
 msgstr "Financé par"
 
-#: administrativelevels/templates/shared/priorities_table.html:85
-#: investments/models.py:46
+#: administrativelevels/templates/shared/priorities_table.html:83
+msgid "Covered"
+msgstr "Couvert"
+
+#: administrativelevels/templates/shared/priorities_table.html:86
+#, python-format
+msgid "By the sub-project of %(village)s"
+msgstr "Par le sous-projet de %(village)s"
+
+#: administrativelevels/templates/shared/priorities_table.html:92
+#: investments/models.py:62
 msgid "Not Funded"
 msgstr "Non financé"
 
-#: administrativelevels/templates/shared/priorities_table.html:102
+#: administrativelevels/templates/shared/priorities_table.html:111
 #: investments/templates/investments/list.html:730
 #: investments/templates/investments/list.html:733
 #: investments/templates/investments/list.html:737
@@ -2229,7 +2238,7 @@ msgstr "Erreur"
 msgid "Not funded"
 msgstr "Non financé"
 
-#: cdd_funnel/views.py:35 investments/models.py:50
+#: cdd_funnel/views.py:35 investments/models.py:66
 msgid "Paused"
 msgstr "En suspens"
 
@@ -2908,7 +2917,7 @@ msgstr "NoSQL ID"
 msgid "Unfunded needs"
 msgstr "Non financé"
 
-#: investments/filters.py:35 investments/models.py:51
+#: investments/filters.py:35 investments/models.py:67
 msgid "Funded — not started"
 msgstr "Financé — non démarré"
 
@@ -2933,79 +2942,83 @@ msgid "Priorities 1 to 3"
 msgstr "Priorités 1 à 3"
 
 #: investments/models.py:68
+msgid "Covered by a funded sub-project"
+msgstr "Couvert par un sous-projet financé"
+
+#: investments/models.py:85
 msgid "SubProject"
 msgstr "Sous-projet"
 
-#: investments/models.py:76
+#: investments/models.py:93
 msgid "1.1"
 msgstr "1.1"
 
-#: investments/models.py:77
+#: investments/models.py:94
 msgid "1.2a"
 msgstr "1.2a"
 
-#: investments/models.py:78
+#: investments/models.py:95
 msgid "1.2b"
 msgstr "1.2b"
 
-#: investments/models.py:79
+#: investments/models.py:96
 msgid "1.3"
 msgstr "1.3"
 
-#: investments/models.py:87
+#: investments/models.py:104
 msgid "Sub Component"
 msgstr "Composante"
 
-#: investments/models.py:110 investments/models.py:111
+#: investments/models.py:127 investments/models.py:128
 msgid "In days"
 msgstr "En quelques jours"
 
-#: investments/models.py:112 investments/models.py:114
+#: investments/models.py:129 investments/models.py:131
 msgid "Percentage"
 msgstr "Pourcentage"
 
-#: investments/models.py:204
+#: investments/models.py:230
 msgid "Sector change"
 msgstr "Changement de sous-catégorie"
 
-#: investments/models.py:205
+#: investments/models.py:231
 msgid "Sector changes"
 msgstr "Changements de sous-catégorie"
 
-#: investments/models.py:220
+#: investments/models.py:246
 msgid "Pending Submission"
 msgstr "En attente de soumission"
 
-#: investments/models.py:221 investments/models.py:279
+#: investments/models.py:247 investments/models.py:305
 msgid "Pending Approval"
 msgstr "En attente d'approbation"
 
-#: investments/models.py:224
+#: investments/models.py:250
 msgid "Under Execution"
 msgstr "En construction"
 
-#: investments/models.py:225
+#: investments/models.py:251
 msgid "Partially Approved"
 msgstr "Approbation Partielle"
 
-#: investments/models.py:226
+#: investments/models.py:252
 msgid "Selected by Government"
 msgstr "Sélectionné par le gouvernement"
 
-#: investments/models.py:241
+#: investments/models.py:267
 msgid "Source of the funding, e.g., a particular organization or grant"
 msgstr ""
 "Source de financement, par exemple une organisation ou une subvention "
 "particulière"
 
-#: investments/models.py:251
+#: investments/models.py:277
 msgid ""
 "User who reviews the status of the Package. This user must be a moderator."
 msgstr ""
 "Utilisateur qui examine le statut du dossier. Cet utilisateur doit être un "
 "modérateur."
 
-#: investments/models.py:256
+#: investments/models.py:282
 #: investments/templates/investments/partner/organization.html:84
 #: investments/templates/investments/partner/positioning_detail.html:12
 #: investments/templates/investments/partner/positionings.html:16
@@ -3014,34 +3027,34 @@ msgstr ""
 msgid "Submitted at"
 msgstr "Soumis le"
 
-#: investments/models.py:257
+#: investments/models.py:283
 #: investments/templates/investments/partner/positioning_detail.html:20
 #: investments/templates/investments/staff_positionings/detail.html:23
 msgid "Message from the partner"
 msgstr "Message du partenaire"
 
-#: investments/models.py:258
+#: investments/models.py:284
 #: investments/templates/investments/partner/positioning_detail.html:12
 #: investments/templates/investments/staff_positionings/detail.html:14
 msgid "Reviewed at"
 msgstr "Examiné le"
 
-#: investments/models.py:289
+#: investments/models.py:315
 #: investments/templates/investments/partner/_needs_table.html:14
 #: investments/templates/investments/partner/cart.html:97
 #: investments/templates/investments/staff_positionings/detail.html:36
 msgid "Project or funding source"
 msgstr "Projet ou source de financement"
 
-#: investments/models.py:348
+#: investments/models.py:374
 msgid "Community Process"
 msgstr "Processus communautaire"
 
-#: investments/models.py:349
+#: investments/models.py:375
 msgid "Infrastructure in Progress"
 msgstr "L'infrastructure et Services"
 
-#: investments/models.py:350
+#: investments/models.py:376
 msgid "Completed Infrastructure"
 msgstr "Nombre d'infrastuctures"
 
@@ -5726,9 +5739,6 @@ msgstr "Compte partenaire %(email)s créé : il peut se connecter tout de suite.
 
 #~ msgid "Region Overview"
 #~ msgstr "Vue d'ensemble du canton"
-
-#~ msgid "Cantons covered"
-#~ msgstr "Cantons couverts"
 
 #~ msgid "Your email was successfully confirm!"
 #~ msgstr "Votre email a été confirmé avec succès !"

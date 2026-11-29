@@ -98,7 +98,7 @@ class Command(BaseCommand):
 
                 no_sql_id = str(row.get("no_sql_id", "")).strip()
 
-                if Investment.objects.filter(no_sql_id=no_sql_id).exists():
+                if Investment.all_objects.filter(no_sql_id=no_sql_id).exists():
                     stats["already_exists"] += 1
                     continue
 
@@ -161,7 +161,7 @@ class Command(BaseCommand):
                     )
                     if endorsed_field:
                         kwargs[endorsed_field] = True
-                    Investment.objects.create(**kwargs)
+                    Investment.all_objects.create(**kwargs)
 
                 if is_funded:
                     stats["created_funded"] += 1

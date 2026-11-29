@@ -20,7 +20,7 @@ class Command(BaseCommand):
             self.stdout.write(self.style.WARNING('*** DRY RUN — no data will be deleted ***\n'))
 
         duplicate_groups = (
-            Investment.objects
+            Investment.all_objects
             .values('title', 'administrative_level', 'ranking', 'description')
             .annotate(count=Count('id'))
             .filter(count__gt=1)
@@ -33,7 +33,7 @@ class Command(BaseCommand):
         anomaly_count = 0
 
         for group in duplicate_groups:
-            instances = Investment.objects.filter(
+            instances = Investment.all_objects.filter(
                 title=group['title'],
                 administrative_level=group['administrative_level'],
                 ranking=group['ranking'],

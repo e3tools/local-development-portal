@@ -137,7 +137,7 @@ class Command(BaseCommand):
             sectors = ensure_sectors()
             touched = reviewed_by_staff_ids()
             moves, spared = [], 0
-            candidates = Investment.objects.select_related(
+            candidates = Investment.all_objects.select_related(
                 "sector__category", "administrative_level"
             )
             for inv in candidates.iterator():
@@ -157,7 +157,7 @@ class Command(BaseCommand):
                 new_cost = estimated_cost_for(new_sector.category.name, new_sector.name)
                 # Conditional update: if a colleague verified or moved this
                 # investment since it was read, their answer wins.
-                updated = Investment.objects.filter(
+                updated = Investment.all_objects.filter(
                     pk=inv.pk, sector_id=inv.sector_id, category_verified_at__isnull=True,
                 ).update(sector=new_sector, estimated_cost=new_cost, updated_date=timezone.now())
                 if not updated:

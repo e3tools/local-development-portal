@@ -10,6 +10,8 @@ Ce guide explique, sans vocabulaire technique, ce qu'un **partenaire** peut fair
 
 La plateforme recense les **besoins des villages** (puits, écoles, pistes, marchés…) identifiés avec les communautés, ainsi que les **sous-projets** déjà financés.
 
+Un besoin déjà couvert par un sous-projet financé — par exemple la réhabilitation du marché de l'arrondissement, demandée par plusieurs villages — n'est plus proposé dans les besoins : il reste seulement visible, avec la mention « Couvert », sur la fiche de son village.
+
 Un **partenaire** — une ONG, une agence, un bailleur, une fondation… — peut :
 
 - **consulter** ces besoins, les profils des localités (villages, arrondissements, communes, départements), le tableau de bord et la galerie de photos ;
@@ -197,3 +199,4 @@ Il peut les voir et les enregistrer une par une, mais pas les télécharger en m
 | Version | Date | Changements |
 |---|---|---|
 | 1.0 | 28/11/2026 | Première version : rôles, inscription et validation, organisations et point focal, projets et sources de financement, panier et positionnements, exports Excel, gestion par l'administrateur, suivi par l'équipe. |
+| 1.1 | 29/11/2026 | Les besoins déjà couverts par un sous-projet financé ne sont plus proposés (mention « Couvert » sur la fiche du village). |

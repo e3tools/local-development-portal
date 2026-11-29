@@ -55,6 +55,7 @@ lecture seule sauf la dernière.
 | `extract_other_sector_investments` | Exporte les besoins du secteur « Autre » à reclasser |
 | `update_investment_estimated_costs_by_sector_bj` | Applique à tous les investissements le coût forfaitaire de leur catégorie / secteur (`investments/constants.py`) ; `--dry-run` affiche ancien → nouveau coût par secteur |
 | `reclassify_sectors_bj` | Crée les secteurs « Couloir de passage / aire de pâturage », « Retenue d'eau / surcreusement », « Réhabilitation de marché d'arrondissement » et y déplace les besoins concernés (mots-clés, sous-composantes 1.1 / 1.2a) ; ne touche jamais un besoin déjà traité sur la page de catégorisation ; chaque déplacement est annulable depuis cette page ; `--dry-run`, `--export fichier.xlsx` |
+| `mark_covered_needs_bj` | Marque « couverts » les besoins 1.2a non financés dont l'arrondissement a déjà un sous-projet 1.2a financé du même secteur (masqués des listes et totaux, visibles sur le profil du village) ; épargne les besoins dans un panier partenaire ; `--dry-run`, `--export fichier.xlsx`, `--revert` |
 | `deduplicate_investments` | Supprime les doublons créés par un import |
 
 ## 5. Géographie et exports

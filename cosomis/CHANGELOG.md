@@ -3,6 +3,25 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-29 (covered needs)
+
+### Added
+
+- Status "Couvert par un sous-projet financé" (`Investment.COVERED`) and
+  `Investment.covered_by` (migration `investments` 0035): an unfunded 1.2a
+  need whose arrondissement already has a funded 1.2a sub-project of the
+  same sector. 170 market-rehabilitation needs on the local dataset
+  (−15.3 billion FCFA of needs).
+- `mark_covered_needs_bj` marks them (`--dry-run`, `--export`, `--revert`);
+  needs in a partner cart or positioning are left alone.
+
+### Changed
+
+- `Investment.objects` hides covered needs (lists, totals, dashboards,
+  carts); `Investment.all_objects` sees everything and is used by the admin
+  and all management commands. The village profile lists covered needs with
+  the sub-project that covers them.
+
 ## [Unreleased] — 2026-11-29 (sector reclassification)
 
 ### Added

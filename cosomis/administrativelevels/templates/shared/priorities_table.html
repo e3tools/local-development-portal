@@ -79,7 +79,14 @@
             <td class="border-sides--light">{{ investment.estimated_cost|intcomma }}</td>
         {% endif %}
             <td class="border-sides--light">
-                {% if investment.funded_by %}
+                {% if investment.project_status == investment.COVERED %}
+                    <span class="badge badge-info">{% translate "Covered" %}</span>
+                    {% if investment.covered_by %}
+                        <small class="d-block text-muted">
+                            {% blocktranslate with village=investment.covered_by.administrative_level.name %}By the sub-project of {{ village }}{% endblocktranslate %}
+                        </small>
+                    {% endif %}
+                {% elif investment.funded_by %}
                     {{ investment.funded_by.name }}
                 {% else %}
                     {% translate "Not Funded" %}
@@ -98,6 +105,8 @@
                     {% endif %}
                     <input type="hidden" name="cart-toggle" value="{{ investment.id }}">
                 </form>
+                {% elif investment.project_status == investment.COVERED %}
+                    —
                 {% elif investment.project_status != investment.NOT_FUNDED %}
                     {% translate "Is funded" %}
                 {% endif %}

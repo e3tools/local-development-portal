@@ -151,7 +151,7 @@ class Command(BaseCommand):
                 continue
 
             try:
-                inv = Investment.objects.get(id=db_id)
+                inv = Investment.all_objects.get(id=db_id)
             except Investment.DoesNotExist:
                 self.stdout.write(self.style.ERROR(
                     f"  [NOT FOUND] investment id={db_id}"
@@ -230,7 +230,7 @@ class Command(BaseCommand):
                     continue
 
                 # Check duplicate (idempotence)
-                existing = Investment.objects.filter(
+                existing = Investment.all_objects.filter(
                     administrative_level=village,
                     sub_component=sub,
                     title__iexact=intitule,
@@ -281,7 +281,7 @@ class Command(BaseCommand):
                 if endorsed_field:
                     kwargs[endorsed_field] = True
 
-                inv = Investment.objects.create(**kwargs)
+                inv = Investment.all_objects.create(**kwargs)
                 created += 1
 
             if dry_run:

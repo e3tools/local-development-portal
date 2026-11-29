@@ -9,6 +9,19 @@ from administrativelevels.models import AdministrativeLevel, Project, Task, Sect
 from usermanager.models import User
 
 
+class InvestmentManager(models.Manager):
+    """Default manager: hides the needs covered by a funded sub-project.
+
+    A covered need (project_status COVERED) is neither a need nor a funded
+    sub-project: leaving it out of `Investment.objects` keeps it out of every
+    list, total, dashboard and partner cart. Use `Investment.all_objects` where
+    it must be seen: admin, management commands, the village profile.
+    """
+
+    def get_queryset(self):
+        return super().get_queryset().exclude(project_status=Investment.COVERED)
+
+
 class PackageQuerySet(models.QuerySet):
     def get_active_cart(self, user):
         """Get active invoice for user"""
@@ -42,6 +55,9 @@ class Investment(BaseModel): # Investment module
     COMPLETED = "C"
     PAUSED = "PA"
     FUNDED_NOT_STARTED = "FNS"
+    # Unfunded need whose object a funded sub-project already delivers (e.g.
+    # the market rehabilitation of the arrondissement): see covered_by.
+    COVERED = "CV"
     PROJECT_STATUS_CHOICES = (
         (NOT_FUNDED, _("Not Funded")),
         (FUNDED, _("Funded")),
@@ -49,6 +65,7 @@ class Investment(BaseModel): # Investment module
         (COMPLETED, _("Completed")),
         (PAUSED, _("Paused")),
         (FUNDED_NOT_STARTED, _("Funded — not started")),
+        (COVERED, _("Covered by a funded sub-project")),
     )
     # Every status that means the investment has a funder.
     FUNDED_STATUSES = (FUNDED, FUNDED_NOT_STARTED, IN_PROGRESS, PAUSED, COMPLETED)
@@ -139,6 +156,12 @@ class Investment(BaseModel): # Investment module
     no_sql_id = models.CharField(max_length=255)
     imported_project_id = models.CharField(max_length=255, null=True, blank=True)
 
+    # Set with project_status COVERED: the funded sub-project that covers it.
+    covered_by = models.ForeignKey(
+        "self", on_delete=models.SET_NULL, null=True, blank=True,
+        related_name="covered_needs",
+    )
+
     abandoned_in_the_meantime = models.BooleanField(default=False)
     abandonment_history = models.JSONField(null=True, blank=True)
 
@@ -149,6 +172,9 @@ class Investment(BaseModel): # Investment module
     category_verified_by = models.ForeignKey(
         User, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
     )
+
+    objects = InvestmentManager()
+    all_objects = models.Manager()
 
     def get_projects_priority_came_from(self, join_on_chain=True):
         projects = self.came_from.all()
