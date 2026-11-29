@@ -116,32 +116,79 @@ Valeurs **non secrètes** à connaître (les mots de passe et clés restent uniq
 
 ---
 
-## 6. Prochaine version — à faire lors du déploiement
+## 6. Version v1.4.0 — à faire lors du déploiement
 
-*Version en préparation (après les prochaines tâches). Contenu depuis `v1.3.0` : vocabulaire Bénin, onglet « Priorités » unique des profils, statistiques, carrousel, espace partenaire.*
+*Écart avec la version en production `v1.3.0` (commit `e3289519`, 29/10/2026) : 48 commits, de `e3289519` à `e7d94304`. Détail dans `CHANGELOG.md`.*
 
-**Migrations** (appliquées automatiquement au démarrage) :
-`administrativelevels` 0036–0038, `investments` 0033–0035, `usermanager` 0011–0013.
-La 0038 supprime les unités géographiques (inutilisées au Bénin) : elle s'arrête avec un message si la base en contient encore — dans ce cas, ne pas forcer, les exporter d'abord.
-Elles créent notamment le groupe « Partenaire ».
+**Contenu** : vocabulaire Bénin (arrondissement, département, pays) ; onglet « Priorités » unique des profils avec filtre en cascade ; carrousel des réalisations ; **espace partenaire** (comptes, organisations, panier, positionnements) ; pages d'erreur ; performances des profils, de la galerie et des listes ; **nouvelle grille de coûts estimatifs** par secteur ; **3 nouveaux secteurs** et reclassement des besoins ; **besoins couverts** par un sous-projet financé ; suppression du code hérité du Togo (anciens tableaux de bord, unités géographiques, CVD, page de création de localité, 32 commandes).
 
-**Variables** : vérifier `FRONTEND_URL_ROOT` et `PROGRAM_NAME` ; ajouter `PARTNER_EMAILS_ENABLED=False`.
+### Avant
 
-**Après le déploiement** (connecté en superutilisateur) :
-1. *Gestion des partenaires → Organisations* : créer les organisations, et rattacher le projet **COSO** à la bonne organisation.
-2. *Gestion des partenaires → Créer un compte partenaire* : créer un compte de démonstration et vérifier la vue partenaire dans une fenêtre privée (menu réduit, panier, pages internes refusées).
-3. Vérifier que l'export Excel (`/fr/investments/export/excel/`) demande une connexion.
-4. Les URL `/fr/administrative-levels/canton/<id>/` redirigent vers `/arrondissement/<id>/`.
-5. Cocher les cases « porté par » manquantes, que le tableau de bord utilise désormais pour ses graphiques par groupe (sans effet sur les besoins déjà cochés ; vérifier d'abord avec `--dry-run`) :
-   `sudo docker compose run --rm <service-app> django populate_endorsed_booleans --dry-run`
-6. Appliquer la nouvelle grille de coûts estimatifs par secteur (tous les investissements, financés compris). Contrôler d'abord le récapitulatif ancien → nouveau coût par secteur, puis lancer sans `--dry-run` :
-   `sudo docker compose run --rm <service-app> django update_investment_estimated_costs_by_sector_bj --dry-run`
-7. Reclasser couloirs de passage, retenues d'eau et réhabilitations de marché dans leurs nouveaux secteurs (après l'étape 6). Les besoins déjà vérifiés ou corrigés par le staff sur la page de catégorisation ne sont pas touchés : le dry-run indique combien sont épargnés. Contrôler le dry-run (et au besoin l'export Excel), puis lancer sans `--dry-run` :
-   `sudo docker compose run --rm <service-app> django reclassify_sectors_bj --dry-run`
-8. Marquer les besoins déjà couverts par un sous-projet financé (après l'étape 7, qui crée le secteur « Réhabilitation de marché d'arrondissement »). Contrôler le dry-run, puis lancer sans `--dry-run` ; `--revert` annule tout :
-   `sudo docker compose run --rm <service-app> django mark_covered_needs_bj --dry-run`
+1. **Sauvegarde de la base obligatoire** (section 4, étape 1). Cette version **ne permet pas de retour arrière sans restauration** : la migration `administrativelevels` 0038 supprime une colonne que le code `v1.3.0` lit encore, et les étapes 6 à 8 modifient les données (coûts, secteurs, statut « Couvert » inconnu de la `v1.3.0`).
+2. Prévenir les collègues qui utilisent la **page de catégorisation** : ne pas l'utiliser pendant les étapes 6 à 8 (quelques minutes). Leur travail déjà fait est préservé (étape 7).
 
-**Image** : faire les vérifications de la section 3 avant le push.
+### Migrations (appliquées automatiquement au démarrage du conteneur)
+
+| Application | Migrations | Effet |
+|---|---|---|
+| `administrativelevels` | 0036 | Libellés des types de niveaux (vocabulaire Bénin) |
+| | 0037 | Projets : type, statut, soumis par (espace partenaire) |
+| | 0038 | **Supprime les unités géographiques** (inutilisées au Bénin). S'arrête avec un message si la base en contient encore : dans ce cas ne pas forcer ; restaurer la sauvegarde, remettre la `v1.3.0`, puis exporter ces données avant de recommencer |
+| `investments` | 0033, 0034 | Positionnements partenaires (note, dates, organisation, projet) |
+| | 0035 | Statut « Couvert » et lien `covered_by` |
+| `usermanager` | 0011, 0012 | Organisations (statut), utilisateurs (point focal, fonction, téléphone) ; crée le groupe « Partenaire » |
+| | 0013 | Valeurs par défaut des jetons |
+
+Dans les logs du démarrage (`sudo docker compose logs -f --tail=100`), vérifier que chaque migration affiche `OK`.
+
+### Variables d'environnement (`env_vars.env`)
+
+- **Ajouter** `PARTNER_EMAILS_ENABLED=False` (nouvelle ; `False` par défaut si absente, l'ajouter pour que ce soit explicite).
+- **Vérifier** `FRONTEND_URL_ROOT=https://pdl.coso.gouv.bj` et `PROGRAM_NAME` (section 5).
+- Aucune autre variable nouvelle ni supprimée.
+
+### Après le déploiement (dans cet ordre)
+
+`<service-app>` = nom du service de l'application dans `~/docker-app/docker-compose.yml`. Pour chaque commande : **d'abord `--dry-run`**, lire le résultat, puis relancer sans `--dry-run`.
+
+**Contrôles de base** (connecté en superutilisateur)
+
+1. Page de connexion (nom du programme), page d'accueil, un profil de village, d'arrondissement, de commune, le tableau de bord, la page de catégorisation.
+2. `/fr/dashboard/` redirige vers le tableau de bord ; `/fr/administrative-levels/canton/<id>/` redirige vers `/arrondissement/<id>/` ; l'export Excel (`/fr/investments/export/excel/`) demande une connexion.
+
+**Espace partenaire**
+
+3. *Gestion des partenaires → Organisations* : créer les organisations, rattacher le projet **COSO** à la bonne organisation.
+4. *Gestion des partenaires → Créer un compte partenaire* : créer un compte de démonstration et vérifier la vue partenaire dans une fenêtre privée (menu réduit, panier, pages internes refusées).
+
+**Données** (attendus mesurés sur la copie locale de la base ; la production peut différer un peu)
+
+5. Cases « porté par » manquantes, utilisées par les graphiques par groupe du tableau de bord :
+   ```bash
+   sudo docker compose run --rm <service-app> django populate_endorsed_booleans --dry-run
+   ```
+6. **Grille de coûts estimatifs** : le récapitulatif liste, par secteur, l'ancien → le nouveau coût.
+   ```bash
+   sudo docker compose run --rm <service-app> django update_investment_estimated_costs_by_sector_bj --dry-run
+   ```
+   Attendu : environ 11 800 investissements modifiés, total des besoins ≈ 347 → 229 milliards FCFA. Une deuxième exécution doit afficher `0 investments would change`.
+7. **Reclassement** (couloirs de passage, retenues d'eau, réhabilitations de marché) — crée les 3 secteurs :
+   ```bash
+   sudo docker compose run --rm <service-app> django reclassify_sectors_bj --dry-run
+   ```
+   Attendu : environ 880 besoins déplacés. La ligne `N matching investments left untouched` compte les besoins **déjà traités par les collègues** sur la page de catégorisation : ils ne sont pas modifiés. Liste détaillée possible avec `--export` (monter un dossier, voir section 4). Chaque déplacement est annulable depuis la page de catégorisation (« reclassement automatique »).
+8. **Besoins couverts** (après l'étape 7) :
+   ```bash
+   sudo docker compose run --rm <service-app> django mark_covered_needs_bj --dry-run
+   ```
+   Attendu : environ 170 besoins « réhabilitation de marché » couverts par une trentaine de sous-projets financés, ≈ −15 milliards FCFA de besoins. `--revert` annule tout.
+9. Relancer les étapes 6, 7 et 8 en `--dry-run` : elles ne doivent plus rien changer. Vérifier le total des besoins sur la page des investissements (≈ 241 milliards FCFA sur la copie locale) et un profil de village ayant un besoin « Couvert ».
+
+**Après coup** : prévenir le coordonnateur que les montants des besoins changent (nouvelle grille, reclassement, besoins couverts).
+
+### Retour arrière
+
+Remettre `cosobenin/ldp-app:v1.3.0` dans `docker-compose.yml` **et restaurer la sauvegarde** (`pg_restore`) : sans restauration, la `v1.3.0` ne fonctionne pas avec le schéma de la `v1.4.0`.
 
 ---
 
@@ -150,5 +197,5 @@ Elles créent notamment le groupe « Partenaire ».
 | Version | Date | Contenu | Remarques |
 |---|---|---|---|
 | v1.2.10 | 29/10/2026 | Corrections, nginx (gzip, cache statique) | — |
-| v1.3.0 | — | (construite localement) | — |
-| *prochaine* | — | Voir section 6 | — |
+| v1.3.0 | 29/10/2026 | Page de catégorisation (staff), commit `e3289519` | — |
+| v1.4.0 | 29/11/2026 | Voir section 6 (commit `e7d94304`) | Sauvegarde obligatoire, pas de retour arrière sans restauration |
