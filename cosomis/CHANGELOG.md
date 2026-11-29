@@ -3,7 +3,9 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased] — 2026-11-29 (legacy code, N6)
+Version **v1.4.0** (29/11/2026, image `cosobenin/ldp-app:v1.4.0`) = every `[v1.4.0]` entry below, since v1.3.0 (commit `e3289519`).
+
+## [v1.4.0] — 2026-11-29 (legacy code, N6)
 
 ### Removed
 
@@ -18,7 +20,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   migration `administrativelevels` 0038 — it refuses to run if a database
   still holds some) and the leftover CVD code (the model was already gone).
 
-## [Unreleased] — 2026-11-29 (covered needs)
+## [v1.4.0] — 2026-11-29 (covered needs)
 
 ### Added
 
@@ -37,7 +39,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   and all management commands. The village profile lists covered needs with
   the sub-project that covers them.
 
-## [Unreleased] — 2026-11-29 (sector reclassification)
+## [v1.4.0] — 2026-11-29 (sector reclassification)
 
 ### Added
 
@@ -52,7 +54,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   are skipped and counted); each move is logged without user and can be
   undone from that page. `--dry-run`, `--export file.xlsx`.
 
-## [Unreleased] — 2026-11-29 (estimated costs)
+## [v1.4.0] — 2026-11-29 (estimated costs)
 
 ### Changed
 
@@ -71,7 +73,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `update_investment_estimated_costs_by_sector_bj` only writes the rows that
   change and its `--dry-run` lists old → new cost per sector with the totals.
 
-## [Unreleased] — 2026-11-28 (CouchDB code)
+## [v1.4.0] — 2026-11-28 (CouchDB code)
 
 ### Changed
 
@@ -84,7 +86,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   functions of `cosomis/utils.py` (never called, one referenced a model that
   no longer exists). `cosomis/utils.py` keeps the template helper only.
 
-## [Unreleased] — 2026-11-28 (management commands)
+## [v1.4.0] — 2026-11-28 (management commands)
 
 ### Removed
 
@@ -101,7 +103,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Real help texts for `1_syncvillagegeneral_bj`, `5_synctasks_bj` and
   `7_updatetaskresponses_bj`.
 
-## [Unreleased] — 2026-11-28 (views split)
+## [v1.4.0] — 2026-11-28 (views split)
 
 ### Changed
 
@@ -115,7 +117,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `views.py` on another branch; the file is listed in
   `docs/code-supprime.md` so it is not recreated by a merge.
 
-## [Unreleased] — 2026-11-28 (dashboard groups)
+## [v1.4.0] — 2026-11-28 (dashboard groups)
 
 ### Fixed
 
@@ -130,7 +132,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `populate_endorsed_booleans` had no box ticked; to run in production
   after deployment (`docs/deploiement-prod.md`).
 
-## [Unreleased] — 2026-11-28 (query tuning)
+## [v1.4.0] — 2026-11-28 (query tuning)
 
 ### Changed
 
@@ -147,7 +149,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   16k attachments): no noticeable gain (≤ 5 ms), so no migration added.
 - `CLAUDE.md`: drop the reference to the removed `get_all_descendants()`.
 
-## [Unreleased] — 2026-11-28 (shared need filters)
+## [v1.4.0] — 2026-11-28 (shared need filters)
 
 ### Changed
 
@@ -166,7 +168,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   statistics endpoint applies them.
 - Unused imports left in the investments and dashboard views.
 
-## [Unreleased] — 2026-11-28 (locality service)
+## [v1.4.0] — 2026-11-28 (locality service)
 
 ### Changed
 
@@ -188,7 +190,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   41 → 24, department 39 → 24, commune 31 → 25, arrondissement 28 → 20.
 - `CLAUDE.md`: go through `Locality` for any figure of a locality.
 
-## [Unreleased] — 2026-11-28 (repository root)
+## [v1.4.0] — 2026-11-28 (repository root)
 
 ### Changed
 
@@ -201,7 +203,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (root-level `*.json`, `*.csv`) are no longer tracked by Git (ignored, kept
   locally). The stray root `messages.mo` is removed.
 
-## [Unreleased] — 2026-11-28 (dead code)
+## [v1.4.0] — 2026-11-28 (dead code)
 
 ### Removed
 
@@ -219,7 +221,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `cdd_client.py`, facilitator helpers of `cosomis/utils.py`) is marked
   "LEGACY (to be arbitrated)" and kept as is.
 
-## [Unreleased] — 2026-11-28 (error pages)
+## [v1.4.0] — 2026-11-28 (error pages)
 
 ### Changed
 
@@ -233,7 +235,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `common/*.html` pages are removed (listed in `docs/code-supprime.md`).
   Visible when `DEBUG=False` (production).
 
-## [Unreleased] — 2026-11-28 (dead templates)
+## [v1.4.0] — 2026-11-28 (dead templates)
 
 ### Removed
 
@@ -245,7 +247,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   answers as before (two routes already failed before this change and are
   noted in the cleanup backlog).
 
-## [Unreleased] — 2026-11-28 (gallery queries, stable pagination)
+## [v1.4.0] — 2026-11-28 (gallery queries, stable pagination)
 
 ### Performance
 
@@ -260,7 +262,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The investments page was measured at 56 ms once warm (12 ms of SQL): the
   ~390 ms seen before was the first request compiling the templates.
 
-## [Unreleased] — 2026-11-28 (profile pages: SQL queries)
+## [v1.4.0] — 2026-11-28 (profile pages: SQL queries)
 
 ### Performance
 
@@ -282,7 +284,7 @@ Measured on the local Benin data (queries / response time):
   the villages (`select_related`); villages are sorted by arrondissement,
   then name.
 
-## [Unreleased] — 2026-11-28 (removed-code registry)
+## [v1.4.0] — 2026-11-28 (removed-code registry)
 
 ### Added
 
@@ -292,7 +294,7 @@ Measured on the local Benin data (queries / response time):
 - `cosomis/tests/test_removed_code.py`: fails if a file or URL name of the
   registry exists again.
 
-## [Unreleased] — 2026-11-28 (deployment guide)
+## [v1.4.0] — 2026-11-28 (deployment guide)
 
 ### Added
 
@@ -311,7 +313,7 @@ Measured on the local Benin data (queries / response time):
   (Excel, CSV, root-level JSON, photo and shapefile folders) and the docs:
   they are not needed to run the app.
 
-## [Unreleased] — 2026-11-28 (UserToken defaults)
+## [v1.4.0] — 2026-11-28 (UserToken defaults)
 
 ### Fixed
 
@@ -323,7 +325,7 @@ Measured on the local Benin data (queries / response time):
   defaulted to a date; the default is removed and migration
   `usermanager.0013_usertoken_defaults` clears the dates stored there.
 
-## [Unreleased] — 2026-11-28 (partner structure: organizations, focal point, projects)
+## [v1.4.0] — 2026-11-28 (partner structure: organizations, focal point, projects)
 
 ### Added
 
@@ -381,7 +383,7 @@ Measured on the local Benin data (queries / response time):
   accounts; "Add to Cart" is translated "Ajouter au panier" (was "Ajouter une
   priorité").
 
-## [Unreleased] — 2026-11-28 (partner accounts)
+## [v1.4.0] — 2026-11-28 (partner accounts)
 
 ### Added
 
@@ -465,7 +467,7 @@ Measured on the local Benin data (queries / response time):
 - Removed an unused attachment-download route that fetched any URL given in
   its path.
 
-## [Unreleased] — 2026-11-28 (profile carousel)
+## [v1.4.0] — 2026-11-28 (profile carousel)
 
 ### Changed
 
@@ -479,7 +481,7 @@ Measured on the local Benin data (queries / response time):
   (`CAROUSEL_SIZE`), used by the three profile views and
   `CantonSummaryService.get_carousel_images`.
 
-## [Unreleased] — 2026-11-28 (locality profiles: single "Priorities" tab)
+## [v1.4.0] — 2026-11-28 (locality profiles: single "Priorities" tab)
 
 ### Changed
 
@@ -530,7 +532,7 @@ Measured on the local Benin data (queries / response time):
 - "Invested capital" in the villages tabs only counted the `FUNDED` status;
   it now counts every funded status (in progress, completed, …).
 
-## [Unreleased] — 2026-11-28 (Benin level vocabulary)
+## [v1.4.0] — 2026-11-28 (Benin level vocabulary)
 
 ### Changed
 
@@ -561,7 +563,7 @@ Measured on the local Benin data (queries / response time):
   filtered on literal Togo type names and showed the country where the
   department was expected.
 
-## [Unreleased] — 2026-10-29 (category review page)
+## [v1.3.0] — 2026-10-29 (category review page)
 
 ### Added
 
