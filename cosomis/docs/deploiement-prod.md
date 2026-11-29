@@ -116,7 +116,10 @@ Valeurs **non secrètes** à connaître (les mots de passe et clés restent uniq
 
 ---
 
-## 6. Version v1.4.0 — à faire lors du déploiement
+## 6. Version v1.4.0 (déployée le 29/11/2026)
+
+*Pour la prochaine version : repartir de ce modèle (écart avec `v1.4.0`, commit `e7d94304`).*
+
 
 *Écart avec la version en production `v1.3.0` (commit `e3289519`, 29/10/2026) : 48 commits, de `e3289519` à `e7d94304`. Détail dans `CHANGELOG.md`.*
 
@@ -198,4 +201,4 @@ Remettre `cosobenin/ldp-app:v1.3.0` dans `docker-compose.yml` **et restaurer la 
 |---|---|---|---|
 | v1.2.10 | 29/10/2026 | Corrections, nginx (gzip, cache statique) | — |
 | v1.3.0 | 29/10/2026 | Page de catégorisation (staff), commit `e3289519` | — |
-| v1.4.0 | 29/11/2026 | Voir section 6 (commit `e7d94304`) | Sauvegarde obligatoire, pas de retour arrière sans restauration |
+| v1.4.0 | 29/11/2026 | Voir section 6 (commit `e7d94304`) | **Déployée le 29/11/2026.** Sauvegarde obligatoire, pas de retour arrière sans restauration. Tags antérieurs retirés de Docker Hub |
