@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 02:18+0000\n"
+"POT-Creation-Date: 2026-11-29 02:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,8 +44,8 @@ msgstr "Date de fin"
 msgid "Name"
 msgstr "Nom"
 
-#: administrativelevels/forms.py:35 administrativelevels/models.py:253
-#: administrativelevels/models.py:406 usermanager/models.py:100
+#: administrativelevels/forms.py:35 administrativelevels/models.py:365
+#: usermanager/models.py:100
 #: usermanager/templates/partners/_organizations.html:8
 #: usermanager/templates/partners/_organizations.html:20
 #: usermanager/templates/partners/_organizations.html:28
@@ -74,17 +74,11 @@ msgstr "Description"
 msgid "Organization"
 msgstr "Organisation"
 
-#: administrativelevels/forms.py:37 administrativelevels/models.py:413
-#: dashboard/views_administrativelevels.py:241
-#: dashboard/views_administrativelevels.py:245
-#: dashboard/views_administrativelevels.py:256
+#: administrativelevels/forms.py:37 administrativelevels/models.py:372
 msgid "Start date"
 msgstr "Date de début"
 
-#: administrativelevels/forms.py:38 administrativelevels/models.py:414
-#: dashboard/views_administrativelevels.py:242
-#: dashboard/views_administrativelevels.py:246
-#: dashboard/views_administrativelevels.py:258
+#: administrativelevels/forms.py:38 administrativelevels/models.py:373
 msgid "End date"
 msgstr "Date de fin"
 
@@ -108,7 +102,7 @@ msgstr "Total des fonds"
 msgid "Sector"
 msgstr "Secteur"
 
-#: administrativelevels/forms.py:41 administrativelevels/models.py:418
+#: administrativelevels/forms.py:41 administrativelevels/models.py:377
 msgid "Source of financing"
 msgstr "Source de financement"
 
@@ -148,86 +142,71 @@ msgstr ""
 "l'ID du secteur existent et que le coût, les dates et les taux sont des "
 "nombres valides. (Détail technique : %(err)s)"
 
-#: administrativelevels/forms.py:194
+#: administrativelevels/forms.py:165
 msgid "All countries"
 msgstr "Tous les pays"
 
-#: administrativelevels/forms.py:195 administrativelevels/models.py:47
-#: administrativelevels/models.py:196
+#: administrativelevels/forms.py:166 administrativelevels/models.py:47
+#: administrativelevels/models.py:189
 #: administrativelevels/templates/administrative_level/list.html:391
 #: administrativelevels/templates/climate/tabs/mapbox.html:34
 #: administrativelevels/templates/components/download.html:31
-#: dashboard/templates/dashboard_administrativelevels.html:319
-#: dashboard/templates/dashboard_subprojects.html:355
 msgid "Country"
 msgstr "Pays"
 
-#: administrativelevels/forms.py:202 administrativelevels/models.py:46
-#: administrativelevels/models.py:196
+#: administrativelevels/forms.py:173 administrativelevels/models.py:46
+#: administrativelevels/models.py:189
 #: administrativelevels/templates/administrative_level/list.html:396
 #: administrativelevels/templates/components/download.html:32
 #: administrativelevels/templates/project/detail.html:120
-#: dashboard/templates/dashboard_administrativelevels.html:323
-#: dashboard/templates/dashboard_subprojects.html:359
-#: dashboard/views_subprojects.py:222 dashboard/views_subprojects.py:240
-#: dashboard/views_subprojects.py:242 dashboard/views_subprojects.py:268
 #: investments/export/xlsx.py:32
 #: investments/templates/investments/partner/_needs_filters.html:13
 msgid "Department"
 msgstr "Département"
 
-#: administrativelevels/forms.py:207 administrativelevels/models.py:45
-#: administrativelevels/models.py:196
+#: administrativelevels/forms.py:178 administrativelevels/models.py:45
+#: administrativelevels/models.py:189
 #: administrativelevels/templates/administrative_level/list.html:402
 #: administrativelevels/templates/components/download.html:33
 #: administrativelevels/templates/project/detail.html:119
-#: dashboard/templates/dashboard_administrativelevels.html:327
-#: dashboard/templates/dashboard_subprojects.html:363
 #: investments/export/xlsx.py:32
 #: investments/templates/investments/partner/_needs_filters.html:20
 msgid "Commune"
 msgstr "Commune"
 
-#: administrativelevels/forms.py:212 administrativelevels/models.py:44
-#: administrativelevels/models.py:196
+#: administrativelevels/forms.py:183 administrativelevels/models.py:44
+#: administrativelevels/models.py:189
 #: administrativelevels/templates/administrative_level/list.html:408
 #: administrativelevels/templates/commune/commune_detail.html:180
 #: administrativelevels/templates/components/download.html:34
 #: administrativelevels/templates/project/detail.html:118
-#: administrativelevels/views/search.py:145
-#: dashboard/templates/dashboard_administrativelevels.html:331
-#: dashboard/templates/dashboard_subprojects.html:367
-#: investments/export/xlsx.py:32
+#: administrativelevels/views/search.py:101 investments/export/xlsx.py:32
 msgid "Arrondissement"
 msgstr "Arrondissement"
 
-#: administrativelevels/forms.py:240
+#: administrativelevels/forms.py:211
 #: administrativelevels/templates/attachments/_grid.html:36
 #: administrativelevels/views/attachments.py:248 investments/models.py:367
 msgid "Photo"
 msgstr "Photo"
 
-#: administrativelevels/forms.py:241
+#: administrativelevels/forms.py:212
 #: administrativelevels/templates/attachments/_grid.html:47
 #: administrativelevels/views/attachments.py:248 investments/models.py:367
 msgid "Document"
 msgstr "Document"
 
-#: administrativelevels/forms.py:242
+#: administrativelevels/forms.py:213
 msgid "Both"
 msgstr "Les deux"
 
-#: administrativelevels/forms.py:244 administrativelevels/models.py:66
-#: administrativelevels/models.py:400
+#: administrativelevels/forms.py:215 administrativelevels/models.py:66
+#: administrativelevels/models.py:359
 #: administrativelevels/templates/shared/children_list_table.html:8
 #: administrativelevels/templates/shared/locality_priorities.html:50
 #: administrativelevels/views/attachments.py:251
 #: dashboard/templates/dashboard_summary.html:97
-#: dashboard/templates/dashboard_summary.html:100
-#: dashboard/views_subprojects.py:44 dashboard/views_subprojects.py:62
-#: dashboard/views_subprojects.py:64 dashboard/views_subprojects.py:83
-#: dashboard/views_subprojects.py:84 dashboard/views_subprojects.py:85
-#: dashboard/views_subprojects.py:90 investments/export/xlsx.py:33
+#: dashboard/templates/dashboard_summary.html:100 investments/export/xlsx.py:33
 #: investments/templates/investments/list.html:675
 #: investments/templates/investments/list.html:679
 #: investments/templates/investments/partner/organization.html:38
@@ -236,21 +215,21 @@ msgstr "Les deux"
 msgid "Type"
 msgstr "Type"
 
-#: administrativelevels/forms.py:245
+#: administrativelevels/forms.py:216
 #: administrativelevels/templates/administrative_level/detail/index.html:119
 #: administrativelevels/templates/attachments/attachments.html:565
 #: administrativelevels/views/attachments.py:276
 msgid "Phase"
 msgstr "Phase"
 
-#: administrativelevels/forms.py:246
+#: administrativelevels/forms.py:217
 #: administrativelevels/templates/administrative_level/detail/index.html:123
 #: administrativelevels/templates/attachments/attachments.html:582
 #: administrativelevels/views/attachments.py:281
 msgid "Activity"
 msgstr "Activité"
 
-#: administrativelevels/forms.py:247
+#: administrativelevels/forms.py:218
 #: administrativelevels/templates/administrative_level/detail/index.html:127
 #: administrativelevels/templates/attachments/attachments.html:592
 #: administrativelevels/views/attachments.py:282
@@ -258,7 +237,7 @@ msgstr "Activité"
 msgid "Task"
 msgstr "Tâche"
 
-#: administrativelevels/forms.py:252 administrativelevels/models.py:250
+#: administrativelevels/forms.py:223
 msgid "Administrative level"
 msgstr "Niveau administrative"
 
@@ -294,16 +273,13 @@ msgstr "En retard"
 msgid "Blocked"
 msgstr "Bloqué"
 
-#: administrativelevels/models.py:43 administrativelevels/models.py:196
+#: administrativelevels/models.py:43 administrativelevels/models.py:189
 #: administrativelevels/templates/canton/tabs/planning_cycle.html:61
 #: administrativelevels/templates/canton/tabs/planning_cycle.html:117
 #: administrativelevels/templates/components/download.html:35
 #: administrativelevels/templates/project/detail.html:117
 #: administrativelevels/templates/shared/locality_priorities.html:143
-#: administrativelevels/views/search.py:143
-#: dashboard/templates/dashboard_administrativelevels.html:335
-#: dashboard/templates/dashboard_subprojects.html:371
-#: investments/export/xlsx.py:32
+#: administrativelevels/views/search.py:99 investments/export/xlsx.py:32
 #: investments/templates/investments/partner/_needs_table.html:8
 #: investments/templates/investments/partner/cart.html:79
 #: investments/templates/investments/staff_positionings/_needs.html:13
@@ -323,65 +299,53 @@ msgstr "Rural"
 msgid "Frontalier"
 msgstr "Frontalier"
 
-#: administrativelevels/models.py:95
-msgid "Geographical unit"
-msgstr "Unité géographique"
-
-#: administrativelevels/models.py:96 administrativelevels/models.py:281
-#: administrativelevels/models.py:283 administrativelevels/models.py:285
-#: administrativelevels/models.py:287
+#: administrativelevels/models.py:95 administrativelevels/models.py:240
+#: administrativelevels/models.py:242 administrativelevels/models.py:244
+#: administrativelevels/models.py:246
 #: administrativelevels/templates/project/detail.html:302
 #: investments/models.py:147
 msgid "Latitude"
 msgstr "Latitude"
 
-#: administrativelevels/models.py:97 administrativelevels/models.py:282
-#: administrativelevels/models.py:284 administrativelevels/models.py:286
-#: administrativelevels/models.py:288
+#: administrativelevels/models.py:96 administrativelevels/models.py:241
+#: administrativelevels/models.py:243 administrativelevels/models.py:245
+#: administrativelevels/models.py:247
 #: administrativelevels/templates/project/detail.html:310
 #: investments/models.py:148
 msgid "Longitude"
 msgstr "Longitude"
 
-#: administrativelevels/models.py:98
+#: administrativelevels/models.py:97
 msgid "Geo segment"
 msgstr "Segment géographique"
 
-#: administrativelevels/models.py:99
+#: administrativelevels/models.py:98
 msgid "Code location"
 msgstr "Emplacement des code"
 
-#: administrativelevels/models.py:251
-msgid "Attributed number in arrondissement"
-msgstr "Numéro attribué dans l'arrondissement"
-
-#: administrativelevels/models.py:252
-msgid "Unique code"
-msgstr "Code unique"
-
-#: administrativelevels/models.py:290
+#: administrativelevels/models.py:249
 #: administrativelevels/templates/climate/tabs/mapbox.html:31
 msgid "Cluster ID"
 msgstr "ID du cluster"
 
-#: administrativelevels/models.py:291
+#: administrativelevels/models.py:250
 msgid "Country code"
 msgstr "Code du pays"
 
-#: administrativelevels/models.py:292
+#: administrativelevels/models.py:251
 msgid "LC gencat 20"
 msgstr "LC gencat 20"
 
-#: administrativelevels/models.py:293
+#: administrativelevels/models.py:252
 #: administrativelevels/templates/climate/tabs/mapbox.html:37
 msgid "Region"
 msgstr "Région"
 
-#: administrativelevels/models.py:298
+#: administrativelevels/models.py:257
 msgid "Grid ID"
 msgstr "ID de grille"
 
-#: administrativelevels/models.py:387
+#: administrativelevels/models.py:346
 #: administrativelevels/templates/project/list.html:72
 #: investments/templates/investments/partner/_project_badge.html:1
 #: investments/templates/investments/partner/positioning_detail.html:13
@@ -389,31 +353,31 @@ msgstr "ID de grille"
 msgid "Project"
 msgstr "Projet"
 
-#: administrativelevels/models.py:388
+#: administrativelevels/models.py:347
 #: investments/templates/investments/partner/_project_badge.html:1
 msgid "Funding source"
 msgstr "Source de financement"
 
-#: administrativelevels/models.py:394 cosomis/constants.py:38
+#: administrativelevels/models.py:353 cosomis/constants.py:38
 #: investments/models.py:248 investments/models.py:306 usermanager/models.py:94
 #: usermanager/templates/partners/_projects.html:11
 msgid "Approved"
 msgstr "Approuvé"
 
-#: administrativelevels/models.py:395
+#: administrativelevels/models.py:354
 #: investments/templates/investments/partner/_project_badge.html:1
 #: usermanager/models.py:95 usermanager/templates/partners/_projects.html:11
 msgid "Pending review"
 msgstr "En attente de validation"
 
-#: administrativelevels/models.py:396 investments/models.py:249
+#: administrativelevels/models.py:355 investments/models.py:249
 #: investments/models.py:307
 #: investments/templates/investments/partner/_project_badge.html:1
 #: usermanager/models.py:96 usermanager/templates/partners/_projects.html:11
 msgid "Rejected"
 msgstr "Rejeté"
 
-#: administrativelevels/models.py:401
+#: administrativelevels/models.py:360
 #: administrativelevels/templates/project/detail.html:125
 #: administrativelevels/templates/project/detail.html:195
 #: administrativelevels/templates/project/detail.html:198
@@ -427,53 +391,26 @@ msgstr "Rejeté"
 msgid "Status"
 msgstr "Statut"
 
-#: administrativelevels/models.py:404 usermanager/models.py:104
+#: administrativelevels/models.py:363 usermanager/models.py:104
 msgid "Submitted by"
 msgstr "Proposée par"
 
-#: administrativelevels/models.py:409
+#: administrativelevels/models.py:368
 msgid "Implementation agency"
 msgstr "Agence de mise en œuvre"
 
-#: administrativelevels/models.py:416
+#: administrativelevels/models.py:375
 #: administrativelevels/templates/project/create/bulk_upload_investments.html:16
-#: dashboard/views_subprojects.py:43 dashboard/views_subprojects.py:60
-#: dashboard/views_subprojects.py:80 dashboard/views_subprojects.py:81
-#: dashboard/views_subprojects.py:82 dashboard/views_subprojects.py:89
-#: dashboard/views_subprojects.py:141 dashboard/views_subprojects.py:155
-#: dashboard/views_subprojects.py:181 dashboard/views_subprojects.py:185
 msgid "Sectors"
 msgstr "Secteur"
 
-#: administrativelevels/models.py:417
+#: administrativelevels/models.py:376
 msgid "e.g., WORLD BANK,UNFPA,WFP"
 msgstr "Par exemple, WORLD BANK,UNFPA,WFP"
 
-#: administrativelevels/models.py:417
+#: administrativelevels/models.py:376
 msgid "Implementation partner"
 msgstr "Partenaire de mise en œuvre"
-
-#: administrativelevels/templates/administrative_level/create.html:11
-#: administrativelevels/views/search.py:22
-#: administrativelevels/views/search.py:101
-msgid "Administrative levels"
-msgstr "Niveaux administratifs"
-
-#: administrativelevels/templates/administrative_level/create.html:58
-msgid "Submit"
-msgstr "Soumettre"
-
-#: administrativelevels/templates/administrative_level/create.html:115
-#: cosomis/templates/layouts/foot.html:42
-msgid "Some information is invalid. Please review the form and try again."
-msgstr ""
-"Certaines informations sont invalides. Veuillez vérifier le formulaire et "
-"réessayer."
-
-#: administrativelevels/templates/administrative_level/create.html:157
-#: cosomis/templates/layouts/foot.html:44
-msgid "Something went wrong."
-msgstr "Une erreur s’est produite."
 
 #: administrativelevels/templates/administrative_level/detail/index.html:62
 #: administrativelevels/templates/commune/commune_detail.html:32
@@ -503,15 +440,6 @@ msgstr "villages"
 #: administrativelevels/templates/administrative_level/detail/index.html:79
 #: administrativelevels/templates/canton/canton_detail.html:67
 #: administrativelevels/templates/commune/commune_detail.html:48
-#: dashboard/views_administrativelevels.py:169
-#: dashboard/views_administrativelevels.py:349
-#: dashboard/views_administrativelevels.py:464
-#: dashboard/views_administrativelevels.py:496
-#: dashboard/views_subprojects.py:49 dashboard/views_subprojects.py:77
-#: dashboard/views_subprojects.py:80 dashboard/views_subprojects.py:81
-#: dashboard/views_subprojects.py:82 dashboard/views_subprojects.py:148
-#: dashboard/views_subprojects.py:178 dashboard/views_subprojects.py:181
-#: dashboard/views_subprojects.py:263 dashboard/views_subprojects.py:364
 msgid "Total"
 msgstr "Total"
 
@@ -580,7 +508,6 @@ msgstr "Plan de Développement du Village"
 
 #: administrativelevels/templates/administrative_level/detail/index.html:139
 #: administrativelevels/templates/attachments/attachments.html:721
-#: dashboard/views_excel.py:21
 msgid "Download"
 msgstr "Télécharger"
 
@@ -835,8 +762,6 @@ msgstr "Type de pièce jointe"
 #: administrativelevels/templates/shared/locality_priorities.html:61
 #: administrativelevels/templates/shared/locality_priorities.html:70
 #: administrativelevels/templates/shared/locality_priorities.html:79
-#: dashboard/forms.py:19 dashboard/views_administrativelevels.py:497
-#: dashboard/views_subprojects.py:85
 #: investments/templates/investments/partner/_needs_filters.html:15
 #: investments/templates/investments/partner/_needs_filters.html:22
 #: investments/templates/investments/partner/_needs_filters.html:29
@@ -1224,10 +1149,7 @@ msgid "tasks of the villages"
 msgstr "tâches des villages"
 
 #: administrativelevels/templates/commune/commune_detail.html:113
-#: dashboard/views_administrativelevels.py:388
-#: dashboard/views_administrativelevels.py:411
-#: dashboard/views_administrativelevels.py:464
-#: dashboard/views_administrativelevels.py:496 investments/views.py:264
+#: investments/views.py:264
 msgid "Arrondissements"
 msgstr "Arrondissements"
 
@@ -1270,7 +1192,6 @@ msgid "Per Capita Required"
 msgstr "Montant requis par habitant"
 
 #: administrativelevels/templates/components/download.html:5
-#: dashboard/templates/components/summary_table.html:30
 msgid "Export file"
 msgstr "Exporter fichier"
 
@@ -1557,7 +1478,6 @@ msgid "No sub-levels under this administrative level."
 msgstr "Aucun sous‑niveau sous ce niveau administratif."
 
 #: administrativelevels/templates/shared/locality_priorities.html:29
-#: dashboard/templates/components/summary_table.html:23
 #: investments/templates/investments/partner/_needs_filters.html:9
 #: static/config/datatable.py:16 usermanager/templates/partners/_users.html:6
 msgid "Search"
@@ -1618,7 +1538,6 @@ msgstr[1] "<strong>%(count_fmt)s</strong> besoins dans %(villages)s village(s)"
 #: administrativelevels/templates/shared/locality_priorities.html:110
 #: administrativelevels/templates/shared/locality_priorities.html:148
 #: administrativelevels/templates/shared/priorities_table.html:11
-#: dashboard/views_subprojects.py:226 dashboard/views_subprojects.py:253
 #: investments/templates/investments/partner/_needs_table.html:12
 #: investments/templates/investments/partner/cart.html:17
 #: investments/templates/investments/partner/cart.html:80
@@ -1818,57 +1737,57 @@ msgid "Is funded"
 msgstr "Est financé"
 
 #: administrativelevels/templatetags/custom_tags.py:96
-#: cosomis/templates/layouts/sidebar.html:37
+#: cosomis/templates/layouts/sidebar.html:36
 msgid "Fund a project"
 msgstr "Financer un projet"
 
 #: administrativelevels/templatetags/custom_tags.py:101
-#: cosomis/templates/layouts/sidebar.html:47
+#: cosomis/templates/layouts/sidebar.html:46
 msgid "Locality profile"
 msgstr "Profil localité"
 
 #: administrativelevels/templatetags/custom_tags.py:113
-#: cosomis/templates/layouts/sidebar.html:54 dashboard/views_summary.py:14
+#: cosomis/templates/layouts/sidebar.html:53 dashboard/views_summary.py:14
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
-#: administrativelevels/templatetags/custom_tags.py:121
-#: cosomis/templates/layouts/sidebar.html:62
+#: administrativelevels/templatetags/custom_tags.py:118
+#: cosomis/templates/layouts/sidebar.html:61
 msgid "Project create"
 msgstr "Creation de projet"
 
-#: administrativelevels/templatetags/custom_tags.py:126
-#: cosomis/templates/layouts/sidebar.html:69
+#: administrativelevels/templatetags/custom_tags.py:123
+#: cosomis/templates/layouts/sidebar.html:68
 msgid "Project tracking"
 msgstr "Suivi des projets"
 
-#: administrativelevels/templatetags/custom_tags.py:135
+#: administrativelevels/templatetags/custom_tags.py:132
 #: administrativelevels/views/attachments.py:35
-#: cosomis/templates/layouts/sidebar.html:77
+#: cosomis/templates/layouts/sidebar.html:76
 msgid "Gallery"
 msgstr "Galerie"
 
-#: administrativelevels/templatetags/custom_tags.py:140
-#: cosomis/templates/layouts/sidebar.html:107 investments/views.py:34
+#: administrativelevels/templatetags/custom_tags.py:137
+#: cosomis/templates/layouts/sidebar.html:106 investments/views.py:34
 #: usermanager/templates/account_password_change_done.html:6
 msgid "My profile"
 msgstr "Mon profil"
 
-#: administrativelevels/templatetags/custom_tags.py:146
+#: administrativelevels/templatetags/custom_tags.py:143
 #: investments/views_category_review.py:71
 msgid "Category review"
 msgstr "Vérification des catégories"
 
-#: administrativelevels/templatetags/custom_tags.py:151 cdd_funnel/views.py:68
-#: cosomis/templates/layouts/sidebar.html:141
+#: administrativelevels/templatetags/custom_tags.py:148 cdd_funnel/views.py:68
+#: cosomis/templates/layouts/sidebar.html:140
 msgid "CDD Funnel"
 msgstr "Processus DCC"
 
-#: administrativelevels/templatetags/custom_tags.py:238
+#: administrativelevels/templatetags/custom_tags.py:235
 msgid "Principal Administrator"
 msgstr "Administrateur principal"
 
-#: administrativelevels/templatetags/custom_tags.py:240
+#: administrativelevels/templatetags/custom_tags.py:237
 #: investments/templates/investments/partner/organization.html:84
 #: investments/templates/investments/profile.html:12
 #: investments/templates/investments/staff_positionings/_positionings.html:7
@@ -1878,7 +1797,7 @@ msgstr "Administrateur principal"
 msgid "Partner"
 msgstr "Partenaire"
 
-#: administrativelevels/templatetags/custom_tags.py:242
+#: administrativelevels/templatetags/custom_tags.py:239
 #: investments/templates/investments/partner/organization.html:24
 #: investments/templates/investments/profile.html:15 usermanager/models.py:142
 #: usermanager/templates/partners/_users.html:23
@@ -1886,52 +1805,52 @@ msgstr "Partenaire"
 msgid "Focal point"
 msgstr "Point focal"
 
-#: administrativelevels/templatetags/custom_tags.py:246
+#: administrativelevels/templatetags/custom_tags.py:243
 #: investments/templates/investments/profile.html:13
 msgid "Administrator"
 msgstr "Administrateur"
 
-#: administrativelevels/templatetags/custom_tags.py:248
+#: administrativelevels/templatetags/custom_tags.py:245
 msgid "CDD Specialist"
 msgstr "Spécialiste DCC"
 
-#: administrativelevels/templatetags/custom_tags.py:250
+#: administrativelevels/templatetags/custom_tags.py:247
 msgid "Evaluator"
 msgstr "Évaluateur"
 
-#: administrativelevels/templatetags/custom_tags.py:252
+#: administrativelevels/templatetags/custom_tags.py:249
 msgid "Accountant"
 msgstr "Comptable"
 
-#: administrativelevels/templatetags/custom_tags.py:254
+#: administrativelevels/templatetags/custom_tags.py:251
 msgid "Regional Coordinator"
 msgstr "Coordonnateur Regional"
 
-#: administrativelevels/templatetags/custom_tags.py:256
+#: administrativelevels/templatetags/custom_tags.py:253
 msgid "National Coordinator"
 msgstr "Coordonnateur National"
 
-#: administrativelevels/templatetags/custom_tags.py:258
+#: administrativelevels/templatetags/custom_tags.py:255
 msgid "General Manager"
 msgstr "Directeur(trice) Général(e)"
 
-#: administrativelevels/templatetags/custom_tags.py:260
+#: administrativelevels/templatetags/custom_tags.py:257
 msgid "Director"
 msgstr "Directeur(trice)"
 
-#: administrativelevels/templatetags/custom_tags.py:262
+#: administrativelevels/templatetags/custom_tags.py:259
 msgid "Advisor"
 msgstr "Conseillé"
 
-#: administrativelevels/templatetags/custom_tags.py:264
+#: administrativelevels/templatetags/custom_tags.py:261
 msgid "Minister"
 msgstr "Ministre"
 
-#: administrativelevels/templatetags/custom_tags.py:266
+#: administrativelevels/templatetags/custom_tags.py:263
 msgid "Infra"
 msgstr "Infrastructure"
 
-#: administrativelevels/templatetags/custom_tags.py:268
+#: administrativelevels/templatetags/custom_tags.py:265
 #: usermanager/models.py:191
 msgid "User"
 msgstr "Utilisateur"
@@ -1970,9 +1889,10 @@ msgstr "Projet mis à jour."
 msgid "Successfully imported %(count)s investment(s) into the project."
 msgstr "%(count)s investissement(s) importé(s) dans le projet."
 
-#: administrativelevels/views/search.py:58
-msgid "Create Administrative level"
-msgstr "Créer niveau administratif"
+#: administrativelevels/views/search.py:20
+#: administrativelevels/views/search.py:57
+msgid "Administrative levels"
+msgstr "Niveaux administratifs"
 
 #: authentication/models.py:12
 msgid "username"
@@ -2352,8 +2272,8 @@ msgstr ""
 
 #: cosomis/templates/layouts/base.html:76
 #: cosomis/templates/layouts/foot.html:38
-#: cosomis/templates/layouts/navbar.html:79
-#: cosomis/templates/layouts/navbar.html:89
+#: cosomis/templates/layouts/navbar.html:72
+#: cosomis/templates/layouts/navbar.html:82
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -2378,10 +2298,20 @@ msgid "Your session has expired. Please reload the page and sign in again."
 msgstr ""
 "Votre session a expiré. Veuillez recharger la page et vous reconnecter."
 
+#: cosomis/templates/layouts/foot.html:42
+msgid "Some information is invalid. Please review the form and try again."
+msgstr ""
+"Certaines informations sont invalides. Veuillez vérifier le formulaire et "
+"réessayer."
+
 #: cosomis/templates/layouts/foot.html:43
 msgid "The server ran into a problem. Please try again in a moment."
 msgstr ""
 "Le serveur a rencontré un problème. Veuillez réessayer dans un instant."
+
+#: cosomis/templates/layouts/foot.html:44
+msgid "Something went wrong."
+msgstr "Une erreur s’est produite."
 
 #: cosomis/templates/layouts/foot.html:116
 msgid "Veuillez aller changer votre mot de passe dans la session Utilisateur."
@@ -2413,165 +2343,68 @@ msgstr "Retour"
 msgid "Project Cycle"
 msgstr "Cycle du projet"
 
-#: cosomis/templates/layouts/navbar.html:51
+#: cosomis/templates/layouts/navbar.html:44
 msgid "Toggle navigation menu"
 msgstr "Afficher/masquer le menu de navigation"
 
-#: cosomis/templates/layouts/navbar.html:56
-#: cosomis/templates/layouts/navbar.html:58
+#: cosomis/templates/layouts/navbar.html:49
+#: cosomis/templates/layouts/navbar.html:51
 msgid "Welcome"
 msgstr "Bienvenu(e)"
 
-#: cosomis/templates/layouts/navbar.html:80
+#: cosomis/templates/layouts/navbar.html:73
 msgid "Requests to review"
 msgstr "Demandes à traiter"
 
-#: cosomis/templates/layouts/navbar.html:90
+#: cosomis/templates/layouts/navbar.html:83
 msgid "Answers to my positionings"
 msgstr "Réponses à mes positionnements"
 
-#: cosomis/templates/layouts/navbar.html:98
+#: cosomis/templates/layouts/navbar.html:91
 msgid "Cart"
 msgstr "Panier"
 
-#: cosomis/templates/layouts/navbar.html:110
-#: cosomis/templates/layouts/navbar.html:111
+#: cosomis/templates/layouts/navbar.html:103
+#: cosomis/templates/layouts/navbar.html:104
 #: usermanager/templates/email_confirmed_successfully.html:40
 msgid "Logout"
 msgstr "Se déconnecter"
 
-#: cosomis/templates/layouts/sidebar.html:85 investments/views_partner.py:94
+#: cosomis/templates/layouts/sidebar.html:84 investments/views_partner.py:94
 msgid "My cart"
 msgstr "Mon panier"
 
-#: cosomis/templates/layouts/sidebar.html:92
+#: cosomis/templates/layouts/sidebar.html:91
 #: investments/templates/investments/partner/positioning_detail.html:5
 #: investments/views_partner.py:183
 msgid "My positionings"
 msgstr "Mes positionnements"
 
-#: cosomis/templates/layouts/sidebar.html:99
+#: cosomis/templates/layouts/sidebar.html:98
 #: investments/templates/investments/partner/positioning_detail.html:5
 #: investments/templates/investments/profile.html:27
 #: investments/views_partner.py:264
 msgid "My organization"
 msgstr "Mon organisation"
 
-#: cosomis/templates/layouts/sidebar.html:116
+#: cosomis/templates/layouts/sidebar.html:115
 #: investments/templates/investments/staff_positionings/detail.html:5
 #: investments/views_staff_positionings.py:78
 msgid "Partner positionings"
 msgstr "Positionnements des partenaires"
 
-#: cosomis/templates/layouts/sidebar.html:125 usermanager/views_partners.py:95
+#: cosomis/templates/layouts/sidebar.html:124 usermanager/views_partners.py:95
 msgid "Partner management"
 msgstr "Gestion des partenaires"
 
-#: cosomis/templates/layouts/sidebar.html:134
+#: cosomis/templates/layouts/sidebar.html:133
 msgctxt "sidebar"
 msgid "Category review"
 msgstr "Catégorisation"
 
-#: cosomis/templates/layouts/sidebar.html:152
+#: cosomis/templates/layouts/sidebar.html:151
 msgid "Toggle Sidebar"
 msgstr "Basculer la barre latérale"
-
-#: dashboard/templates/components/summary_table.html:109
-msgid "No data to display"
-msgstr "Aucune donnée à afficher"
-
-#: dashboard/templates/components/summary_table.html:110
-msgid ""
-"No results match the selected administrative level. Try a different "
-"selection."
-msgstr ""
-"Aucun résultat ne correspond au niveau administratif sélectionné. Essayez "
-"une autre sélection."
-
-#: dashboard/templates/dashboard_administrativelevels.html:27
-#: dashboard/templates/dashboard_subprojects.html:27
-msgid "Clear all filters"
-msgstr "Supprimer les filtres"
-
-#: dashboard/templates/dashboard_administrativelevels.html:41
-#: dashboard/templates/dashboard_administrativelevels.html:52
-#: dashboard/views_administrativelevels.py:183
-msgid "Project coverage"
-msgstr "Couverture du projet"
-
-#: dashboard/templates/dashboard_administrativelevels.html:42
-#: dashboard/templates/dashboard_administrativelevels.html:67
-#: dashboard/views_administrativelevels.py:264
-msgid "Investment cycle deployment time"
-msgstr "Délai de déploiement du cycle d’investissement"
-
-#: dashboard/templates/dashboard_administrativelevels.html:43
-#: dashboard/templates/dashboard_administrativelevels.html:82
-#: dashboard/views_administrativelevels.py:360
-msgid "Summary of locations reached"
-msgstr "Résumé des localités atteintes"
-
-#: dashboard/templates/dashboard_administrativelevels.html:44
-#: dashboard/templates/dashboard_administrativelevels.html:97
-#: dashboard/views_administrativelevels.py:390
-#: dashboard/views_administrativelevels.py:421
-#: dashboard/views_administrativelevels.py:423
-#: dashboard/views_administrativelevels.py:444
-#: dashboard/views_administrativelevels.py:445
-#: dashboard/views_administrativelevels.py:447
-#: dashboard/views_administrativelevels.py:449
-#: dashboard/views_administrativelevels.py:450
-#: dashboard/views_administrativelevels.py:452
-#: dashboard/views_administrativelevels.py:470
-#: dashboard/views_administrativelevels.py:480
-#: dashboard/views_administrativelevels.py:481
-#: dashboard/views_administrativelevels.py:483
-#: dashboard/views_administrativelevels.py:485
-#: dashboard/views_administrativelevels.py:486
-#: dashboard/views_administrativelevels.py:488
-#: dashboard/views_administrativelevels.py:498
-#: dashboard/views_administrativelevels.py:507
-#: dashboard/views_administrativelevels.py:508
-#: dashboard/views_administrativelevels.py:510
-#: dashboard/views_administrativelevels.py:512
-#: dashboard/views_administrativelevels.py:513
-#: dashboard/views_administrativelevels.py:515
-#: dashboard/views_administrativelevels.py:530
-msgid "Allocation"
-msgstr "Allocation"
-
-#: dashboard/templates/dashboard_subprojects.html:41
-#: dashboard/templates/dashboard_subprojects.html:53
-#: dashboard/views_subprojects.py:103
-msgid "Number of sub-projects by administrative level and sector"
-msgstr "Nombre de sous-projets par niveau administratif et par secteur"
-
-#: dashboard/templates/dashboard_subprojects.html:42
-#: dashboard/templates/dashboard_subprojects.html:68
-#: dashboard/views_subprojects.py:197
-msgid "Amount of sub-projects by administrative level and sector"
-msgstr "Montant de sous-projets par niveau administratif et par secteur"
-
-#: dashboard/templates/dashboard_subprojects.html:43
-#: dashboard/views_subprojects.py:284
-msgid "Subprojects by village, sector and step"
-msgstr "Sous-projets par village, secteur et étape"
-
-#: dashboard/templates/dashboard_subprojects.html:44
-#: dashboard/templates/dashboard_subprojects.html:98
-#: dashboard/views_subprojects.py:320
-msgid "Subprojects by step"
-msgstr "Sousprojets par étape"
-
-#: dashboard/templates/dashboard_subprojects.html:45
-#: dashboard/templates/dashboard_subprojects.html:113
-#: dashboard/views_subprojects.py:379
-msgid "Subprojects by current step"
-msgstr "Sousprojets par étape en cours"
-
-#: dashboard/templates/dashboard_subprojects.html:83
-msgid "Number of sub-projects by administrative level, sector and step"
-msgstr "Montant de sous-projets par niveau administratif, secteur et étape"
 
 #: dashboard/templates/dashboard_summary.html:141
 #: dashboard/templates/dashboard_summary.html:152
@@ -2703,179 +2536,6 @@ msgstr "Type de sous-project"
 #: dashboard/templates/dashboard_summary.html:733
 msgid "Physical rate"
 msgstr "Niveau Physique"
-
-#: dashboard/views_administrativelevels.py:23
-msgid "Administrative levels Dashboard"
-msgstr "Tableau de bord des niveaux administratifs"
-
-#: dashboard/views_administrativelevels.py:90
-#: dashboard/views_administrativelevels.py:108
-#: dashboard/views_administrativelevels.py:169
-#: dashboard/views_administrativelevels.py:172
-#: dashboard/views_administrativelevels.py:225
-#: dashboard/views_administrativelevels.py:230
-#: dashboard/views_administrativelevels.py:231
-#: dashboard/views_administrativelevels.py:251
-msgid "Wave"
-msgstr "Vague"
-
-#: dashboard/views_administrativelevels.py:91
-#: dashboard/views_administrativelevels.py:149
-#: dashboard/views_administrativelevels.py:170
-#: dashboard/views_administrativelevels.py:172
-msgid "Arrondissements covered"
-msgstr "Arrondissements couverts"
-
-#: dashboard/views_administrativelevels.py:92
-#: dashboard/views_administrativelevels.py:151
-msgid "Number of villages"
-msgstr "Nombre de villages"
-
-#: dashboard/views_administrativelevels.py:93
-#: dashboard/views_administrativelevels.py:152
-msgid "Number of geographic intervention units"
-msgstr "Nombre d’unité d’intervention géographique"
-
-#: dashboard/views_administrativelevels.py:94
-#: dashboard/views_administrativelevels.py:153
-msgid "CVD"
-msgstr "CVD"
-
-#: dashboard/views_administrativelevels.py:95
-#: dashboard/views_administrativelevels.py:159
-msgid "Number of subprojects selected"
-msgstr "Nombre de sous-projets sélectionnés"
-
-#: dashboard/views_administrativelevels.py:96
-#: dashboard/views_administrativelevels.py:162
-msgid "Number of infrastructures"
-msgstr "Nombre d'infrastuctures"
-
-#: dashboard/views_administrativelevels.py:389
-#: dashboard/views_administrativelevels.py:412
-#: dashboard/views_administrativelevels.py:465
-#: dashboard/views_administrativelevels.py:497
-msgid "Component"
-msgstr "Composante"
-
-#: dashboard/views_administrativelevels.py:391
-#: dashboard/views_administrativelevels.py:433
-#: dashboard/views_administrativelevels.py:435
-#: dashboard/views_administrativelevels.py:444
-#: dashboard/views_administrativelevels.py:445
-#: dashboard/views_administrativelevels.py:475
-#: dashboard/views_administrativelevels.py:480
-#: dashboard/views_administrativelevels.py:481
-#: dashboard/views_administrativelevels.py:503
-#: dashboard/views_administrativelevels.py:507
-#: dashboard/views_administrativelevels.py:508
-msgid "Total estimate for subprojects"
-msgstr "Estimation totale des sous-projets"
-
-#: dashboard/views_administrativelevels.py:392
-#: dashboard/views_administrativelevels.py:440
-#: dashboard/views_administrativelevels.py:442
-#: dashboard/views_administrativelevels.py:449
-#: dashboard/views_administrativelevels.py:450
-#: dashboard/views_administrativelevels.py:456
-#: dashboard/views_administrativelevels.py:478
-#: dashboard/views_administrativelevels.py:485
-#: dashboard/views_administrativelevels.py:486
-#: dashboard/views_administrativelevels.py:490
-#: dashboard/views_administrativelevels.py:506
-#: dashboard/views_administrativelevels.py:512
-#: dashboard/views_administrativelevels.py:513
-#: dashboard/views_administrativelevels.py:517
-msgid "Exact amount spent on subprojects"
-msgstr "Montant exact dépense sur les sous-projets"
-
-#: dashboard/views_administrativelevels.py:393
-#: dashboard/views_administrativelevels.py:445
-#: dashboard/views_administrativelevels.py:447
-#: dashboard/views_administrativelevels.py:481
-#: dashboard/views_administrativelevels.py:483
-#: dashboard/views_administrativelevels.py:508
-#: dashboard/views_administrativelevels.py:510
-msgid "Remainder after estimated cost"
-msgstr "Reste après coût estimé"
-
-#: dashboard/views_administrativelevels.py:394
-#: dashboard/views_administrativelevels.py:450
-#: dashboard/views_administrativelevels.py:452
-#: dashboard/views_administrativelevels.py:457
-#: dashboard/views_administrativelevels.py:486
-#: dashboard/views_administrativelevels.py:488
-#: dashboard/views_administrativelevels.py:491
-#: dashboard/views_administrativelevels.py:513
-#: dashboard/views_administrativelevels.py:515
-#: dashboard/views_administrativelevels.py:518
-msgid "Remaining amount"
-msgstr "Montant restant"
-
-#: dashboard/views_excel.py:53
-msgid "An error has occurred..."
-msgstr "Une erreur est survenue..."
-
-#: dashboard/views_subprojects.py:16
-msgid "Subprojects Dashboard"
-msgstr "Tableau de bord des sous-projets"
-
-#: dashboard/views_subprojects.py:62 dashboard/views_subprojects.py:84
-#: dashboard/views_subprojects.py:143 dashboard/views_subprojects.py:165
-msgid "Number of subproject infrastructures"
-msgstr "Nombre d'infrastructures pour le sous-projet"
-
-#: dashboard/views_subprojects.py:64 dashboard/views_subprojects.py:83
-#: dashboard/views_subprojects.py:142 dashboard/views_subprojects.py:158
-msgid "Number of subprojects"
-msgstr "Nombre de Sous-projets"
-
-#: dashboard/views_subprojects.py:221 dashboard/views_subprojects.py:236
-#: dashboard/views_subprojects.py:263 dashboard/views_subprojects.py:267
-msgid "N°"
-msgstr "N°"
-
-#: dashboard/views_subprojects.py:223 dashboard/views_subprojects.py:245
-#: dashboard/views_subprojects.py:269
-msgid "Sites"
-msgstr "Sites"
-
-#: dashboard/views_subprojects.py:224 dashboard/views_subprojects.py:247
-#: dashboard/views_subprojects.py:270
-msgid "Structures"
-msgstr "Ouvrages"
-
-#: dashboard/views_subprojects.py:225 dashboard/views_subprojects.py:252
-#: dashboard/views_subprojects.py:271
-msgid "Companies"
-msgstr "Entreprises"
-
-#: dashboard/views_subprojects.py:227 dashboard/views_subprojects.py:254
-msgid "Amount FCFA TTC"
-msgstr "Montant FCFA TTC"
-
-#: dashboard/views_subprojects.py:228 dashboard/views_subprojects.py:258
-#: dashboard/views_subprojects.py:272
-msgid "Level of realization"
-msgstr "Niveau de réalisation"
-
-#: dashboard/views_subprojects.py:229 dashboard/views_subprojects.py:259
-#: dashboard/views_subprojects.py:273
-msgid "Physical level"
-msgstr "Niveau Physique"
-
-#: dashboard/views_subprojects.py:307 dashboard/views_subprojects.py:352
-#: dashboard/views_subprojects.py:364
-msgid "Step"
-msgstr "Etape"
-
-#: dashboard/views_subprojects.py:308 dashboard/views_subprojects.py:353
-msgid "Number"
-msgstr "Nombre"
-
-#: dashboard/views_subprojects.py:367
-msgid "Step°"
-msgstr "Etape°"
 
 #: investments/export/xlsx.py:30
 #: investments/templates/investments/partner/organization.html:84
@@ -4977,6 +4637,145 @@ msgstr "Organisation « %(name)s » supprimée."
 #, python-format
 msgid "Partner account %(email)s created: it can sign in right away."
 msgstr "Compte partenaire %(email)s créé : il peut se connecter tout de suite."
+
+#~ msgid "Geographical unit"
+#~ msgstr "Unité géographique"
+
+#~ msgid "Attributed number in arrondissement"
+#~ msgstr "Numéro attribué dans l'arrondissement"
+
+#~ msgid "Unique code"
+#~ msgstr "Code unique"
+
+#~ msgid "Submit"
+#~ msgstr "Soumettre"
+
+#~ msgid "Create Administrative level"
+#~ msgstr "Créer niveau administratif"
+
+#~ msgid "No data to display"
+#~ msgstr "Aucune donnée à afficher"
+
+#~ msgid ""
+#~ "No results match the selected administrative level. Try a different "
+#~ "selection."
+#~ msgstr ""
+#~ "Aucun résultat ne correspond au niveau administratif sélectionné. Essayez "
+#~ "une autre sélection."
+
+#~ msgid "Clear all filters"
+#~ msgstr "Supprimer les filtres"
+
+#~ msgid "Project coverage"
+#~ msgstr "Couverture du projet"
+
+#~ msgid "Investment cycle deployment time"
+#~ msgstr "Délai de déploiement du cycle d’investissement"
+
+#~ msgid "Summary of locations reached"
+#~ msgstr "Résumé des localités atteintes"
+
+#~ msgid "Allocation"
+#~ msgstr "Allocation"
+
+#~ msgid "Number of sub-projects by administrative level and sector"
+#~ msgstr "Nombre de sous-projets par niveau administratif et par secteur"
+
+#~ msgid "Amount of sub-projects by administrative level and sector"
+#~ msgstr "Montant de sous-projets par niveau administratif et par secteur"
+
+#~ msgid "Subprojects by village, sector and step"
+#~ msgstr "Sous-projets par village, secteur et étape"
+
+#~ msgid "Subprojects by step"
+#~ msgstr "Sousprojets par étape"
+
+#~ msgid "Subprojects by current step"
+#~ msgstr "Sousprojets par étape en cours"
+
+#~ msgid "Number of sub-projects by administrative level, sector and step"
+#~ msgstr "Montant de sous-projets par niveau administratif, secteur et étape"
+
+#~ msgid "Administrative levels Dashboard"
+#~ msgstr "Tableau de bord des niveaux administratifs"
+
+#~ msgid "Wave"
+#~ msgstr "Vague"
+
+#~ msgid "Arrondissements covered"
+#~ msgstr "Arrondissements couverts"
+
+#~ msgid "Number of villages"
+#~ msgstr "Nombre de villages"
+
+#~ msgid "Number of geographic intervention units"
+#~ msgstr "Nombre d’unité d’intervention géographique"
+
+#~ msgid "CVD"
+#~ msgstr "CVD"
+
+#~ msgid "Number of subprojects selected"
+#~ msgstr "Nombre de sous-projets sélectionnés"
+
+#~ msgid "Number of infrastructures"
+#~ msgstr "Nombre d'infrastuctures"
+
+#~ msgid "Component"
+#~ msgstr "Composante"
+
+#~ msgid "Total estimate for subprojects"
+#~ msgstr "Estimation totale des sous-projets"
+
+#~ msgid "Exact amount spent on subprojects"
+#~ msgstr "Montant exact dépense sur les sous-projets"
+
+#~ msgid "Remainder after estimated cost"
+#~ msgstr "Reste après coût estimé"
+
+#~ msgid "Remaining amount"
+#~ msgstr "Montant restant"
+
+#~ msgid "An error has occurred..."
+#~ msgstr "Une erreur est survenue..."
+
+#~ msgid "Subprojects Dashboard"
+#~ msgstr "Tableau de bord des sous-projets"
+
+#~ msgid "Number of subproject infrastructures"
+#~ msgstr "Nombre d'infrastructures pour le sous-projet"
+
+#~ msgid "Number of subprojects"
+#~ msgstr "Nombre de Sous-projets"
+
+#~ msgid "N°"
+#~ msgstr "N°"
+
+#~ msgid "Sites"
+#~ msgstr "Sites"
+
+#~ msgid "Structures"
+#~ msgstr "Ouvrages"
+
+#~ msgid "Companies"
+#~ msgstr "Entreprises"
+
+#~ msgid "Amount FCFA TTC"
+#~ msgstr "Montant FCFA TTC"
+
+#~ msgid "Level of realization"
+#~ msgstr "Niveau de réalisation"
+
+#~ msgid "Physical level"
+#~ msgstr "Niveau Physique"
+
+#~ msgid "Step"
+#~ msgstr "Etape"
+
+#~ msgid "Number"
+#~ msgstr "Nombre"
+
+#~ msgid "Step°"
+#~ msgstr "Etape°"
 
 #~ msgid "unknown user"
 #~ msgstr "utilisateur inconnu"

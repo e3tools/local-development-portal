@@ -121,7 +121,8 @@ Valeurs **non secrètes** à connaître (les mots de passe et clés restent uniq
 *Version en préparation (après les prochaines tâches). Contenu depuis `v1.3.0` : vocabulaire Bénin, onglet « Priorités » unique des profils, statistiques, carrousel, espace partenaire.*
 
 **Migrations** (appliquées automatiquement au démarrage) :
-`administrativelevels` 0036–0037, `investments` 0033–0035, `usermanager` 0011–0013.
+`administrativelevels` 0036–0038, `investments` 0033–0035, `usermanager` 0011–0013.
+La 0038 supprime les unités géographiques (inutilisées au Bénin) : elle s'arrête avec un message si la base en contient encore — dans ce cas, ne pas forcer, les exporter d'abord.
 Elles créent notamment le groupe « Partenaire ».
 
 **Variables** : vérifier `FRONTEND_URL_ROOT` et `PROGRAM_NAME` ; ajouter `PARTNER_EMAILS_ENABLED=False`.

@@ -3,6 +3,21 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-11-29 (legacy code, N6)
+
+### Removed
+
+- Administrative level creation page (`/administrative-levels/create/`,
+  answered 500): the portal does not create localities, they come from the
+  imports.
+- Former dashboards (sub-project tracking and administrative levels: Togo
+  waves, phases, CVD) with their helpers and Excel export; `/dashboard/`,
+  `/dashboard/subprojects/` and `/dashboard/administrativelevels/` redirect
+  to the dashboard summary.
+- Geographical units (`GeographicalUnit`, `AdministrativeLevel.geographical_unit`,
+  migration `administrativelevels` 0038 — it refuses to run if a database
+  still holds some) and the leftover CVD code (the model was already gone).
+
 ## [Unreleased] — 2026-11-29 (covered needs)
 
 ### Added

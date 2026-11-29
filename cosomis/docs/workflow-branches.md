@@ -54,7 +54,7 @@ git branch -d benin/<type>-<sujet>                      # la branche de tâche p
 Certains éléments viennent du déploiement togolais ou d'anciennes versions. Ils ne sont supprimés qu'après arbitrage, et ce qui est supprimé est consigné dans `docs/code-supprime.md`.
 
 - **Arbitré (2026-11)** : les commandes de gestion Togo, ponctuelles ou cassées sont supprimées ; les 25 commandes conservées sont décrites dans `docs/commandes-gestion.md`. Le client CouchDB `no_sql_client.py` est **conservé et actif** (synchro Bénin `*_bj`, pipeline des nouveaux besoins) ; `cdd_client.py` et les fonctions animateurs de `cosomis/utils.py` sont supprimés.
-- **Reste à arbitrer** : anciens tableaux de bord, CVD, unités géographiques, page de création de niveau administratif.
+- **Arbitré (2026-11, N6)** : supprimés — page de création de niveau administratif (le portail ne crée pas de localités), anciens tableaux de bord (les URL redirigent vers le tableau de bord actuel), unités géographiques et restes du CVD.
 
 ## Liens utiles
 
