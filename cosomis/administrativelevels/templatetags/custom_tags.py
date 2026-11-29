@@ -112,10 +112,7 @@ _NAV_SECTIONS = [
     {
         'label': gettext_lazy('Dashboard'),
         'url': 'dashboard:dashboard_summary',
-        'match': (
-            'dashboard:dashboard_summary', 'dashboard:dashboard_subprojects',
-            'dashboard:dashboard_administrativelevels', 'dashboard:dashboard_indicators',
-        ),
+        'match': ('dashboard:dashboard_summary',),
     },
     {
         'label': gettext_lazy('Project create'),

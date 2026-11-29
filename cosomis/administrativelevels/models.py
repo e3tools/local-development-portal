@@ -92,7 +92,6 @@ class AdministrativeLevel(BaseModel):
 
     # climate properties
 
-    geographical_unit = models.ForeignKey('GeographicalUnit', null=True, blank=True, on_delete=models.CASCADE, verbose_name=_("Geographical unit"))
     latitude = models.DecimalField(max_digits=9, decimal_places=6, blank=True, null=True, verbose_name=_("Latitude"))
     longitude = models.DecimalField(max_digits=9, decimal_places=6, blank=True, null=True, verbose_name=_("Longitude"))
     geo_segment = models.ForeignKey('GeoSegment', on_delete=models.SET_NULL, null=True, blank=True, verbose_name=_("Geo segment"))
@@ -117,12 +116,6 @@ class AdministrativeLevel(BaseModel):
         else:
             return None
 
-    def get_list_subprojects(self):
-        """Method to get the list of the all subprojects that the administrative is linked"""
-        if self.cvd:
-            return self.cvd.subproject_set.get_queryset()
-        return []
-    
     def get_facilitator(self, projects_ids):
         for assign in self.assignadministrativeleveltofacilitator_set.get_queryset().filter(project_id__in=projects_ids, activated=True):
             return assign.facilitator
@@ -221,9 +214,6 @@ class AdministrativeLevel(BaseModel):
     def children(self):
         return self.administrativelevel_set.get_queryset()
 
-    def get_list_geographical_unit(self):
-        """Method to get the list of the all Geographical Unit that the administrative is linked"""
-        return self.geographicalunit_set.get_queryset()
 
     def get_villages_coordinates(self):
         """See administrativelevels.locality.Locality.coordinates()."""
@@ -245,37 +235,6 @@ class AdministrativeLevelAlias(models.Model):
 
     def __str__(self):
         return f"{self.name} → {self.administrative_level.name}"
-
-class GeographicalUnit(BaseModel):
-    canton = models.ForeignKey('AdministrativeLevel', null=True, blank=True, on_delete=models.CASCADE, verbose_name=_("Administrative level"))
-    attributed_number_in_canton = models.IntegerField(verbose_name=_("Attributed number in arrondissement"))
-    unique_code = models.CharField(max_length=100, unique=True, verbose_name=_("Unique code"))
-    description = models.TextField(null=True, blank=True, verbose_name=_("Description"))
-
-    class Meta:
-        unique_together = ['canton', 'attributed_number_in_canton']
-
-    def get_name(self):
-        administrativelevels = self.get_villages()
-        name = ""
-        count = 1
-        length = len(administrativelevels)
-        for adl in administrativelevels:
-            name += adl.name
-            if length != count:
-                name += "/"
-            count += 1
-        return name if name else self.unique_code
-    
-    def get_villages(self):
-        return self.administrativelevel_set.get_queryset()
-
-    def get_cvds(self):
-        return self.cvd_set.get_queryset()
-    
-    def __str__(self):
-        return self.get_name()
-
 
 class GeoSegment(BaseModel):
     latitude_northwest = models.DecimalField(max_digits=9, decimal_places=6,db_index=True, blank=True, null=True, verbose_name=_("Latitude"))

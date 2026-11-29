@@ -13,8 +13,6 @@ urlpatterns = [
     path('<int:pk>/priorities/export/', views.LocalityPrioritiesExportView.as_view(), name='locality_priorities_export'),
     path('search/', views.AdministrativeLevelSearchListView.as_view(), name='search'),
     # Administrative levels path to search
-    path('create/', views.AdministrativeLevelCreateView.as_view(), name='create'),
-    # Administrative level path to create
     path('detail/<int:adm_id>/attachments/download-zip/', views.attachment_download_zip,
          name='attachment_download_zip'),
     path('attachments/<int:pk>/download/', views.attachment_download_by_id,

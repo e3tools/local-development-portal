@@ -155,35 +155,6 @@ class BulkUploadInvestmentsForm(forms.Form):
         return project
 
 
-class AdministrativeLevelForm(forms.ModelForm):
-    def __init__(self, parent: str = None, type: str = None, *args, **kwargs):
-        super(AdministrativeLevelForm, self).__init__(*args, **kwargs)
-        for label, field in self.fields.items():
-            self.fields[label].widget.attrs.update({"class": "form-control"})
-            if label == "parent":
-                print("******* ", parent)
-                self.fields[label].queryset = AdministrativeLevel.objects.filter(
-                    type=parent
-                )
-                self.fields[label].label = parent
-            if label == "type":
-                self.fields[label].initial = type
-                print("######### ", parent)
-
-    class Meta:
-        model = AdministrativeLevel
-        exclude = [
-            "no_sql_db_id",
-            "geographical_unit",
-            "cvd",
-            "latitude",
-            "longitude",
-            "frontalier",
-            "rural",
-        ]  # specify the fields to be hid
-
-
-# SearchVillages
 class VillageSearchForm(forms.Form):
     # Top-level (root) entities — identified by absence of a parent rather than by
     # the localized `type` string, so the form works regardless of whether the

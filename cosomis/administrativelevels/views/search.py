@@ -1,15 +1,13 @@
-"""Administrative levels list, creation and search."""
+"""Administrative levels list and search."""
 
 from django.core.paginator import Paginator
-from django.shortcuts import redirect
 from django.utils import translation
 from django.utils.translation import gettext_lazy as _
-from django.views.generic import ListView, CreateView
+from django.views.generic import ListView
 
-from administrativelevels.forms import AdministrativeLevelForm, VillageSearchForm
+from administrativelevels.forms import VillageSearchForm
 from administrativelevels.models import AdministrativeLevel
 from cosomis.mixins import PageMixin, LoginRequiredApproveRequiredMixin
-from usermanager.permissions import AdminPermissionRequiredMixin
 
 
 class AdministrativeLevelsListView(PageMixin, LoginRequiredApproveRequiredMixin, ListView):
@@ -47,48 +45,6 @@ class AdministrativeLevelsListView(PageMixin, LoginRequiredApproveRequiredMixin,
         ctx["search"] = self.request.GET.get("search", None)
         ctx["type"] = self.request.GET.get("type", "Village")
         return ctx
-
-
-class AdministrativeLevelCreateView(
-    PageMixin, LoginRequiredApproveRequiredMixin, AdminPermissionRequiredMixin, CreateView
-):
-    model = AdministrativeLevel
-    template_name = "administrative_level/create.html"
-    context_object_name = "administrativelevel"
-    title = _("Create Administrative level")
-    active_level1 = "administrative_levels"
-    breadcrumb = [
-        {"url": "", "title": title},
-    ]
-
-    def get_parent(self, type: str):
-        parent = None
-        if type == "Prefecture":
-            parent = "Region"
-        elif type == "Commune":
-            parent = "Prefecture"
-        elif type == "Canton":
-            parent = "Commune"
-        elif type == "Village":
-            parent = "Canton"
-        return parent
-
-    form_class = AdministrativeLevelForm  # specify the class form to be displayed
-
-    def get_context_data(self, **kwargs):
-        type = self.request.GET.get("type")
-        context = super().get_context_data(**kwargs)
-        context["form"] = AdministrativeLevelForm(self.get_parent(type), type)
-        return context
-
-    def post(self, request, *args, **kwargs):
-        form = AdministrativeLevelForm(
-            self.get_parent(self.request.GET.get("type")), request.POST
-        )
-        if form.is_valid():
-            form.save()
-            return redirect("administrativelevels:list")
-        return super(AdministrativeLevelCreateView, self).get(request, *args, **kwargs)
 
 
 class AdministrativeLevelSearchListView(PageMixin, LoginRequiredApproveRequiredMixin, ListView):

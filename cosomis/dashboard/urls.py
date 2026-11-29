@@ -1,32 +1,24 @@
 from django.urls import path
 from django.conf.urls import include
+from django.views.generic import RedirectView
 
-from . import views_subprojects, views_excel, views_administrativelevels, views_summary
+from . import views_summary
 from investments.ajax_views import FillAdmLevelsSelectFilters, StatisticsView
 
 app_name = 'dashboard'
 
+# The former dashboards (sub-project tracking, administrative levels: Togo
+# waves / phases / CVD) were removed; their URLs lead to the current one so
+# bookmarks keep working.
+_to_summary = RedirectView.as_view(pattern_name='dashboard:dashboard_summary', permanent=True)
+
 urlpatterns = [
-    path('', views_subprojects.DashboardTemplateView.as_view(), name='dashboard'),
+    path('', _to_summary),
+    path('subprojects/', _to_summary),
+    path('administrativelevels/', _to_summary),
     path('dashboard-summary/', views_summary.DashboardSummaryView.as_view(), name='dashboard_summary'),
     path('dashboard-summary/ajax/', include([
             path('adm-levels', FillAdmLevelsSelectFilters.as_view()),
             path('statistics/', StatisticsView.as_view(), name='statistics'),
     ])),
-    path('subprojects/', views_subprojects.DashboardTemplateView.as_view(), name='dashboard_subprojects'),
-    path('administrativelevels/', views_administrativelevels.DashboardTemplateView.as_view(), name='dashboard_administrativelevels'),
-    
-    path('subprojects-sectors/', views_subprojects.DashboardSubprojectsListView.as_view(), name='dashboard_subprojects_sectors'),
-    path('subprojects-sectors-amount/', views_subprojects.DashboardSubprojectsBySectorAmountListView.as_view(), name='dashboard_subprojects_sectors_amount'),
-    path('subprojects-sectors-and-steps/', views_subprojects.DashboardSubprojectsSectorsAndStepsListView.as_view(), name='dashboard_subprojects_sectors_and_steps'),
-    path('subprojects-steps-already-track/', views_subprojects.DashboardSubprojectsStepsAlreadyTrackListView.as_view(), name='dashboard_subprojects_steps_already_track'),
-    path('subprojects-current-steps/', views_subprojects.DashboardSubprojectsCurrentStepsListView.as_view(), name='dashboard_subprojects_current_steps'),
-    
-    path('waves/', views_administrativelevels.DashboardWaveListView.as_view(), name='dashboard_waves'),
-    path('waves-times/', views_administrativelevels.DashboardWaveTimesListView.as_view(), name='dashboard_waves_times'),
-    path('summary-administrativel-levels-number/', views_administrativelevels.DashboardSummaryAdministrativeLevelNumberListView.as_view(), name='dashboard_summary_administrativel_levels_number'),
-    path('summary-allocation/', views_administrativelevels.DashboardSummaryAdministrativeLevelAllocationListView.as_view(), name='dashboard_summary_allocation'),
-
-    path('download-excel-file/', views_excel.DownloadExcelFile.as_view(), name='dashboard_download_excel_file'),
-
 ]

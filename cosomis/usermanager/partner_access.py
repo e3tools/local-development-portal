@@ -51,7 +51,6 @@ PARTNER_ALLOWED_VIEWS = frozenset({
     "administrativelevels:attachment_download_by_id",
     # Dashboard
     "dashboard:dashboard_summary", "dashboard:statistics",
-    "dashboard:dashboard_download_excel_file",
 })
 
 # Unnamed routes, by view class / function path.

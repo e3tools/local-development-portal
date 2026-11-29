@@ -146,7 +146,7 @@ class PartnerAccessTest(PartnerTestBase):
     blocked = (
         ("administrativelevels:projects", ()), ("administrativelevels:project-create", ()),
         ("investments:category_review", ()), ("cdd_funnel:main_funnel", ()),
-        ("dashboard:dashboard_subprojects", ()), ("investments:staff_positionings", ()),
+        ("investments:staff_positionings", ()),
         ("usermanager:partners", ()),
         ("administrativelevels:utils:villages_codes", ()),
     )

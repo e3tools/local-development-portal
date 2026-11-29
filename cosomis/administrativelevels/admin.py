@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import AdministrativeLevel, GeographicalUnit, Phase, Activity, Task, Project, Sector, Category, GeoSegment
+from .models import AdministrativeLevel, Phase, Activity, Task, Project, Sector, Category, GeoSegment
 
 class AdministrativeLevelAdmin(admin.ModelAdmin):
     list_display = ("name","type","parent")
@@ -24,14 +24,13 @@ class AdministrativeLevelAdmin(admin.ModelAdmin):
         (
             "Climate options",
             {
-                "fields": ["geographical_unit", "latitude", "longitude", "code_loc", "geo_segment"],
+                "fields": ["latitude", "longitude", "code_loc", "geo_segment"],
             },
         ),
     ]
 
 
 admin.site.register(AdministrativeLevel, AdministrativeLevelAdmin)
-admin.site.register(GeographicalUnit)
 admin.site.register(Phase)
 admin.site.register(Activity)
 admin.site.register(Task)
