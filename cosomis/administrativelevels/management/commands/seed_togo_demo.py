@@ -421,12 +421,15 @@ class Command(BaseCommand):
             ("unicef@coso-demo.tg", "Ama", "Kolani", False, False, "UNICEF"),
         ]
         users = {}
-        for email, first, last, is_super, is_moderator, org in specs:
+        for index, (email, first, last, is_super, is_moderator, org) in enumerate(specs):
             user = User(
                 email=email,
                 username=email.split("@")[0],
                 first_name=first,
                 last_name=last,
+                # A phone completes the required profile fields, without which
+                # RequireCompleteProfileMiddleware keeps users on their profile.
+                phone=f"+228 90 00 00 {index:02d}",
                 is_staff=is_super,
                 is_superuser=is_super,
                 is_moderator=is_moderator,

@@ -6558,3 +6558,12 @@ msgstr "Aucun autre membre n'est inscrit pour cette organisation."
 
 msgid "The photo could not be saved because the file storage is unavailable. Try again later or save without a photo."
 msgstr "La photo n'a pas pu être enregistrée car le stockage des fichiers est indisponible. Réessayez plus tard ou enregistrez sans photo."
+
+msgid "Complete your profile before using the portal."
+msgstr "Complétez votre profil avant d'utiliser le portail."
+
+msgid "Please complete your profile before using the portal."
+msgstr "Veuillez compléter votre profil avant d'utiliser le portail."
+
+msgid "Required to access the portal:"
+msgstr "Obligatoire pour accéder au portail :"

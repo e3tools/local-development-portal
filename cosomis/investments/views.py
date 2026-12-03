@@ -12,6 +12,7 @@ from django.db.models import Subquery, Sum, Count
 from django.http import Http404, HttpResponseRedirect
 from django.shortcuts import redirect
 from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext_lazy as _
 from django.views import generic
 
@@ -66,6 +67,13 @@ class ProfileTemplateView(LoginRequiredApproveRequiredMixin, PageMixin, generic.
                     "Try again later or save without a photo."))
             else:
                 messages.success(request, _("Your profile has been updated."))
+                # Back to the page RequireCompleteProfileMiddleware sent the user away from.
+                next_url = request.GET.get("next", "")
+                if (next_url and not request.user.missing_required_profile_fields()
+                        and url_has_allowed_host_and_scheme(
+                            next_url, allowed_hosts={request.get_host()},
+                            require_https=request.is_secure())):
+                    return redirect(next_url)
                 return redirect(reverse("investments:profile"))
         return self.render_to_response(self.get_context_data(
             profile_form=profile_form, organization_form=organization_form))
@@ -79,6 +87,7 @@ class ProfileTemplateView(LoginRequiredApproveRequiredMixin, PageMixin, generic.
         not_rejected = [PackageFundedInvestment.PENDING_APPROVAL, PackageFundedInvestment.APPROVED]
 
         context["profile_progress"], context["profile_missing"] = user.profile_completion()
+        context["profile_required_missing"] = user.missing_required_profile_fields()
         context["is_partner"] = not (user.is_superuser or user.is_moderator)
         context["organization"] = organization
 

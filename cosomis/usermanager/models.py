@@ -131,23 +131,36 @@ class User(AbstractUser):
         parts = [self.first_name, self.last_name] if (self.first_name or self.last_name) else [self.email]
         return "".join(p.strip()[0] for p in parts if p and p.strip()).upper()[:2]
 
-    def profile_completion(self):
-        """(percentage, labels of the missing fields) for the profile page.
+    @staticmethod
+    def _missing(checks):
+        # A FieldFile is falsy when empty; strings must not be just blanks.
+        return [label for value, label in checks
+                if not (value.strip() if isinstance(value, str) else value)]
 
-        The organisation description only counts for users attached to an
-        organisation (UCP staff usually are not).
-        """
-        checks = [
+    def _required_profile_checks(self):
+        # Keep in line with the fields ProfileForm makes required.
+        return [
             (self.first_name, _("first name")),
             (self.last_name, _("last name")),
             (self.phone, _("phone number")),
-            (self.photo, _("photo")),
         ]
+
+    def missing_required_profile_fields(self):
+        """Labels of the fields a user must fill in before using the portal
+        (enforced by usermanager.middleware.RequireCompleteProfileMiddleware)."""
+        return self._missing(self._required_profile_checks())
+
+    def profile_completion(self):
+        """(percentage, labels of the missing fields) for the profile page.
+
+        Counts the required fields plus the optional photo and, for users
+        attached to an organisation (UCP staff usually are not), its
+        description.
+        """
+        checks = self._required_profile_checks() + [(self.photo, _("photo"))]
         if self.organization_id:
             checks.append((self.organization.description, _("organization description")))
-        # A FieldFile is falsy when empty; strings must not be just blanks.
-        missing = [label for value, label in checks
-                   if not (value.strip() if isinstance(value, str) else value)]
+        missing = self._missing(checks)
         percent = round(100 * (len(checks) - len(missing)) / len(checks))
         return percent, missing
 

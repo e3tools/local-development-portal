@@ -17,6 +17,7 @@ from administrativelevels.services.development_plans import (
     village_development_plans,
 )
 from investments.models import Attachment
+from usermanager.testing import COMPLETE_PROFILE
 
 User = get_user_model()
 COSO_CANTON_TASK, FA_COSO_CANTON_TASK, _ = CANTON_PLAN_TASK_NAMES
@@ -34,7 +35,8 @@ def _shown(day):
 class DevelopmentPlanTestBase(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(
-            username='agent@email.com', email='agent@email.com', password='x', is_approved=True
+            username='agent@email.com', email='agent@email.com', password='x', is_approved=True,
+            **COMPLETE_PROFILE,
         )
         self.coso = Project.objects.create(name='COSO', owner=self.user)
         self.fa_coso = Project.objects.create(name='FA-COSO', owner=self.user)
