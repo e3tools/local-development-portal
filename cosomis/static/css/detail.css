@@ -13,7 +13,7 @@
     border: 0;
     padding: 0;
     height: 50px;
-    color: #707070;
+    color: var(--brand-muted);
     display: inline-flex;
     width: 100%;
     justify-content: center;
@@ -35,7 +35,7 @@
     & thead th {
         border: 1px solid #f2f2f2 !important;
         &:not([class^="bg-"]) {
-            background-color: #e3e3e3 !important;
+            background-color: var(--neutral-border) !important;
         }
         &.border-sides-0 {
             border-left: 0 !important;
@@ -87,7 +87,7 @@
 .card-body > table.table,
 .card-body > table.dataTable {
     font-size: 13px;
-    color: #374151;
+    color: var(--brand-text-soft);
 }
 
 .tab-content table.table thead th,
@@ -96,12 +96,12 @@
 .card-body > table.dataTable thead th {
     font-size: 11px;
     font-weight: 600;
-    color: #6b7280;
+    color: var(--brand-muted);
     text-transform: uppercase;
     letter-spacing: .04em;
     padding: 10px 14px;
-    background: #f9fafb;
-    border-bottom: 1px solid #e5e7eb !important;
+    background: var(--neutral-surface);
+    border-bottom: 1px solid var(--neutral-border) !important;
     border-top: none !important;
     vertical-align: middle;
 }
@@ -113,7 +113,7 @@
     padding: 10px 14px;
     vertical-align: middle;
     border-top: none;
-    border-bottom: 1px solid #f1f3f5;
+    border-bottom: 1px solid var(--neutral-soft);
     font-size: 13px;
     line-height: 1.45;
 }
@@ -125,7 +125,7 @@
 
 .tab-content table.table-bordered,
 .card-body > table.table-bordered {
-    border: 1px solid #e5e7eb !important;
+    border: 1px solid var(--neutral-border) !important;
 }
 .tab-content table.table-bordered td,
 .tab-content table.table-bordered th,
@@ -141,11 +141,11 @@
 .tab-content .dataTables_wrapper .dataTables_info,
 .tab-content .dataTables_wrapper .dataTables_paginate {
     font-size: 12px;
-    color: #6b7280;
+    color: var(--brand-muted);
 }
 .tab-content .dataTables_wrapper .dataTables_length select,
 .tab-content .dataTables_wrapper .dataTables_filter input {
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--neutral-border-strong);
     border-radius: 6px;
     padding: 4px 10px;
     font-size: 12px;

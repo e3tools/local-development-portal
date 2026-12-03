@@ -6,44 +6,65 @@
 
 :root {
     /* ---------------------------------------------------------------------
-       Green design system — primary / secondary / accent.
-       Identity is green; secondary is a deeper forest green for emphasis and
+       Brand design system — primary / secondary / accent.
+       Identity is the PURS teal-green (the same as the PURS showcase site,
+       SITE_VITRINE_PURS); secondary is a deeper shade for emphasis and
        headers; accent is an earthy terracotta for highlights and categorical
        pops. NOTHING decorative should be blue or purple — those clash with the
        brand and were removed system-wide. Status colors (below) stay distinct
-       so "state" never reads as "identity".
+       so "state" never reads as "identity". Other identities are switched
+       with settings.UI_COLOR (theme blocks below).
        --------------------------------------------------------------------- */
-    /* Primary — Benin green (canonical identity, matches logo + login). */
-    --brand-primary: #009639;        /* logo green / primary CTA */
-    --brand-primary-light: #00a651;  /* lighter green for gradients / accents */
-    --brand-primary-dark: #007a2e;   /* hover / active */
-    --brand-primary-darker: #00562f; /* green text on white (AA contrast) */
-    --brand-primary-soft: #eaf4ec;   /* tints / hover backgrounds */
-    --brand-primary-soft-2: #d6ecdc; /* slightly stronger green tint */
-    --brand-primary-border: #a7d7b6; /* green hairline / hover borders */
-    --brand-primary-faint: #f0f8f2;  /* near-white tint (gradient ends) */
+    /* Primary — PURS teal (UI_COLOR=purs, the default). */
+    --brand-primary: #076e66;        /* PURS teal / primary CTA */
+    --brand-primary-light: #0a9688;  /* lighter teal for gradients / accents */
+    --brand-primary-dark: #055a54;   /* hover / active */
+    --brand-primary-darker: #044a42; /* teal text on white (AA contrast) */
+    --brand-primary-soft: #e6f3f2;   /* tints / hover backgrounds */
+    --brand-primary-soft-2: #cfe7e4; /* slightly stronger tint */
+    --brand-primary-border: #9fcfca; /* hairline / hover borders */
+    --brand-primary-faint: #f0f8f7;  /* near-white tint (gradient ends) */
     /* RGB triplets for translucent shadows/rings: rgba(var(--…-rgb), .2) */
-    --brand-primary-rgb: 0, 150, 57;
-    --brand-primary-darker-rgb: 0, 86, 47;
+    --brand-primary-rgb: 7, 110, 102;
+    --brand-primary-darker-rgb: 4, 74, 66;
 
-    /* Secondary — deep forest green for emphasis, headers, dark surfaces. */
-    --brand-secondary: #00562f;
-    --brand-secondary-dark: #00331c;
-    --brand-secondary-soft: #d6ecdc;
+    /* Secondary — deep teal for emphasis, headers, dark surfaces. */
+    --brand-secondary: #044a42;
+    --brand-secondary-dark: #02312c;
+    --brand-secondary-soft: #cfe7e4;
 
-    /* Accent — earthy terracotta for highlights and categorical contrast. */
-    --brand-accent: #c2410c;
-    --brand-accent-dark: #9a3412;
-    --brand-accent-soft: #fbe4d5;
+    /* Accent — PURS gold ("À la une" on the showcase site) for highlights
+       and categorical contrast. --brand-highlight is the bright gold used as
+       a fill behind --brand-highlight-text (badges, notification counters). */
+    --brand-accent: #b8860b;
+    --brand-accent-dark: #8a6d00;
+    --brand-accent-soft: #fff6cc;
+    --brand-highlight: #ffd700;
+    --brand-highlight-text: #4a3b00;
 
-    --brand-text: #111827;
-    --brand-muted: #6b7280;
-    /* Semantic — kept distinct from brand green so status != identity. */
-    --color-success: #2e7d32;
+    /* Slate text and neutrals, as on the showcase site. */
+    --brand-text: #2c3e50;
+    --brand-text-soft: #3d4a52;
+    --brand-muted: #5a6570;
+    --brand-muted-light: #8a97a0;
+    --neutral-border-strong: #d5dcdf;
+    --neutral-border: #e8ecf1;
+    --neutral-soft: #eef1f4;
+    --neutral-surface: #f8f9fa;
+
+    /* Semantic. Like the showcase site, success reads as the brand teal and
+       warning as gold; danger keeps Bootstrap red. */
+    --color-success: #076e66;
+    --color-success-soft: #e6f3f2;
+    --color-success-text: #055a54;
     --color-danger: #dc3545;
-    --color-warning: #f59e0b;
+    --color-danger-soft: #f8d7da;
+    --color-danger-text: #721c24;
+    --color-warning: #b8860b;
+    --color-warning-soft: #fff6cc;
+    --color-warning-text: #8a6d00;
     --color-info: var(--brand-primary-darker);
-    /* Info alerts/callouts — brand green by default; classic info blue on
+    /* Info alerts/callouts — brand colour on the purs/green themes; classic info blue on
        the other UI_COLOR themes (see the theme blocks below). */
     --alert-info-bg: var(--brand-primary-soft);
     --alert-info-border: var(--brand-primary-border);
@@ -54,10 +75,56 @@
 }
 
 /* -------------------------------------------------------------------------
-   UI_COLOR themes (settings.UI_COLOR -> data-ui-color on <html>). Green is
+   UI_COLOR themes (settings.UI_COLOR -> data-ui-color on <html>). PURS teal is
    the :root default above. Only the brand identity switches: status colours
    (success / danger / warning), the accent and data-viz palettes stay put.
    ------------------------------------------------------------------------- */
+/* The green, blue and red themes keep the terracotta accent, Tailwind-grey
+   text/neutrals and status colours the platform used before the PURS palette. */
+:root[data-ui-color="green"],
+:root[data-ui-color="blue"],
+:root[data-ui-color="red"] {
+    --brand-accent: #c2410c;
+    --brand-accent-dark: #9a3412;
+    --brand-accent-soft: #fbe4d5;
+    --brand-highlight: #f59e0b;
+    --brand-highlight-text: #ffffff;
+    --brand-text: #111827;
+    --brand-text-soft: #374151;
+    --brand-muted: #6b7280;
+    --brand-muted-light: #9ca3af;
+    --neutral-border-strong: #d1d5db;
+    --neutral-border: #e5e7eb;
+    --neutral-soft: #f3f4f6;
+    --neutral-surface: #f9fafb;
+    --color-success: #10b981;
+    --color-success-soft: #d1fae5;
+    --color-success-text: #047857;
+    --color-danger: #ef4444;
+    --color-danger-soft: #fef2f2;
+    --color-danger-text: #991b1b;
+    --color-warning: #f59e0b;
+    --color-warning-soft: #fef3c7;
+    --color-warning-text: #92400e;
+}
+
+/* Green — the Benin green the platform used before the PURS teal. */
+:root[data-ui-color="green"] {
+    --brand-primary: #009639;
+    --brand-primary-light: #00a651;
+    --brand-primary-dark: #007a2e;
+    --brand-primary-darker: #00562f;
+    --brand-primary-soft: #eaf4ec;
+    --brand-primary-soft-2: #d6ecdc;
+    --brand-primary-border: #a7d7b6;
+    --brand-primary-faint: #f0f8f2;
+    --brand-primary-rgb: 0, 150, 57;
+    --brand-primary-darker-rgb: 0, 86, 47;
+    --brand-secondary: #00562f;
+    --brand-secondary-dark: #00331c;
+    --brand-secondary-soft: #d6ecdc;
+}
+
 /* Blue — the indigo look the platform had before the green rebrand. */
 :root[data-ui-color="blue"] {
     --brand-primary: #4f46e5;
@@ -93,7 +160,7 @@
     --color-info: #1e40af; /* info must not look like an error on red */
 }
 
-/* Info alerts/callouts keep the classic info blue on non-green themes. */
+/* Info alerts/callouts keep the classic info blue on the blue and red themes. */
 :root[data-ui-color="blue"],
 :root[data-ui-color="red"] {
     --alert-info-bg: #eff6ff;
@@ -231,31 +298,31 @@ a {
 }
 
 .table tr:not(:last-child) td {
-    border-bottom: 1px solid #efefef;
+    border-bottom: 1px solid var(--neutral-border);
 }
 
 .form-control::-webkit-input-placeholder {
-    color: #dedede;
+    color: var(--neutral-border-strong);
 }
 
 .form-control::-moz-placeholder {
-    color: #dedede;
+    color: var(--neutral-border-strong);
 }
 
 .form-control:-ms-input-placeholder {
-    color: #dedede;
+    color: var(--neutral-border-strong);
 }
 
 .form-control::-ms-input-placeholder {
-    color: #dedede;
+    color: var(--neutral-border-strong);
 }
 
 .form-control::placeholder {
-    color: #dedede;
+    color: var(--neutral-border-strong);
 }
 
 .form-control:disabled, .form-control[readonly] {
-    background-color: #f7f7f7;
+    background-color: var(--neutral-surface);
 }
 
 .col-form-label {
@@ -290,7 +357,7 @@ a {
 }
 
 .custom-control-input[disabled] ~ .custom-control-label::before, .custom-control-input:disabled ~ .custom-control-label::before {
-    background-color: #f7f7f7;
+    background-color: var(--neutral-surface);
 }
 
 .custom-checkbox .custom-control-input:indeterminate ~ .custom-control-label::before {
@@ -303,7 +370,7 @@ a {
 }
 
 .custom-range::-webkit-slider-runnable-track {
-    background-color: #efefef;
+    background-color: var(--neutral-border);
 }
 
 .custom-range::-moz-range-thumb {
@@ -311,7 +378,7 @@ a {
 }
 
 .custom-range::-moz-range-track {
-    background-color: #efefef;
+    background-color: var(--neutral-border);
 }
 
 .custom-range::-ms-thumb {
@@ -319,29 +386,29 @@ a {
 }
 
 .custom-range::-ms-fill-lower {
-    background-color: #efefef;
+    background-color: var(--neutral-border);
 }
 
 .custom-range::-ms-fill-upper {
-    background-color: #efefef;
+    background-color: var(--neutral-border);
 }
 
 .nav-tabs .nav-link:hover, .nav-tabs .nav-link:focus {
-    border-color: #f7f7f7 #f7f7f7 #efefef;
+    border-color: var(--neutral-surface) var(--neutral-surface) var(--neutral-border);
 }
 
 .nav-tabs .nav-link.active,
 .nav-tabs .nav-item.show .nav-link {
-    border-color: #efefef #efefef #ffffff;
+    border-color: var(--neutral-border) var(--neutral-border) #ffffff;
 }
 
 .nav-pills .nav-link.active a,
 .nav-pills .show > .nav-link a {
-    color: #707070;
+    color: var(--brand-muted);
 }
 
 .breadcrumb {
-    background-color: #f7f7f7;
+    background-color: var(--neutral-surface);
 }
 
 .breadcrumb-item + .breadcrumb-item {
@@ -380,23 +447,23 @@ a {
 }
 
 .border {
-    border: 1px solid #efefef !important;
+    border: 1px solid var(--neutral-border) !important;
 }
 
 .border-top {
-    border-top: 1px solid #efefef !important;
+    border-top: 1px solid var(--neutral-border) !important;
 }
 
 .border-right {
-    border-right: 1px solid #efefef !important;
+    border-right: 1px solid var(--neutral-border) !important;
 }
 
 .border-bottom {
-    border-bottom: 1px solid #efefef !important;
+    border-bottom: 1px solid var(--neutral-border) !important;
 }
 
 .border-left {
-    border-left: 1px solid #efefef !important;
+    border-left: 1px solid var(--neutral-border) !important;
 }
 
 .border-primary {
@@ -412,7 +479,7 @@ a {
 }
 
 .main-header {
-    border-bottom: 1px solid #efefef;
+    border-bottom: 1px solid var(--neutral-border);
     font-size: 20px;
     height: 100px;
 }
@@ -501,11 +568,11 @@ a {
 }
 
 .navbar-lightgray {
-    background-color: #dedede;
+    background-color: var(--neutral-border-strong);
 }
 
 .navbar-gray {
-    background-color: #707070;
+    background-color: var(--brand-muted);
 }
 
 .custom-range.custom-range-primary::-webkit-slider-thumb {
@@ -529,7 +596,7 @@ a {
 }
 
 .card-primary.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-primary.card-outline-tabs > .card-header a.active {
@@ -537,103 +604,103 @@ a {
 }
 
 .card-secondary.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-success.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-info.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-dark.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-lightblue.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-navy.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-olive.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-lime.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-fuchsia.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-blue.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-indigo.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-purple.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-pink.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-red.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-orange.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-yellow.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-green.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-teal.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-cyan.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-white.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-gray.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-gray-dark.card-outline-tabs > .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card.card-outline-tabs .card-header a:hover {
-    border-top: 3px solid #efefef;
+    border-top: 3px solid var(--neutral-border);
 }
 
 .card-comments .card-comment {
-    border-bottom: 1px solid #f7f7f7;
+    border-bottom: 1px solid var(--neutral-surface);
 }
 
 .todo-list > li {
-    border-left: 2px solid #f7f7f7;
+    border-left: 2px solid var(--neutral-surface);
 }
 
 .todo-list .primary {
@@ -641,19 +708,19 @@ a {
 }
 
 .btn-default:hover, .btn-default:active, .btn-default.hover {
-    background-color: #f7f7f7;
+    background-color: var(--neutral-surface);
 }
 
 .callout {
-    border-left: 5px solid #f7f7f7;
+    border-left: 5px solid var(--neutral-surface);
 }
 
 .callout a:hover {
-    color: #f7f7f7;
+    color: var(--neutral-surface);
 }
 
 .table.table-head-fixed thead tr:nth-child(1) th {
-    box-shadow: inset 0 1px 0 #efefef, inset 0 -1px 0 #efefef;
+    box-shadow: inset 0 1px 0 var(--neutral-border), inset 0 -1px 0 var(--neutral-border);
 }
 
 .direct-chat-primary .right > .direct-chat-text {
@@ -872,13 +939,25 @@ blockquote.quote-blue h6 {
     background-color: var(--brand-primary-soft);
     color: var(--brand-primary-darker);
 }
-/* AdminLTE primary utilities → green. */
+/* AdminLTE primary utilities → brand colour. */
 .bg-primary,
 .badge-primary,
 .btn-primary {
     background-color: var(--brand-primary) !important;
     border-color: var(--brand-primary) !important;
 }
+/* AdminLTE "green" is Bootstrap's #28a745; where templates use it as an
+   identity colour (priority table headers, card outlines) it must follow the
+   brand. The *-success classes are a status and keep their own green. */
+.bg-green {
+    background-color: var(--brand-primary) !important;
+    color: #ffffff !important;
+}
+.card-green:not(.card-outline) > .card-header {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+}
+.card-green.card-outline { border-top-color: var(--brand-primary); }
 .text-primary { color: var(--brand-primary) !important; }
 .border-primary { border-color: var(--brand-primary) !important; }
 a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).text-primary:hover {
@@ -979,7 +1058,7 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
     border-bottom-left-radius: 100px;
     border: 0;
     box-shadow: 3px 3px 17px 0 rgba(0, 0, 0, 0.05);
-    color: #dedede;
+    color: var(--neutral-border-strong);
     background-color: #ffffff;
 }
 
@@ -1231,7 +1310,7 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
 }
 
 .border-separator {
-    border: 1px solid #efefef;
+    border: 1px solid var(--neutral-border);
     width: 100%;
 }
 
@@ -1272,8 +1351,8 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
 }
 
 .document-task {
-    border: solid 1px #f7f7f7;
-    color: #dedede;
+    border: solid 1px var(--neutral-surface);
+    color: var(--neutral-border-strong);
 }
 
 .hidden {
@@ -1320,7 +1399,7 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
     color: var(--brand-primary);
     display: block;
     width: fit-content;
-    background-color: #f7f7f7;
+    background-color: var(--neutral-surface);
 }
 
 .btn-link-primary {
@@ -1332,25 +1411,25 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
 }
 
 .btn-link-primary.disabled, .btn-link-primary:disabled {
-    color: #6c757d;
+    color: var(--brand-muted);
     background-color: transparent;
 }
 
 .search-bar-select {
-    color: #707070;
+    color: var(--brand-muted);
 }
 
 .search-bar-select .select2-selection {
     border-top-right-radius: 100px;
     border-bottom-right-radius: 100px;
-    background-color: #f7f7f7;
+    background-color: var(--neutral-surface);
     border: 0;
 }
 
 .search-bar-select .input-group-text {
     border-top-left-radius: 100px;
     border-bottom-left-radius: 100px;
-    background-color: #f7f7f7;
+    background-color: var(--neutral-surface);
     border: 0;
 }
 
@@ -1380,7 +1459,7 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
 
 .ol-map .ol-viewport {
     border-radius: 10px;
-    border: solid 1px #707070;
+    border: solid 1px var(--brand-muted);
 }
 
 .ol-zoom {
@@ -1532,7 +1611,7 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
 }
 
 .gray-color {
-    color: #707070;
+    color: var(--brand-muted);
 }
 
 /* Extra css */
@@ -1542,7 +1621,7 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
     margin: 12px 20px 18px 0;
     padding: 16px 18px 26px 22px;
     border-radius: 14px;
-    background-color: #f6f9fb;
+    background-color: var(--neutral-surface);
     font-size: 0.875rem;
     line-height: 20px;
     vertical-align: middle;
@@ -1630,12 +1709,12 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
 .alert-success {
     background-color: #f0fdf4;
     border-color: #86efac;
-    border-left-color: #22c55e;
+    border-left-color: var(--color-success);
     color: #166534;
 }
 
 .alert-success .icon {
-    color: #22c55e;
+    color: var(--color-success);
 }
 
 .alert-success .close {
@@ -1661,18 +1740,18 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
 
 /* Warning Alert - Orange/Yellow */
 .alert-warning {
-    background-color: #fffbeb;
+    background-color: var(--color-warning-soft);
     border-color: #fde047;
-    border-left-color: #f59e0b;
-    color: #92400e;
+    border-left-color: var(--color-warning);
+    color: var(--color-warning-text);
 }
 
 .alert-warning .icon {
-    color: #f59e0b;
+    color: var(--color-warning);
 }
 
 .alert-warning .close {
-    color: #92400e;
+    color: var(--color-warning-text);
 }
 
 .alert-warning ul {
@@ -1687,18 +1766,18 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
 
 /* Danger/Error Alert - Red */
 .alert-danger {
-    background-color: #fef2f2;
+    background-color: var(--color-danger-soft);
     border-color: #fca5a5;
-    border-left-color: #ef4444;
-    color: #991b1b;
+    border-left-color: var(--color-danger);
+    color: var(--color-danger-text);
 }
 
 .alert-danger .icon {
-    color: #ef4444;
+    color: var(--color-danger);
 }
 
 .alert-danger .close {
-    color: #991b1b;
+    color: var(--color-danger-text);
 }
 
 /* Callout enhancements */
@@ -1725,18 +1804,18 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
 }
 
 .callout.callout-warning {
-    border-left-color: #f59e0b;
-    background-color: #fffbeb;
+    border-left-color: var(--color-warning);
+    background-color: var(--color-warning-soft);
 }
 
 .callout.callout-success {
-    border-left-color: #22c55e;
+    border-left-color: var(--color-success);
     background-color: #f0fdf4;
 }
 
 .callout.callout-danger {
-    border-left-color: #ef4444;
-    background-color: #fef2f2;
+    border-left-color: var(--color-danger);
+    background-color: var(--color-danger-soft);
 }
 
 /* Alert animations */
@@ -1820,7 +1899,7 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
 
 .app-toast--success { background: var(--color-success); }
 .app-toast--info { background: var(--color-info); }
-.app-toast--warning { background: var(--color-warning); color: #1f2937; }
+.app-toast--warning { background: var(--color-warning); color: var(--brand-text); }
 .app-toast--danger { background: var(--color-danger); }
 
 .app-toast__body {
@@ -1940,4 +2019,44 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
 .sidebar-open .main-header [data-widget="pushmenu"] .fa-bars,
 body:not(.sidebar-collapse) .main-header [data-widget="pushmenu"][aria-expanded="true"] .fa-bars {
     transform: rotate(90deg);
+}
+
+/* =========================================================================
+   "Sobriété PURS" — badges as on the PURS showcase site (purs-sobre.css):
+   square corners, limited to the theme colours (teal / gold / slate).
+   Only on the PURS theme; the other themes keep AdminLTE's badges.
+   ========================================================================= */
+:root[data-ui-color="purs"] .badge {
+    border-radius: 2px !important;
+    font-weight: 600;
+}
+:root[data-ui-color="purs"] .badge-success,
+:root[data-ui-color="purs"] .badge-primary {
+    background-color: var(--brand-primary) !important;
+    color: #ffffff !important;
+}
+:root[data-ui-color="purs"] .badge-info {
+    background-color: var(--brand-primary-soft) !important;
+    border-color: var(--brand-primary-soft) !important;
+    color: var(--brand-primary-dark) !important;
+}
+:root[data-ui-color="purs"] .badge-warning {
+    background-color: var(--brand-highlight) !important;
+    color: var(--brand-highlight-text) !important;
+}
+:root[data-ui-color="purs"] .badge-secondary,
+:root[data-ui-color="purs"] .badge-light {
+    background-color: var(--neutral-soft) !important;
+    color: var(--brand-muted) !important;
+}
+:root[data-ui-color="purs"] .badge-dark {
+    background-color: var(--brand-text) !important;
+    color: #ffffff !important;
+}
+/* Notification counters in the top bar: the showcase site's gold "À la une"
+   instead of an alarming red. Danger badges elsewhere stay red. */
+:root[data-ui-color="purs"] .main-header .navbar-badge.badge-danger,
+:root[data-ui-color="purs"] .main-header .navbar-badge.badge-warning {
+    background-color: var(--brand-highlight) !important;
+    color: var(--brand-primary-dark) !important;
 }

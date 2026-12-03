@@ -26,10 +26,10 @@
         --cdd-glow: rgba(var(--brand-primary-rgb), .12);
         --cdd-shadow: rgba(var(--brand-primary-darker-rgb), .08);
         --cdd-phases-bg: linear-gradient(135deg, var(--brand-primary-light), var(--brand-primary-dark));
-        --cdd-progress: #f59e0b;
+        --cdd-progress: var(--color-warning);
         --cdd-progress-soft: #fef3e2;
         --cdd-idle: #adb5bd;
-        --cdd-idle-soft: #f1f3f5;
+        --cdd-idle-soft: var(--neutral-soft);
         --cdd-error: #dc3545;
         --cdd-error-soft: #fdecee;
         --cdd-line: #e6e9ec;
@@ -81,7 +81,7 @@
     .cdd-stat {
         flex: 1 1 130px;
         background: #fff;
-        border: 1px solid #eef1f3;
+        border: 1px solid var(--neutral-soft);
         border-radius: 12px;
         padding: .7rem .9rem;
         display: flex;
@@ -95,13 +95,13 @@
     }
     .cdd-stat-ic.phases { background: var(--cdd-phases-bg); }
     .cdd-stat-ic.activities { background: linear-gradient(135deg,#22b8cf,#1098ad); }
-    .cdd-stat-ic.tasks { background: linear-gradient(135deg,#f59e0b,#d97706); }
+    .cdd-stat-ic.tasks { background: linear-gradient(135deg,var(--color-warning),var(--color-warning-text)); }
     .cdd-stat-val { font-size: 1.1rem; font-weight: 700; color: #2b343b; line-height: 1.1; }
     .cdd-stat-val small { font-weight: 500; color: #9aa5ac; font-size: .8rem; }
     .cdd-stat-lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: .5px; color: #8a97a0; }
 
     /* ---------- Legend ---------- */
-    .cdd-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0 0 1.25rem; font-size: .78rem; color: #6c757d; }
+    .cdd-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0 0 1.25rem; font-size: .78rem; color: var(--brand-muted); }
     .cdd-legend span { display: inline-flex; align-items: center; gap: .4rem; }
     .cdd-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
     .cdd-dot.done { background: var(--cdd-done); }
@@ -194,7 +194,7 @@
     .cdd-panel-bar > i { display: block; height: 100%; background: var(--cdd-bar); border-radius: 6px; transition: width .5s ease; }
 
     .cdd-activities {
-        border: 1px solid #eef1f3;
+        border: 1px solid var(--neutral-soft);
         border-top: 0;
         border-radius: 0 0 14px 14px;
         background: #fbfcfc;
@@ -204,7 +204,7 @@
     /* ---------- Activity (accordion) ---------- */
     .cdd-activity {
         background: #fff;
-        border: 1px solid #eef1f3;
+        border: 1px solid var(--neutral-soft);
         border-left: 4px solid var(--cdd-idle);
         border-radius: 10px;
         margin-bottom: .75rem;
@@ -243,8 +243,8 @@
     .cdd-mini-bar { width: 86px; height: 5px; border-radius: 5px; background: var(--cdd-idle-soft); overflow: hidden; flex: 0 0 auto; }
     .cdd-mini-bar > i { display: block; height: 100%; background: var(--cdd-done); border-radius: 5px; }
     .cdd-count-pill {
-        flex: 0 0 auto; font-size: .72rem; font-weight: 600; color: #6c757d;
-        background: #f1f3f5; border-radius: 20px; padding: .15rem .6rem;
+        flex: 0 0 auto; font-size: .72rem; font-weight: 600; color: var(--brand-muted);
+        background: var(--neutral-soft); border-radius: 20px; padding: .15rem .6rem;
     }
     .cdd-chevron { flex: 0 0 auto; color: #b4bdc4; transition: transform .25s ease; }
     .cdd-activity.is-open .cdd-chevron { transform: rotate(90deg); }
@@ -257,7 +257,7 @@
     .cdd-task {
         display: flex; align-items: center; gap: .7rem;
         width: 100%; text-align: left;
-        border: 1px solid #eef1f3; background: #fff;
+        border: 1px solid var(--neutral-soft); background: #fff;
         border-radius: 9px; padding: .55rem .8rem;
         cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .1s ease;
     }
@@ -415,7 +415,7 @@
     {% else %}
     <div class="cdd-empty">
         <div><i class="fas fa-stream"></i></div>
-        <h5 class="mb-1" style="color:#6c757d;">{% translate "No planning cycle yet" %}</h5>
+        <h5 class="mb-1" style="color:var(--brand-muted);">{% translate "No planning cycle yet" %}</h5>
         <p class="mb-0">{% translate "Phases, activities and tasks for this village will appear here once the CDD cycle starts." %}</p>
     </div>
     {% endif %}

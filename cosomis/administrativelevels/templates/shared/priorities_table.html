@@ -155,26 +155,26 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
             font-weight: 600;
-            color: #111827;
+            color: var(--brand-text);
             line-height: 1.4;
             font-size: 13px;
         }
-        .inv-title-extra { color: #6b7280; font-weight: 400; }
+        .inv-title-extra { color: var(--brand-muted); font-weight: 400; }
         .inv-title-link { text-decoration: none !important; color: inherit !important; }
         .inv-title-link:hover .inv-title { color: var(--brand-primary); }
 
         .inv-cost {
             display: inline-block;
             font-weight: 700;
-            color: #047857;
+            color: var(--brand-primary-darker);
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
             font-size: 13px;
         }
-        .inv-cost-currency { color: #6b7280; font-size: 11px; font-weight: 500; margin-left: 2px; letter-spacing: .03em; }
-        .inv-cost-na { color: #9ca3af !important; font-style: italic; font-weight: 500; }
+        .inv-cost-currency { color: var(--brand-muted); font-size: 11px; font-weight: 500; margin-left: 2px; letter-spacing: .03em; }
+        .inv-cost-na { color: var(--brand-muted-light) !important; font-style: italic; font-weight: 500; }
 
-        .inv-muted { color: #d1d5db; font-weight: 500; }
+        .inv-muted { color: var(--neutral-border-strong); font-weight: 500; }
 
         .inv-rank-badge {
             display: inline-flex;
@@ -187,11 +187,11 @@
             font-variant-numeric: tabular-nums;
             box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
         }
-        .inv-rank-1 { background: #fef3c7; color: #b45309; box-shadow: inset 0 0 0 1.5px #f59e0b; }
-        .inv-rank-2 { background: #e5e7eb; color: #4b5563; box-shadow: inset 0 0 0 1.5px #9ca3af; }
-        .inv-rank-3 { background: #fed7aa; color: #c2410c; box-shadow: inset 0 0 0 1.5px #ea580c; }
-        .inv-rank-other { background: #f3f4f6; color: #6b7280; }
-        .inv-rank-none { color: #d1d5db; font-weight: 500; background: transparent; box-shadow: none; }
+        .inv-rank-1 { background: var(--color-warning-soft); color: var(--color-warning-text); box-shadow: inset 0 0 0 1.5px var(--color-warning); }
+        .inv-rank-2 { background: var(--neutral-border); color: var(--brand-text-soft); box-shadow: inset 0 0 0 1.5px var(--brand-muted-light); }
+        .inv-rank-3 { background: #fed7aa; color: var(--brand-accent); box-shadow: inset 0 0 0 1.5px #ea580c; }
+        .inv-rank-other { background: var(--neutral-soft); color: var(--brand-muted); }
+        .inv-rank-none { color: var(--neutral-border-strong); font-weight: 500; background: transparent; box-shadow: none; }
 
         /* Puces de priorité population (J/F/AG/ME) — le point demandé */
         .inv-endorse-wrap { display: inline-flex; flex-wrap: wrap; gap: 4px; }
@@ -203,8 +203,8 @@
         }
         .inv-endorse-J  { background: #dbeafe; color: #1d4ed8; }
         .inv-endorse-F  { background: #fce7f3; color: #be185d; }
-        .inv-endorse-AG { background: #d1fae5; color: #047857; }
-        .inv-endorse-ME { background: #fef3c7; color: #92400e; }
+        .inv-endorse-AG { background: var(--brand-primary-soft); color: var(--brand-primary-darker); }
+        .inv-endorse-ME { background: var(--color-warning-soft); color: var(--color-warning-text); }
     </style>
     <table id="priorities-datatable" class="table table-bordered" style="width: 100%;">
         <thead>

@@ -6,6 +6,7 @@ from django.views import generic
 
 from administrativelevels.models import Task
 from cosomis.mixins import PageMixin
+from cosomis.ui_theme import brand_palette
 from investments.models import Investment
 
 from cdd_funnel.services import CountryCddFunnelService
@@ -20,11 +21,13 @@ TASK_STATUS_LABELS = {
     Task.ERROR: _("Error"),
 }
 
+_PALETTE = brand_palette()
+
 TASK_STATUS_COLORS = {
-    Task.NOT_STARTED: "#cbd5e1",
-    Task.IN_PROGRESS: "#f59e0b",
-    Task.COMPLETED: "#10b981",
-    Task.ERROR: "#ef4444",
+    Task.NOT_STARTED: _PALETTE["neutral"],
+    Task.IN_PROGRESS: _PALETTE["warning"],
+    Task.COMPLETED: _PALETTE["success"],
+    Task.ERROR: _PALETTE["danger"],
 }
 
 INVESTMENT_STATUS_LABELS = {
@@ -36,11 +39,11 @@ INVESTMENT_STATUS_LABELS = {
 }
 
 INVESTMENT_STATUS_COLORS = {
-    Investment.NOT_FUNDED: "#cbd5e1",
-    Investment.FUNDED: "#009639",
-    Investment.IN_PROGRESS: "#f59e0b",
-    Investment.COMPLETED: "#10b981",
-    Investment.PAUSED: "#9ca3af",
+    Investment.NOT_FUNDED: _PALETTE["neutral"],
+    Investment.FUNDED: _PALETTE["primary"],
+    Investment.IN_PROGRESS: _PALETTE["warning"],
+    Investment.COMPLETED: _PALETTE["success"],
+    Investment.PAUSED: _PALETTE["muted_light"],
 }
 
 
@@ -52,8 +55,9 @@ def _build_chart_dataset(distribution, label_map, color_map):
             continue
         labels.append(str(label))
         values.append(count)
-        colors.append(color_map.get(key, "#9ca3af"))
-        items.append({"label": str(label), "count": count, "color": color_map.get(key, "#9ca3af")})
+        color = color_map.get(key, _PALETTE["muted_light"])
+        colors.append(color)
+        items.append({"label": str(label), "count": count, "color": color})
     return {
         "labels_json": json.dumps(labels),
         "values_json": json.dumps(values),

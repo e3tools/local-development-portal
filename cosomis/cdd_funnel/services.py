@@ -6,6 +6,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from administrativelevels.models import AdministrativeLevel, Task
+from cosomis.ui_theme import brand_palette
 from investments.models import Investment
 
 
@@ -52,55 +53,58 @@ class CountryCddFunnelService:
     villages that have reached that point.
     """
 
+    # The last item of each stage is its shade: an index into the UI_COLOR
+    # brand ramp (cosomis.ui_theme), light for the first stage to dark for
+    # the last.
     STAGE_DEFS = [
         (
             "all_villages",
             _("All Villages"),
             _("Total villages in the country dataset"),
             "home",
-            "#7acc96",
+            0,
         ),
         (
             "engaged",
             _("CDD Engaged"),
             _("Villages where the CDD process has been initiated"),
             "users",
-            "#46b67e",
+            1,
         ),
         (
             "planning_complete",
             _("Planning Complete"),
             _("Villages where every planning task is completed"),
             "clipboard",
-            "#1aa15a",
+            2,
         ),
         (
             "priorities",
             _("Priorities Identified"),
             _("Villages with at least one investment priority"),
             "lightbulb",
-            "#009639",
+            3,
         ),
         (
             "funded",
             _("Funded"),
             _("Villages with at least one funded investment"),
             "dollar",
-            "#00803a",
+            4,
         ),
         (
             "in_execution",
             _("In Execution"),
             _("Villages with infrastructure under construction"),
             "tool",
-            "#006a37",
+            5,
         ),
         (
             "completed",
             _("Completed"),
             _("Villages with completed infrastructure"),
             "flag",
-            "#00562f",
+            6,
         ),
     ]
 
@@ -200,7 +204,9 @@ class CountryCddFunnelService:
         stages: List[FunnelStage] = []
         total = counts["all_villages"] or 1
         prev_count: Optional[int] = None
-        for key, label, description, icon, color in self.STAGE_DEFS:
+        ramp = brand_palette()["ramp"]
+        for key, label, description, icon, shade in self.STAGE_DEFS:
+            color = ramp[shade]
             count = counts[key]
             pct_total = (count / total) * 100 if total else 0.0
             if prev_count is None:

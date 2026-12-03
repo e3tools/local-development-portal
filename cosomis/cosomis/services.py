@@ -10,6 +10,7 @@ def overall_variables(request):
         'PROGRAM_NAME': settings.PROGRAM_NAME,
         'ENVIRONNEMENT_EXECUTION': settings.ENVIRONNEMENT_EXECUTION,
         'UI_COLOR': settings.UI_COLOR,
-        'UI_PRIMARY_COLOR': brand_palette()['primary']
+        'UI_PRIMARY_COLOR': brand_palette()['primary'],
+        'UI_PRIMARY_DARKER_COLOR': brand_palette()['primary_darker'],
     }
 

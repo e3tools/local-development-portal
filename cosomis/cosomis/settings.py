@@ -62,13 +62,14 @@ PROGRAM_NAME = env(
 if not PROGRAM_NAME:
     PROGRAM_NAME = _('Emergency program to strengthen community resilience and security')
 
-# Brand colour theme: "green" (default), "blue" (the former indigo look) or "red".
+# Brand colour theme: "purs" (default, the PURS showcase-site teal), "green" (the
+# former Benin green), "blue" (the former indigo look) or "red".
 # Switches the --brand-* tokens in static/css/custom.css (buttons, links, sidebar,
 # tabs, headers...) through data-ui-color on <html>; server-side output (reports,
-# <meta> colours) reads cosomis/ui_theme.py. Status colours stay unchanged.
-UI_COLOR = env('UI_COLOR', default='green')
-if UI_COLOR not in ('green', 'blue', 'red'):
-    UI_COLOR = 'green'
+# <meta> colours, maps, charts) reads cosomis/ui_theme.py. Status colours stay unchanged.
+UI_COLOR = env('UI_COLOR', default='purs')
+if UI_COLOR not in ('purs', 'green', 'blue', 'red'):
+    UI_COLOR = 'purs'
 
 
 # Application definition

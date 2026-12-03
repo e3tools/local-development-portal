@@ -5,28 +5,28 @@
     {{ block.super }}
     <link href="{% static 'plugins/mapbox-gl-js/v2.6.1/mapbox-gl.css' %}" rel="stylesheet">
     <style>
-        .card { margin-bottom: 10px; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+        .card { margin-bottom: 10px; border: 1px solid var(--neutral-border); border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
         .form-group { margin-bottom: 0; }
         .vertical-form { display: flex; flex-direction: column; gap: 12px; }
         .vertical-form .btn { align-self: flex-start; }
 
         .map-page-wrap { display: flex; align-items: stretch; gap: 12px; height: calc(100vh - 90px); min-height: 560px; }
         .map-page-sidebar { flex: 0 0 300px; max-width: 300px; overflow-y: auto; padding-right: 2px; }
-        .map-page-mapcol { flex: 1 1 auto; min-width: 0; position: relative; border-radius: 6px; overflow: hidden; border: 1px solid #e5e7eb; background: #f9fafb; }
+        .map-page-mapcol { flex: 1 1 auto; min-width: 0; position: relative; border-radius: 6px; overflow: hidden; border: 1px solid var(--neutral-border); background: var(--neutral-surface); }
         #map { position: absolute; top: 0; left: 0; right: 0; bottom: 0; height: 100%; width: 100%; }
 
         .map-style-toggle {
             /* Left side: Mapbox's own zoom control (NavigationControl) sits
                top-right, so the toggle would otherwise overlap/collide with it. */
             position: absolute; top: 12px; left: 12px; z-index: 5;
-            display: inline-flex; border: 1px solid #d1d5db; border-radius: 8px; overflow: hidden;
+            display: inline-flex; border: 1px solid var(--neutral-border-strong); border-radius: 8px; overflow: hidden;
             background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.15);
         }
         .map-style-toggle button {
-            border: none; background: #fff; color: #374151; font-size: 12.5px; font-weight: 600;
+            border: none; background: #fff; color: var(--brand-text-soft); font-size: 12.5px; font-weight: 600;
             padding: 7px 16px; cursor: pointer; transition: background-color .12s ease, color .12s ease;
         }
-        .map-style-toggle button + button { border-left: 1px solid #d1d5db; }
+        .map-style-toggle button + button { border-left: 1px solid var(--neutral-border-strong); }
         .map-style-toggle button.active { background: var(--brand-primary); color: #fff; }
 
         .mapboxgl-popup-content { min-width: 0 !important; max-height: 420px; overflow-y: auto; padding: 0 !important; border-radius: 8px !important; box-shadow: 0 4px 16px rgba(0,0,0,0.15) !important; }
@@ -34,7 +34,7 @@
         .mapboxgl-popup-content::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
         .mapboxgl-popup-close-button { z-index: 10; background: rgba(255,255,255,0.85); border-radius: 50%; width: 20px; height: 20px; line-height: 20px; top: 4px; right: 4px; font-size: 14px; }
 
-        .map-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; min-height: 400px; padding: 24px; text-align: center; color: #6b7280; }
+        .map-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; min-height: 400px; padding: 24px; text-align: center; color: var(--brand-muted); }
         .map-empty .map-empty-icon { width: 56px; height: 56px; margin-bottom: 12px; opacity: 0.45; }
         .map-empty p { margin: 0; font-size: 14px; max-width: 280px; }
     </style>
@@ -266,9 +266,14 @@
         const ajaxBaseUrl = '{% url "dashboard:dashboard_summary" %}ajax/';
 
         const CHART_PALETTE = [
-            '#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#06b6d4',
-            '#8b5cf6', '#ec4899', '#84cc16', '#3b82f6', '#14b8a6',
-            '#f97316', '#a855f7', '#22c55e', '#0ea5e9', '#d946ef'
+            brandColor('--brand-primary', '#076e66'), brandColor('--brand-highlight', '#ffd700'),
+            brandColor('--brand-primary-darker', '#044a42'), brandColor('--brand-accent', '#b8860b'),
+            brandColor('--brand-muted', '#5a6570'), brandColor('--brand-primary-border', '#9fcfca'),
+            brandColor('--brand-accent-dark', '#8a6d00'), brandColor('--brand-text', '#2c3e50'),
+            brandColor('--brand-primary-light', '#0a9688'), brandColor('--neutral-border-strong', '#d5dcdf'),
+            brandColor('--brand-primary-dark', '#055a54'), brandColor('--brand-muted-light', '#8a97a0'),
+            brandColor('--color-danger', '#dc3545'), brandColor('--brand-accent-soft', '#fff6cc'),
+            brandColor('--brand-secondary-dark', '#02312c')
         ];
 
         function renderMapEmpty(message) {
@@ -341,7 +346,7 @@
                         'source-layer': 'country_boundaries',
                         'type': 'fill',
                         'paint': {
-                            'fill-color': '#00FFFF',
+                            'fill-color': brandColor('--brand-primary', '#076e66'),
                             'fill-opacity': 0.2,
                         },
                     },
@@ -371,7 +376,7 @@
                     filter: ['has', 'point_count'],
                     layout: { visibility: clusterLayersVisible ? 'visible' : 'none' },
                     paint: {
-                        'circle-color': ['step', ['get', 'point_count'], '#60a5fa', 50, '#3b82f6', 200, '#1d4ed8'],
+                        'circle-color': ['step', ['get', 'point_count'], brandColor('--brand-primary-light', '#0a9688'), 50, brandColor('--brand-primary', '#076e66'), 200, brandColor('--brand-primary-darker', '#044a42')],
                         'circle-radius': ['step', ['get', 'point_count'], 16, 50, 22, 200, 30],
                         'circle-stroke-width': 2,
                         'circle-stroke-color': '#ffffff'
@@ -566,15 +571,15 @@
             let breadcrumb = '';
             rawParts.forEach((v, i) => {
                 if (v && v !== 'null' && v !== 'None') {
-                    if (breadcrumb) breadcrumb += ' <span style="color:#aaa;">›</span> ';
+                    if (breadcrumb) breadcrumb += ' <span style="color:var(--brand-muted-light);">›</span> ';
                     let nameHtml;
                     if (i === lastValidIdx && villageId) {
                         const villageUrl = villageLinkBase.replace('/0/', '/' + villageId + '/');
-                        nameHtml = '<a href="' + villageUrl + '" style="font-weight:700;color:#1a1a1a;text-decoration:underline;" target="_blank">' + v + '</a>';
+                        nameHtml = '<a href="' + villageUrl + '" style="font-weight:700;color:var(--brand-text);text-decoration:underline;" target="_blank">' + v + '</a>';
                     } else {
                         nameHtml = '<span style="font-weight:700;">' + v + '</span>';
                     }
-                    breadcrumb += '<span style="font-size:9px;color:#888;font-weight:600;">' + levelLabels[i] + '</span> ' + nameHtml;
+                    breadcrumb += '<span style="font-size:9px;color:var(--brand-muted-light);font-weight:600;">' + levelLabels[i] + '</span> ' + nameHtml;
                 }
             });
 
@@ -584,24 +589,24 @@
             const rate = subproject.physical_execution_rate || 0;
 
             return (
-                '<div style="background:#f8f9fa;border-bottom:1px solid #dee2e6;padding:5px 10px;font-size:10px;line-height:1.6;word-break:break-word;">' +
+                '<div style="background:var(--neutral-surface);border-bottom:1px solid var(--neutral-border);padding:5px 10px;font-size:10px;line-height:1.6;word-break:break-word;">' +
                     breadcrumb +
                 '</div>' +
                 '<div style="padding:8px 10px;">' +
                     '<div style="font-size:13px;font-weight:700;margin-bottom:6px;line-height:1.4;">' +
                         (subproject.title || '') +
-                        (subproject.description ? ' <span style="font-weight:400;color:#6c757d;font-size:11px;">[' + subproject.description + ']</span>' : '') +
+                        (subproject.description ? ' <span style="font-weight:400;color:var(--brand-muted);font-size:11px;">[' + subproject.description + ']</span>' : '') +
                     '</div>' +
                     '<table style="width:100%;font-size:11px;border-collapse:collapse;">' +
-                        '<tr><td style="padding:2px 0;color:#6c757d;width:45%;">{% translate "Sector" %}</td>' +
+                        '<tr><td style="padding:2px 0;color:var(--brand-muted);width:45%;">{% translate "Sector" %}</td>' +
                             '<td style="padding:2px 0;font-weight:600;">' + sectorLabel + '</td></tr>' +
-                        '<tr><td style="padding:2px 0;color:#6c757d;">{% translate "Status" %}</td>' +
+                        '<tr><td style="padding:2px 0;color:var(--brand-muted);">{% translate "Status" %}</td>' +
                             '<td style="padding:2px 0;font-weight:600;">' + statusDisplay + '</td></tr>' +
-                        '<tr><td style="padding:2px 0;color:#6c757d;">{% translate "Physical rate" %}</td>' +
+                        '<tr><td style="padding:2px 0;color:var(--brand-muted);">{% translate "Physical rate" %}</td>' +
                             '<td style="padding:2px 0;">' +
                                 '<div style="display:flex;align-items:center;gap:4px;">' +
-                                    '<div style="flex:1;background:#e9ecef;border-radius:4px;height:5px;">' +
-                                        '<div style="width:' + rate + '%;background:#3b82f6;height:5px;border-radius:4px;"></div>' +
+                                    '<div style="flex:1;background:var(--neutral-border);border-radius:4px;height:5px;">' +
+                                        '<div style="width:' + rate + '%;background:var(--brand-primary);height:5px;border-radius:4px;"></div>' +
                                     '</div>' +
                                     '<span style="font-weight:600;white-space:nowrap;font-size:11px;">' + rate + ' %</span>' +
                                 '</div>' +

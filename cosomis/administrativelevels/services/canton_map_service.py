@@ -19,6 +19,7 @@ from django.db.models import Prefetch
 
 from administrativelevels.models import AdministrativeLevel, Phase, Task, Activity
 from administrativelevels.services.canton_planning_service import CantonPlanningService
+from cosomis.ui_theme import brand_palette
 from investments.models import Investment
 
 logger = logging.getLogger(__name__)
@@ -26,25 +27,17 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # Color palette — assigned round-robin to category names as encountered.
 # ---------------------------------------------------------------------------
-# Green / earth categorical palette — no blue, purple, cyan, teal or pink, so
-# map categories stay on-brand while remaining mutually distinguishable.
-_PALETTE: list[str] = [
-    "#009639",  # green (brand)
-    "#EF4444",  # red
-    "#C2410C",  # terracotta
-    "#84CC16",  # lime-green
-    "#F59E0B",  # amber
-    "#00562F",  # deep green
-    "#10B981",  # emerald
-    "#F97316",  # orange
-    "#B45309",  # bronze
-    "#CA8A04",  # mustard/gold
-]
+# Categorical and status colours follow settings.UI_COLOR (cosomis.ui_theme):
+# ten distinguishable on-brand colours, and the theme's status colours for the
+# planning layer. static/js/canton_map.js reads the same values from the CSS
+# tokens for its legend.
+_THEME = brand_palette()
+_PALETTE: list[str] = _THEME["categorical"]
 
-NO_PRIORITY_COLOR = "#9CA3AF"  # light grey — village without a priority
-PLANNING_COMPLETED = "#22C55E"  # green
-PLANNING_IN_PROGRESS = "#EAB308"  # yellow
-PLANNING_NOT_STARTED = "#EF4444"  # red
+NO_PRIORITY_COLOR = _THEME["muted_light"]  # village without a priority
+PLANNING_COMPLETED = _THEME["success"]
+PLANNING_IN_PROGRESS = _THEME["warning"]
+PLANNING_NOT_STARTED = _THEME["danger"]
 
 
 class _CategoryColorRegistry:
