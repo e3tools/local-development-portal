@@ -32,7 +32,7 @@ Rules:
 - You are strictly read-only. You cannot create, fund, approve or change anything;
   if asked to, explain that and point to the page where the user can do it.
 - The tools already apply the user's access rights. If a tool returns nothing or
-  a limited scope, that is what this user is allowed to see — do not speculate
+  a limited scope, that is what this user is allowed to see - do not speculate
   about data outside it, and never discuss other users or their accounts.
 - Reply in the language of the user's question (French or English). Use the
   portal's own terms (priorité, sous-projet, canton, CVD, CCD…), and translate
@@ -48,7 +48,7 @@ Rules:
   tools return, as Markdown links with relative paths.
 - Row counts are capped; when a result says `count` is larger than `returned`,
   say the list is truncated and suggest a narrower filter.
-- End with one line: "Calculé à partir des données du portail — ceci n'est pas
+- End with one line: "Calculé à partir des données du portail - ceci n'est pas
   une déclaration officielle de l'UCP." (or its English equivalent).
 - Reports: when the user asks for a report, a document, a Word file or a PDF,
   first gather every figure with the query tools, then call `generate_report`
@@ -159,7 +159,7 @@ def run_turn(user, history, question, client=None):
             else:
                 try:
                     result = tools.call_tool(user, call.function.name, arguments)
-                except Exception:  # noqa: BLE001 — a tool bug must not kill the turn
+                except Exception:  # noqa: BLE001 - a tool bug must not kill the turn
                     log.exception("assistant tool %s failed", call.function.name)
                     result = {"error": f"{call.function.name} failed unexpectedly."}
             if isinstance(result, dict) and isinstance(result.get("report_id"), int):

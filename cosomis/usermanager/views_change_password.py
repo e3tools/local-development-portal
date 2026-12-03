@@ -92,7 +92,7 @@ class RestChangePassword(APIView):
             
             # `reason` is a stable machine code so the frontend can distinguish
             # failure categories (expired vs. invalid vs. weak password vs. ...)
-            # without parsing the human message — see UX finding §1.8.
+            # without parsing the human message - see UX finding §1.8.
             reason = 'missing_fields'
             if email and confirm_code and current_password and password_new and password_new_confirm:
 

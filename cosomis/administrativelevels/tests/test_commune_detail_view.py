@@ -95,7 +95,7 @@ def _make_attachment(adm, url="https://s3.example.com/photo.jpg",
 
 
 # ---------------------------------------------------------------------------
-# Base class — shared setup
+# Base class - shared setup
 # ---------------------------------------------------------------------------
 
 class CommuneDetailViewBaseTest(TestCase):
@@ -128,7 +128,7 @@ class CommuneDetailViewBaseTest(TestCase):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 1 — Access Control
+# Test Group 1 - Access Control
 # ---------------------------------------------------------------------------
 
 class CommuneDetailViewAccessTest(CommuneDetailViewBaseTest):
@@ -146,7 +146,7 @@ class CommuneDetailViewAccessTest(CommuneDetailViewBaseTest):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 2 — Population Context
+# Test Group 2 - Population Context
 # ---------------------------------------------------------------------------
 
 class CommuneDetailViewPopulationTest(CommuneDetailViewBaseTest):
@@ -165,7 +165,7 @@ class CommuneDetailViewPopulationTest(CommuneDetailViewBaseTest):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 3 — Carousel Images
+# Test Group 3 - Carousel Images
 # ---------------------------------------------------------------------------
 
 class CommuneDetailViewCarouselTest(CommuneDetailViewBaseTest):
@@ -189,7 +189,7 @@ class CommuneDetailViewCarouselTest(CommuneDetailViewBaseTest):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 4 — HTMX Cart
+# Test Group 4 - HTMX Cart
 # ---------------------------------------------------------------------------
 
 class CommuneDetailViewCartTest(CommuneDetailViewBaseTest):
@@ -216,7 +216,7 @@ class CommuneDetailViewCartTest(CommuneDetailViewBaseTest):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 5 — Priorities and Annotations
+# Test Group 5 - Priorities and Annotations
 # ---------------------------------------------------------------------------
 
 class CommuneDetailViewPrioritiesTest(CommuneDetailViewBaseTest):
@@ -240,7 +240,7 @@ class CommuneDetailViewPrioritiesTest(CommuneDetailViewBaseTest):
         self.assertIn(inv2.id, p_ids)
         
 # ---------------------------------------------------------------------------
-# Test Group 6 — Per Capita Annotations
+# Test Group 6 - Per Capita Annotations
 # ---------------------------------------------------------------------------
 
 class CommuneDetailViewPerCapitaTest(CommuneDetailViewBaseTest):

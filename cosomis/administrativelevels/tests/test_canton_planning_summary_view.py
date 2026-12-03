@@ -68,7 +68,7 @@ def _make_task(activity, name, status=Task.NOT_STARTED, order=None):
 
 
 # ---------------------------------------------------------------------------
-# Base class — shared setup
+# Base class - shared setup
 # ---------------------------------------------------------------------------
 
 class CantonPlanningSummaryViewBaseTest(TestCase):
@@ -97,7 +97,7 @@ class CantonPlanningSummaryViewBaseTest(TestCase):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 1 — HTTP / access control
+# Test Group 1 - HTTP / access control
 # ---------------------------------------------------------------------------
 
 class CantonPlanningSummaryViewAccessTest(CantonPlanningSummaryViewBaseTest):
@@ -124,7 +124,7 @@ class CantonPlanningSummaryViewAccessTest(CantonPlanningSummaryViewBaseTest):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 2 — Planning Summary Context
+# Test Group 2 - Planning Summary Context
 # ---------------------------------------------------------------------------
 
 class CantonPlanningSummaryViewContextTest(CantonPlanningSummaryViewBaseTest):

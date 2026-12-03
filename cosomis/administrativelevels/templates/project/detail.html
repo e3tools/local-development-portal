@@ -438,9 +438,9 @@
                 const lngLat = [parseFloat(inv.longitude), parseFloat(inv.latitude)];
                 bounds.extend(lngLat);
 
-                var sectorLabel = inv.sector__name || inv.sector__category__name || '—';
+                var sectorLabel = inv.sector__name || inv.sector__category__name || '-';
                 var statusLabels = {'NF':'{% translate "Not funded" %}','P':'{% translate "In progress" %}','A':'{% translate "Approved" %}','C':'{% translate "Completed" %}'};
-                var statusDisplay = statusLabels[inv.project_status] || inv.project_status || '—';
+                var statusDisplay = statusLabels[inv.project_status] || inv.project_status || '-';
                 var rate = inv.physical_execution_rate || 0;
 
                 // Breadcrumb hiérarchie

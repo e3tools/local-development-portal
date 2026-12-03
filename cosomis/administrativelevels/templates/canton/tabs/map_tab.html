@@ -134,7 +134,7 @@
 {% comment %}
 canton_map.js needs the mapboxgl global. This tab is loaded async via htmx
 (hx-trigger="load"), so it cannot assume the Climate tab's own mapbox-gl.js
-include elsewhere on the page has finished loading by the time this runs —
+include elsewhere on the page has finished loading by the time this runs -
 on a slow connection canton_map.js would crash on `mapboxgl.accessToken`
 and the map would never render. Load the library ourselves, skipping it
 if some other tab already provided it, then load canton_map.js only once

@@ -129,7 +129,7 @@
                     {% translate 'Country-wide snapshot' %}
                 </span>
                 <h1>{% translate 'CDD Process Funnel' %}</h1>
-                <p>{% translate 'How villages progress through the Community-Driven Development pipeline — from initial engagement to delivered infrastructure. Click any stage to drill into the villages.' %}</p>
+                <p>{% translate 'How villages progress through the Community-Driven Development pipeline - from initial engagement to delivered infrastructure. Click any stage to drill into the villages.' %}</p>
             </div>
             <div class="text-right">
                 {% translate 'recently' as updated_fallback %}
@@ -223,7 +223,7 @@
                            hx-indicator="#drilldown-indicator"
                            hx-on:click="document.querySelectorAll('.funnel-stage, .stage-row').forEach(el => el.classList.remove('active')); this.classList.add('active'); document.querySelector('.stage-row[data-stage=\'{{ stage.key }}\']')?.classList.add('active');">
                             <polygon points="{{ stage.polygon_points }}" fill="url(#grad-{{ stage.key }})"/>
-                            <title>{{ stage.label }} — {{ stage.count|intcomma }} {% translate 'villages' %} ({{ stage.pct_of_total }}%)</title>
+                            <title>{{ stage.label }} - {{ stage.count|intcomma }} {% translate 'villages' %} ({{ stage.pct_of_total }}%)</title>
                             {% if stage.width_mid >= 220 %}
                                 <text class="funnel-count" x="50%" y="{{ stage.label_y|add:-4 }}" text-anchor="middle">{{ stage.count|intcomma }}</text>
                                 <text class="funnel-label" x="50%" y="{{ stage.label_y|add:16 }}" text-anchor="middle">{{ stage.label }}</text>
@@ -312,7 +312,7 @@
             <div class="dist-card">
                 <div class="dist-head">
                     <div>
-                        <h3 class="dist-title">{% translate 'Planning tasks — by status' %}</h3>
+                        <h3 class="dist-title">{% translate 'Planning tasks - by status' %}</h3>
                         <div class="dist-subtitle">{% translate 'Across all CDD phases & activities' %}</div>
                     </div>
                     <div class="dist-subtitle">{{ task_chart.total|intcomma }} {% translate 'tasks' %}</div>
@@ -340,7 +340,7 @@
             <div class="dist-card">
                 <div class="dist-head">
                     <div>
-                        <h3 class="dist-title">{% translate 'Investments — by project status' %}</h3>
+                        <h3 class="dist-title">{% translate 'Investments - by project status' %}</h3>
                         <div class="dist-subtitle">{% translate 'Pipeline of community investments' %}</div>
                     </div>
                     <div class="dist-subtitle">{{ investment_chart.total|intcomma }} {% translate 'investments' %}</div>

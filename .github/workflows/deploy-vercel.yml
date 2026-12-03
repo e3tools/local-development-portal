@@ -151,7 +151,7 @@ jobs:
           node-version: 22
 
       # `vercel build` runs the Python builder locally on the runner, and that
-      # builder resolves and installs requirements.txt with uv — it aborts
+      # builder resolves and installs requirements.txt with uv - it aborts
       # with "uv is required but was not found in PATH" otherwise. Python
       # 3.12 matches .python-version.
       - uses: actions/setup-python@v5

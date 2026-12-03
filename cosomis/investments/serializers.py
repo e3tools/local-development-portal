@@ -78,7 +78,7 @@ class InvestmentSerializer(serializers.ModelSerializer):
         if parent.type == AdministrativeLevel.COMMUNE:
             parent = obj.administrative_level
         if parent is None:
-            return format_html('<span class="inv-muted">—</span>')
+            return format_html('<span class="inv-muted">-</span>')
         url = reverse('administrativelevels:canton_detail', args=[parent.id])
         return format_html(
             '<a class="inv-link inv-place" href="{}" target="_blank">{}</a>',
@@ -90,7 +90,7 @@ class InvestmentSerializer(serializers.ModelSerializer):
         if node.type == AdministrativeLevel.PREFECTURE:
             node = _safe_parent_chain(obj.administrative_level, 1)
         if node is None:
-            return format_html('<span class="inv-muted">—</span>')
+            return format_html('<span class="inv-muted">-</span>')
         return format_html('<span class="inv-place">{}</span>', node.name)
 
     def get_administrative_level__parent__parent__parent__name(self, obj):
@@ -98,7 +98,7 @@ class InvestmentSerializer(serializers.ModelSerializer):
         if node.type == AdministrativeLevel.REGION:
             node = _safe_parent_chain(obj.administrative_level, 2)
         if node is None:
-            return format_html('<span class="inv-muted">—</span>')
+            return format_html('<span class="inv-muted">-</span>')
         return format_html('<span class="inv-place">{}</span>', node.name)
 
     def get_population_priority(self, obj):
@@ -113,7 +113,7 @@ class InvestmentSerializer(serializers.ModelSerializer):
         if obj.endorsed_by_pastoralist:
             chips.append(('ME', _('Pastoralists')))
         if not chips:
-            return format_html('<span class="inv-muted">—</span>')
+            return format_html('<span class="inv-muted">-</span>')
         spans = format_html_join(
             '',
             '<span class="inv-endorse-chip inv-endorse-{0}" title="{1}">{0}</span>',
@@ -135,7 +135,7 @@ class InvestmentSerializer(serializers.ModelSerializer):
     def get_ranking(self, obj):
         rank = obj.ranking
         if rank is None:
-            return format_html('<span class="inv-rank-badge inv-rank-none">—</span>')
+            return format_html('<span class="inv-rank-badge inv-rank-none">-</span>')
         cls_map = {1: 'inv-rank-1', 2: 'inv-rank-2', 3: 'inv-rank-3'}
         cls = cls_map.get(int(rank), 'inv-rank-other')
         return format_html(
@@ -149,7 +149,7 @@ class InvestmentSerializer(serializers.ModelSerializer):
     def get_rejection_history(self, obj):
         rejection = obj.get_last_rejection()
         if not rejection:
-            return format_html('<span class="inv-muted">—</span>')
+            return format_html('<span class="inv-muted">-</span>')
         organization = rejection['organization'] or _('Unknown organization')
         reason = rejection['reason'] or _('No reason provided')
         return format_html(
@@ -162,7 +162,7 @@ class InvestmentSerializer(serializers.ModelSerializer):
         adm_type = self.get_administrative_level__type(obj)
         priority_sources = self.get_projects_priority_came_from(obj)
         pill = format_html(
-            '<span class="inv-source-pill">{}</span>', adm_type or '—'
+            '<span class="inv-source-pill">{}</span>', adm_type or '-'
         )
         if priority_sources:
             return format_html(

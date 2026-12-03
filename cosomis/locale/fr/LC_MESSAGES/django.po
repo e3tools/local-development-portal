@@ -141,10 +141,10 @@ msgstr "Fichier XLSX"
 
 msgid ""
 "This file could not be read as an Excel (.xlsx) workbook. Make sure you "
-"upload the .xlsx template — not a CSV or an older .xls file."
+"upload the .xlsx template - not a CSV or an older .xls file."
 msgstr ""
 "Ce fichier n'a pas pu être lu comme un classeur Excel (.xlsx). Assurez-vous "
-"de téléverser le modèle .xlsx — et non un CSV ou un ancien fichier .xls."
+"de téléverser le modèle .xlsx - et non un CSV ou un ancien fichier .xls."
 
 #, python-format
 msgid ""
@@ -2859,10 +2859,10 @@ msgid "Unspecified"
 msgstr "Non spécifié"
 
 msgid ""
-"This stage no longer exists. It may have been renamed or removed — please "
+"This stage no longer exists. It may have been renamed or removed - please "
 "reload the funnel."
 msgstr ""
-"Ce stade n’existe plus. Il a peut‑être été renommé ou supprimé — veuillez "
+"Ce stade n’existe plus. Il a peut‑être été renommé ou supprimé - veuillez "
 "recharger l’entonnoir."
 
 #: .\cdd_funnel\templates\_stage_villages.html:6
@@ -2890,8 +2890,8 @@ msgid "CDD Process Funnel"
 msgstr "Entonnoir du processus DCC"
 
 #: .\cdd_funnel\templates\cdd_funnel.html:132
-msgid "How villages progress through the Community-Driven Development pipeline — from initial engagement to delivered infrastructure. Click any stage to drill into the villages."
-msgstr "Comment les villages progressent dans le pipeline du Développement Communautaire — de l’engagement initial à la livraison des infrastructures. Cliquez sur une étape pour explorer les villages."
+msgid "How villages progress through the Community-Driven Development pipeline - from initial engagement to delivered infrastructure. Click any stage to drill into the villages."
+msgstr "Comment les villages progressent dans le pipeline du Développement Communautaire - de l’engagement initial à la livraison des infrastructures. Cliquez sur une étape pour explorer les villages."
 
 msgid "recently"
 msgstr "récemment"
@@ -2972,8 +2972,8 @@ msgid "Click any funnel band or stage card above to swap this list."
 msgstr "Cliquez sur une bande de l’entonnoir ou une carte d’étape ci‑dessus pour remplacer cette liste."
 
 #: .\cdd_funnel\templates\cdd_funnel.html:302
-msgid "Planning tasks — by status"
-msgstr "Tâches de planification — par statut"
+msgid "Planning tasks - by status"
+msgstr "Tâches de planification - par statut"
 
 #: .\cdd_funnel\templates\cdd_funnel.html:303
 msgid "Across all CDD phases & activities"
@@ -2984,8 +2984,8 @@ msgid "No task data yet."
 msgstr "Aucune donnée de tâche pour le moment."
 
 #: .\cdd_funnel\templates\cdd_funnel.html:330
-msgid "Investments — by project status"
-msgstr "Investissements — par statut du projet"
+msgid "Investments - by project status"
+msgstr "Investissements - par statut du projet"
 
 #: .\cdd_funnel\templates\cdd_funnel.html:331
 msgid "Pipeline of community investments"
@@ -3187,8 +3187,8 @@ msgstr "Fil d'Ariane"
 msgid "Home"
 msgstr "Accueil"
 
-msgid "Network error — please check your connection and try again."
-msgstr "Erreur réseau — veuillez vérifier votre connexion et réessayer."
+msgid "Network error - please check your connection and try again."
+msgstr "Erreur réseau - veuillez vérifier votre connexion et réessayer."
 
 msgid "Your session has expired. Please reload the page and sign in again."
 msgstr ""
@@ -3944,8 +3944,8 @@ msgid "Previously rejected"
 msgstr "Déjà rejeté"
 
 #: .\investments\templates\investments\anomalies.html:83
-msgid "Data quality checks on synchronized data (Investment / GroupInvestment). Corrections here are manual and permanent — deleting an item cannot be undone."
-msgstr "Contrôles qualité sur les données synchronisées (Investment / GroupInvestment). Les corrections ici sont manuelles et définitives — supprimer un élément est irréversible."
+msgid "Data quality checks on synchronized data (Investment / GroupInvestment). Corrections here are manual and permanent - deleting an item cannot be undone."
+msgstr "Contrôles qualité sur les données synchronisées (Investment / GroupInvestment). Les corrections ici sont manuelles et définitives - supprimer un élément est irréversible."
 
 #: .\investments\templates\investments\anomalies.html:88
 msgid "Anomaly categories"
@@ -4987,8 +4987,8 @@ msgid "Sort by any column by clicking its header; use “Show … registers” t
 msgstr "Triez par n’importe quelle colonne en cliquant sur son en‑tête ; utilisez « Afficher … enregistrements » pour modifier la taille de page."
 
 #: .\investments\templates\investments\list.html:1245
-msgid "Village, canton, commune and prefecture names are clickable — they open the corresponding profile in a new tab."
-msgstr "Les noms de village, canton, commune et préfecture sont cliquables — ils ouvrent le profil correspondant dans un nouvel onglet."
+msgid "Village, canton, commune and prefecture names are clickable - they open the corresponding profile in a new tab."
+msgstr "Les noms de village, canton, commune et préfecture sont cliquables - ils ouvrent le profil correspondant dans un nouvel onglet."
 
 #: .\investments\templates\investments\list.html:1246
 msgid "When you are happy with your selection, click the “Add to Cart” button above to fund the chosen investments."

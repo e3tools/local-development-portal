@@ -1,4 +1,4 @@
-# UX Hardening Sprint — Improvements Report
+# UX Hardening Sprint - Improvements Report
 
 **Project:** COSOMIS Local Development Portal
 **Branch:** `ux-improvements`
@@ -9,7 +9,7 @@
 
 ## Executive summary
 
-We completed a full UX hardening sprint on the COSOMIS portal — the web
+We completed a full UX hardening sprint on the COSOMIS portal - the web
 application used to manage community-driven development data across the **Togo**
 and **Benin** country programmes. The work began with a structured, code-level
 audit of every major screen and closed the issues it surfaced through **19
@@ -44,7 +44,7 @@ trustworthy to use, more accessible, and visually consistent.
 
 ## Why this work mattered
 
-The pre-sprint audit found the app was functional but had five consistent gaps —
+The pre-sprint audit found the app was functional but had five consistent gaps -
 each one a moment where the interface quietly failed the user:
 
 1. **Feedback was missing when users most needed it.** Form submits showed no
@@ -60,7 +60,7 @@ each one a moment where the interface quietly failed the user:
    labels, focus was hard to see, and the layout had effectively one mobile
    breakpoint.
 
-These are exactly the issues that erode user trust in an operational tool —
+These are exactly the issues that erode user trust in an operational tool -
 people double-submit forms, miss budget warnings, or assume the system is down
 when it is merely empty.
 
@@ -68,7 +68,7 @@ when it is merely empty.
 
 ## What we delivered
 
-### Sprint 1 — High-severity feedback & foundations
+### Sprint 1 - High-severity feedback & foundations
 
 The riskiest, highest-visibility issues plus the reusable building blocks the
 rest of the sprint depends on.
@@ -80,10 +80,10 @@ rest of the sprint depends on.
 | S3 | **Budget overflow & live cart totals** | "Not enough funds" is now unmissable and blocks submission; the cart's funding total updates live as items change. Users can no longer believe a package submitted when it didn't. |
 | S4 | **Investments filter loading state** | Filtering the investments list now shows loading feedback, so the stat cards never display stale numbers from the previous filter. |
 | S5 | **Admin-level detail resilience** | Broken carousel images fall back gracefully, and external grievance-data (GRM) failures now show a clear message instead of an empty section. |
-| S6 | **Shared empty-state component** *(foundation)* | One reusable "nothing here yet" card — icon, message, optional call-to-action — replacing blank tables that read as broken. |
+| S6 | **Shared empty-state component** *(foundation)* | One reusable "nothing here yet" card - icon, message, optional call-to-action - replacing blank tables that read as broken. |
 | S19 | **Unified green brand identity** *(foundation)* | Replaced ~89 hard-coded indigo color values with a single set of brand tokens repointed to the Benin green palette, with accessible (AA-contrast) green-on-white text. The platform now looks like one product. |
 
-### Sprint 2 — Applying the foundations & closing admin-level gaps
+### Sprint 2 - Applying the foundations & closing admin-level gaps
 
 | # | Improvement | User-facing impact |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ rest of the sprint depends on.
 | S11 | **Project list search & pagination** | Search now works on Enter (was a dead button) and long project lists paginate. |
 | S12 | **Project detail & bulk-upload feedback** | Investment-update submits show progress; bulk uploads validate files client-side, show progress, surface clearer error causes, and present a post-import summary. |
 
-### Sprint 3 — Accessibility, mobile, internationalisation & cleanup
+### Sprint 3 - Accessibility, mobile, internationalisation & cleanup
 
 | # | Improvement | User-facing impact |
 | --- | --- | --- |
@@ -110,15 +110,15 @@ rest of the sprint depends on.
 ## Four reusable foundations (the lasting value)
 
 Beyond the individual fixes, the sprint established **four shared conventions**
-that every future feature inherits — so this quality level is now the default,
+that every future feature inherits - so this quality level is now the default,
 not a one-off:
 
-1. **Empty-state component** — a single include for every "no results" screen.
-2. **Toast / error layer** — one accessible, consistent way to report success
+1. **Empty-state component** - a single include for every "no results" screen.
+2. **Toast / error layer** - one accessible, consistent way to report success
    and failure, available app-wide.
-3. **Loading-skeleton pattern** — a standard for showing progress (skeleton
+3. **Loading-skeleton pattern** - a standard for showing progress (skeleton
    while loading, real value on success, a clear marker on error).
-4. **Brand color tokens** — colors defined once and reused, so rebranding or
+4. **Brand color tokens** - colors defined once and reused, so rebranding or
    theming is a token change, not a hunt through 89 files.
 
 ---
@@ -126,7 +126,7 @@ not a one-off:
 ## Quality & verification
 
 This sprint deliberately guarded against the regression pattern that has
-historically affected this codebase — UI logic that works on one country's data
+historically affected this codebase - UI logic that works on one country's data
 but breaks on the other because the underlying vocabulary differs. Every
 admin-level change uses position-in-hierarchy logic rather than hard-coded
 labels, and was checked against both datasets.
@@ -144,7 +144,7 @@ labels, and was checked against both datasets.
 
 ### Honest delivery notes
 
-A few planned items were adjusted once we reached the code — documented rather
+A few planned items were adjusted once we reached the code - documented rather
 than silently dropped:
 
 - **S15:** Two of the planned translation fixes were already handled in S7, so
@@ -152,7 +152,7 @@ than silently dropped:
 - **S17:** Priority lists already paginate in the browser, so adding
   server-side pagination would have conflicted; we added a loading state to the
   existing Apply-button filter instead of a debounce.
-- **S18:** The CSRF audit confirmed the targeted form was already protected — no
+- **S18:** The CSRF audit confirmed the targeted form was already protected - no
   change was needed, which is the right outcome for a security check.
 
 ---

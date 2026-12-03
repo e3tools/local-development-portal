@@ -192,7 +192,7 @@ def _docx_hyperlink(paragraph, text, url):
     text_el.set(qn("xml:space"), "preserve")
     run.append(text_el)
     hyperlink.append(run)
-    paragraph._p.append(hyperlink)  # noqa: SLF001 — the documented way to append raw XML
+    paragraph._p.append(hyperlink)  # noqa: SLF001 - the documented way to append raw XML
 
 
 # -- PDF --------------------------------------------------------------------

@@ -102,7 +102,7 @@ class BulkUploadInvestmentsForm(forms.Form):
         except Exception:
             raise ValidationError(_(
                 "This file could not be read as an Excel (.xlsx) workbook. "
-                "Make sure you upload the .xlsx template — not a CSV or an older .xls file."
+                "Make sure you upload the .xlsx template - not a CSV or an older .xls file."
             ))
         return uploaded_file
 
@@ -200,7 +200,7 @@ class AdministrativeLevelForm(forms.ModelForm):
 
 # SearchVillages
 class VillageSearchForm(forms.Form):
-    # Top-level (root) entities — identified by absence of a parent rather than by
+    # Top-level (root) entities - identified by absence of a parent rather than by
     # the localized `type` string, so the form works regardless of whether the
     # dataset labels its root as "Region" (Togo) or "country" (Benin), etc.
     region = forms.ModelChoiceField(

@@ -69,7 +69,7 @@ def _make_investment(village, title, status=Investment.NOT_FUNDED, ranking=1, se
 
 
 # ---------------------------------------------------------------------------
-# Base class — shared setup
+# Base class - shared setup
 # ---------------------------------------------------------------------------
 
 class CantonMapViewBaseTest(TestCase):
@@ -104,7 +104,7 @@ class CantonMapViewBaseTest(TestCase):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 1 — HTTP / access control
+# Test Group 1 - HTTP / access control
 # ---------------------------------------------------------------------------
 
 class CantonMapViewAccessTest(CantonMapViewBaseTest):
@@ -131,7 +131,7 @@ class CantonMapViewAccessTest(CantonMapViewBaseTest):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 2 — Map Context
+# Test Group 2 - Map Context
 # ---------------------------------------------------------------------------
 
 class CantonMapViewContextTest(CantonMapViewBaseTest):

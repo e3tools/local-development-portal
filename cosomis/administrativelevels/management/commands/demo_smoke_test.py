@@ -1,8 +1,8 @@
 """Request every major portal page and fail if any of them errors.
 
 The demo deployment has no test suite standing between a bad commit and a
-live URL, so this walks the real view stack — templates, context processors,
-template tags and all — against whatever is in the database and reports the
+live URL, so this walks the real view stack - templates, context processors,
+template tags and all - against whatever is in the database and reports the
 status code of each page. CI runs it after seeding; it is also the quickest
 way to check a deployment by hand:
 
@@ -93,7 +93,7 @@ class Command(BaseCommand):
             ("Assistant drawer", "/fr/assistant/panel/"),
         ]
 
-        # (name, url, session) — most pages are checked as the administrator.
+        # (name, url, session) - most pages are checked as the administrator.
         pages = [(name, url, client) for name, url in pages] + [
             ("Funding cart", "/fr/investments/cart", investor),
             ("User profile", "/fr/investments/profile", investor),

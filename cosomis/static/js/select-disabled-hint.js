@@ -2,11 +2,11 @@
  *
  * A cascading filter select is disabled until its parent level is chosen, but
  * nothing tells the user *why* it's greyed out. This helper surfaces that reason
- * as a tooltip + accessible label — and only while the select is actually
+ * as a tooltip + accessible label - and only while the select is actually
  * disabled, so an enabled select never carries a stale "choose X first" title.
  *
  * The message is supplied per-select via a `data-disabled-hint` attribute so the
- * string stays in the Django template ({% translate %}) — no user-facing copy
+ * string stays in the Django template ({% translate %}) - no user-facing copy
  * lives in this file. select2 renders its own container, so the hint is mirrored
  * there too; otherwise the tooltip would never show on the styled widget.
  *

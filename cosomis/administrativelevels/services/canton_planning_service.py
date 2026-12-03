@@ -2,7 +2,7 @@
 Canton Planning Cycle Service
 Encapsulates all aggregation logic for the canton planning cycle tab.
 
-All DB queries live here — never in views or templates.
+All DB queries live here - never in views or templates.
 Single Responsibility: build CantonPlanningSummary from a canton AdministrativeLevel.
 """
 import logging
@@ -309,7 +309,7 @@ class CantonPlanningService:
             # Real Phase rows: read prefetched activities/tasks in Python
             # (see _get_phase_status_optimized). phase.get_status() fires up
             # to 3 correlated EXISTS subqueries against the *entire* Task
-            # table per phase — with real canton-sized data (dozens of
+            # table per phase - with real canton-sized data (dozens of
             # villages x 4 phases) that's what was making this tab take
             # several seconds to load. Test doubles (plain MagicMock, no real
             # `activities` relation) still go through get_status() since
@@ -347,7 +347,7 @@ class CantonPlanningService:
         to 3 correlated EXISTS subqueries (each scanning the *entire* Task
         table via `tasks__id__in=Subquery(Task.objects.filter(status=X)...)`)
         per phase. Iterating phase.activities.all() is a no-op query when
-        prefetched (the normal case here) and at worst one query when not —
+        prefetched (the normal case here) and at worst one query when not -
         either way far cheaper than the subquery pattern, which is what made
         canton-sized cantons (dozens of villages x 4 phases) take seconds.
         """

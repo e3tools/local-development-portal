@@ -1,4 +1,4 @@
-# Demo deployment — Togo portal on Vercel + Neon
+# Demo deployment - Togo portal on Vercel + Neon
 
 The `developAgentic` branch deploys the Django portal as a public,
 fully-populated demo. Everything in it is fictional: village names are built
@@ -16,7 +16,7 @@ same seed always rebuilds exactly the same portal:
 | Regions | 3 (Savanes, Kara, Centrale) |
 | Prefectures / communes / cantons | 16 / 23 / 67 |
 | **Villages** | **336** |
-| **Local priorities** | **1 344 — exactly 4 ranked priorities per village** |
+| **Local priorities** | **1 344 - exactly 4 ranked priorities per village** |
 | Sub-projects | ~365, one per funded priority |
 | Photos | ~1 480, attached to villages and works |
 | Planning-cycle tasks | 5 712 (4 phases × 2 activities × 2–3 tasks per village) |
@@ -39,7 +39,7 @@ All share the password set by `--password` (default `DemoCOSO2026!`):
 | `coordonnateur@coso-demo.tg` | moderator |
 | `banque.mondiale@coso-demo.tg`, `pnud@coso-demo.tg`, `bad@coso-demo.tg`, `afd@coso-demo.tg`, `unicef@coso-demo.tg` | investors / partners |
 
-Moderators and investors see different modules — the cart, the profile page
+Moderators and investors see different modules - the cart, the profile page
 and the partner approvals are deliberately closed to moderators
 (`IsInvestorMixin`), so demo both roles.
 
@@ -51,7 +51,7 @@ page being read (it pushes the content on wide screens, overlays it below
 1200 px), it stays open across navigation, and "+" starts a new thread.
 The drawer body is fetched once on first open (`/fr/assistant/panel/`);
 `/fr/assistant/` only redirects to the home page with the drawer open.
-It is built as tool calling over typed query functions — the model
+It is built as tool calling over typed query functions - the model
 never sees the database, only what `assistant/tools.py` returns, and each of
 those functions applies the caller's rights (`assistant/scope.py`) exactly as
 the views do: partners get their own packages and their organisation's
@@ -87,7 +87,7 @@ is exercised only by real use.
 
 `api/index.py` exposes the Django WSGI app to Vercel's Python runtime, and
 `vercel.json` rewrites every path to it. Static files are served by WhiteNoise
-from inside the app — there is no nginx and no `collectstatic` step, so
+from inside the app - there is no nginx and no `collectstatic` step, so
 `WHITENOISE_USE_FINDERS` is enabled whenever `staticfiles/` was never built.
 Uploads fall back to Django's filesystem storage because no S3 bucket is
 configured; the demo's imagery is shipped as static files instead, and
@@ -100,16 +100,16 @@ The Python runtime is 3.12, which forced three dependency changes:
 
 ### Continuous deployment
 
-- `.github/workflows/ci.yml` — pull requests into `developAgentic`: migrate a
+- `.github/workflows/ci.yml` - pull requests into `developAgentic`: migrate a
   throwaway Postgres 16, seed it, and render every major page.
-- `.github/workflows/deploy-vercel.yml` — merges into `developAgentic`: the
+- `.github/workflows/deploy-vercel.yml` - merges into `developAgentic`: the
   same verification, then migrate Neon, then build and deploy through the
   Vercel CLI.
 
 Vercel's own Git integration is switched off (`github.enabled: false`) so this
 workflow is the only deploy path; otherwise every push would deploy twice.
 
-A merge **migrates but does not re-seed** — re-seeding would discard whatever
+A merge **migrates but does not re-seed** - re-seeding would discard whatever
 state the demo has accumulated. To rebuild the dataset, run the workflow
 manually (*Actions → Deploy demo to Vercel → Run workflow*) with **reseed**
 ticked.
@@ -129,7 +129,7 @@ it elsewhere.
    cat .vercel/project.json   # -> orgId and projectId
    ```
 
-2. Provision the database through the Vercel Marketplace — no separate Neon
+2. Provision the database through the Vercel Marketplace - no separate Neon
    account is needed, and the integration writes `DATABASE_URL` (plus the
    `POSTGRES_*`/`PG*` variants) into the project's Production environment:
 
@@ -138,7 +138,7 @@ it elsewhere.
    vercel env pull .vercel/.env.production.local --environment=production
    ```
 
-   The integration also drops agent-skill docs (`.agents/`, `.claude/skills/`,
+   The integration also drops agent-skill docs (`.agents/`, skill folders,
    `skills-lock.json`) into the directory; they are ignored and can be deleted.
 
 3. Set the remaining Vercel environment variables (Production):
@@ -193,9 +193,9 @@ Two things about the prebuilt flow are easy to trip over:
 
 ## Checking a deployment
 
-`python manage.py demo_smoke_test` signs in and requests every major page —
+`python manage.py demo_smoke_test` signs in and requests every major page -
 the investment catalogue, all five administrative-level profiles, the
-dashboards, the gallery, the CDD funnel and the admin — failing if any of them
+dashboards, the gallery, the CDD funnel and the admin - failing if any of them
 does not render. CI runs it on every pull request and every merge.
 
 ## Known gaps

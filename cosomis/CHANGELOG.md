@@ -3,7 +3,7 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased] — 2026-05-17
+## [Unreleased] - 2026-05-17
 
 ### Added
 
@@ -60,7 +60,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   keyboard, and the page behind it no longer scrolls while it is open.
 
 - **Breadcrumb tag (`adm_breadcrumb`) is name-agnostic.** Was looking up the
-  detail URL by `item.type` against the Togo English constants — every
+  detail URL by `item.type` against the Togo English constants - every
   ancestor link broke on the Benin dataset. Now maps each ancestor to one of
   five fixed routes (`region_detail` → `village_detail`) by position in the
   parent chain. Works for any dataset whose hierarchy uses different
@@ -85,7 +85,7 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - **Search page returned empty results on the Benin dataset.** The view
-  filtered `type="Village"` while the data stores `"village"` (lowercase) — 0
+  filtered `type="Village"` while the data stores `"village"` (lowercase) - 0
   matches. Fixed by switching to `type__iexact` in both list views.
 - **Cascading region dropdown was empty on Benin.** Same root cause in the
   `VillageSearchForm.region` queryset; switched to `parent__isnull=True`.

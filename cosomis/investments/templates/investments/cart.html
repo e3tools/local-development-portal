@@ -232,7 +232,7 @@
                             <td>{{ investment.administrative_level.parent.name }}</td>
                             <td>{{ investment.administrative_level.parent.parent.name }}</td>
                             <td>{{ investment.administrative_level.parent.parent.parent.name }}</td>
-                            <td>{{ investment.ranking|default:"—" }}</td>
+                            <td>{{ investment.ranking|default:"-" }}</td>
                             <td>
                                 {% if investment.endorsed_by_youth %}
                                 J,

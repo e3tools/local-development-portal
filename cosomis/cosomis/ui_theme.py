@@ -30,7 +30,7 @@ def _legacy_categorical(primary, primary_darker):
 
 
 BRAND_PALETTES = {
-    # PURS teal / gold / slate — same identity as the PURS showcase site
+    # PURS teal / gold / slate - same identity as the PURS showcase site
     # (SITE_VITRINE_PURS, static/website/css/purs-sobre.css).
     'purs': {
         'primary': '#076e66', 'primary_darker': '#044a42', 'primary_soft': '#e6f3f2',

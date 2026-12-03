@@ -119,7 +119,7 @@
         }
         .table-loading-overlay.is-active { display: block; }
 
-        /* Skeleton table inside the overlay — mimics the real columns */
+        /* Skeleton table inside the overlay - mimics the real columns */
         .skeleton-table-mock {
             width: 100%;
             padding: 0;
@@ -389,7 +389,7 @@
         /* Modern investments table look                                 */
         /* ------------------------------------------------------------- */
 
-        /* Wrap for the table — borderless / flat; the parent card already
+        /* Wrap for the table - borderless / flat; the parent card already
            provides the visual frame. Keep position:relative so the skeleton
            overlay anchors correctly. overflow-x:auto (not hidden) lets users
            scroll to reach columns the responsive "+" toggle didn't collapse. */
@@ -449,7 +449,7 @@
         .investments-table-stage table.table tbody tr { transition: background-color .12s ease; }
         .investments-table-stage table.table tbody tr:hover { background-color: #fafbff !important; }
 
-        /* Custom checkbox — sized so its centre lines up with the responsive chevron */
+        /* Custom checkbox - sized so its centre lines up with the responsive chevron */
         .inv-checkbox { position: relative; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; margin: 0; padding: 0; line-height: 0; }
         .inv-checkbox input[type="checkbox"] { position: absolute; opacity: 0; pointer-events: none; }
         .inv-checkbox span {
@@ -510,7 +510,7 @@
             text-overflow: ellipsis;
         }
 
-        /* Estimated cost — bold brand colour, right-aligned, tabular figures */
+        /* Estimated cost - bold brand colour, right-aligned, tabular figures */
         .inv-cost {
             display: inline-block;
             font-weight: 700;
@@ -552,7 +552,7 @@
             border-radius: 6px; font-size: 11px; font-weight: 700;
             letter-spacing: .03em; line-height: 1;
         }
-        /* Categorical chips — brand / terracotta / sand / deep-brand family
+        /* Categorical chips - brand / terracotta / sand / deep-brand family
            (no blue or magenta), kept distinguishable by hue + lightness. */
         .inv-endorse-J  { background: var(--brand-primary-soft); color: var(--brand-primary-darker); }  /* brand      */
         .inv-endorse-F  { background: var(--brand-accent-soft); color: var(--brand-accent-dark); }  /* terracotta */
@@ -1260,7 +1260,7 @@
                                 <li>{% translate 'Tick the box on the left of a row to add that investment to your cart. Use the header checkbox to select every result.' %}</li>
                                 <li>{% translate 'Click the indigo + button to expand a row and see any columns hidden on narrow screens.' %}</li>
                                 <li>{% translate 'Sort by any column by clicking its header; use “Show … registers” to change the page size.' %}</li>
-                                <li>{% translate 'Village, canton, commune and prefecture names are clickable — they open the corresponding profile in a new tab.' %}</li>
+                                <li>{% translate 'Village, canton, commune and prefecture names are clickable - they open the corresponding profile in a new tab.' %}</li>
                                 <li>{% translate 'When you are happy with your selection, click the “Add to Cart” button above to fund the chosen investments.' %}</li>
                             </ul>
                         </div>
@@ -1511,7 +1511,7 @@
                 $alert.remove();
                 return;
             }
-        } catch (e) { /* storage unavailable — show the alert as usual */ }
+        } catch (e) { /* storage unavailable - show the alert as usual */ }
         $alert.on('closed.bs.alert', function () {
             try { localStorage.setItem(key, '1'); } catch (e) { /* noop */ }
         });
@@ -1613,8 +1613,8 @@
                 }
             },
             error: function() {
-                $('.total-selected-villages-display, .total-selected-subprojects-display').text('—');
-                $('.total-selected-funding-display').text('—');
+                $('.total-selected-villages-display, .total-selected-subprojects-display').text('-');
+                $('.total-selected-funding-display').text('-');
             }
         })
     }
@@ -1644,8 +1644,8 @@
                 $('.total-subprojects-display').html(numeral(response.total_subprojects_display).format('0,0'));
             },
             error: function() {
-                $('.total-villages-display, .total-subprojects-display').text('—');
-                $('.total-funding-display').text('—');
+                $('.total-villages-display, .total-subprojects-display').text('-');
+                $('.total-funding-display').text('-');
             }
         })
     }

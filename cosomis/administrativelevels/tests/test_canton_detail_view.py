@@ -109,7 +109,7 @@ def _make_attachment(village, url="https://s3.example.com/photo.jpg",
 
 
 # ---------------------------------------------------------------------------
-# Base class — shared setup
+# Base class - shared setup
 # ---------------------------------------------------------------------------
 
 class CantonDetailViewBaseTest(TestCase):
@@ -148,7 +148,7 @@ class CantonDetailViewBaseTest(TestCase):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 1 — HTTP / access control
+# Test Group 1 - HTTP / access control
 # ---------------------------------------------------------------------------
 
 class CantonDetailViewAccessTest(CantonDetailViewBaseTest):
@@ -162,7 +162,7 @@ class CantonDetailViewAccessTest(CantonDetailViewBaseTest):
     def test_authenticated_user_gets_200(self):
         """An approved logged-in user should receive HTTP 200."""
         self._login()
-        # Package.objects.get_active_cart creates a Package — mock to avoid side effects
+        # Package.objects.get_active_cart creates a Package - mock to avoid side effects
         with patch('investments.models.PackageQuerySet.get_active_cart') as mock_cart:
             mock_cart.return_value = MagicMock(
                 funded_investments=MagicMock(all=lambda: [])
@@ -193,7 +193,7 @@ class CantonDetailViewAccessTest(CantonDetailViewBaseTest):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 2 — Population card
+# Test Group 2 - Population card
 # ---------------------------------------------------------------------------
 
 class CantonDetailViewPopulationContextTest(CantonDetailViewBaseTest):
@@ -264,7 +264,7 @@ class CantonDetailViewPopulationContextTest(CantonDetailViewBaseTest):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 3 — Villages Summary card
+# Test Group 3 - Villages Summary card
 # ---------------------------------------------------------------------------
 
 class CantonDetailViewVillagesSummaryContextTest(CantonDetailViewBaseTest):
@@ -325,7 +325,7 @@ class CantonDetailViewVillagesSummaryContextTest(CantonDetailViewBaseTest):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 4 — Carousel images
+# Test Group 4 - Carousel images
 # ---------------------------------------------------------------------------
 
 class CantonDetailViewCarouselContextTest(CantonDetailViewBaseTest):
@@ -398,7 +398,7 @@ class CantonDetailViewCarouselContextTest(CantonDetailViewBaseTest):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 5 — Template rendering (smoke tests)
+# Test Group 5 - Template rendering (smoke tests)
 # ---------------------------------------------------------------------------
 
 class CantonDetailViewTemplateRenderingTest(CantonDetailViewBaseTest):
@@ -448,7 +448,7 @@ class CantonDetailViewTemplateRenderingTest(CantonDetailViewBaseTest):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 6 — Annotated fields (funding_order, total_beneficiaries)
+# Test Group 6 - Annotated fields (funding_order, total_beneficiaries)
 # ---------------------------------------------------------------------------
 
 class CantonDetailViewAnnotationTest(CantonDetailViewBaseTest):
@@ -512,7 +512,7 @@ class CantonDetailViewAnnotationTest(CantonDetailViewBaseTest):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 7 — Cart HTMX logic in CommuneDetailView
+# Test Group 7 - Cart HTMX logic in CommuneDetailView
 # ---------------------------------------------------------------------------
 
 class CommuneDetailViewCartTest(TestCase):

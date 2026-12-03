@@ -512,7 +512,7 @@
         const sectorColors = {};
         let allSubprojects = [];
         // Pins are rendered as a single clustered GeoJSON layer (GPU) instead of
-        // thousands of DOM markers — see initializeMap() / updateMap().
+        // thousands of DOM markers - see initializeMap() / updateMap().
         let subprojectsLayerReady = false;
         let pendingSubprojectData = null;
         let subprojectsById = {};
@@ -779,9 +779,9 @@
                 }
             });
 
-            const sectorLabel = subproject.sector__name || subproject.sector__category__name || '—';
+            const sectorLabel = subproject.sector__name || subproject.sector__category__name || '-';
             const statusLabels = {'NF':'{% translate "Not funded" %}','P':'{% translate "In progress" %}','A':'{% translate "Approved" %}','C':'{% translate "Completed" %}'};
-            const statusDisplay = statusLabels[subproject.project_status] || subproject.project_status || '—';
+            const statusDisplay = statusLabels[subproject.project_status] || subproject.project_status || '-';
             const rate = subproject.physical_execution_rate || 0;
 
             return (

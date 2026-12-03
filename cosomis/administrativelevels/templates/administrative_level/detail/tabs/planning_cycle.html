@@ -1,8 +1,8 @@
 {% load static i18n humanize custom_tags %}
 
 {% comment %}
-    CDD planning-cycle (redesigned). Three nested levels of work — Phases >
-    Activities > Tasks — surfaced as a progress-aware journey:
+    CDD planning-cycle (redesigned). Three nested levels of work - Phases >
+    Activities > Tasks - surfaced as a progress-aware journey:
       • an overview header with an overall completion ring + roll-up counts,
       • a horizontal phase stepper you click to move through the cycle,
       • per-phase activity accordions whose tasks open the existing detail modal.
@@ -16,7 +16,7 @@
 
 <style>
     .cdd-cycle {
-        /* Brand palette — follows settings.UI_COLOR via the --brand-* tokens
+        /* Brand palette - follows settings.UI_COLOR via the --brand-* tokens
            (static/css/custom.css). */
         --cdd-done: var(--brand-primary);
         --cdd-done-soft: var(--brand-primary-soft);
@@ -452,7 +452,7 @@
                 var activities = Array.prototype.slice.call(panel.querySelectorAll('.cdd-activity'));
                 if (!activities.length) return;
                 // Open the activity that needs attention first, else the one in
-                // progress, else the first — so the user lands on "what's next".
+                // progress, else the first - so the user lands on "what's next".
                 var focus = activities.filter(function (a) { return a.dataset.cddActivityStatus === 'error'; })[0]
                     || activities.filter(function (a) { return a.dataset.cddActivityStatus === 'in-progress'; })[0]
                     || activities[0];

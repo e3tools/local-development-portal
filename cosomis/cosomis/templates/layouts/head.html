@@ -15,8 +15,8 @@
 <title>{{ title }}</title>
 <script>
     // Resolved value of a theme token from static/css/custom.css (e.g.
-    // brandColor('--brand-primary')), for canvas drawings — Mapbox paint,
-    // charts — that cannot use var(). Call it after the stylesheets load.
+    // brandColor('--brand-primary')), for canvas drawings - Mapbox paint,
+    // charts - that cannot use var(). Call it after the stylesheets load.
     window.brandColor = function (name, fallback) {
         var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
         return value || fallback;

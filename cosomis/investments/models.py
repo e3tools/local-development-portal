@@ -40,7 +40,7 @@ class GroupInvestment(BaseModel):
     title = models.CharField(max_length=255)
     description = models.TextField(null=True, blank=True)
     # Canton auquel appartient le marché (résolu depuis nomDuMarcheLePlusImportant,
-    # ou à défaut lieuDuMarcheLePlusImportant — voir priorities_sync_helpers.py).
+    # ou à défaut lieuDuMarcheLePlusImportant - voir priorities_sync_helpers.py).
     administrative_level = models.ForeignKey(
         AdministrativeLevel, on_delete=models.SET_NULL, null=True, blank=True,
         related_name="group_investments",
@@ -165,7 +165,7 @@ class Investment(BaseModel): # Investment module
         AdministrativeLevel, blank=True, related_name="co_investments"
     )
     # Date de la donnée de terrain (last_updated_moment/last_updated du document)
-    # la plus récente déjà appliquée à cet Investment — voir sync_investment_data().
+    # la plus récente déjà appliquée à cet Investment - voir sync_investment_data().
     last_sync = models.DateTimeField(null=True, blank=True)
 
     def get_projects_priority_came_from(self, join_on_chain=True):
@@ -179,7 +179,7 @@ class Investment(BaseModel): # Investment module
         """Most recent rejected package claim on this investment (organization + reason).
 
         Only relevant while the investment is available again (no current
-        funded_by) — an investment currently claimed by a partner doesn't
+        funded_by) - an investment currently claimed by a partner doesn't
         need its past rejection history surfaced.
         """
         if self.funded_by_id is not None:
@@ -447,7 +447,7 @@ class Attachment(BaseModel):
 
             except Exception as s3_err:
                 logger.warning(
-                    "S3 upload failed for investment %s (%s: %s) — falling back to local storage.",
+                    "S3 upload failed for investment %s (%s: %s) - falling back to local storage.",
                     investment.id, type(s3_err).__name__, s3_err
                 )
         else:

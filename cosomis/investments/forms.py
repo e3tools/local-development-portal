@@ -148,7 +148,7 @@ class GroupInvestmentAnomalyEditForm(forms.ModelForm):
 class InvestmentAnomalyEditForm(forms.ModelForm):
     """Used from the anomalies report to correct an Investment's own fields
     (location, classification, status...). Sync-managed bookkeeping fields
-    (no_sql_id, imported_project_id, last_sync, came_from) are left out —
+    (no_sql_id, imported_project_id, last_sync, came_from) are left out -
     they're overwritten by the next sync and editing them locally wouldn't
     stick."""
 

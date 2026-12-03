@@ -2,7 +2,7 @@
 canton_map_service.py
 ---------------------
 Service that computes the geographic data required by the Canton Profile Map tab.
-All aggregation lives here — never in views or templates (hexagonal architecture).
+All aggregation lives here - never in views or templates (hexagonal architecture).
 
 Color strategy
 ~~~~~~~~~~~~~~~
@@ -25,7 +25,7 @@ from investments.models import Investment
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
-# Color palette — assigned round-robin to category names as encountered.
+# Color palette - assigned round-robin to category names as encountered.
 # ---------------------------------------------------------------------------
 # Categorical and status colours follow settings.UI_COLOR (cosomis.ui_theme):
 # ten distinguishable on-brand colours, and the theme's status colours for the
@@ -151,7 +151,7 @@ class CantonMapService:
                     "phases",
                     # select_related/only("project__name") so CantonPlanningService's
                     # per-village project dedup (a village can run one cycle per
-                    # project — see Phase.project) doesn't N+1 on phase.project.name.
+                    # project - see Phase.project) doesn't N+1 on phase.project.name.
                     queryset=Phase.objects.select_related("project").prefetch_related(
                         Prefetch(
                             "activities__tasks",
@@ -268,7 +268,7 @@ class CantonMapService:
     def _build_subprojects_list(
             self, villages: list[AdministrativeLevel]
     ) -> list[dict[str, Any]]:
-        """Flat list of all investments — feeds the sidebar and subprojects layer."""
+        """Flat list of all investments - feeds the sidebar and subprojects layer."""
         result = []
         for village in villages:
             # Determine top priority rank for this village to highlight in UI

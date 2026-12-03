@@ -32,7 +32,7 @@ def adm_breadcrumb(adm_level):
     """
     Generate a clickable breadcrumb for an administrative level by walking
     the parent chain. Routes are anchored at the ROOT (index 0 = region,
-    1 = prefecture, ...), not at the leaf — the current page may be any
+    1 = prefecture, ...), not at the leaf - the current page may be any
     level (commune, canton/arrondissement, village), so leaf-anchoring would
     misroute ancestors whenever the chain isn't exactly 5 deep. The `type`
     string is never consulted, so datasets that label levels differently
@@ -91,8 +91,8 @@ def adm_detail_url(level):
 # --- S16: navigation context (active sidebar item + section breadcrumb) -----
 # A "section" is a top-level sidebar destination plus the set of fully-qualified
 # view names ("app:name") whose pages belong to it. Matching on the namespaced
-# view_name (not the bare url_name) avoids cross-app collisions — both the
-# investments and administrativelevels apps expose a 'detail'/'profile' name —
+# view_name (not the bare url_name) avoids cross-app collisions - both the
+# investments and administrativelevels apps expose a 'detail'/'profile' name -
 # and lets detail / sub-pages keep their section highlighted (the §6.6 bug:
 # active detection compared url_name only and broke on partial matches).
 _NAV_SECTIONS = [

@@ -1,7 +1,7 @@
 {% load i18n humanize %}
 {% if unknown_stage %}
     <div class="drilldown-empty">
-        <p>{% translate 'This stage no longer exists. It may have been renamed or removed — please reload the funnel.' %}</p>
+        <p>{% translate 'This stage no longer exists. It may have been renamed or removed - please reload the funnel.' %}</p>
     </div>
 {% else %}
 <div class="drilldown-header">
@@ -22,7 +22,7 @@
         {% for village in page_obj.object_list %}
             <a class="village-chip"
                href="{% url 'administrativelevels:village_detail' village.id %}"
-               title="{{ village.name }}{% if village.parent %} — {{ village.parent.name }}{% endif %}">
+               title="{{ village.name }}{% if village.parent %} - {{ village.parent.name }}{% endif %}">
                 <span class="village-chip-name">{{ village.name }}</span>
                 {% if village.parent %}<span class="village-chip-parent">{{ village.parent.name }}</span>{% endif %}
             </a>

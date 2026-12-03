@@ -80,7 +80,7 @@
 {% block content %}
 <div class="container-fluid">
     <p class="text-muted mb-3">
-        {% blocktranslate %}Data quality checks on synchronized data (Investment / GroupInvestment). Corrections here are manual and permanent — deleting an item cannot be undone.{% endblocktranslate %}
+        {% blocktranslate %}Data quality checks on synchronized data (Investment / GroupInvestment). Corrections here are manual and permanent - deleting an item cannot be undone.{% endblocktranslate %}
     </p>
 
     <div class="card">
@@ -209,7 +209,7 @@
                                     {% for a, b, score in tab.page_obj %}
                                     <tr>
                                         <td class="anomaly-pair-side">
-                                            <b>{{ a.title }}</b>{{ a.administrative_level|default:"—" }}
+                                            <b>{{ a.title }}</b>{{ a.administrative_level|default:"-" }}
                                             <div class="anomaly-actions">
                                                 <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle="modal" data-target="#detail-{{ tab.key }}-a-{{ a.id }}">{% translate "Details" %}</button>
                                                 {% include 'investments/anomalies_edit_link.html' with model_key='groupinvestment' pk=a.pk current_path=current_path %}
@@ -217,7 +217,7 @@
                                             </div>
                                         </td>
                                         <td class="anomaly-pair-side">
-                                            <b>{{ b.title }}</b>{{ b.administrative_level|default:"—" }}
+                                            <b>{{ b.title }}</b>{{ b.administrative_level|default:"-" }}
                                             <div class="anomaly-actions">
                                                 <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle="modal" data-target="#detail-{{ tab.key }}-b-{{ b.id }}">{% translate "Details" %}</button>
                                                 {% include 'investments/anomalies_edit_link.html' with model_key='groupinvestment' pk=b.pk current_path=current_path %}
@@ -252,7 +252,7 @@
                                     {% for a, b, score in tab.page_obj %}
                                     <tr>
                                         <td class="anomaly-pair-side">
-                                            <b>{{ a.component.get_short_name }} {{ a.title }}{% if a.description %}. Desc : {{ a.description }}{% endif %}{% if a.funded_by %} [{% translate 'Funded by' %}: {{ a.funded_by.name }}{% if a.imported_project_id %} | {{ a.imported_project_id }}{% endif %}]{% endif %}</b>{{ a.administrative_level|default:"—" }}{% if a.came_from.all %} [{% for c_f in a.came_from.all %}{{ c_f.name }}{% if not forloop.last %}|{% endif %}{% endfor %}]{% endif %}
+                                            <b>{{ a.component.get_short_name }} {{ a.title }}{% if a.description %}. Desc : {{ a.description }}{% endif %}{% if a.funded_by %} [{% translate 'Funded by' %}: {{ a.funded_by.name }}{% if a.imported_project_id %} | {{ a.imported_project_id }}{% endif %}]{% endif %}</b>{{ a.administrative_level|default:"-" }}{% if a.came_from.all %} [{% for c_f in a.came_from.all %}{{ c_f.name }}{% if not forloop.last %}|{% endif %}{% endfor %}]{% endif %}
                                             <div class="anomaly-actions">
                                                 <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle="modal" data-target="#detail-{{ tab.key }}-a-{{ a.id }}">{% translate "Details" %}</button>
                                                 {% include 'investments/anomalies_edit_link.html' with model_key='investment' pk=a.pk current_path=current_path %}
@@ -260,7 +260,7 @@
                                             </div>
                                         </td>
                                         <td class="anomaly-pair-side">
-                                            <b>{{ b.component.get_short_name }} {{ b.title }}{% if b.description %}. Desc : {{ b.description }}{% endif %}{% if b.funded_by %} [{% translate 'Funded by' %}: {{ b.funded_by.name }}{% if b.imported_project_id %} | {{ b.imported_project_id }}{% endif %}]{% endif %}</b>{{ b.administrative_level|default:"—" }}{% if b.came_from.all %} [{% for c_f in b.came_from.all %}{{ c_f.name }}{% if not forloop.last %}|{% endif %}{% endfor %}]{% endif %}
+                                            <b>{{ b.component.get_short_name }} {{ b.title }}{% if b.description %}. Desc : {{ b.description }}{% endif %}{% if b.funded_by %} [{% translate 'Funded by' %}: {{ b.funded_by.name }}{% if b.imported_project_id %} | {{ b.imported_project_id }}{% endif %}]{% endif %}</b>{{ b.administrative_level|default:"-" }}{% if b.came_from.all %} [{% for c_f in b.came_from.all %}{{ c_f.name }}{% if not forloop.last %}|{% endif %}{% endfor %}]{% endif %}
                                             <div class="anomaly-actions">
                                                 <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle="modal" data-target="#detail-{{ tab.key }}-b-{{ b.id }}">{% translate "Details" %}</button>
                                                 {% include 'investments/anomalies_edit_link.html' with model_key='investment' pk=b.pk current_path=current_path %}

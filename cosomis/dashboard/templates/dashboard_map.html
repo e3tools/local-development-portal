@@ -316,7 +316,7 @@
             // spare) while fitBounds() below does a "contain" fit (zoom out
             // until bounds are fully inside, padding the spare axis). On this
             // page's tall/narrow container those two disagree, and maxBounds
-            // wins — which is what was cropping part of Togo. Give maxBounds
+            // wins - which is what was cropping part of Togo. Give maxBounds
             // a generous margin around the country box so it stops fighting
             // fitBounds and only kicks in if someone pans way out.
             const [west, south] = bounds[0];
@@ -583,9 +583,9 @@
                 }
             });
 
-            const sectorLabel = subproject.sector__name || subproject.sector__category__name || '—';
+            const sectorLabel = subproject.sector__name || subproject.sector__category__name || '-';
             const statusLabels = {'NF':'{% translate "Not funded" %}','P':'{% translate "In progress" %}','A':'{% translate "Approved" %}','C':'{% translate "Completed" %}'};
-            const statusDisplay = statusLabels[subproject.project_status] || subproject.project_status || '—';
+            const statusDisplay = statusLabels[subproject.project_status] || subproject.project_status || '-';
             const rate = subproject.physical_execution_rate || 0;
 
             return (

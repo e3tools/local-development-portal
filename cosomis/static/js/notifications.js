@@ -1,4 +1,4 @@
-/* Accessible toast / error layer — UX sprint S7.
+/* Accessible toast / error layer - UX sprint S7.
  *
  * Single mechanism for transient feedback. Supersedes:
  *   - the old colour-only pushNotify() (kept as a backward-compatible shim),
@@ -124,7 +124,7 @@
     function ajaxErrorMessage(xhr) {
         var status = xhr && (xhr.status != null ? xhr.status : xhr.statusCode);
         if (!status) {
-            return i18n("errNetwork", "Network error — please check your connection and try again.");
+            return i18n("errNetwork", "Network error - please check your connection and try again.");
         }
         if (status === 401 || status === 403) {
             return i18n("errSession", "Your session has expired. Please reload the page and sign in again.");

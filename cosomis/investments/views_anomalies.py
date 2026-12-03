@@ -21,7 +21,7 @@ PAGE_SIZE = 15
 GROUP_PAGE_SIZE = 5
 NEAR_DUPLICATE_TITLE_THRESHOLD = 90
 
-# Model types the delete/edit views are allowed to touch — never resolved
+# Model types the delete/edit views are allowed to touch - never resolved
 # from arbitrary user input, always looked up through this whitelist.
 ANOMALY_DELETE_MODELS = {
     'investment': Investment,
@@ -38,7 +38,7 @@ class AnomaliesReportView(LoginRequiredApproveRequiredMixin, CanViewAnomaliesMix
     """Vue de contrôle qualité des données synchronisées : recense les
     Investment/GroupInvestment mal ou partiellement rattachés, pour une revue
     manuelle. Chaque anomalie a son propre onglet, table paginée et bouton de
-    suppression — aucune correction automatique n'est faite ici."""
+    suppression - aucune correction automatique n'est faite ici."""
     template_name = "investments/anomalies.html"
     title = _("Portal anomalies")
     active_level1 = 'anomalies'
@@ -163,7 +163,7 @@ class AnomaliesReportView(LoginRequiredApproveRequiredMixin, CanViewAnomaliesMix
             page_param = f"page_{tab['key']}"
             # Each duplicated-imported-id "row" is itself a small table of
             # investments, so a full PAGE_SIZE of those per page would be a
-            # wall of nested tables — page that one more tightly.
+            # wall of nested tables - page that one more tightly.
             page_size = GROUP_PAGE_SIZE if tab['kind'] == 'investment_groups' else PAGE_SIZE
             paginator = Paginator(tab['items'], page_size)
             page_number = self.request.GET.get(page_param) or 1
@@ -182,7 +182,7 @@ class AnomaliesReportView(LoginRequiredApproveRequiredMixin, CanViewAnomaliesMix
 
 class AnomalyObjectDeleteView(CanEditAnomaliesMixin, generic.View):
     """Deletes one Investment or GroupInvestment row flagged on the anomalies
-    report. Manual, one-object-at-a-time corrective action — no cascade
+    report. Manual, one-object-at-a-time corrective action - no cascade
     beyond each model's own on_delete rules (e.g. an Investment losing its
     group_investment link just goes back to being ungrouped).
 
@@ -211,7 +211,7 @@ class AnomalyObjectDeleteView(CanEditAnomaliesMixin, generic.View):
 
 class AnomalyObjectEditView(CanEditAnomaliesMixin, generic.View):
     """Edits one Investment or GroupInvestment row flagged on the anomalies
-    report — the same corrective-action permission as deletion (superuser or
+    report - the same corrective-action permission as deletion (superuser or
     is_anomaly_corrector; plain moderators can view but not touch data)."""
     template_name = "investments/anomaly_edit.html"
 
@@ -263,7 +263,7 @@ def find_near_duplicates(queryset, key, bucket):
     """Regroupe les objets par `bucket(obj)` puis compare deux à deux (au sein
     d'un même bucket seulement, pour rester rapide) les textes normalisés de
     `key(obj)` : retourne les paires dont la ressemblance dépasse le seuil,
-    sans jamais les fusionner — juste pour les signaler à la revue manuelle."""
+    sans jamais les fusionner - juste pour les signaler à la revue manuelle."""
     from fuzzywuzzy import fuzz
 
     buckets = defaultdict(list)

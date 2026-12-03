@@ -37,7 +37,7 @@
         return window.brandColor ? window.brandColor(name, fallback) : fallback;
     }
 
-    // Planning colors — the theme's status tokens, which canton_map_service.py
+    // Planning colors - the theme's status tokens, which canton_map_service.py
     // mirrors through cosomis/ui_theme.py.
     const PLANNING_COLORS = {
         "completed": token("--color-success", "#076e66"),

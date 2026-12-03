@@ -348,7 +348,7 @@
                             <a href="{% url 'administrativelevels:attachments' %}?{{ context_object_name }}={{ object.id }}">
                                 <img class="d-block w-100" src="{{ image.url|imgAWSS3Filter }}"
                                 style="height: 500px !important;"
-                                alt="{% blocktranslate with name=object.name %}Photo of {{ name }}{% endblocktranslate %}{% if image.task %} — {{ image.task }}{% endif %}"
+                                alt="{% blocktranslate with name=object.name %}Photo of {{ name }}{% endblocktranslate %}{% if image.task %} - {{ image.task }}{% endif %}"
                                 onerror="this.onerror=null;this.src='{% static 'images/village-image.jpg' %}';this.alt='{% translate "Image unavailable" %}';">
                             </a>
                         </div>

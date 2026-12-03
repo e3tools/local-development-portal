@@ -42,8 +42,8 @@ node_modules/
 next-env.d.ts
 tsconfig.tsbuildinfo
 
-# Nested Claude Code worktrees
-cosomis/.claude/worktrees/
+# Local tool settings and worktrees
+.claude/
 
 # Static files collected at build time
 cosomis/staticfiles/

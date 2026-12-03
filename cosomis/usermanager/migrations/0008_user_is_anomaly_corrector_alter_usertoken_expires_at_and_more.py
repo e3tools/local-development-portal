@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
     # Note: `makemigrations` also auto-detected drift on UserToken.expires_at/
     # refresh_token (their `default=` appears to evaluate a fresh timestamp at
-    # every makemigrations run instead of using a callable) — pre-existing,
+    # every makemigrations run instead of using a callable) - pre-existing,
     # unrelated to this change, deliberately left untouched here.
 
     dependencies = [

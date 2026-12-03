@@ -160,7 +160,7 @@ class TestCantonPlanningSummary(TestCase):
 
 
 # ──────────────────────────────────────────────────────────
-# CantonPlanningService — constructor guard
+# CantonPlanningService - constructor guard
 # ──────────────────────────────────────────────────────────
 
 class TestCantonPlanningServiceGuard(TestCase):
@@ -173,7 +173,7 @@ class TestCantonPlanningServiceGuard(TestCase):
 
 
 # ──────────────────────────────────────────────────────────
-# CantonPlanningService — get_summary()
+# CantonPlanningService - get_summary()
 # ──────────────────────────────────────────────────────────
 
 class TestCantonPlanningServiceGetSummary(TestCase):

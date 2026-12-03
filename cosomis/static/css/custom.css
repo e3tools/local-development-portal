@@ -6,16 +6,16 @@
 
 :root {
     /* ---------------------------------------------------------------------
-       Brand design system — primary / secondary / accent.
+       Brand design system - primary / secondary / accent.
        Identity is the PURS teal-green (the same as the PURS showcase site,
        SITE_VITRINE_PURS); secondary is a deeper shade for emphasis and
        headers; accent is an earthy terracotta for highlights and categorical
-       pops. NOTHING decorative should be blue or purple — those clash with the
+       pops. NOTHING decorative should be blue or purple - those clash with the
        brand and were removed system-wide. Status colors (below) stay distinct
        so "state" never reads as "identity". Other identities are switched
        with settings.UI_COLOR (theme blocks below).
        --------------------------------------------------------------------- */
-    /* Primary — PURS teal (UI_COLOR=purs, the default). */
+    /* Primary - PURS teal (UI_COLOR=purs, the default). */
     --brand-primary: #076e66;        /* PURS teal / primary CTA */
     --brand-primary-light: #0a9688;  /* lighter teal for gradients / accents */
     --brand-primary-dark: #055a54;   /* hover / active */
@@ -28,12 +28,12 @@
     --brand-primary-rgb: 7, 110, 102;
     --brand-primary-darker-rgb: 4, 74, 66;
 
-    /* Secondary — deep teal for emphasis, headers, dark surfaces. */
+    /* Secondary - deep teal for emphasis, headers, dark surfaces. */
     --brand-secondary: #044a42;
     --brand-secondary-dark: #02312c;
     --brand-secondary-soft: #cfe7e4;
 
-    /* Accent — PURS gold ("À la une" on the showcase site) for highlights
+    /* Accent - PURS gold ("À la une" on the showcase site) for highlights
        and categorical contrast. --brand-highlight is the bright gold used as
        a fill behind --brand-highlight-text (badges, notification counters). */
     --brand-accent: #b8860b;
@@ -64,7 +64,7 @@
     --color-warning-soft: #fff6cc;
     --color-warning-text: #8a6d00;
     --color-info: var(--brand-primary-darker);
-    /* Info alerts/callouts — brand colour on the purs/green themes; classic info blue on
+    /* Info alerts/callouts - brand colour on the purs/green themes; classic info blue on
        the other UI_COLOR themes (see the theme blocks below). */
     --alert-info-bg: var(--brand-primary-soft);
     --alert-info-border: var(--brand-primary-border);
@@ -108,7 +108,7 @@
     --color-warning-text: #92400e;
 }
 
-/* Green — the Benin green the platform used before the PURS teal. */
+/* Green - the Benin green the platform used before the PURS teal. */
 :root[data-ui-color="green"] {
     --brand-primary: #009639;
     --brand-primary-light: #00a651;
@@ -125,7 +125,7 @@
     --brand-secondary-soft: #d6ecdc;
 }
 
-/* Blue — the indigo look the platform had before the green rebrand. */
+/* Blue - the indigo look the platform had before the green rebrand. */
 :root[data-ui-color="blue"] {
     --brand-primary: #4f46e5;
     --brand-primary-light: #6366f1;
@@ -142,7 +142,7 @@
     --brand-secondary-soft: #e0e7ff;
 }
 
-/* Red — deeper than --color-danger so primary actions don't read as errors. */
+/* Red - deeper than --color-danger so primary actions don't read as errors. */
 :root[data-ui-color="red"] {
     --brand-primary: #b91c1c;
     --brand-primary-light: #dc2626;
@@ -224,7 +224,7 @@ h1, h2, h3, h4, h5, h6,
     box-shadow: 0 0 0 3px rgba(var(--brand-primary-rgb), 0.18);
 }
 
-/* Visible keyboard focus — a real outline, not box-shadow alone, so focus
+/* Visible keyboard focus - a real outline, not box-shadow alone, so focus
    stays perceptible against any background and in forced-colors/high-contrast
    mode. :focus-visible keeps it keyboard-only (no ring on mouse click). */
 .btn:focus-visible,
@@ -245,7 +245,7 @@ button:focus-visible,
     border-radius: 6px;
 }
 
-/* Brand-green primary CTA — same exact treatment everywhere */
+/* Brand-green primary CTA - same exact treatment everywhere */
 .btn-primary,
 .btn-primary:visited {
     color: #ffffff !important;
@@ -286,7 +286,7 @@ button:focus-visible,
 }
 
 /* Neutralize the global .btn:hover { opacity: 0.8 } legacy rule
-   that washed every button out — replace with a crisp colour change. */
+   that washed every button out - replace with a crisp colour change. */
 .btn:hover { opacity: 1; }
 
 a {
@@ -552,7 +552,7 @@ a {
     background-color: var(--brand-primary);
 }
 
-/* Legacy navbar color utilities — recolored from blue/purple/plum into the
+/* Legacy navbar color utilities - recolored from blue/purple/plum into the
    green design system so no off-brand hues remain (kept in case referenced
    dynamically; class names retained for backwards compatibility). */
 .navbar-mediumslateblue {
@@ -925,7 +925,7 @@ blockquote.quote-blue h6 {
    blue even though our tokens are green. These rules route every "primary"
    surface through the green design system.
    ========================================================================= */
-/* Active sidebar item — was AdminLTE blue, now brand green. */
+/* Active sidebar item - was AdminLTE blue, now brand green. */
 .sidebar-light-primary .nav-sidebar > .nav-item > .nav-link.active,
 .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active,
 .nav-sidebar > .nav-item > .nav-link.active,
@@ -934,7 +934,7 @@ blockquote.quote-blue h6 {
     color: #ffffff !important;
     box-shadow: 0 1px 4px rgba(var(--brand-primary-rgb), 0.25);
 }
-/* Sidebar hover — subtle green tint instead of the default gray/blue. */
+/* Sidebar hover - subtle green tint instead of the default gray/blue. */
 .sidebar-light-primary .nav-sidebar > .nav-item > .nav-link:not(.active):hover {
     background-color: var(--brand-primary-soft);
     color: var(--brand-primary-darker);
@@ -964,7 +964,7 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
     color: var(--brand-primary-dark) !important;
 }
 
-/* AdminLTE's "info" was teal (#17a2b8) — route it through the green system so
+/* AdminLTE's "info" was teal (#17a2b8) - route it through the green system so
    category/sector chips (badge-info) and any bg/btn/border-info read green.
    Uses the deep-green --color-info so it stays distinct from primary CTAs. */
 .badge-info,
@@ -1003,7 +1003,7 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
 .custom-control-input:focus:not(:checked) ~ .custom-control-label::before {
     border-color: var(--brand-primary-border);
 }
-/* Select2 — the plugin's [aria-selected] rule outranks AdminLTE's, so match it. */
+/* Select2 - the plugin's [aria-selected] rule outranks AdminLTE's, so match it. */
 .select2-container--default .select2-results__option--highlighted,
 .select2-container--default .select2-results__option--highlighted[aria-selected] {
     background-color: var(--brand-primary);
@@ -1936,7 +1936,7 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
 }
 
 /* ==========================================================================
-   S14 — Responsive navbar & sidebar
+   S14 - Responsive navbar & sidebar
    The app previously had effectively one breakpoint (575.98px). AdminLTE
    already collapses the sidebar off-canvas below 992px and renders its own
    #sidebar-overlay; these rules add the missing breakpoints, make the tall
@@ -2003,7 +2003,7 @@ a:not(.btn):not(.nav-link):not(.dropdown-item):not(.page-link):not(.brand-link).
     .content-header h2 {
         font-size: 1.05rem;
     }
-    /* Hide the long welcome greeting on the smallest screens — it pushes the
+    /* Hide the long welcome greeting on the smallest screens - it pushes the
        action icons off-screen. */
     .nav-greetings {
         display: none !important;
@@ -2022,7 +2022,7 @@ body:not(.sidebar-collapse) .main-header [data-widget="pushmenu"][aria-expanded=
 }
 
 /* =========================================================================
-   "Sobriété PURS" — badges as on the PURS showcase site (purs-sobre.css):
+   "Sobriété PURS" - badges as on the PURS showcase site (purs-sobre.css):
    square corners, limited to the theme colours (teal / gold / slate).
    Only on the PURS theme; the other themes keep AdminLTE's badges.
    ========================================================================= */
