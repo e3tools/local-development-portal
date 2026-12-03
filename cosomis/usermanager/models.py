@@ -121,6 +121,36 @@ class User(AbstractUser):
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
 
+    @property
+    def display_name(self):
+        return self.get_full_name() or self.email
+
+    @property
+    def initials(self):
+        """Up to two letters for the avatar shown when there is no photo."""
+        parts = [self.first_name, self.last_name] if (self.first_name or self.last_name) else [self.email]
+        return "".join(p.strip()[0] for p in parts if p and p.strip()).upper()[:2]
+
+    def profile_completion(self):
+        """(percentage, labels of the missing fields) for the profile page.
+
+        The organisation description only counts for users attached to an
+        organisation (UCP staff usually are not).
+        """
+        checks = [
+            (self.first_name, _("first name")),
+            (self.last_name, _("last name")),
+            (self.phone, _("phone number")),
+            (self.photo, _("photo")),
+        ]
+        if self.organization_id:
+            checks.append((self.organization.description, _("organization description")))
+        # A FieldFile is falsy when empty; strings must not be just blanks.
+        missing = [label for value, label in checks
+                   if not (value.strip() if isinstance(value, str) else value)]
+        percent = round(100 * (len(checks) - len(missing)) / len(checks))
+        return percent, missing
+
 
 class UserPassCode(models.Model):
     pass_code = models.CharField(max_length=128)

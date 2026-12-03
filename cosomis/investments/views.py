@@ -1,9 +1,13 @@
+import logging
 from datetime import datetime, timedelta
 from urllib.parse import urlencode
+
+from botocore.exceptions import BotoCoreError, ClientError
 
 from cosomis.mixins import PageMixin, LoginRequiredApproveRequiredMixin
 from django.conf import settings
 from django.contrib import messages
+from django.db import transaction
 from django.db.models import Subquery, Sum, Count
 from django.http import Http404, HttpResponseRedirect
 from django.shortcuts import redirect
@@ -13,6 +17,7 @@ from django.views import generic
 
 from administrativelevels.models import AdministrativeLevel, Category, Sector, Project
 from static.config.datatable import get_datatable_config
+from usermanager.forms import OrganizationProfileForm, ProfileForm
 from usermanager.models import User
 from usermanager.permissions import IsInvestorMixin, IsModeratorMixin
 from .forms import InvestmentsForm, PackageApprovalForm, UserApprovalForm
@@ -21,49 +26,86 @@ from .services import get_organization_account_stats
 from utils.mixpanel.utils import track_user_activity
 from static.config.datatable import get_datatable_config
 
+logger = logging.getLogger(__name__)
 
 
-class ProfileTemplateView(IsInvestorMixin, PageMixin, generic.DetailView):
+
+class ProfileTemplateView(LoginRequiredApproveRequiredMixin, PageMixin, generic.TemplateView):
+    """The signed-in user's own profile: edit details, security, organisation.
+
+    Open to every approved role (the sidebar links everyone here); the funding
+    figures are only shown to partners.
+    """
+
     template_name = "investments/profile.html"
+    title = _("My profile")
 
-    def get_object(self, queryset=None):
-        """
-        Return the object the view is displaying.
+    def get_forms(self, data=None, files=None):
+        user = self.request.user
+        profile_form = ProfileForm(data, files, instance=user)
+        organization_form = (
+            OrganizationProfileForm(data, instance=user.organization)
+            if user.organization_id else None
+        )
+        return profile_form, organization_form
 
-        Require `self.queryset` and a `pk` or `slug` argument in the URLconf.
-        Subclasses can override this to return any object.
-        """
-        return self.request.user
+    def post(self, request, *args, **kwargs):
+        profile_form, organization_form = self.get_forms(request.POST, request.FILES)
+        if profile_form.is_valid() and (organization_form is None or organization_form.is_valid()):
+            try:
+                with transaction.atomic():
+                    profile_form.save()
+                    if organization_form is not None:
+                        organization_form.save()
+            except (BotoCoreError, ClientError, OSError):
+                # The photo goes to the file storage (S3 when configured): a bad
+                # key or an unreachable bucket must not turn into a 500.
+                logger.exception("Profile photo upload failed for user %s", request.user.pk)
+                profile_form.add_error("photo", _(
+                    "The photo could not be saved because the file storage is unavailable. "
+                    "Try again later or save without a photo."))
+            else:
+                messages.success(request, _("Your profile has been updated."))
+                return redirect(reverse("investments:profile"))
+        return self.render_to_response(self.get_context_data(
+            profile_form=profile_form, organization_form=organization_form))
 
     def get_context_data(self, **kwargs):
+        if "profile_form" not in kwargs:
+            kwargs["profile_form"], kwargs["organization_form"] = self.get_forms()
         context = super().get_context_data(**kwargs)
-        context['title'] = "{} {} ".format(self.request.user.first_name, self.request.user.last_name) + _("profile")
-
-        context["organization"] = self.request.user.organization
-
+        user = self.request.user
+        organization = user.organization
         not_rejected = [PackageFundedInvestment.PENDING_APPROVAL, PackageFundedInvestment.APPROVED]
 
-        if context["organization"] is not None:
-            user_qs = context["organization"].users.all().values_list("id")
-            investments_qs = Investment.objects.filter(
-                packagefundedinvestment__package__user__id__in=Subquery(user_qs),
-                packagefundedinvestment__status__in=not_rejected,
-            )
-            context["organization"].total_investments = investments_qs.count()
-            context["organization"].total_investments_amount = investments_qs.aggregate(
-                Sum("estimated_cost")
-            )["estimated_cost__sum"]
+        context["profile_progress"], context["profile_missing"] = user.profile_completion()
+        context["is_partner"] = not (user.is_superuser or user.is_moderator)
+        context["organization"] = organization
 
-        user_investments_qs = Investment.objects.filter(
-            packagefundedinvestment__package__user=self.request.user,
-            packagefundedinvestment__status__in=not_rejected,
-        )
-        context['user_investments'] = user_investments_qs.count()
-        context['user_investments_commited_funds'] = user_investments_qs.aggregate(
-            Sum("estimated_cost")
-        )["estimated_cost__sum"]
-        context['user_investments_target_communities'] = user_investments_qs.values(
-            'administrative_level').distinct().count()
+        if organization is not None:
+            investments_qs = Investment.objects.filter(
+                packagefundedinvestment__package__user__organization=organization,
+                packagefundedinvestment__status__in=not_rejected,
+            ).distinct()
+            context["organization_investments"] = investments_qs.count()
+            context["organization_investments_amount"] = (
+                investments_qs.aggregate(total=Sum("estimated_cost"))["total"] or 0)
+            context["colleagues"] = (
+                organization.users.filter(is_active=True)
+                .exclude(pk=user.pk)
+                .order_by("last_name", "first_name", "email")
+            )
+
+        if context["is_partner"]:
+            user_investments_qs = Investment.objects.filter(
+                packagefundedinvestment__package__user=user,
+                packagefundedinvestment__status__in=not_rejected,
+            ).distinct()
+            context["user_investments"] = user_investments_qs.count()
+            context["user_investments_commited_funds"] = (
+                user_investments_qs.aggregate(total=Sum("estimated_cost"))["total"] or 0)
+            context["user_investments_target_communities"] = (
+                user_investments_qs.values("administrative_level").distinct().count())
         return context
 
 
