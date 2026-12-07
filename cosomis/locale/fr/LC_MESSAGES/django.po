@@ -6447,3 +6447,123 @@ msgstr "Pas assez de fonds"
 
 #~ msgid "not Funded"
 #~ msgstr "non financée"
+
+# Profile page (investments/profile.html, usermanager ProfileForm)
+msgid "My profile"
+msgstr "Mon profil"
+
+msgid "Your profile has been updated."
+msgstr "Votre profil a été mis à jour."
+
+msgid "first name"
+msgstr "prénom"
+
+msgid "last name"
+msgstr "nom"
+
+msgid "photo"
+msgstr "photo"
+
+msgid "organization description"
+msgstr "description de l'organisation"
+
+msgid "First name"
+msgstr "Prénom"
+
+msgid "Last name"
+msgstr "Nom"
+
+msgid "JPEG, PNG or WebP, 2 MB maximum."
+msgstr "JPEG, PNG ou WebP, 2 Mo maximum."
+
+msgid "The photo must not exceed 2 MB."
+msgstr "La photo ne doit pas dépasser 2 Mo."
+
+msgid "About the organization"
+msgstr "À propos de l'organisation"
+
+#, python-format
+msgid "Profile %(profile_progress)s%% complete"
+msgstr "Profil complété à %(profile_progress)s %%"
+
+msgid "Missing:"
+msgstr "Il manque :"
+
+msgid "Profile photo"
+msgstr "Photo de profil"
+
+msgid "Moderator"
+msgstr "Modérateur"
+
+msgid "Partner"
+msgstr "Partenaire"
+
+msgid "Incomplete profile"
+msgstr "Profil incomplet"
+
+msgid "Complete profile"
+msgstr "Profil complet"
+
+msgid "Member since"
+msgstr "Membre depuis le"
+
+msgid "See my packages"
+msgstr "Voir mes paquets"
+
+msgid "Go to approvals"
+msgstr "Voir les approbations"
+
+msgid "My information"
+msgstr "Mes informations"
+
+msgid "Security"
+msgstr "Sécurité"
+
+msgid "My organization"
+msgstr "Mon organisation"
+
+msgid "Your email is your login and cannot be changed here."
+msgstr "Votre e-mail est votre identifiant de connexion et ne peut pas être modifié ici."
+
+msgid "A confirmation code will be sent to your email."
+msgstr "Un code de confirmation vous sera envoyé par e-mail."
+
+msgid "Access key for the portal API."
+msgstr "Clé d'accès à l'API du portail."
+
+msgid "The organization name is managed by the UCP."
+msgstr "Le nom de l'organisation est géré par l'UCP."
+
+msgid "Save changes"
+msgstr "Enregistrer les modifications"
+
+#, python-format
+msgid "Members of %(name)s"
+msgstr "Membres de %(name)s"
+
+#, python-format
+msgid "%(counter)s colleague"
+msgid_plural "%(counter)s colleagues"
+msgstr[0] "%(counter)s collègue"
+msgstr[1] "%(counter)s collègues"
+
+msgid "Active"
+msgstr "Actif"
+
+msgid "Pending approval"
+msgstr "En attente d'approbation"
+
+msgid "No other member is registered for this organization."
+msgstr "Aucun autre membre n'est inscrit pour cette organisation."
+
+msgid "The photo could not be saved because the file storage is unavailable. Try again later or save without a photo."
+msgstr "La photo n'a pas pu être enregistrée car le stockage des fichiers est indisponible. Réessayez plus tard ou enregistrez sans photo."
+
+msgid "Complete your profile before using the portal."
+msgstr "Complétez votre profil avant d'utiliser le portail."
+
+msgid "Please complete your profile before using the portal."
+msgstr "Veuillez compléter votre profil avant d'utiliser le portail."
+
+msgid "Required to access the portal:"
+msgstr "Obligatoire pour accéder au portail :"

@@ -9,6 +9,7 @@ from django.urls import reverse
 
 from administrativelevels.models import AdministrativeLevel, Sector, Category
 from investments.models import Investment
+from usermanager.testing import COMPLETE_PROFILE
 
 User = get_user_model()
 
@@ -23,7 +24,7 @@ def _make_user(email="officer@email.com", approved=True, **kwargs):
         password="testpass123",
         is_approved=approved,
         is_active=True,
-        **kwargs
+        **{**COMPLETE_PROFILE, **kwargs}
     )
     return user
 

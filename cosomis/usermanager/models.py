@@ -121,6 +121,49 @@ class User(AbstractUser):
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
 
+    @property
+    def display_name(self):
+        return self.get_full_name() or self.email
+
+    @property
+    def initials(self):
+        """Up to two letters for the avatar shown when there is no photo."""
+        parts = [self.first_name, self.last_name] if (self.first_name or self.last_name) else [self.email]
+        return "".join(p.strip()[0] for p in parts if p and p.strip()).upper()[:2]
+
+    @staticmethod
+    def _missing(checks):
+        # A FieldFile is falsy when empty; strings must not be just blanks.
+        return [label for value, label in checks
+                if not (value.strip() if isinstance(value, str) else value)]
+
+    def _required_profile_checks(self):
+        # Keep in line with the fields ProfileForm makes required.
+        return [
+            (self.first_name, _("first name")),
+            (self.last_name, _("last name")),
+            (self.phone, _("phone number")),
+        ]
+
+    def missing_required_profile_fields(self):
+        """Labels of the fields a user must fill in before using the portal
+        (enforced by usermanager.middleware.RequireCompleteProfileMiddleware)."""
+        return self._missing(self._required_profile_checks())
+
+    def profile_completion(self):
+        """(percentage, labels of the missing fields) for the profile page.
+
+        Counts the required fields plus the optional photo and, for users
+        attached to an organisation (UCP staff usually are not), its
+        description.
+        """
+        checks = self._required_profile_checks() + [(self.photo, _("photo"))]
+        if self.organization_id:
+            checks.append((self.organization.description, _("organization description")))
+        missing = self._missing(checks)
+        percent = round(100 * (len(checks) - len(missing)) / len(checks))
+        return percent, missing
+
 
 class UserPassCode(models.Model):
     pass_code = models.CharField(max_length=128)

@@ -11,6 +11,7 @@ from django.db.models import Q
 
 from administrativelevels.models import AdministrativeLevel, Category, Sector, Task, Activity, Phase
 from investments.models import Investment, Attachment, Package
+from usermanager.testing import COMPLETE_PROFILE
 
 User = get_user_model()
 
@@ -26,7 +27,7 @@ def _make_user(username="officer_commune@email.com", approved=True, **kwargs):
         email=username,
         password="testpass123",
         is_approved=approved,
-        **kwargs
+        **{**COMPLETE_PROFILE, **kwargs}
     )
     return user
 
