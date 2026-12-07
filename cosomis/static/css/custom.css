@@ -2060,3 +2060,11 @@ body:not(.sidebar-collapse) .main-header [data-widget="pushmenu"][aria-expanded=
     background-color: var(--brand-highlight) !important;
     color: var(--brand-primary-dark) !important;
 }
+/* Bootstrap's success / warning fills (progress bars, status blocks): teal
+   and gold, as success and warning read on the showcase site. */
+:root[data-ui-color="purs"] .bg-success {
+    background-color: var(--color-success) !important;
+}
+:root[data-ui-color="purs"] .bg-warning {
+    background-color: var(--brand-highlight) !important;
+}
