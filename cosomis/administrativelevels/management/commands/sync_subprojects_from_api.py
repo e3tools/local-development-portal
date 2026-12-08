@@ -1,19 +1,17 @@
-import pandas as pd
 from django.core.management.base import BaseCommand, CommandError
 from django.db.models import Q, Count
-from administrativelevels.models import Project, AdministrativeLevel, Sector, Component
+from administrativelevels.models import Project
 from investments.models import Investment
-from cosomis.constants import STRUCTURE_COMPLETED_STATUS
-# from thefuzz import fuzz
-from fuzzywuzzy import fuzz
+from administrativelevels.management.commands._apply import add_apply_argument, dry_run_unless_apply
+from administrativelevels.management.commands._subproject_matching import (
+    apply_subproject, find_priority_for_subproject, subproject_context,
+)
+from administrativelevels.mis_subproject_types import clear_cache as clear_mis_cache
+from commands_runner.progress import iterate as progress_iter, report as report_progress
 from django.conf import settings
 import requests
 from django.utils import timezone
-from administrativelevels.utils.functions import normalize_text, safe_value, safe_float, strip_accents
-from administrativelevels.management.commands.__init__ import TYPE_OF_STRUCTURES_TO_PRIORITY_CATEGORY_IGNORE_ACCENTS
-from administrativelevels.management.commands.priorities_sync_helpers import find_or_create_group_investment, AdministrativeLevelIndex
-from cosomis.constants import IGNORES, IGNORES_SPECIALS_CASE
-    
+
 
 class Command(BaseCommand):
     help = 'Reads an Excel file and processes it with a given project ID.'
@@ -21,7 +19,9 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument('project_id', type=int, help='The ID of the project.')
         parser.add_argument('url_default', type=str, help='The default URL of the MIS API.', default=None, nargs='?')
+        add_apply_argument(parser)
 
+    @dry_run_unless_apply
     def handle(self, *args, **kwargs):
         project_id = kwargs['project_id']
         url_default = kwargs.get('url_default', None)
@@ -66,306 +66,107 @@ class Command(BaseCommand):
             else:
                 data = response.json()
                 all_results.extend(data["results"])
+                report_progress(phase="Lecture de l'API MIS", done=len(all_results), total=data.get("count") or 0)
                 url = data["next"]
 
-        similarity_threshold = 60
+        # Sans données complètes, le nettoyage des "fantômes" supprimerait tout
+        if links_error or not all_results:
+            raise CommandError(
+                f"MIS API returned errors ({len(links_error)}) or no subproject: "
+                f"nothing was changed for project {project.name}."
+            )
+
+        clear_mis_cache()
         creating = 0
         count = 0
         count_unfunded = 0
         imported_project_ids_found = set()
+        claimed_investment_ids = set()  # priorités déjà prises par un sous-projet pendant cette exécution
         villages_not_found = set()
+        unmatched = []  # sous-projets actifs sans priorité correspondante : créés en passe 2
+        # identifiants MIS des sous-projets encore actifs : leur priorité ne peut pas être prise par un autre
+        active_imported_ids = {
+            f'{project.name}.{s["joint_subproject_number"]}.{s["number"]}' for s in all_results
+            if s['infrastructure_deleted'] != True and any(p for p in s['projects'] if p['name'] == project.name)
+        }
         print("Total Structures", len(all_results))
-        for subproject in all_results:
-            if any(p for p in subproject['projects'] if p['name'] == project.name):
-                investment_id = f'{project.name}.{subproject["joint_subproject_number"]}.{subproject["number"]}' # PROJECT_NAME.SUBPROJECT_KIT_NUMBER.NUMBER_INFRASTRUCTURE
-                _type_of_structure = subproject["priority"]['priorite'] if safe_value(subproject["priority"]) and safe_value(subproject["priority"]['priorite']) and subproject["priority"]['priorite'] != 'Autre' else subproject["type_of_subproject"]
-                type_of_structure = normalize_text(_type_of_structure)
-                print(investment_id)
-                _suproject_component = subproject["component"]['name']
-                _suproject_component_alias = [_suproject_component, f"Sous-{_suproject_component}"]
-                name_queries = Q()
-                for alias in _suproject_component_alias:
-                    name_queries |= Q(name__iexact=alias)
 
-                component = Component.objects.filter(
-                    name_queries | Q(short_name__iexact=subproject["component"]['name'].split(' ')[-1]),
-                    project=project
-                ).first()
+        # Passe 1 : rattacher chaque sous-projet MIS à sa priorité du PDL (même identifiant MIS, sinon même type
+        # d'ouvrage, sinon titre proche) et la mettre à jour.
+        for subproject in progress_iter(all_results, "Sous-projets : villages et correspondances", lambda s: s.get("number", "")):
+            if not any(p for p in subproject['projects'] if p['name'] == project.name):
+                continue
+            context = subproject_context(subproject, project)
+            print(context.investment_id)
+            if context.village is None:
+                print("Village not found:", *context.village_not_found_key)
+                villages_not_found.add(context.village_not_found_key)
+                continue
 
-                villages = AdministrativeLevel.objects.filter(
-                    name=subproject['location_subproject_realized']['name'],
-                    parent__name=subproject['location_subproject_realized']['parent']['name'],
-                    parent__parent__name=subproject['location_subproject_realized']['parent']['parent']['name'],
-                )
-                if villages.exists():
-                    investments_linked = Investment.objects.filter(
-                        Q(component__isnull=True) | Q(component=component),
-                        administrative_level=villages.first(),
-                        came_from__id=project_id,
-                        imported_project_id=investment_id
-                    )
-                    if investments_linked.exists():
-                        matched_investments = list(investments_linked)
-                    else:
-                        investments_linked = Investment.objects.filter(
-                            Q(component__isnull=True) | Q(component=component),
-                            # imported_project_id__isnull=True, 
-                            administrative_level=villages.first(), 
-                            came_from__id=project_id,
-                        )
-                        
-                        matched_investments = [
-                            invest for invest in investments_linked
-                            if fuzz.token_set_ratio(normalize_text(invest.title), type_of_structure) >= similarity_threshold  and (
-                                (invest.funded_by and invest.funded_by_id==project_id) or not invest.funded_by
-                            )
-                        ]
-                        
-                    matched_investments.sort(key=lambda inv: fuzz.token_set_ratio(normalize_text(inv.title), type_of_structure), reverse=True)
-                    
-                    if matched_investments:
-                        best_match = matched_investments[0]  # The best match based on similarity
+            best_match = find_priority_for_subproject(context, project_id, claimed_investment_ids, active_imported_ids)
+            if best_match is None:
+                if subproject['infrastructure_deleted'] != True:
+                    unmatched.append(context)
+                continue
 
-                        sector_find = Sector.objects.filter(name=TYPE_OF_STRUCTURES_TO_PRIORITY_CATEGORY_IGNORE_ACCENTS.get(strip_accents(_type_of_structure))).first()
-                        if sector_find and sector_find.name:
-                            best_match.sector = sector_find
+            if subproject['infrastructure_deleted'] != True:
+                claimed_investment_ids.add(best_match.pk)
+                if best_match.funded_by and best_match.funded_by_id != project_id:
+                    print('Ya esta financiado', best_match.pk)
+                apply_subproject(best_match, context, project)
+                best_match.save()
+                best_match.came_from.add(project)
+                imported_project_ids_found.add(context.investment_id)
+                count += 1
 
-                        #Whose choice this subproject?
-                        if subproject.get("women_s_group"):
-                            best_match.endorsed_by_women = True
-                        if subproject.get("youth_group"):
-                            best_match.endorsed_by_youth = True
-                        if subproject.get("breeders_farmers_group"):
-                            best_match.endorsed_by_agriculturist = True
-                        if subproject.get("ethnic_minority_group"):
-                            best_match.endorsed_by_pastoralist = True
-                        if subproject.get("refugee_and_internally_displaced_persons_group"):
-                            best_match.endorsed_by_displaced = True
+            elif best_match.imported_project_id == context.investment_id:
+                best_match.abandoned_in_the_meantime = True
+                abandonment_history = list(best_match.abandonment_history) if best_match.abandonment_history else []
+                abandonment_history.insert(0, {
+                    'abandoned_date': subproject['updated_date'] if 'updated_date' in subproject else now.strftime('%Y-%m-%dT%H:%M:%S.%fZ'),
+                    'funded_by':  ", ".join([p['name'] if type(p) == dict and 'name' in p else p for p in subproject['projects']]),
+                    'project_status': str(best_match.project_status),
+                    'physical_execution_rate': int(float(best_match.physical_execution_rate)),
+                    'imported_project_id': context.investment_id
+                })
+                best_match.abandonment_history = abandonment_history
 
-                        best_match.component = component
-                        if not best_match.description:
-                            best_match.description = subproject['full_title_of_approved_subproject'] if subproject['full_title_of_approved_subproject'] not in (IGNORES + IGNORES_SPECIALS_CASE) else None
-                        
-                        if component and str(component.short_name).lower() == "1.2a".lower():
-                            adm_index = AdministrativeLevelIndex()
-                            group_investment = find_or_create_group_investment(
-                                adm_index, 
-                                subproject["full_title_of_approved_subproject"], 
-                                best_match.administrative_level.name, 
-                                best_match.administrative_level, 
-                                component, 
-                                project,
-                            )
-                            if group_investment:
-                                if not group_investment.administrative_level or not group_investment.lieu:
-                                    if not group_investment.administrative_level:
-                                        group_investment.administrative_level = best_match.administrative_level.parent
-                                    if not group_investment.lieu:
-                                        group_investment.lieu = best_match.administrative_level
-                                    group_investment.save()
-                                best_match.group_investment = group_investment
+                best_match.funded_by = None
+                best_match.imported_project_id = None
+                best_match.physical_execution_rate = 0
+                best_match.project_status = "N"
+                best_match.save()
 
-                        if subproject['infrastructure_deleted'] != True:
-                            if best_match.funded_by:
-                                print('Ya esta financiado')
-                            best_match.funded_by = project
-                            best_match.longitude = subproject['longitude']
-                            best_match.latitude = subproject['latitude']
-                            best_match.imported_project_id = investment_id
-                            
-                            physical_execution_rate = subproject.get("current_level_of_physical_realization_of_the_work_percent", 0)
-                            if physical_execution_rate:
-                                best_match.physical_execution_rate = int(float(physical_execution_rate))
-                            else:
-                                best_match.physical_execution_rate = 0
+                count_unfunded += 1
 
-                            if subproject["current_status_of_the_site"] == "Identifié":
-                                best_match.project_status = "F"
-                            elif subproject["current_status_of_the_site"] == "En cours":
-                                best_match.project_status = "P"
-                            elif not subproject["current_status_of_the_site"]:
-                                best_match.project_status = "F"
-                            elif subproject["current_status_of_the_site"] == "Arrêt":
-                                best_match.project_status = "PA"
-                            elif subproject["current_status_of_the_site"] in STRUCTURE_COMPLETED_STATUS:
-                                best_match.project_status = "C"
-                            else:
-                                best_match.project_status = "P"
+        # Passe 2 : créer les sous-projets actifs restés sans priorité (une seule fois par identifiant MIS).
+        for context in progress_iter(unmatched, "Sous-projets : création", lambda c: c.investment_id):
+            if context.investment_id in imported_project_ids_found:
+                continue
+            # une priorité a pu se libérer ou être créée entre-temps
+            best_match = find_priority_for_subproject(context, project_id, claimed_investment_ids, active_imported_ids)
+            if best_match is not None:
+                claimed_investment_ids.add(best_match.pk)
+                apply_subproject(best_match, context, project)
+                best_match.save()
+                best_match.came_from.add(project)
+                imported_project_ids_found.add(context.investment_id)
+                count += 1
+                continue
 
-                            if project:
-                                best_match.came_from.add(project)
-                            
-                            cost = safe_float(subproject["estimated_cost"])
-                            if cost:
-                                best_match.estimated_cost = cost
-
-                            # best_match.investment_status = Investment.SUBPROJECT
-                            best_match.abandoned_in_the_meantime = False
-
-                            best_match.save()
-                            imported_project_ids_found.add(investment_id)
-
-                            count += 1
-
-                        elif best_match.imported_project_id == investment_id:
-                            best_match.abandoned_in_the_meantime = True
-                            abandonment_history = list(best_match.abandonment_history) if best_match.abandonment_history else []
-                            abandonment_history.insert(0, {
-                                'abandoned_date': subproject['updated_date'] if 'updated_date' in subproject else now.strftime('%Y-%m-%dT%H:%M:%S.%fZ'),
-                                'funded_by':  ", ".join([p['name'] if type(p) == dict and 'name' in p else p for p in subproject['projects']]),
-                                'project_status': str(best_match.project_status),
-                                'physical_execution_rate': int(float(best_match.physical_execution_rate)),
-                                'imported_project_id': investment_id
-                            })
-                            best_match.abandonment_history = abandonment_history
-                            
-                            best_match.funded_by = None
-                            best_match.imported_project_id = None
-                            best_match.physical_execution_rate = 0
-                            best_match.project_status = "N"
-                            # best_match.investment_status = Investment.PRIORITY
-
-                            best_match.save()
-                            
-                            count_unfunded += 1
-                
-                else:
-                    print("Village not found:", subproject['location_subproject_realized']['name'], subproject['location_subproject_realized']['parent']['name'], investment_id, type_of_structure)
-                    villages_not_found.add((subproject['location_subproject_realized']['name'], subproject['location_subproject_realized']['parent']['name'], investment_id, type_of_structure))
-                
-
-
-        for subproject in all_results:
-            if subproject['infrastructure_deleted'] != True and any(p for p in subproject['projects'] if p['name'] == project.name):
-                investment_id = f'{project.name}.{subproject["joint_subproject_number"]}.{subproject["number"]}' # PROJECT_NAME.SUBPROJECT_KIT_NUMBER.NUMBER_INFRASTRUCTURE
-                _type_of_structure = subproject["priority"]['priorite'] if safe_value(subproject["priority"]) and safe_value(subproject["priority"]['priorite']) and subproject["priority"]['priorite'] != 'Autre' else subproject["type_of_subproject"]
-                type_of_structure = normalize_text(_type_of_structure)
-                print(investment_id)
-                _suproject_component = subproject["component"]['name']
-                _suproject_component_alias = [_suproject_component, f"Sous-{_suproject_component}"]
-                name_queries = Q()
-                for alias in _suproject_component_alias:
-                    name_queries |= Q(name__iexact=alias)
-
-                component = Component.objects.filter(
-                    name_queries | Q(short_name__iexact=subproject["component"]['name'].split(' ')[-1]),
-                    project=project
-                ).first()
-                
-                villages = AdministrativeLevel.objects.filter(
-                    name=subproject['location_subproject_realized']['name'],
-                    parent__name=subproject['location_subproject_realized']['parent']['name'],
-                    parent__parent__name=subproject['location_subproject_realized']['parent']['parent']['name'],
-                )
-                if villages.exists():
-
-                    investment_already_exists_and_funded = Investment.objects.filter(
-                        Q(component__isnull=True) | Q(component=component),
-                        administrative_level=villages.first(),
-                        came_from__id=project_id,
-                        imported_project_id=investment_id
-                    ).exists()
-
-                    if not investment_already_exists_and_funded:
-                        investments_linked = Investment.objects.filter(
-                            Q(component__isnull=True) | Q(component=component),
-                            administrative_level=villages.first(), funded_by=project
-                        )
-                        matched_investments = [
-                            invest for invest in investments_linked
-                            if fuzz.token_set_ratio(normalize_text(invest.title), type_of_structure) >= similarity_threshold and (
-                            invest.imported_project_id==investment_id or not invest.imported_project_id
-                            )
-                        ]
-
-                        if not investments_linked or not matched_investments:
-                            creating += 1
-
-                            sector_find = Sector.objects.filter(name=TYPE_OF_STRUCTURES_TO_PRIORITY_CATEGORY_IGNORE_ACCENTS.get(strip_accents(_type_of_structure))).first()
-                            if sector_find and sector_find.name:
-                                matched_sectors = [sector_find]
-                            else:
-                                sectors = Sector.objects.all()
-                                other_sector = Sector.objects.get(name="Autre")
-                                matched_sectors = [
-                                    sec for sec in sectors
-                                    if fuzz.token_set_ratio(normalize_text(sec.name), type_of_structure) >= similarity_threshold
-                                ]
-                                matched_sectors.sort(key=lambda s: fuzz.token_set_ratio(normalize_text(s.name), type_of_structure), reverse=True)
-
-                            group_investment = None
-                            if component and str(component.short_name).lower() == "1.2a".lower():
-                                adm_index = AdministrativeLevelIndex()
-                                group_investment = find_or_create_group_investment(
-                                    adm_index, 
-                                    subproject["full_title_of_approved_subproject"], 
-                                    best_match.administrative_level.name, 
-                                    best_match.administrative_level, 
-                                    component, 
-                                    project,
-                                )
-                                if group_investment:
-                                    if not group_investment.administrative_level or not group_investment.lieu:
-                                        if not group_investment.administrative_level:
-                                            group_investment.administrative_level = best_match.administrative_level.parent
-                                        if not group_investment.lieu:
-                                            group_investment.lieu = best_match.administrative_level
-                                        group_investment.save()
-
-                            cost = safe_float(subproject["estimated_cost"])
-
-                            physical_execution_rate = subproject.get("current_level_of_physical_realization_of_the_work_percent", 0)
-                            if physical_execution_rate:
-                                physical_execution_rate = int(float(physical_execution_rate))
-
-                            project_status = "P"
-                            if subproject["current_status_of_the_site"] == "Identifié":
-                                project_status = "F"
-                            elif subproject["current_status_of_the_site"] == "En cours":
-                                project_status = "P"
-                            elif not subproject["current_status_of_the_site"]:
-                                project_status = "F"
-                            elif subproject["current_status_of_the_site"] == "Arrêt":
-                                project_status = "PA"
-                            elif subproject["current_status_of_the_site"] in STRUCTURE_COMPLETED_STATUS:
-                                project_status = "C"
-
-                            investment_created = Investment.objects.create(
-                                title=_type_of_structure,
-                                description=subproject['full_title_of_approved_subproject'] if subproject['full_title_of_approved_subproject'] not in (IGNORES + IGNORES_SPECIALS_CASE) else None,
-                                administrative_level=villages.first(),
-                                funded_by=project,
-                                longitude=subproject['longitude'],
-                                latitude=subproject['latitude'],
-                                project_status=project_status,
-                                sector=matched_sectors[0] if matched_sectors else other_sector,
-                                estimated_cost=cost,
-                                duration=0,
-                                delays_consumed=0,
-                                physical_execution_rate=physical_execution_rate if physical_execution_rate else 0,
-                                financial_implementation_rate=0,
-                                imported_project_id=investment_id,
-                                component=component,
-                                group_investment=group_investment,
-                                # investment_status=Investment.SUBPROJECT
-                                
-                                #Whose choice this subproject?
-                                endorsed_by_women = True if subproject.get("women_s_group") else False,
-                                endorsed_by_youth = True if subproject.get("youth_group") else False,
-                                endorsed_by_agriculturist = True if subproject.get("breeders_farmers_group") else False,
-                                endorsed_by_pastoralist = True if subproject.get("ethnic_minority_group") else False,
-                                endorsed_by_displaced = True if subproject.get("refugee_and_internally_displaced_persons_group") else False
-                            )
-
-                            if project:
-                                investment_created.came_from.add(project)
-                                investment_created.save()
-
-                            imported_project_ids_found.add(investment_id)
-
-                else:
-                    print("Village not found:", subproject['location_subproject_realized']['name'], subproject['location_subproject_realized']['parent']['name'], investment_id, type_of_structure)
-                    villages_not_found.add((subproject['location_subproject_realized']['name'], subproject['location_subproject_realized']['parent']['name'], investment_id, type_of_structure))
+            creating += 1
+            investment_created = Investment(
+                title=context.title,
+                administrative_level=context.village,
+                duration=0,
+                delays_consumed=0,
+                financial_implementation_rate=0,
+            )
+            apply_subproject(investment_created, context, project)
+            investment_created.save()
+            investment_created.came_from.add(project)
+            claimed_investment_ids.add(investment_created.pk)
+            imported_project_ids_found.add(context.investment_id)
 
         print(f'Investment found {count}')
         print(f'created amount {creating}')
@@ -383,7 +184,7 @@ class Command(BaseCommand):
             .filter(total__gt=1)
         )
         self.stdout.write(self.style.WARNING(f'{len(duplicated_imported_ids)} duplication found'))
-        for investment_multiple_object in duplicated_imported_ids:
+        for investment_multiple_object in progress_iter(duplicated_imported_ids, "Doublons (identifiant MIS)"):
             investments_multiple_objects = Investment.objects.filter(
                 imported_project_id=investment_multiple_object
             ).order_by('created_date')
@@ -400,10 +201,11 @@ class Command(BaseCommand):
                 .filter(came_from__id=project_id)
                 .exclude(Q(imported_project_id__isnull=True) | Q(imported_project_id__in=imported_project_ids_found))
         )
-        self.stdout.write(self.style.WARNING(f'{phantom_investments.count()} phantom investments found'))
-        if phantom_investments:
+        phantom_count = phantom_investments.count()
+        self.stdout.write(self.style.WARNING(f'{phantom_count} phantom investments found'))
+        if phantom_count:
             phantom_investments.delete()
-            self.stdout.write(self.style.SUCCESS(f"Deleted {phantom_investments.count()} phantom investments Successfully!"))
+            self.stdout.write(self.style.SUCCESS(f"Deleted {phantom_count} phantom investments Successfully!"))
 
 
         print()
@@ -416,7 +218,7 @@ class Command(BaseCommand):
             .filter(total__gt=1)
         )
         self.stdout.write(self.style.WARNING(f'{len(duplicated_list)} duplication found'))
-        for investment_multiple in duplicated_list:
+        for investment_multiple in progress_iter(duplicated_list, "Doublons (titre / village)"):
             investments_multiple_objects = Investment.objects.filter(
                 title=investment_multiple[0], 
                 administrative_level__id=investment_multiple[1], 

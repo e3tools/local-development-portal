@@ -3,6 +3,8 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db.models import Q
 from administrativelevels.models import Project, AdministrativeLevel, Sector, Component
 from investments.models import Investment, Attachment
+from administrativelevels.management.commands._apply import add_apply_argument, dry_run_unless_apply
+from commands_runner.progress import iterate as progress_iter, report as report_progress
 from cosomis.constants import STRUCTURE_COMPLETED_STATUS, STRUCTURE_IN_PROGRESS_STATUS, IMAGE_EXTENSIONS, STRUCTURE_COMPLETED_ONLY_STATUS
 from django.conf import settings
 import requests
@@ -19,7 +21,9 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument('project_id', type=int, help='The ID of the project.')
         parser.add_argument('url_default', type=str, help='The default URL of the MIS API.', default=None, nargs='?')
+        add_apply_argument(parser)
 
+    @dry_run_unless_apply
     def handle(self, *args, **kwargs):
         project_id = kwargs['project_id']
         url_default = kwargs.get('url_default', None)
@@ -63,7 +67,15 @@ class Command(BaseCommand):
             else:
                 data = response.json()
                 all_results.extend(data["results"])
+                report_progress(phase="Lecture de l'API MIS", done=len(all_results), total=data.get("count") or 0)
                 url = data["next"]
+
+        # Sans données complètes, le nettoyage supprimerait toutes les photos
+        if links_error or not all_results:
+            raise CommandError(
+                f"MIS API returned errors ({len(links_error)}) or no subproject: "
+                f"nothing was changed for project {project.name}."
+            )
 
         source = f"api_{project.name}"
         investments_bucket_update = []
@@ -73,7 +85,7 @@ class Command(BaseCommand):
         investments_not_exists = []
         investments_multiple_objects = []
         urls = []
-        for subproject in all_results:
+        for subproject in progress_iter(all_results, "Pièces jointes des sous-projets", lambda s: s.get("number", "")):
             investment_id = f'{project.name}.{subproject["joint_subproject_number"]}.{subproject["number"]}' # PROJECT_NAME.SUBPROJECT_KIT_NUMBER.NUMBER_INFRASTRUCTURE
             investment = None
             _suproject_component = subproject["component"]['name']
@@ -93,7 +105,7 @@ class Command(BaseCommand):
                 investments_not_exists.append(investment_id)
                 self.stdout.write(self.style.ERROR(f"Investment with imported_project_id {investment_id} does not exist."))
             except Investment.MultipleObjectsReturned:
-                investments_multiple_objects.append(investment_id)
+                investments_multiple_objects.append((investment_id, component))
                 self.stdout.write(self.style.ERROR(f"Multiple investments with imported_project_id {investment_id} exist."))
             
             if investment:
@@ -173,7 +185,11 @@ class Command(BaseCommand):
                         urls.append(url)
 
         if investments_bucket_update:
-            Investment.objects.bulk_update(investments_bucket_update, ['physical_execution_rate', 'project_status', 'latitude', 'longitude'])
+            Investment.objects.bulk_update(investments_bucket_update, [
+                'physical_execution_rate', 'project_status', 'latitude', 'longitude',
+                'endorsed_by_women', 'endorsed_by_youth', 'endorsed_by_agriculturist',
+                'endorsed_by_pastoralist', 'endorsed_by_displaced',
+            ])
             Investment.objects.filter(id__in=[inv.id for inv in investments_bucket_update]).update(updated_date=now)
         if attachments_bucket_create:
             Attachment.objects.bulk_create(attachments_bucket_create)
@@ -183,17 +199,24 @@ class Command(BaseCommand):
         print(f"Created {len(attachments_bucket_create)} attachments")
         print(f"Updated {len(attachments_bucket_update)} attachments")
         print(f"Investments not found for IDs: {len(investments_not_exists)} {investments_not_exists}")
-        print(f"Investments with multiple objects for IDs: {len(investments_multiple_objects)} {investments_multiple_objects}")
-        for investment_multiple_object in investments_multiple_objects:
-            investments_multiple_objects = Investment.objects.filter(
-                imported_project_id=investment_multiple_object
+        print(f"Investments with multiple objects for IDs: {len(investments_multiple_objects)} {[_id for _id, _ in investments_multiple_objects]}")
+        deleted_duplicates = 0
+        for duplicated_id, duplicated_component in progress_iter(investments_multiple_objects, "Doublons"):
+            # Même filtre que le get() plus haut : seuls les doublons de cette composante
+            duplicates = Investment.objects.filter(
+                Q(component__isnull=True) | Q(component=duplicated_component),
+                imported_project_id=duplicated_id,
             ).order_by('created_date')
-            _last = investments_multiple_objects.last()
+            _last = duplicates.last()
+            if not _last:
+                continue
             # Delete Old/First Investment
-            investments_multiple_objects.exclude(id=_last.id).delete()
-            
+            older_duplicates = duplicates.exclude(id=_last.id)
+            deleted_duplicates += older_duplicates.count()  # delete() compte aussi les cascades
+            older_duplicates.delete()
+
         if investments_multiple_objects:
-            print(f"Deleted { len(investments_multiple_objects) } Investment with multiple objects")
+            print(f"Deleted { deleted_duplicates } duplicated objects for { len(investments_multiple_objects) } imported IDs")
 
         _count_delete, _dict_delete = attachments.exclude(url__in=urls).delete()
         print(f"Deleted { _count_delete } attachments")
