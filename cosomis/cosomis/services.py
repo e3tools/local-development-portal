@@ -10,6 +10,17 @@ def overall_variables(request):
         'PROGRAM_NAME': settings.PROGRAM_NAME,
         'ENVIRONNEMENT_EXECUTION': settings.ENVIRONNEMENT_EXECUTION,
         'UI_COLOR': settings.UI_COLOR,
-        'UI_PRIMARY_COLOR': brand_palette()['primary']
+        'UI_PRIMARY_COLOR': brand_palette()['primary'],
+        'CAN_REGISTER_USERS': _can_register_users(request),
+        'CAN_USE_ADMIN_TOOLS': _can_register_users(request),
     }
+
+
+def _can_register_users(request):
+    user = getattr(request, 'user', None)
+    if not user or not user.is_authenticated:
+        return False
+    # Import local : usermanager importe déjà ce module au chargement
+    from usermanager.access import can_use_admin_tools
+    return can_use_admin_tools(user)
 

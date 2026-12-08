@@ -5,6 +5,7 @@ from .views import SignupView, EmailVerificationView
 
 from usermanager.forms import EmailAuthenticationForm, PassCodeAuthenticationForm
 from usermanager import views_change_password
+from usermanager.views_register_users import RegisterUsersByExcelView
 from usermanager.tokens import jwt_views
 
 app_name = 'usermanager'
@@ -43,5 +44,6 @@ urlpatterns = [
 
     path('user/manager/token/', auth_views.TemplateView.as_view(template_name='token.html'), name='token'),
     path('user/manager/generate-token/', jwt_views.generate_token_view, name='generate_token'),
+    path('user/manager/register-users-by-excel/', RegisterUsersByExcelView.as_view(), name='register_users_by_excel'),
     
 ]

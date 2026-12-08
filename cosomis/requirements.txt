@@ -41,7 +41,7 @@ Markdown==3.7
 # longer build there. Only read_csv/read_excel/isna/to_excel are used, all
 # unchanged in pandas 2.x.
 numpy==1.26.4
-openpyxl==3.0.10
+openpyxl==3.1.5
 orjson==3.10.15
 packaging==23.1
 pandas==2.2.3

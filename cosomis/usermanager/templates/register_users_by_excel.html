@@ -1,0 +1,290 @@
+{% extends 'layouts/base.html' %}
+{% load static i18n %}
+
+{% block content %}
+
+{% if form_error %}
+<div class="alert alert-danger" role="alert">{{ form_error }}</div>
+{% endif %}
+
+{% if step == 'preview' %}
+{# ---------------------------------------------------------------- Étape 2 : aperçu #}
+<div class="card card-primary">
+    <div class="card-header">
+        <h3 class="card-title">{% translate 'Step 2/3: check the accounts before saving' %}</h3>
+    </div>
+    <div class="card-body">
+        <p class="mb-3">
+            <strong>{% translate 'File:' %}</strong> {{ file_name }}<br>
+            <strong>{% translate 'Organization:' %}</strong> {{ organization_label }}
+        </p>
+
+        <div class="row">
+            <div class="col-6 col-md-3">
+                <div class="small-box bg-success"><div class="inner"><h3>{{ summary.to_create }}</h3><p>{% translate 'Accounts to create' %}</p></div></div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="small-box bg-warning"><div class="inner"><h3>{{ summary.with_warnings }}</h3><p>{% translate 'To create, with points of attention' %}</p></div></div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="small-box bg-info"><div class="inner"><h3>{{ summary.to_update }}</h3><p>{% translate 'Already existing' %}</p></div></div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="small-box bg-danger"><div class="inner"><h3>{{ summary.to_skip }}</h3><p>{% translate 'Ignored lines' %}</p></div></div>
+            </div>
+        </div>
+
+        {% if summary.to_create == 0 %}
+            <div class="alert alert-danger">
+                <i class="fas fa-ban"></i> {% translate 'No account can be created from this file. Fix the lines in red and upload the file again.' %}
+            </div>
+        {% endif %}
+        {% if summary.to_skip %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>
+                {% blocktranslate count counter=summary.to_skip %}{{ counter }} line will be ignored (see the reason in the table).{% plural %}{{ counter }} lines will be ignored (see the reason in the table).{% endblocktranslate %}
+            </div>
+        {% endif %}
+        {% if summary.with_warnings %}
+            <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                {% blocktranslate count counter=summary.with_warnings %}{{ counter }} account to create has points of attention: check it before confirming.{% plural %}{{ counter }} accounts to create have points of attention: check them before confirming.{% endblocktranslate %}
+            </div>
+        {% endif %}
+        {% if summary.too_many_for_one_request %}
+            <div class="alert alert-warning">
+                <i class="fas fa-hourglass-half"></i>
+                {% blocktranslate with n=summary.to_create seconds=summary.estimated_seconds limit=summary.safe_limit %}{{ n }} accounts selected: the creation takes at least {{ seconds }} seconds (one e-mail every 2 seconds) and may exceed the server time limit. Above {{ limit }} accounts, untick some lines and run the import in several batches; accounts already created are recognised as existing on the next run and do not receive the e-mail again.{% endblocktranslate %}
+            </div>
+        {% endif %}
+        {% if summary.to_create %}
+            <div class="alert alert-info mb-3">
+                <i class="fas fa-envelope"></i>
+                {% translate 'Each created account is approved and activated immediately, and the user receives their password by e-mail. This cannot be undone from this page.' %}
+            </div>
+        {% endif %}
+
+        <form method="post" id="confirm-form">
+            {% csrf_token %}
+            <input type="hidden" name="step" value="confirm">
+            <input type="hidden" name="payload" value="{{ payload }}">
+
+            <div class="table-responsive">
+                <table class="table table-sm table-bordered table-hover">
+                    <thead class="thead-light">
+                        <tr>
+                            <th><input type="checkbox" id="select-all" checked aria-label="{% translate 'Select all' %}"></th>
+                            <th>{% translate 'Line' %}</th>
+                            <th>{% translate 'Action' %}</th>
+                            <th>{% translate 'Name' %}</th>
+                            <th>{% translate 'E-mail' %}</th>
+                            <th>{% translate 'Title' %}</th>
+                            <th>{% translate 'Phone' %}</th>
+                            <th>{% translate 'Organization' %}</th>
+                            <th>{% translate 'Points of attention' %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr class="{% if item.action == 'skip' %}table-danger{% elif item.has_warning %}table-warning{% endif %}">
+                            <td>
+                                {% if item.action != 'skip' %}
+                                    <input type="checkbox" name="selected" value="{{ item.index }}" class="row-select" checked
+                                           aria-label="{% translate 'Line' %} {{ item.line }}">
+                                {% endif %}
+                            </td>
+                            <td>{{ item.line }}</td>
+                            <td>
+                                {% if item.action == 'create' %}<span class="badge badge-success">{% translate 'Create' %}</span>
+                                {% elif item.action == 'update' %}<span class="badge badge-info">{% translate 'Already exists' %}</span>
+                                {% else %}<span class="badge badge-danger">{% translate 'Ignored' %}</span>{% endif %}
+                            </td>
+                            <td>{{ item.last_name }} {{ item.first_name }}</td>
+                            <td>{{ item.email|default:"—" }}</td>
+                            <td>{{ item.title|default:"—" }}</td>
+                            <td>{{ item.phone|default:"—" }}</td>
+                            <td>
+                                {% if item.organization_name %}{{ item.organization_name }}
+                                {% elif item.organization_value %}<span class="text-muted">{{ item.organization_value }}</span>
+                                {% else %}—{% endif %}
+                            </td>
+                            <td class="small">
+                                {% for level, text in item.remarks %}
+                                    <div class="text-{% if level == 'info' %}muted{% else %}{{ level }}{% endif %}">
+                                        {% if level == 'danger' %}<i class="fas fa-times-circle"></i>{% elif level == 'warning' %}<i class="fas fa-exclamation-triangle"></i>{% else %}<i class="fas fa-info-circle"></i>{% endif %}
+                                        {{ text }}
+                                    </div>
+                                {% endfor %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center mt-3">
+                <button type="submit" class="btn btn-success mr-2 mb-2" id="confirm-submit" {% if summary.to_create == 0 and summary.to_update == 0 %}disabled{% endif %}>
+                    <i class="fas fa-check"></i> {% translate 'Confirm and save' %}
+                    (<span id="selected-count">{{ summary.to_create|add:summary.to_update }}</span>)
+                </button>
+                <a href="{% url 'usermanager:register_users_by_excel' %}" class="btn btn-outline-secondary mr-2 mb-2">
+                    {% translate 'Cancel and upload another file' %}
+                </a>
+                <span id="confirm-wait" class="text-muted mb-2" style="display: none;">
+                    <i class="fas fa-sync-alt fa-spin"></i>
+                    {% translate 'Creating the users and sending the e-mails, please wait…' %}
+                </span>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% elif step == 'result' %}
+{# ---------------------------------------------------------------- Étape 3 : résultat #}
+<div class="card {% if error %}card-danger{% else %}card-success{% endif %}">
+    <div class="card-header">
+        <h3 class="card-title">{% translate 'Step 3/3: result' %}</h3>
+    </div>
+    <div class="card-body">
+        <p>
+            <strong>{% translate 'File:' %}</strong> {{ file_name }}<br>
+            <strong>{% translate 'Organization:' %}</strong> {{ organization_label }}
+        </p>
+        {% if error %}
+            <div class="alert alert-danger" role="alert">
+                <strong>{% translate 'The import stopped because of an error:' %}</strong> {{ error }}<br>
+                {% translate 'The users listed below were processed before the error.' %}
+            </div>
+        {% endif %}
+
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between">
+                <span>{% translate 'Users created' %}</span>
+                <span class="badge badge-success badge-pill">{{ result.number_of_users_created }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+                <span>{% translate 'Users that already exist' %}</span>
+                <span class="badge badge-secondary badge-pill">{{ result.number_of_users_already_exist }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+                <span>{% translate 'E-mails not sent' %}</span>
+                <span class="badge badge-warning badge-pill">{{ result.number_of_mails_not_sent_to }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+                <span>{% translate 'Users without a matching organization (not created)' %}</span>
+                <span class="badge badge-danger badge-pill">{{ result.number_of_users_cant_see_organization }}</span>
+            </li>
+        </ul>
+
+        {% if result.users_saved_emails %}
+            <h6 class="mt-3">{% translate 'Users created' %}</h6>
+            <p class="small">{{ result.users_saved_emails|join:", " }}</p>
+        {% endif %}
+        {% if result.users_emails_already_exist %}
+            <h6 class="mt-3">{% translate 'Users that already exist' %}</h6>
+            <p class="small">{{ result.users_emails_already_exist|join:", " }}</p>
+        {% endif %}
+        {% if result.mails_not_sent_to %}
+            <h6 class="mt-3 text-warning">{% translate 'E-mails not sent' %}</h6>
+            <p class="small">{{ result.mails_not_sent_to|join:", " }}</p>
+        {% endif %}
+        {% if result.users_cant_see_organization %}
+            <h6 class="mt-3 text-danger">{% translate 'Users without a matching organization (not created)' %}</h6>
+            <p class="small">{{ result.users_cant_see_organization|join:", " }}</p>
+        {% endif %}
+
+        <a href="{% url 'usermanager:register_users_by_excel' %}" class="btn btn-primary mt-3">
+            <i class="fas fa-file-upload"></i> {% translate 'Import another file' %}
+        </a>
+    </div>
+</div>
+
+{% else %}
+{# ---------------------------------------------------------------- Étape 1 : fichier #}
+<div class="row">
+    <div class="col-lg-7">
+        <div class="card card-primary">
+            <div class="card-header">
+                <h3 class="card-title">{% translate 'Step 1/3: create users from an Excel file' %}</h3>
+            </div>
+            <form method="post" enctype="multipart/form-data" id="upload-form">
+                {% csrf_token %}
+                <input type="hidden" name="step" value="preview">
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="id_file">{% translate 'Excel file' %}</label>
+                        <input type="file" name="file" id="id_file" class="form-control-file" accept=".xlsx,.xls" required>
+                        <small class="form-text text-muted">
+                            {% translate 'Required columns:' %}
+                            {% for column in required_columns %}<code>{{ column }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}.
+                            {% translate 'Optional columns:' %}
+                            {% for column in optional_columns %}<code>{{ column }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}.
+                            {% translate 'Depending on the organization chosen, also' %}
+                            <code>COMMUNE</code>, <code>PREFECTURE</code> {% translate 'or' %} <code>REGION</code>.
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_organization_type">{% translate 'Organization of the users' %}</label>
+                        <select name="organization_type" id="id_organization_type" class="form-control" required>
+                            <option value="">---------</option>
+                            <optgroup label="{% translate 'Found from a column of the file' %}">
+                                {% for value, label in generic_organization_types %}
+                                    <option value="{{ value }}" {% if selected_organization_type == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </optgroup>
+                            <optgroup label="{% translate 'Same organization for every user' %}">
+                                {% for name in organizations %}
+                                    <option value="{{ name }}" {% if selected_organization_type == name %}selected{% endif %}>{{ name }}</option>
+                                {% endfor %}
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <p class="text-muted small mb-0">
+                        <i class="fas fa-info-circle"></i>
+                        {% translate 'Nothing is saved at this step: you will see a preview of the accounts, with the points of attention, before confirming.' %}
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search"></i> {% translate 'Preview the accounts' %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block javascript %}
+{{ block.super }}
+<script type="text/javascript">
+$(function () {
+    function refreshCount() {
+        var count = $('.row-select:checked').length;
+        $('#selected-count').text(count);
+        $('#confirm-submit').prop('disabled', count === 0);
+        $('#select-all').prop('checked', count === $('.row-select').length);
+    }
+    $('#select-all').on('change', function () {
+        $('.row-select').prop('checked', this.checked);
+        refreshCount();
+    });
+    $(document).on('change', '.row-select', refreshCount);
+
+    $('#confirm-form').on('submit', function (e) {
+        var count = $('.row-select:checked').length;
+        var message = "{% translate 'Save the selected lines? New accounts will receive their password by e-mail.' as confirm_msg %}{{ confirm_msg|escapejs }}";
+        if (!window.confirm(message + ' (' + count + ')')) {
+            e.preventDefault();
+            return;
+        }
+        $('#confirm-submit').prop('disabled', true);
+        $('#confirm-wait').show();
+    });
+});
+</script>
+{% endblock %}
