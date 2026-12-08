@@ -231,13 +231,17 @@ STATICFILES_DIRS = [
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STATICFILES_STORAGE = 'cosomis.storage.VersionedCompressedManifestStaticFilesStorage'
+
+# Ajoutée en ?v=... aux URL des css/, js/ et images/ du projet (cosomis/storage.py) :
+# à changer après chaque modification de ces fichiers pour que les navigateurs les rechargent.
+CUSTOM_STATIC_FILES_VERSION = env('CUSTOM_STATIC_FILES_VERSION', default='20261208.1.0.0')
 
 # Serverless builds cannot always run `collectstatic`, so let WhiteNoise fall
 # back to the staticfiles finders when STATIC_ROOT was never populated.
 WHITENOISE_USE_FINDERS = not os.path.isdir(STATIC_ROOT)
 if WHITENOISE_USE_FINDERS:
-    STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.StaticFilesStorage'
+    STATICFILES_STORAGE = 'cosomis.storage.VersionedStaticFilesStorage'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
