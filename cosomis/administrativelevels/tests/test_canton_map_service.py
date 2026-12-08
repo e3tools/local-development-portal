@@ -143,7 +143,7 @@ class CantonMapServiceFeatureTests(TestCase):
         # Real Phase rows are routed to the in-memory activities/tasks walk
         # (see CantonPlanningService._get_phase_status_optimized); this bare
         # MagicMock isn't a Phase instance, so it goes through get_status()
-        # instead — configure it to match, same convention as the phase
+        # instead - configure it to match, same convention as the phase
         # mocks in test_canton_planning_service.py.
         phase.get_status.return_value = Task.COMPLETED
         village = self._make_village(phases=[phase])

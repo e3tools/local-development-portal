@@ -5,7 +5,7 @@ Composante1/2/3 (PURS) en Investment/GroupInvestment.
 
 Les dictionnaires "*_TO_CATEGORY" ci-dessous sont des propositions de catégorie :
 ils ne servent qu'à créer un Sector qui n'existe pas encore (le nom du secteur
-recherché en base reste prioritaire — voir resolve_sector()). Ils peuvent être
+recherché en base reste prioritaire - voir resolve_sector()). Ils peuvent être
 librement réajustés.
 """
 import re
@@ -57,7 +57,7 @@ def normalize_loose(text):
 
 
 def compact(text):
-    """Comme normalize_loose(), sans aucun espace — absorbe les variantes du
+    """Comme normalize_loose(), sans aucun espace - absorbe les variantes du
     type "naki ouest" / "naki-ouest" / "nakiouest"."""
     return normalize_loose(text).replace(" ", "")
 
@@ -119,7 +119,7 @@ GROUP_INVESTMENT_ITEM_MATCH_THRESHOLD = 85
 def find_or_create_group_investment(index, nom_marche, lieu_marche, declaring_administrative_level, component, project):
     """Marché cantonal (1.2a) : réutilise un GroupInvestment existant du même
     projet dont le titre correspond (exact puis flou, sur formes compactées)
-    avant d'en créer un nouveau — c'est ce qui absorbe les variantes de saisie
+    avant d'en créer un nouveau - c'est ce qui absorbe les variantes de saisie
     comme "naki ouest centre" / "naki-ouest centre" / "naki-uest centre"."""
     title = (nom_marche or "").strip()
     if not title:
@@ -240,7 +240,7 @@ def resolve_sector(value, category_name="Autre"):
     return sector_for_priority_label(value or "Autre", category_name)
 
 
-# 1.1 (COSO/FA-COSO) — les 25 valeurs sont déjà exploitées telles quelles par le
+# 1.1 (COSO/FA-COSO) - les 25 valeurs sont déjà exploitées telles quelles par le
 # script actuel (Sector.objects.get(name=title) fonctionne) : ces Sector existent
 # donc déjà en base, la catégorie indiquée ici ne sert qu'en filet de sécurité.
 PRIORITE_11_TO_CATEGORY = {
@@ -279,7 +279,7 @@ PRIORITE_11_TO_CATEGORY = {
     'Réhabilitation USP': 'Sante'
 }
 
-# 1.3 (COSO/FA-COSO) — vocabulaire jamais traité jusqu'ici, ces Sector sont donc
+# 1.3 (COSO/FA-COSO) - vocabulaire jamais traité jusqu'ici, ces Sector sont donc
 # probablement à créer.
 PRIORITE_13_TO_CATEGORY = {
     "Réhabilitation/équipement terrain foot": "Sport",
@@ -297,7 +297,7 @@ PRIORITE_13_TO_CATEGORY = {
     "Autre": "Autre",
 }
 
-# PURS — Composante 1 (infrastructures sociales de base)
+# PURS - Composante 1 (infrastructures sociales de base)
 PRIORITE_PURS_C1_TO_CATEGORY = {
     "Renforcement et financement des coopératives de femmes et de jeunes": "Appui Economique",
     "Equipement des jeunes en kits d'outillage": "Appui Economique",
@@ -353,7 +353,7 @@ PRIORITE_PURS_C1_TO_CATEGORY = {
     "Autre": "Autre",
 }
 
-# PURS — Composante 2 (développement économique)
+# PURS - Composante 2 (développement économique)
 PRIORITE_PURS_C2_TO_CATEGORY = {
     "Appui groupements maraichers": "Appui Economique",
     "Appui groupements éleveurs": "Appui Economique",
@@ -395,7 +395,7 @@ PRIORITE_PURS_C2_TO_CATEGORY = {
     "Autre": "Autre",
 }
 
-# PURS — Composante 3 (sécurité / gouvernance)
+# PURS - Composante 3 (sécurité / gouvernance)
 PRIORITE_PURS_C3_TO_CATEGORY = {
     "Reconnaissance de chef traditionnel": "Gouvernance",
     "Sensibilisation sur la cohésion sociale": "Gouvernance",
@@ -489,7 +489,7 @@ ENDORSEMENT_FIELDS = [
     "endorsed_by_pastoralist", "endorsed_by_displaced",
 ]
 
-# proposePar en chaîne simple (COSO 1.1/1.3, PURS Composante1/2/3) — un même
+# proposePar en chaîne simple (COSO 1.1/1.3, PURS Composante1/2/3) - un même
 # libellé a le même sens quel que soit le formulaire d'origine.
 PROPOSE_PAR_FLAT_TO_ENDORSEMENTS = {
     "Hommes": [],
@@ -575,7 +575,7 @@ def find_matching_groupes_socioeconomiques(besoin_text, village_group_names):
 
 def _ensure_aware(value):
     """Coerce a naive datetime to aware UTC. Used as a safety net both when
-    parsing a document's date and when reading back Investment.last_sync —
+    parsing a document's date and when reading back Investment.last_sync -
     a value written naive by any past/buggy code path must never crash a
     later comparison; it gets normalized (and, via mark_synced, healed in
     the DB) instead."""
@@ -586,12 +586,12 @@ def _ensure_aware(value):
 
 def parse_document_date(document):
     """Parse last_updated_moment (ISO 8601, ex. "2025-10-15T10:21:00.716Z") ou,
-    à défaut, last_updated (ex. "2025-10-15 10:21:2" / "2023-10-5 0:5:27" —
+    à défaut, last_updated (ex. "2025-10-15 10:21:2" / "2023-10-5 0:5:27" -
     composants non zéro-paddés, que fromisoformat() refuse). safe_parse_date()
-    (dateutil, dayfirst=True — pour des formats vraiment différents type
+    (dateutil, dayfirst=True - pour des formats vraiment différents type
     dd/mm/yyyy) n'est tenté qu'en tout dernier recours et toujours protégé :
     avec une chaîne de forme ISO mais mal paddée, dateutil peut mal
-    interpréter les champs (voire lever une exception non-ValueError) — jamais
+    interpréter les champs (voire lever une exception non-ValueError) - jamais
     laisser une erreur de parsing de date interrompre toute la synchro."""
     raw = document.get('last_updated_moment') or document.get('last_updated')
     if not raw:

@@ -1,7 +1,7 @@
 {% load i18n %}
 {% comment %}
 One inline delete form for an anomaly row. Needs: model_key, pk, label, current_path.
-Only rendered when can_edit_anomalies is true — server side also re-checks
+Only rendered when can_edit_anomalies is true - server side also re-checks
 (is_superuser or is_anomaly_corrector) in AnomalyObjectDeleteView.
 {% endcomment %}
 {% if can_edit_anomalies %}

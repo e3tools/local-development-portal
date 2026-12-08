@@ -290,7 +290,7 @@ class Command(BaseCommand):
             cur.execute("DROP TABLE _stg")
             totals["skipped"] += 1
             self.stdout.write(self.style.WARNING(
-                f"  {name}: IGNORÉE — table non vide sans clé primaire "
+                f"  {name}: IGNORÉE - table non vide sans clé primaire "
                 "exploitable (impossible de mettre à jour par ID)."))
             return
         others = [c for c in common if c not in pk]

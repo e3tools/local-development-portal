@@ -1,7 +1,7 @@
 {% load i18n humanize %}
 {% if unknown_stage %}
     <div class="drilldown-empty">
-        <p>{% translate 'This stage no longer exists. It may have been renamed or removed — please reload the funnel.' %}</p>
+        <p>{% translate 'This stage no longer exists. It may have been renamed or removed - please reload the funnel.' %}</p>
     </div>
 {% else %}
 <div class="drilldown-header">
@@ -22,7 +22,7 @@
         {% for village in page_obj.object_list %}
             <a class="village-chip"
                href="{% url 'administrativelevels:village_detail' village.id %}"
-               title="{{ village.name }}{% if village.parent %} — {{ village.parent.name }}{% endif %}">
+               title="{{ village.name }}{% if village.parent %} - {{ village.parent.name }}{% endif %}">
                 <span class="village-chip-name">{{ village.name }}</span>
                 {% if village.parent %}<span class="village-chip-parent">{{ village.parent.name }}</span>{% endif %}
             </a>
@@ -64,12 +64,12 @@
 <style>
     .drilldown-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .village-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-    .village-chip { display: flex; flex-direction: column; padding: 12px 14px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; text-decoration: none; color: #111827; transition: all .12s ease; min-height: 56px; }
-    .village-chip:hover { border-color: var(--brand-primary); background: var(--brand-primary-soft); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(var(--brand-primary-rgb), 0.08); text-decoration: none; color: #111827; }
+    .village-chip { display: flex; flex-direction: column; padding: 12px 14px; background: #ffffff; border: 1px solid var(--neutral-border); border-radius: 10px; text-decoration: none; color: var(--brand-text); transition: all .12s ease; min-height: 56px; }
+    .village-chip:hover { border-color: var(--brand-primary); background: var(--brand-primary-soft); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(var(--brand-primary-rgb), 0.08); text-decoration: none; color: var(--brand-text); }
     .village-chip-name { font-size: 13px; font-weight: 600; line-height: 1.2; }
-    .village-chip-parent { font-size: 11px; color: #6b7280; margin-top: 3px; }
-    .drilldown-pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #f3f4f6; }
-    .drilldown-page-btn { background: #ffffff; border: 1px solid #d1d5db; border-radius: 8px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: #374151; cursor: pointer; transition: all .12s; }
+    .village-chip-parent { font-size: 11px; color: var(--brand-muted); margin-top: 3px; }
+    .drilldown-pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--neutral-soft); }
+    .drilldown-page-btn { background: #ffffff; border: 1px solid var(--neutral-border-strong); border-radius: 8px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: var(--brand-text-soft); cursor: pointer; transition: all .12s; }
     .drilldown-page-btn:hover { border-color: var(--brand-primary); color: var(--brand-primary); background: var(--brand-primary-soft); }
-    .drilldown-page-info { font-size: 12px; color: #6b7280; }
+    .drilldown-page-info { font-size: 12px; color: var(--brand-muted); }
 </style>

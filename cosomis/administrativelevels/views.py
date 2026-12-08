@@ -356,7 +356,7 @@ class AdministrativeLevelDetailView(PageMixin, GRMMixin, LoginRequiredApproveReq
         # Walk the subtree (one query per tree level) so the carousel on
         # region/prefecture pages can surface images attached to descendant
         # villages, not just the level itself. is_village() is the fast path
-        # — no descendants to walk.
+        # - no descendants to walk.
         level_ids = admin_level.get_descendant_ids()
 
         subtree_q = (
@@ -400,7 +400,7 @@ class AdministrativeLevelDetailView(PageMixin, GRMMixin, LoginRequiredApproveReq
             ).order_by(F('ranking').asc(nulls_last=True), 'id')
 
         # Non-village levels (region/prefecture/etc.) have no direct
-        # population, planning, or investment rows of their own — every
+        # population, planning, or investment rows of their own - every
         # data point lives on descendant villages. Aggregate from the
         # subtree we already walked above for the carousel. Their "Priorités"
         # tab is paginated server-side (see SubtreeInvestmentsViewSet) instead
@@ -1413,7 +1413,7 @@ class ProjectListView(PageMixin, IsInvestorMixin, ListView):
 
     def get_context_data(self, *args, object_list=None, **kwargs):
         context = super().get_context_data(object_list=object_list, **kwargs)
-        # Grand total across the whole (filtered) result set, not just this page —
+        # Grand total across the whole (filtered) result set, not just this page -
         # the annotation lives in get_queryset() so it survives pagination slicing.
         context['total_mount_invested'] = self.get_queryset().aggregate(
             total=Sum('investments_total'))['total'] or 0
@@ -1423,7 +1423,7 @@ class ProjectListView(PageMixin, IsInvestorMixin, ListView):
     def get_queryset(self):
         queryset = super().get_queryset()
         queryset = queryset.filter(organization=self.request.user.organization)
-        # Wire the search box (it previously submitted nowhere useful — §3.6).
+        # Wire the search box (it previously submitted nowhere useful - §3.6).
         search = self.request.GET.get('search')
         if search:
             queryset = queryset.filter(name__icontains=search)
@@ -1717,7 +1717,7 @@ class AttachmentListView(PageMixin, LoginRequiredApproveRequiredMixin, ListView)
     template_name = "attachments/attachments.html"
     context_object_name = "attachments"
     title = _("Gallery")
-    # Grid page size — kept in one place so the ListView's page_obj (which drives
+    # Grid page size - kept in one place so the ListView's page_obj (which drives
     # the HTMX infinite-scroll `has_next`/`number`) stays in lockstep with the
     # __build_db_filter paginator that actually renders the cards. A mismatch here
     # (was 10 vs 36) made page_obj claim more pages than the grid had, firing
@@ -1760,7 +1760,7 @@ class AttachmentListView(PageMixin, LoginRequiredApproveRequiredMixin, ListView)
 
     def paginate_queryset(self, queryset, page_size):
         # Clamp a bad or out-of-range ?page= to the nearest valid page instead of
-        # raising Http404 — a stray page number should never 404 or blank the
+        # raising Http404 - a stray page number should never 404 or blank the
         # gallery, it should just show the closest real page (§3.3).
         paginator = self.get_paginator(
             queryset,

@@ -5,7 +5,7 @@ shapefiles, so the dashboard-summary map can render commune/village pins.
 What it does, mirroring the one-off import that seeded the local DB:
 
 1. Read the commune polygons (named) and reproject them to WGS84.
-2. Read the locality points (an anonymous point cloud — no names) and reproject.
+2. Read the locality points (an anonymous point cloud - no names) and reproject.
 3. Spatially assign each locality point to the commune polygon that contains it.
 4. Match DB communes to shapefile communes by normalized name and give each
    commune the centroid of its polygon.
@@ -325,7 +325,7 @@ class Command(BaseCommand):
         )
 
         if dry_run:
-            self.stdout.write(self.style.NOTICE("Dry run — no changes written."))
+            self.stdout.write(self.style.NOTICE("Dry run - no changes written."))
             return
 
         with transaction.atomic():

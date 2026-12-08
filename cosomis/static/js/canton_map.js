@@ -31,11 +31,18 @@
     const MARKER_RADIUS = 8;   // px – priorities / planning circle radius
     const SUB_RADIUS = 14;  // px – subprojects ring outer radius
 
-    // Planning colors (must match canton_map_service.py)
+    // Theme token (static/css/custom.css) with a fallback for pages without
+    // the layouts/head.html helper.
+    function token(name, fallback) {
+        return window.brandColor ? window.brandColor(name, fallback) : fallback;
+    }
+
+    // Planning colors - the theme's status tokens, which canton_map_service.py
+    // mirrors through cosomis/ui_theme.py.
     const PLANNING_COLORS = {
-        "completed": "#22C55E",
-        "in progress": "#EAB308",
-        "not started": "#EF4444",
+        "completed": token("--color-success", "#076e66"),
+        "in progress": token("--color-warning", "#b8860b"),
+        "not started": token("--color-danger", "#dc3545"),
     };
 
     // Keep a reference to the currently open popup so we can close it on layer switch.
@@ -191,7 +198,7 @@
                 "text-allow-overlap": false,
             },
             paint: {
-                "text-color": "#374151",
+                "text-color": token("--brand-text-soft", "#3d4a52"),
                 "text-halo-color": "#ffffff",
                 "text-halo-width": 1.5,
             },
@@ -279,7 +286,7 @@
         if (layerId === LAYER_PRIORITIES) {
             if (safe("has_priority")) {
                 var catName = props.category_name || "";
-                var catColor = props.priority_color || "#6B7280";
+                var catColor = props.priority_color || token("--brand-muted", "#5a6570");
                 var priority = props.top_priority;
                 if (typeof priority === "string") {
                     try {
@@ -306,7 +313,7 @@
         if (layerId === LAYER_SUBPROJECTS) {
             var count = Number(props.subprojects_count || 0);
             var catN = props.sub_category_name || "";
-            var catC = props.sub_category_color || "#6B7280";
+            var catC = props.sub_category_color || token("--brand-muted", "#5a6570");
             var subprojectLabel = count !== 1 ? (strings.activeSubprojects || "active sub-projects") : (strings.activeSubproject || "active sub-project");
             html += '<div style="font-size:.85rem"><strong>' + count + '</strong> ' + subprojectLabel + '</div>';
             if (catN) {
@@ -347,7 +354,7 @@
 
         if (layerId === LAYER_PRIORITIES) {
             // "No priority" entry always first
-            html += legendItem(/* NO_PRIORITY_COLOR */ "#9CA3AF", strings.noPriorityLegend || "No priority", false);
+            html += legendItem(/* NO_PRIORITY_COLOR */ token("--brand-muted-light", "#8a97a0"), strings.noPriorityLegend || "No priority", false);
             var entries = window.CANTON_MAP_DATA.category_legend || [];
             entries.forEach(function (e) {
                 html += legendItem(e.color, e.name, false);
@@ -395,14 +402,14 @@
         }
 
         list.innerHTML = subprojects.map(function (s) {
-            var catColor = s.category_color || "#6B7280";
+            var catColor = s.category_color || token("--brand-muted", "#5a6570");
             var catName = s.category_name || "";
             var cost = Number(s.estimated_cost || 0).toLocaleString();
             var isSub = s.project_status !== "N";
             var badgeText = isSub ? (strings.subproject || "Subproject") : (strings.priority || "Priority");
             var badgeClass = isSub ? "badge-info" : "badge-secondary";
             var hasCoords = s.latitude != null && s.longitude != null;
-            var rankInfo = s.ranking ? '<span class="mr-2" style="font-size:.65rem;color:#6B7280">#' + s.ranking + '</span>' : '';
+            var rankInfo = s.ranking ? '<span class="mr-2" style="font-size:.65rem;color:var(--brand-muted)">#' + s.ranking + '</span>' : '';
             var isTopPriority = !isSub && s.ranking === s.village_top_priority_rank;
             var itemClass = isTopPriority ? "bg-white shadow-sm border" : "bg-light";
 
@@ -419,7 +426,7 @@
                 + '</div>'
                 + '<div class="text-muted" style="font-size:.8rem;line-height:1.2;margin-top:2px">' + (s.title || "") + '</div>'
                 + '<div class="d-flex justify-content-between mt-1 align-items-center">'
-                + '  <div class="d-flex align-items-center">' + rankInfo + '<div style="font-size:.75rem;color:#6B7280">' + cost + ' FCFA</div></div>'
+                + '  <div class="d-flex align-items-center">' + rankInfo + '<div style="font-size:.75rem;color:var(--brand-muted)">' + cost + ' FCFA</div></div>'
                 + (!hasCoords ? '  <small class="text-danger" style="font-size:.65rem">' + (strings.noCoords || "No coords") + '</small>' : '')
                 + '</div>'
                 + '</div>';

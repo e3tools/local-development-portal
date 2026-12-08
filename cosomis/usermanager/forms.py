@@ -7,7 +7,7 @@ from django.core.validators import RegexValidator
 from django.contrib.auth.hashers import UNUSABLE_PASSWORD_PREFIX, identify_hasher
 from django import forms
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext
+from django.utils.translation import gettext, gettext_lazy
 
 from usermanager.models import Organization
 
@@ -237,3 +237,55 @@ class UserChangeForm(forms.ModelForm):
             user_permissions.queryset = user_permissions.queryset.select_related(
                 "content_type"
             )
+
+
+MAX_PHOTO_SIZE = 2 * 1024 * 1024  # 2 MB
+
+
+class ProfileForm(forms.ModelForm):
+    """What a signed-in user may change about themselves on the profile page.
+
+    The email is the login identifier and stays read-only (shown, not posted).
+    """
+
+    phone = forms.CharField(
+        label=gettext_lazy("Phone number"),
+        max_length=20,
+        validators=[
+            RegexValidator(r"^\+?[0-9\s\-]{6,20}$", gettext_lazy("Enter a valid phone number."))
+        ],
+    )
+
+    class Meta:
+        model = UserModel
+        fields = ("first_name", "last_name", "phone", "photo")
+        labels = {
+            "first_name": gettext_lazy("First name"),
+            "last_name": gettext_lazy("Last name"),
+            "photo": gettext_lazy("Photo"),
+        }
+        widgets = {"photo": forms.ClearableFileInput(attrs={"accept": "image/jpeg,image/png,image/webp"})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["first_name"].required = True
+        self.fields["last_name"].required = True
+        self.fields["photo"].help_text = gettext_lazy("JPEG, PNG or WebP, 2 MB maximum.")
+
+    def clean_photo(self):
+        photo = self.cleaned_data.get("photo")
+        if photo and getattr(photo, "size", 0) > MAX_PHOTO_SIZE:
+            raise ValidationError(gettext_lazy("The photo must not exceed 2 MB."))
+        return photo
+
+
+class OrganizationProfileForm(forms.ModelForm):
+    """Members can describe their organisation; its name is managed by the UCP."""
+
+    prefix = "organization"
+
+    class Meta:
+        model = Organization
+        fields = ("description",)
+        labels = {"description": gettext_lazy("About the organization")}
+        widgets = {"description": forms.Textarea(attrs={"rows": 4})}

@@ -48,7 +48,7 @@ class AdministrativeLevel(BaseModel):
     )
 
     # Different country datasets store the same logical level under different
-    # type strings — e.g. the Benin dataset uses 'arrondissement' for Canton,
+    # type strings - e.g. the Benin dataset uses 'arrondissement' for Canton,
     # 'département' for Prefecture, and 'country' for the root that Togo
     # labels 'Region'. All comparisons against `type` go through
     # aliases_for() / type_filter_q() / is_*() so call sites never hard-code
@@ -464,7 +464,7 @@ class Phase(BaseModel):
     # planification pour un même village : les documents CouchDB "phase"
     # portent déjà project_id/project_name (comme les documents "task" utilisés
     # pour les priorités), donc chaque projet obtient naturellement ses propres
-    # lignes Phase (no_sql_db_id différent) — ce champ sert seulement à les
+    # lignes Phase (no_sql_db_id différent) - ce champ sert seulement à les
     # regrouper pour l'affichage. Nullable pour ne pas casser les Phase déjà
     # synchronisées avant son ajout.
     project = models.ForeignKey('Project', on_delete=models.SET_NULL, null=True, blank=True, related_name='phases')

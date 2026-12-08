@@ -1,7 +1,7 @@
 # Keep this list identical to `functions.api/index.py.excludeFiles` in
 # vercel.json, minus `_uv/`. `vercel build` traces the function's files from
 # everything *excludeFiles* leaves in, while `vercel deploy` uploads only what
-# this file leaves in — anything listed here but not there is referenced by
+# this file leaves in - anything listed here but not there is referenced by
 # the build yet never uploaded, and the deployment fails with ENOENT.
 #
 # `_uv/` is the exception: the Python builder downloads its own uv binary

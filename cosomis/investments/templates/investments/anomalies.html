@@ -55,22 +55,22 @@
             background: var(--brand-primary);
             color: #ffffff;
         }
-        .anomaly-count { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #fee2e2; color: #b91c1c; }
-        .anomaly-count.is-zero { background: #dcfce7; color: #15803d; }
+        .anomaly-count { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--color-danger-soft); color: var(--color-danger-text); }
+        .anomaly-count.is-zero { background: var(--color-success-soft); color: var(--color-success-text); }
         .anomaly-tab.is-active .anomaly-count { background: var(--brand-primary-soft-2); color: var(--brand-primary); }
-        .anomaly-tab.is-active .anomaly-count.is-zero { background: #dcfce7; color: #15803d; }
+        .anomaly-tab.is-active .anomaly-count.is-zero { background: var(--color-success-soft); color: var(--color-success-text); }
         .anomaly-table { width: 100%; font-size: 13px; }
-        .anomaly-table th { white-space: nowrap; color: #6b7280; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: .03em; }
-        .anomaly-table td, .anomaly-table th { padding: 6px 10px; border-bottom: 1px solid #f1f3f5; vertical-align: top; }
-        .anomaly-empty { color: #6b7280; font-size: 13px; padding: 10px 4px; }
-        .score-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #fef3c7; color: #92400e; font-weight: 700; font-size: 11px; }
+        .anomaly-table th { white-space: nowrap; color: var(--brand-muted); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: .03em; }
+        .anomaly-table td, .anomaly-table th { padding: 6px 10px; border-bottom: 1px solid var(--neutral-soft); vertical-align: top; }
+        .anomaly-empty { color: var(--brand-muted); font-size: 13px; padding: 10px 4px; }
+        .score-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--color-warning-soft); color: var(--color-warning-text); font-weight: 700; font-size: 11px; }
         .anomaly-actions { white-space: nowrap; }
         .anomaly-actions form { margin-left: 4px; }
         .anomaly-actions .btn, .anomaly-actions form { display: inline-block; }
         .anomaly-detail-grid > div { margin-bottom: .85rem; }
-        .anomaly-detail-grid b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; color: #6b7280; margin-bottom: 2px; }
-        .anomaly-group-card { border: 1px solid #f1f3f5; border-radius: 8px; margin-bottom: 14px; }
-        .anomaly-group-card .anomaly-group-header { padding: 8px 12px; background: #f8f9fa; font-weight: 700; font-size: 13px; border-bottom: 1px solid #f1f3f5; }
+        .anomaly-detail-grid b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; color: var(--brand-muted); margin-bottom: 2px; }
+        .anomaly-group-card { border: 1px solid var(--neutral-soft); border-radius: 8px; margin-bottom: 14px; }
+        .anomaly-group-card .anomaly-group-header { padding: 8px 12px; background: var(--neutral-surface); font-weight: 700; font-size: 13px; border-bottom: 1px solid var(--neutral-soft); }
         .anomaly-pair-side b { display: block; }
         .anomaly-pair-side .anomaly-actions { margin-top: 4px; }
         .anomaly-panel-title { font-weight: 700; font-size: 1.05rem; color: var(--brand-primary-darker); margin: 0 0 1rem; display: flex; align-items: center; gap: 10px; }
@@ -80,7 +80,7 @@
 {% block content %}
 <div class="container-fluid">
     <p class="text-muted mb-3">
-        {% blocktranslate %}Data quality checks on synchronized data (Investment / GroupInvestment). Corrections here are manual and permanent — deleting an item cannot be undone.{% endblocktranslate %}
+        {% blocktranslate %}Data quality checks on synchronized data (Investment / GroupInvestment). Corrections here are manual and permanent - deleting an item cannot be undone.{% endblocktranslate %}
     </p>
 
     <div class="card">
@@ -209,7 +209,7 @@
                                     {% for a, b, score in tab.page_obj %}
                                     <tr>
                                         <td class="anomaly-pair-side">
-                                            <b>{{ a.title }}</b>{{ a.administrative_level|default:"—" }}
+                                            <b>{{ a.title }}</b>{{ a.administrative_level|default:"-" }}
                                             <div class="anomaly-actions">
                                                 <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle="modal" data-target="#detail-{{ tab.key }}-a-{{ a.id }}">{% translate "Details" %}</button>
                                                 {% include 'investments/anomalies_edit_link.html' with model_key='groupinvestment' pk=a.pk current_path=current_path %}
@@ -217,7 +217,7 @@
                                             </div>
                                         </td>
                                         <td class="anomaly-pair-side">
-                                            <b>{{ b.title }}</b>{{ b.administrative_level|default:"—" }}
+                                            <b>{{ b.title }}</b>{{ b.administrative_level|default:"-" }}
                                             <div class="anomaly-actions">
                                                 <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle="modal" data-target="#detail-{{ tab.key }}-b-{{ b.id }}">{% translate "Details" %}</button>
                                                 {% include 'investments/anomalies_edit_link.html' with model_key='groupinvestment' pk=b.pk current_path=current_path %}
@@ -252,7 +252,7 @@
                                     {% for a, b, score in tab.page_obj %}
                                     <tr>
                                         <td class="anomaly-pair-side">
-                                            <b>{{ a.component.get_short_name }} {{ a.title }}{% if a.description %}. Desc : {{ a.description }}{% endif %}{% if a.funded_by %} [{% translate 'Funded by' %}: {{ a.funded_by.name }}{% if a.imported_project_id %} | {{ a.imported_project_id }}{% endif %}]{% endif %}</b>{{ a.administrative_level|default:"—" }}{% if a.came_from.all %} [{% for c_f in a.came_from.all %}{{ c_f.name }}{% if not forloop.last %}|{% endif %}{% endfor %}]{% endif %}
+                                            <b>{{ a.component.get_short_name }} {{ a.title }}{% if a.description %}. Desc : {{ a.description }}{% endif %}{% if a.funded_by %} [{% translate 'Funded by' %}: {{ a.funded_by.name }}{% if a.imported_project_id %} | {{ a.imported_project_id }}{% endif %}]{% endif %}</b>{{ a.administrative_level|default:"-" }}{% if a.came_from.all %} [{% for c_f in a.came_from.all %}{{ c_f.name }}{% if not forloop.last %}|{% endif %}{% endfor %}]{% endif %}
                                             <div class="anomaly-actions">
                                                 <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle="modal" data-target="#detail-{{ tab.key }}-a-{{ a.id }}">{% translate "Details" %}</button>
                                                 {% include 'investments/anomalies_edit_link.html' with model_key='investment' pk=a.pk current_path=current_path %}
@@ -260,7 +260,7 @@
                                             </div>
                                         </td>
                                         <td class="anomaly-pair-side">
-                                            <b>{{ b.component.get_short_name }} {{ b.title }}{% if b.description %}. Desc : {{ b.description }}{% endif %}{% if b.funded_by %} [{% translate 'Funded by' %}: {{ b.funded_by.name }}{% if b.imported_project_id %} | {{ b.imported_project_id }}{% endif %}]{% endif %}</b>{{ b.administrative_level|default:"—" }}{% if b.came_from.all %} [{% for c_f in b.came_from.all %}{{ c_f.name }}{% if not forloop.last %}|{% endif %}{% endfor %}]{% endif %}
+                                            <b>{{ b.component.get_short_name }} {{ b.title }}{% if b.description %}. Desc : {{ b.description }}{% endif %}{% if b.funded_by %} [{% translate 'Funded by' %}: {{ b.funded_by.name }}{% if b.imported_project_id %} | {{ b.imported_project_id }}{% endif %}]{% endif %}</b>{{ b.administrative_level|default:"-" }}{% if b.came_from.all %} [{% for c_f in b.came_from.all %}{{ c_f.name }}{% if not forloop.last %}|{% endif %}{% endfor %}]{% endif %}
                                             <div class="anomaly-actions">
                                                 <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle="modal" data-target="#detail-{{ tab.key }}-b-{{ b.id }}">{% translate "Details" %}</button>
                                                 {% include 'investments/anomalies_edit_link.html' with model_key='investment' pk=b.pk current_path=current_path %}

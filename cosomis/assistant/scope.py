@@ -52,7 +52,7 @@ def visible_projects(user):
 
 
 def describe(user):
-    """Caller context handed to the model — role and organisation only."""
+    """Caller context handed to the model - role and organisation only."""
     return {
         "name": user.get_full_name() or user.email,
         "role": role_of(user),

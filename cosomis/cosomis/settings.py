@@ -62,13 +62,14 @@ PROGRAM_NAME = env(
 if not PROGRAM_NAME:
     PROGRAM_NAME = _('Emergency program to strengthen community resilience and security')
 
-# Brand colour theme: "green" (default), "blue" (the former indigo look) or "red".
+# Brand colour theme: "purs" (default, the PURS showcase-site teal), "green" (the
+# former Benin green), "blue" (the former indigo look) or "red".
 # Switches the --brand-* tokens in static/css/custom.css (buttons, links, sidebar,
 # tabs, headers...) through data-ui-color on <html>; server-side output (reports,
-# <meta> colours) reads cosomis/ui_theme.py. Status colours stay unchanged.
-UI_COLOR = env('UI_COLOR', default='green')
-if UI_COLOR not in ('green', 'blue', 'red'):
-    UI_COLOR = 'green'
+# <meta> colours, maps, charts) reads cosomis/ui_theme.py. Status colours stay unchanged.
+UI_COLOR = env('UI_COLOR', default='purs')
+if UI_COLOR not in ('purs', 'green', 'blue', 'red'):
+    UI_COLOR = 'purs'
 
 
 # Application definition
@@ -123,6 +124,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'django_htmx.middleware.HtmxMiddleware',
+    'usermanager.middleware.RequireCompleteProfileMiddleware',
 ]
 
 ROOT_URLCONF = 'cosomis.urls'
@@ -344,7 +346,7 @@ GRM_SECRET_KEY_GENRATE = env('GRM_SECRET_KEY_GENRATE', default='')
 GRM_URL = env('GRM_URL', default='')
 
 
-# Portal assistant (assistant/) — read-only chat over the portal's data.
+# Portal assistant (assistant/) - read-only chat over the portal's data.
 # Without OPENAI_API_KEY the page renders but explains it is not configured.
 OPENAI_API_KEY = env('OPENAI_API_KEY', default='')
 OPENAI_BASE_URL = env('OPENAI_BASE_URL', default='')  # optional, OpenAI-compatible proxy

@@ -179,8 +179,8 @@ PRIORITE_13_TO_CATEGORY = {
 # Pour chaque type de structure (TYPE_OF_STRUCTURES), la clé la plus proche parmi
 # PRIORITE_11_TO_CATEGORY / PRIORITE_13_TO_CATEGORY / PRIORITE_PURS_C1_TO_CATEGORY /
 # PRIORITE_PURS_C2_TO_CATEGORY / PRIORITE_PURS_C3_TO_CATEGORY. Rapprochement fait à
-# la main (les deux vocabulaires — nom d'infrastructure vs. libellé d'activité de
-# priorité — ne se recouvrent pas assez pour un matching flou fiable)
+# la main (les deux vocabulaires - nom d'infrastructure vs. libellé d'activité de
+# priorité - ne se recouvrent pas assez pour un matching flou fiable)
 TYPE_OF_STRUCTURES_TO_PRIORITY_CATEGORY = {
     'Centre Communautaire': 'Construction Centre communautaire',
     'Forage Photovoltaïque (Centre communautaire)': 'Réalisation Forage photovoltaïque AEP',

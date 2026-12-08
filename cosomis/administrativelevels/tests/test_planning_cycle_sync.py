@@ -19,6 +19,7 @@ from administrativelevels.management.commands._couch_sync import (
 from administrativelevels.models import AdministrativeLevel, Phase, Activity, Task, Project
 from administrativelevels.views import build_planning_cycle
 from investments.models import Attachment
+from usermanager.testing import COMPLETE_PROFILE
 
 User = get_user_model()
 
@@ -248,7 +249,8 @@ class TaskDetailAjaxViewTests(PlanningCycleSyncTestBase):
 
     def test_approved_user_sees_the_task_attachments(self):
         self.client.force_login(User.objects.create_user(
-            username='agent@email.com', email='agent@email.com', password='x', is_approved=True
+            username='agent@email.com', email='agent@email.com', password='x', is_approved=True,
+            **COMPLETE_PROFILE,
         ))
 
         response = self.client.get(self.url)

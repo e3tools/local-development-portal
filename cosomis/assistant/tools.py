@@ -6,7 +6,7 @@ They only ever read through the ORM, cap their row counts, apply the caller's
 scope (see `scope.py`) and attach a portal URL to every entity they return so
 answers can link back to the page the figure came from.
 
-The model never sees a queryset, a SQL string or a Python object — only what
+The model never sees a queryset, a SQL string or a Python object - only what
 these functions return.
 """
 

@@ -13,4 +13,4 @@ def assistant_markdown(text):
     rendered = markdown.markdown(
         html.escape(text or ""), extensions=["tables", "nl2br", "sane_lists"],
     )
-    return mark_safe(rendered)  # noqa: S308 — input was escaped above
+    return mark_safe(rendered)  # noqa: S308 - input was escaped above

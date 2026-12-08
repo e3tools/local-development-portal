@@ -11,7 +11,7 @@ class CantonSummaryService:
     Aggregation service for the Canton Profile overview cards.
     Single Responsibility: compute the data for Population card,
     Villages Summary card, and Carousel images.
-    All DB queries live here — never in views or templates.
+    All DB queries live here - never in views or templates.
     """
 
     def __init__(self, canton: AdministrativeLevel):

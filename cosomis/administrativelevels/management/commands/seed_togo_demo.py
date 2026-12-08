@@ -9,7 +9,7 @@ the sub-projects that came out of them, a photo library, funding programmes
 and the user accounts needed to sign in.
 
 Everything is generated from a seeded PRNG, so the same ``--seed`` always
-produces the same portal — re-running after a reset gives a byte-identical
+produces the same portal - re-running after a reset gives a byte-identical
 dataset, and screenshots taken for a presentation stay valid.
 
     python manage.py seed_togo_demo --reset
@@ -43,7 +43,7 @@ from investments.models import Attachment, Investment, Package, PackageFundedInv
 from usermanager.models import Organization, User
 
 # --------------------------------------------------------------------------
-# Geography — the three COSO regions of northern Togo.
+# Geography - the three COSO regions of northern Togo.
 # --------------------------------------------------------------------------
 
 REGIONS = [
@@ -121,7 +121,7 @@ ETHNIC_GROUPS = {
 }
 
 # --------------------------------------------------------------------------
-# Sectors — grouped the way the portal's category filter expects.
+# Sectors - grouped the way the portal's category filter expects.
 # `image` keys the procedurally drawn scenes in static/images/demo/secteurs/.
 # --------------------------------------------------------------------------
 
@@ -203,7 +203,7 @@ RESPONSIBLE_STRUCTURES = [
 ]
 
 # --------------------------------------------------------------------------
-# CDD planning cycle — phases / activities / tasks replicated per village.
+# CDD planning cycle - phases / activities / tasks replicated per village.
 # --------------------------------------------------------------------------
 
 PLANNING_CYCLE = [
@@ -260,11 +260,11 @@ TASK_DESCRIPTION = (
 # --------------------------------------------------------------------------
 
 PROGRAMMES = [
-    ("COSO — Projet d'Opportunités Communautaires", "Banque mondiale / IDA", 18_500_000_000),
-    ("PARSI — Résilience et sécurité communautaire", "Banque mondiale", 9_200_000_000),
-    ("PNUD — Cohésion sociale Savanes", "PNUD", 3_400_000_000),
-    ("PDRI — Développement rural intégré", "BAD", 6_800_000_000),
-    ("FAIEJ — Emploi des jeunes ruraux", "État togolais", 1_900_000_000),
+    ("COSO - Projet d'Opportunités Communautaires", "Banque mondiale / IDA", 18_500_000_000),
+    ("PARSI - Résilience et sécurité communautaire", "Banque mondiale", 9_200_000_000),
+    ("PNUD - Cohésion sociale Savanes", "PNUD", 3_400_000_000),
+    ("PDRI - Développement rural intégré", "BAD", 6_800_000_000),
+    ("FAIEJ - Emploi des jeunes ruraux", "État togolais", 1_900_000_000),
 ]
 
 PARTNER_ORGS = [
@@ -363,7 +363,7 @@ class Command(BaseCommand):
         Project.objects.all().delete()
         Sector.objects.all().delete()
         Category.objects.all().delete()
-        # Every seeded account goes, the superuser included — otherwise the
+        # Every seeded account goes, the superuser included - otherwise the
         # second run collides on the unique username. Accounts created by hand
         # (other domains, superuser) survive a reset.
         User.objects.filter(
@@ -421,12 +421,15 @@ class Command(BaseCommand):
             ("unicef@coso-demo.tg", "Ama", "Kolani", False, False, "UNICEF"),
         ]
         users = {}
-        for email, first, last, is_super, is_moderator, org in specs:
+        for index, (email, first, last, is_super, is_moderator, org) in enumerate(specs):
             user = User(
                 email=email,
                 username=email.split("@")[0],
                 first_name=first,
                 last_name=last,
+                # A phone completes the required profile fields, without which
+                # RequireCompleteProfileMiddleware keeps users on their profile.
+                phone=f"+228 90 00 00 {index:02d}",
                 is_staff=is_super,
                 is_superuser=is_super,
                 is_moderator=is_moderator,
@@ -600,7 +603,7 @@ class Command(BaseCommand):
         """Replicate the CDD cycle per village, stopped at a random step.
 
         Tasks before the village's current position are completed, the current
-        one is in progress, later ones are untouched — so the progress ring on
+        one is in progress, later ones are untouched - so the progress ring on
         the village profile shows a spread of real-looking states.
         """
         flat_steps = [
@@ -811,7 +814,7 @@ class Command(BaseCommand):
                     url=f"/static/images/demo/villages/village-{scene}.svg",
                     type=Attachment.PHOTO,
                     process_moment=Attachment.COMMUNITY_PROCESS,
-                    name=f"{village.name} — processus communautaire {order + 1}",
+                    name=f"{village.name} - processus communautaire {order + 1}",
                     description=(
                         "Assemblée villageoise et travaux de diagnostic "
                         f"participatif à {village.name}."
@@ -840,7 +843,7 @@ class Command(BaseCommand):
                          f"{self.rng.randint(1, 3)}.svg"),
                     type=Attachment.PHOTO,
                     process_moment=moment,
-                    name=f"{work.title} — {work.administrative_level.name}",
+                    name=f"{work.title} - {work.administrative_level.name}",
                     description=work.description,
                     order=order,
                     source="demo",

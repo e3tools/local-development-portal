@@ -13,6 +13,7 @@ def overall_variables(request):
         'UI_PRIMARY_COLOR': brand_palette()['primary'],
         'CAN_REGISTER_USERS': _can_register_users(request),
         'CAN_USE_ADMIN_TOOLS': _can_register_users(request),
+        'UI_PRIMARY_DARKER_COLOR': brand_palette()['primary_darker'],
     }
 
 

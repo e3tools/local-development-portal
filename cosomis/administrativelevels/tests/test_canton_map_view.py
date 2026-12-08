@@ -9,6 +9,7 @@ from django.urls import reverse
 
 from administrativelevels.models import AdministrativeLevel, Sector, Category
 from investments.models import Investment
+from usermanager.testing import COMPLETE_PROFILE
 
 User = get_user_model()
 
@@ -23,7 +24,7 @@ def _make_user(email="officer@email.com", approved=True, **kwargs):
         password="testpass123",
         is_approved=approved,
         is_active=True,
-        **kwargs
+        **{**COMPLETE_PROFILE, **kwargs}
     )
     return user
 
@@ -69,7 +70,7 @@ def _make_investment(village, title, status=Investment.NOT_FUNDED, ranking=1, se
 
 
 # ---------------------------------------------------------------------------
-# Base class — shared setup
+# Base class - shared setup
 # ---------------------------------------------------------------------------
 
 class CantonMapViewBaseTest(TestCase):
@@ -104,7 +105,7 @@ class CantonMapViewBaseTest(TestCase):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 1 — HTTP / access control
+# Test Group 1 - HTTP / access control
 # ---------------------------------------------------------------------------
 
 class CantonMapViewAccessTest(CantonMapViewBaseTest):
@@ -131,7 +132,7 @@ class CantonMapViewAccessTest(CantonMapViewBaseTest):
 
 
 # ---------------------------------------------------------------------------
-# Test Group 2 — Map Context
+# Test Group 2 - Map Context
 # ---------------------------------------------------------------------------
 
 class CantonMapViewContextTest(CantonMapViewBaseTest):

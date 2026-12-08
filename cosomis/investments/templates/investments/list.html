@@ -52,7 +52,7 @@
             transition: transform .15s ease, background-color .12s ease;
         }
         .investments-table-stage table.dataTable.dtr-inline.collapsed > tbody > tr.parent > td.dtr-control::before {
-            background-color: #10b981 !important;
+            background-color: var(--color-success) !important;
             box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3) !important;
         }
         .investments-table-stage table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control:hover::before {
@@ -67,7 +67,7 @@
         .loader {
             width: 15px;
             height: 15px;
-            border: 3px solid #e3e3e3;
+            border: 3px solid var(--neutral-border);
             border-bottom-color: var(--brand-primary);
             border-radius: 50%;
             box-sizing: border-box;
@@ -86,7 +86,7 @@
         /* Skeleton shimmer placeholders for the metric cards */
         .skeleton {
             display: inline-block;
-            background: linear-gradient(90deg, #e9ecef 25%, #f5f5f5 37%, #e9ecef 63%);
+            background: linear-gradient(90deg, var(--neutral-border) 25%, #f5f5f5 37%, var(--neutral-border) 63%);
             background-size: 400% 100%;
             animation: skeleton-shimmer 1.4s ease infinite;
             border-radius: 3px;
@@ -119,7 +119,7 @@
         }
         .table-loading-overlay.is-active { display: block; }
 
-        /* Skeleton table inside the overlay — mimics the real columns */
+        /* Skeleton table inside the overlay - mimics the real columns */
         .skeleton-table-mock {
             width: 100%;
             padding: 0;
@@ -130,7 +130,7 @@
             grid-template-columns: 36px minmax(140px, 2fr) minmax(110px, 1.4fr) minmax(110px, 1.1fr) minmax(100px, 1fr) minmax(100px, 1fr) minmax(100px, 1fr) minmax(100px, 1fr) 56px 90px;
             gap: 16px;
             padding: 14px 18px;
-            border-bottom: 1px solid #f1f3f5;
+            border-bottom: 1px solid var(--neutral-soft);
             align-items: center;
             opacity: 0;
             animation: skeleton-row-in .35s ease forwards;
@@ -139,7 +139,7 @@
         .skeleton-cell {
             height: 11px;
             border-radius: 3px;
-            background: linear-gradient(90deg, #e9ecef 25%, #f5f7fa 37%, #e9ecef 63%);
+            background: linear-gradient(90deg, var(--neutral-border) 25%, #f5f7fa 37%, var(--neutral-border) 63%);
             background-size: 400% 100%;
             animation: skeleton-shimmer 1.4s ease infinite;
         }
@@ -221,17 +221,17 @@
             .results-top { grid-template-columns: 1fr; align-items: stretch; }
         }
         .results-title-wrap { display: flex; flex-direction: column; gap: 2px; align-self: start; padding-top: 4px; }
-        .results-title { font-size: 16px; font-weight: 700; color: #111827; margin: 0; letter-spacing: -0.01em; }
-        .results-sub { font-size: 12px; color: #6b7280; }
+        .results-title { font-size: 16px; font-weight: 700; color: var(--brand-text); margin: 0; letter-spacing: -0.01em; }
+        .results-sub { font-size: 12px; color: var(--brand-muted); }
 
         .results-project-wrap { display: flex; flex-direction: column; gap: 4px; min-width: 0; align-self: stretch; }
-        .results-project-label { font-size: 11px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: .05em; margin: 0; }
+        .results-project-label { font-size: 11px; font-weight: 600; color: var(--brand-muted); text-transform: uppercase; letter-spacing: .05em; margin: 0; }
         .results-project-select { width: 100%; max-width: 100%; }
         .results-funds-meta { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; font-size: 12px; }
-        .results-funds-label { color: #6b7280; font-weight: 500; }
+        .results-funds-label { color: var(--brand-muted); font-weight: 500; }
         .results-funds-value { color: var(--brand-primary-dark); font-weight: 700; font-variant-numeric: tabular-nums; }
         .results-funds-value b { font-weight: 700; }
-        .results-funds-currency { color: #6b7280; font-weight: 500; font-size: 11px; margin-left: 2px; }
+        .results-funds-currency { color: var(--brand-muted); font-weight: 500; font-size: 11px; margin-left: 2px; }
 
         /* Add-to-cart button: vertically centered against the project picker */
         .results-action-wrap { display: flex; align-items: center; align-self: center; }
@@ -269,7 +269,7 @@
             align-items: flex-start;
             gap: 12px;
             padding: 12px 14px;
-            border: 1px solid #e5e7eb;
+            border: 1px solid var(--neutral-border);
             border-radius: 10px;
             background: #ffffff;
             transition: border-color .12s ease, box-shadow .12s ease;
@@ -293,7 +293,7 @@
         .results-stat-label {
             font-size: 11px;
             font-weight: 600;
-            color: #6b7280;
+            color: var(--brand-muted);
             text-transform: uppercase;
             letter-spacing: .05em;
             margin-bottom: 4px;
@@ -307,24 +307,24 @@
         .results-stat-num {
             font-size: 22px;
             font-weight: 700;
-            color: #111827;
+            color: var(--brand-text);
             line-height: 1.1;
         }
         .results-stat-num .skeleton { width: 40px; height: 1em; }
-        .results-stat-sep { color: #d1d5db; font-size: 18px; font-weight: 500; }
+        .results-stat-sep { color: var(--neutral-border-strong); font-size: 18px; font-weight: 500; }
         .results-stat-denom {
             font-size: 14px;
             font-weight: 600;
-            color: #6b7280;
+            color: var(--brand-muted);
         }
         .results-stat-denom .skeleton { width: 48px; height: 1em; }
-        .results-stat-currency { font-size: 12px; color: #6b7280; font-weight: 500; }
+        .results-stat-currency { font-size: 12px; color: var(--brand-muted); font-weight: 500; }
         .results-stat-caption {
             font-size: 11px;
-            color: #6b7280;
+            color: var(--brand-muted);
             margin-top: 4px;
         }
-        .results-stat-caption b { color: #111827; font-weight: 600; }
+        .results-stat-caption b { color: var(--brand-text); font-weight: 600; }
 
         /* Instructional alert above the investments table */
         .alert-instructions {
@@ -389,7 +389,7 @@
         /* Modern investments table look                                 */
         /* ------------------------------------------------------------- */
 
-        /* Wrap for the table — borderless / flat; the parent card already
+        /* Wrap for the table - borderless / flat; the parent card already
            provides the visual frame. Keep position:relative so the skeleton
            overlay anchors correctly. overflow-x:auto (not hidden) lets users
            scroll to reach columns the responsive "+" toggle didn't collapse. */
@@ -419,14 +419,14 @@
 
         /* Header: small caps, muted, light tint */
         .investments-table-stage table.table thead th {
-            background: #f9fafb !important;
-            color: #6b7280 !important;
+            background: var(--neutral-surface) !important;
+            color: var(--brand-muted) !important;
             font-size: 11px !important;
             font-weight: 600 !important;
             text-transform: uppercase;
             letter-spacing: .05em;
             padding: 14px 18px !important;
-            border-bottom: 1px solid #e5e7eb !important;
+            border-bottom: 1px solid var(--neutral-border) !important;
             vertical-align: middle;
             white-space: nowrap;
         }
@@ -436,10 +436,10 @@
         /* Body cells */
         .investments-table-stage table.table tbody td {
             padding: 14px 18px !important;
-            border-bottom: 1px solid #f1f3f5 !important;
+            border-bottom: 1px solid var(--neutral-soft) !important;
             vertical-align: top;
             font-size: 13px;
-            color: #374151;
+            color: var(--brand-text-soft);
         }
         .investments-table-stage table.table tbody td:first-child { padding-left: 20px !important; }
         .investments-table-stage table.table tbody td:last-child  { padding-right: 20px !important; }
@@ -449,12 +449,12 @@
         .investments-table-stage table.table tbody tr { transition: background-color .12s ease; }
         .investments-table-stage table.table tbody tr:hover { background-color: #fafbff !important; }
 
-        /* Custom checkbox — sized so its centre lines up with the responsive chevron */
+        /* Custom checkbox - sized so its centre lines up with the responsive chevron */
         .inv-checkbox { position: relative; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; margin: 0; padding: 0; line-height: 0; }
         .inv-checkbox input[type="checkbox"] { position: absolute; opacity: 0; pointer-events: none; }
         .inv-checkbox span {
             width: 18px; height: 18px; border-radius: 4px;
-            background: #ffffff; border: 1.5px solid #d1d5db;
+            background: #ffffff; border: 1.5px solid var(--neutral-border-strong);
             display: inline-block; transition: all .12s ease;
             position: relative;
             box-sizing: border-box;
@@ -475,12 +475,12 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
             font-weight: 600;
-            color: #111827;
+            color: var(--brand-text);
             line-height: 1.4;
             font-size: 13px;
             max-width: 320px;
         }
-        .inv-title-extra { color: #6b7280; font-weight: 400; }
+        .inv-title-extra { color: var(--brand-muted); font-weight: 400; }
         .inv-title-link { text-decoration: none !important; color: inherit !important; }
         .inv-title-link:hover .inv-title { color: var(--brand-primary); }
 
@@ -501,7 +501,7 @@
         .inv-source-priority {
             display: block;
             font-size: 11px;
-            color: #6b7280;
+            color: var(--brand-muted);
             margin-top: 6px;
             line-height: 1.3;
             max-width: 160px;
@@ -510,21 +510,21 @@
             text-overflow: ellipsis;
         }
 
-        /* Estimated cost — bold green, right-aligned, tabular figures */
+        /* Estimated cost - bold brand colour, right-aligned, tabular figures */
         .inv-cost {
             display: inline-block;
             font-weight: 700;
-            color: #047857;
+            color: var(--brand-primary-darker);
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
             font-size: 13px;
         }
-        .inv-cost-currency { color: #6b7280; font-size: 11px; font-weight: 500; margin-left: 2px; letter-spacing: .03em; }
-        .inv-cost-na { color: #9ca3af !important; font-style: italic; font-weight: 500; }
+        .inv-cost-currency { color: var(--brand-muted); font-size: 11px; font-weight: 500; margin-left: 2px; letter-spacing: .03em; }
+        .inv-cost-na { color: var(--brand-muted-light) !important; font-style: italic; font-weight: 500; }
 
         /* Place cells (Village / Canton / Commune / Prefecture) */
-        .inv-place { font-size: 13px; color: #374151; }
-        .inv-muted { color: #d1d5db; font-weight: 500; }
+        .inv-place { font-size: 13px; color: var(--brand-text-soft); }
+        .inv-muted { color: var(--neutral-border-strong); font-weight: 500; }
 
         /* Ranking badge */
         .inv-rank-badge {
@@ -538,11 +538,11 @@
             font-variant-numeric: tabular-nums;
             box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
         }
-        .inv-rank-1 { background: #fef3c7; color: #b45309; box-shadow: inset 0 0 0 1.5px #f59e0b; }
-        .inv-rank-2 { background: #e5e7eb; color: #4b5563; box-shadow: inset 0 0 0 1.5px #9ca3af; }
-        .inv-rank-3 { background: #fed7aa; color: #c2410c; box-shadow: inset 0 0 0 1.5px #ea580c; }
-        .inv-rank-other { background: #f3f4f6; color: #6b7280; }
-        .inv-rank-none { color: #d1d5db; font-weight: 500; background: transparent; box-shadow: none; }
+        .inv-rank-1 { background: var(--color-warning-soft); color: var(--color-warning-text); box-shadow: inset 0 0 0 1.5px var(--color-warning); }
+        .inv-rank-2 { background: var(--neutral-border); color: var(--brand-text-soft); box-shadow: inset 0 0 0 1.5px var(--brand-muted-light); }
+        .inv-rank-3 { background: #fed7aa; color: var(--brand-accent); box-shadow: inset 0 0 0 1.5px #ea580c; }
+        .inv-rank-other { background: var(--neutral-soft); color: var(--brand-muted); }
+        .inv-rank-none { color: var(--neutral-border-strong); font-weight: 500; background: transparent; box-shadow: none; }
 
         /* Endorsement chips (population priority) */
         .inv-endorse-wrap { display: inline-flex; flex-wrap: wrap; gap: 4px; }
@@ -552,12 +552,12 @@
             border-radius: 6px; font-size: 11px; font-weight: 700;
             letter-spacing: .03em; line-height: 1;
         }
-        /* Categorical chips — green / terracotta / sand / deep-green family
+        /* Categorical chips - brand / terracotta / sand / deep-brand family
            (no blue or magenta), kept distinguishable by hue + lightness. */
-        .inv-endorse-J  { background: #d1fae5; color: #047857; }  /* green     */
-        .inv-endorse-F  { background: #fbe4d5; color: #9a3412; }  /* terracotta */
-        .inv-endorse-AG { background: #fdf0cf; color: #92400e; }  /* sand/gold  */
-        .inv-endorse-ME { background: #d6ecdc; color: #00562f; }  /* deep green */
+        .inv-endorse-J  { background: var(--brand-primary-soft); color: var(--brand-primary-darker); }  /* brand      */
+        .inv-endorse-F  { background: var(--brand-accent-soft); color: var(--brand-accent-dark); }  /* terracotta */
+        .inv-endorse-AG { background: #fdf0cf; color: var(--color-warning-text); }  /* sand/gold  */
+        .inv-endorse-ME { background: var(--brand-primary-soft-2); color: var(--brand-secondary-dark); }  /* deep brand */
 
         /* Generic in-row links keep the indigo/violet brand */
         .investments-table-stage table.table tbody tr td a.inv-link,
@@ -576,9 +576,9 @@
 
         /* Compact DataTables pagination + select to match */
         .dataTables_wrapper .dataTables_length { display: inline-flex; align-items: center; gap: 8px; }
-        .dataTables_wrapper .dataTables_length label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: #374151; font-weight: 500; }
+        .dataTables_wrapper .dataTables_length label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--brand-text-soft); font-weight: 500; }
         .dataTables_wrapper .dataTables_length select {
-            border: 1px solid #d1d5db;
+            border: 1px solid var(--neutral-border-strong);
             border-radius: 6px;
             padding: 4px 26px 4px 10px;
             font-size: 13px;
@@ -587,7 +587,7 @@
             height: auto;
             line-height: 1.4;
             background-color: #fff;
-            color: #111827;
+            color: var(--brand-text);
             cursor: pointer;
             -webkit-appearance: none;
             -moz-appearance: none;
@@ -597,8 +597,8 @@
             background-position: right 8px center;
         }
         .dataTables_wrapper .dataTables_length select:focus { outline: none; border-color: var(--brand-primary); box-shadow: 0 0 0 3px rgba(var(--brand-primary-rgb), 0.15); }
-        .dataTables_wrapper .dataTables_filter input { border: 1px solid #d1d5db; border-radius: 6px; padding: 4px 10px; font-size: 13px; margin-left: 8px; }
-        .dataTables_wrapper .dataTables_info { color: #6b7280; font-size: 12px; }
+        .dataTables_wrapper .dataTables_filter input { border: 1px solid var(--neutral-border-strong); border-radius: 6px; padding: 4px 10px; font-size: 13px; margin-left: 8px; }
+        .dataTables_wrapper .dataTables_info { color: var(--brand-muted); font-size: 12px; }
         .dataTables_wrapper .dataTables_paginate .paginate_button {
             padding: 4px 10px !important;
             margin-left: 2px !important;
@@ -1260,7 +1260,7 @@
                                 <li>{% translate 'Tick the box on the left of a row to add that investment to your cart. Use the header checkbox to select every result.' %}</li>
                                 <li>{% translate 'Click the indigo + button to expand a row and see any columns hidden on narrow screens.' %}</li>
                                 <li>{% translate 'Sort by any column by clicking its header; use “Show … registers” to change the page size.' %}</li>
-                                <li>{% translate 'Village, canton, commune and prefecture names are clickable — they open the corresponding profile in a new tab.' %}</li>
+                                <li>{% translate 'Village, canton, commune and prefecture names are clickable - they open the corresponding profile in a new tab.' %}</li>
                                 <li>{% translate 'When you are happy with your selection, click the “Add to Cart” button above to fund the chosen investments.' %}</li>
                             </ul>
                         </div>
@@ -1409,7 +1409,7 @@
 <div class="modal fade" id="budgetExceededModal" tabindex="-1" role="dialog" aria-labelledby="budgetExceededModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content" style="border: none; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.15);">
-            <div class="modal-header" style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); color: white; border-radius: 12px 12px 0 0; border: none; padding: 24px;">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--color-danger) 0%, var(--color-danger-text) 100%); color: white; border-radius: 12px 12px 0 0; border: none; padding: 24px;">
                 <div style="display: flex; align-items: center; width: 100%;">
                     <div style="background: rgba(255,255,255,0.2); border-radius: 50%; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
                         <svg style="width: 28px; height: 28px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -1423,30 +1423,30 @@
                 </button>
             </div>
             <div class="modal-body" style="padding: 32px 24px;">
-                <div style="background: #fef2f2; border-left: 4px solid #dc2626; padding: 16px; border-radius: 6px; margin-bottom: 24px;">
-                    <p style="margin: 0; color: #991b1b; font-size: 0.95rem; line-height: 1.6;">
+                <div style="background: var(--color-danger-soft); border-left: 4px solid var(--color-danger); padding: 16px; border-radius: 6px; margin-bottom: 24px;">
+                    <p style="margin: 0; color: var(--color-danger-text); font-size: 0.95rem; line-height: 1.6;">
                         {% translate 'The selected funding exceeds the available funds for this project. Please deselect some investments or choose another project.' %}
                     </p>
                 </div>
-                <div style="background: #f9fafb; border-radius: 8px; padding: 20px;">
+                <div style="background: var(--neutral-surface); border-radius: 8px; padding: 20px;">
                     <table style="width: 100%; border-collapse: separate; border-spacing: 0 12px;">
                         <tr>
-                            <td style="padding: 0; color: #6b7280; font-size: 0.9rem; font-weight: 500;">{% translate 'Available funds' %} :</td>
-                            <td style="padding: 0; text-align: right; color: #10b981; font-size: 1.1rem; font-weight: 700;" id="modal-available-funds">0 FCFA</td>
+                            <td style="padding: 0; color: var(--brand-muted); font-size: 0.9rem; font-weight: 500;">{% translate 'Available funds' %} :</td>
+                            <td style="padding: 0; text-align: right; color: var(--color-success); font-size: 1.1rem; font-weight: 700;" id="modal-available-funds">0 FCFA</td>
                         </tr>
                         <tr>
-                            <td style="padding: 0; color: #6b7280; font-size: 0.9rem; font-weight: 500;">{% translate 'Selected funding' %} :</td>
-                            <td style="padding: 0; text-align: right; color: #dc2626; font-size: 1.1rem; font-weight: 700;" id="modal-selected-funding">0 FCFA</td>
+                            <td style="padding: 0; color: var(--brand-muted); font-size: 0.9rem; font-weight: 500;">{% translate 'Selected funding' %} :</td>
+                            <td style="padding: 0; text-align: right; color: var(--color-danger); font-size: 1.1rem; font-weight: 700;" id="modal-selected-funding">0 FCFA</td>
                         </tr>
-                        <tr style="border-top: 2px solid #e5e7eb;">
-                            <td style="padding-top: 12px; color: #111827; font-size: 0.95rem; font-weight: 600;">{% translate 'Overage' %} :</td>
-                            <td style="padding-top: 12px; text-align: right; color: #dc2626; font-size: 1.25rem; font-weight: 800;" id="modal-deficit">0 FCFA</td>
+                        <tr style="border-top: 2px solid var(--neutral-border);">
+                            <td style="padding-top: 12px; color: var(--brand-text); font-size: 0.95rem; font-weight: 600;">{% translate 'Overage' %} :</td>
+                            <td style="padding-top: 12px; text-align: right; color: var(--color-danger); font-size: 1.25rem; font-weight: 800;" id="modal-deficit">0 FCFA</td>
                         </tr>
                     </table>
                 </div>
             </div>
             <div class="modal-footer" style="border: none; padding: 16px 24px 24px; background: #fff; border-radius: 0 0 12px 12px;">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal" style="background: #e5e7eb; color: #374151; border: none; padding: 10px 24px; font-weight: 600; border-radius: 6px; transition: all 0.2s;">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" style="background: var(--neutral-border); color: var(--brand-text-soft); border: none; padding: 10px 24px; font-weight: 600; border-radius: 6px; transition: all 0.2s;">
                     {% translate 'Close' %}
                 </button>
             </div>
@@ -1511,7 +1511,7 @@
                 $alert.remove();
                 return;
             }
-        } catch (e) { /* storage unavailable — show the alert as usual */ }
+        } catch (e) { /* storage unavailable - show the alert as usual */ }
         $alert.on('closed.bs.alert', function () {
             try { localStorage.setItem(key, '1'); } catch (e) { /* noop */ }
         });
@@ -1613,8 +1613,8 @@
                 }
             },
             error: function() {
-                $('.total-selected-villages-display, .total-selected-subprojects-display').text('—');
-                $('.total-selected-funding-display').text('—');
+                $('.total-selected-villages-display, .total-selected-subprojects-display').text('-');
+                $('.total-selected-funding-display').text('-');
             }
         })
     }
@@ -1644,8 +1644,8 @@
                 $('.total-subprojects-display').html(numeral(response.total_subprojects_display).format('0,0'));
             },
             error: function() {
-                $('.total-villages-display, .total-subprojects-display').text('—');
-                $('.total-funding-display').text('—');
+                $('.total-villages-display, .total-subprojects-display').text('-');
+                $('.total-funding-display').text('-');
             }
         })
     }

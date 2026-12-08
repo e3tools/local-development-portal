@@ -6,7 +6,7 @@ Ce document détaille les modifications apportées au système aujourd'hui, sur 
 
 ### 1. Affichage du statut par sous-projet sur la page de détail d'un paquet
 
-**Problème** : Sur la page "Packages > Détail" (`investments:package_detail`) consultée par l'utilisateur de l'organisation, le tableau des investissements n'affichait aucun statut individuel. Quand un paquet était "Partiellement traité", il était impossible de savoir quel(s) sous-projet(s) avaient été approuvés ou rejetés — contrairement à la page de revue du modérateur qui affiche cette information par ligne.
+**Problème** : Sur la page "Packages > Détail" (`investments:package_detail`) consultée par l'utilisateur de l'organisation, le tableau des investissements n'affichait aucun statut individuel. Quand un paquet était "Partiellement traité", il était impossible de savoir quel(s) sous-projet(s) avaient été approuvés ou rejetés - contrairement à la page de revue du modérateur qui affiche cette information par ligne.
 
 **Solution** :
 - `PackageDetailView.get_context_data` (`investments/views.py`) fournit désormais `package_investments` (les lignes `PackageFundedInvestment`, qui portent le statut par sous-projet), en plus du total de financement qui exclut maintenant les sous-projets rejetés.
@@ -18,9 +18,9 @@ Ce document détaille les modifications apportées au système aujourd'hui, sur 
 
 ---
 
-### 2. Tableau "Financer un projet" tronqué — colonnes non visibles
+### 2. Tableau "Financer un projet" tronqué - colonnes non visibles
 
-**Problème** : Sur la page "Financer un projet" (`investments:home_investments`), le tableau des investissements (11 colonnes) était rogné sur la droite sans aucune barre de défilement horizontale — les colonnes "Priorité de la population" et "Historique" étaient inaccessibles.
+**Problème** : Sur la page "Financer un projet" (`investments:home_investments`), le tableau des investissements (11 colonnes) était rogné sur la droite sans aucune barre de défilement horizontale - les colonnes "Priorité de la population" et "Historique" étaient inaccessibles.
 
 **Cause** : Le conteneur `.investments-table-stage` avait une règle `overflow: hidden`, qui rognait silencieusement le tableau dès que sa largeur naturelle dépassait celle de la carte, au lieu de laisser défiler ou de replier proprement les colonnes via le mécanisme responsive de DataTables.
 
