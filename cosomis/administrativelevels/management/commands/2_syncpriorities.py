@@ -5,8 +5,13 @@ from django.db.models import Count
 from no_sql_client import NoSQLClient
 from investments.models import Investment, Project
 from administrativelevels.models import AdministrativeLevel
+from administrativelevels.mis_subproject_types import (
+    label_works_type, normalize as normalize_label, sector_for_market_item, works_type_for, works_type_name,
+)
 from administrativelevels.libraries.functions import safe_parse_date
 from administrativelevels.management.commands._couch_sync import add_validated_argument, with_validated
+from administrativelevels.management.commands._apply import add_apply_argument, dry_run_unless_apply
+from commands_runner.progress import iterate as progress_iter, report as report_progress
 from administrativelevels.management.commands.priorities_sync_helpers import (
     AdministrativeLevelIndex,
     apply_endorsements,
@@ -30,10 +35,48 @@ from administrativelevels.management.commands.priorities_sync_helpers import (
 from cosomis.constants import IGNORES, IGNORES_SPECIALS_CASE
 
 
+# FA2-COSO : priorités et besoins des groupes dans la phase MOBILISATION COMMUNAUTAIRE
+FA2_PRIORITIES_TASK_NAME = "Soutenir la communauté dans la sélection des priorités dont les 3 premières à soumettre à la discussion du CCD lors de la réunion cantonale d'arbitrage"
+# le nom dans CouchDB porte une faute (« communauatires ») : les deux orthographes sont lues
+FA2_NEEDS_TASK_NAMES = [
+    "Identifier et établir la liste des besoins prioritaires pour la composante relative aux investissements communauatires",
+    "Identifier et établir la liste des besoins prioritaires pour la composante relative aux investissements communautaires",
+]
+PRIORITIES_PHASES = ["PLANIFICATION", "MOBILISATION COMMUNAUTAIRE"]
+
+
+def collect_needs_works_types(documents):
+    """FA2-COSO : TypeDeTravaux saisi pour chaque besoin des groupes du village (tâche « Identifier et établir la
+    liste des besoins... »). Renvoie {(village, projet): {besoin normalisé: type de travaux}} ; quand des groupes
+    ont saisi des types différents pour un même besoin, le plus fréquent l'emporte."""
+    from collections import Counter, defaultdict
+
+    counts = defaultdict(lambda: defaultdict(Counter))
+    for document in documents:
+        key = (document.get('administrative_level_id'), document.get('project_name'))
+        for entry in document.get('form_response') or []:
+            if not isinstance(entry, dict):
+                continue
+            for group in entry.values():
+                if not isinstance(group, dict):
+                    continue
+                for need in group.get('besoinsPrioritairesDuGroupe') or []:
+                    if not isinstance(need, dict):
+                        continue
+                    works = works_type_name(need.get('TypeDeTravaux') or need.get('typeDeTravaux'))
+                    if works and need.get('besoinSelectionne'):
+                        counts[key][normalize_label(need['besoinSelectionne'])][works] += 1
+    return {
+        key: {need: counter.most_common(1)[0][0] for need, counter in needs.items()}
+        for key, needs in counts.items()
+    }
+
+
 class Command(BaseCommand):
     help = 'Sync village priorities (sous-composantes 1.1/1.2a/1.2b/1.3 - COSO/FA-COSO, Composante1/2/3 - PURS)'
 
     def add_arguments(self, parser):
+        add_apply_argument(parser)
         parser.add_argument(
             '--ignore-sync-date', action='store_true', default=False,
             help=(
@@ -57,13 +100,15 @@ class Command(BaseCommand):
                 return False
         return False
 
+    @dry_run_unless_apply
     def handle(self, *args, **options):
         is_considerate_sync_date = not options.get('ignore_sync_date', False)
 
         task_name_contain_meeting_date = "Présenter les activités de la journée" # To get the meeting date
         village_priorities_tasks_name = [
             "Soutenir la communauté dans la sélection des priorités par sous-composante (1.1, 1.2 et 1.3) à soumettre à la discussion du CCD lors de la réunion cantonale d'arbitrage", # COSO, FA-COSO
-            "Soutenir la communauté dans la sélection des priorités par composante (1, 2 et 3) à soumettre à la discussion du CCD." # PURS
+            "Soutenir la communauté dans la sélection des priorités par composante (1, 2 et 3) à soumettre à la discussion du CCD.", # PURS
+            FA2_PRIORITIES_TASK_NAME, # FA2-COSO (phase MOBILISATION COMMUNAUTAIRE)
         ]
 
         ensure_predefined_groupes_socioeconomiques()
@@ -71,23 +116,29 @@ class Command(BaseCommand):
 
         self.nsc = NoSQLClient()
         facilitator_dbs = self.nsc.list_all_databases('facilitator')
-        for db_name in facilitator_dbs:
+        for db_name in progress_iter(facilitator_dbs, "Bases des facilitateurs"):
             if self.check_for_valid_facilitator(db_name):
-                db = self.nsc.get_db(db_name).get_query_result(with_validated({
+                db = list(self.nsc.get_db(db_name).get_query_result(with_validated({
                     "type": "task",
-                    "phase_name": "PLANIFICATION",
+                    "phase_name": {"$in": PRIORITIES_PHASES},
                     "name": {
-                        "$in": [task_name_contain_meeting_date] + village_priorities_tasks_name
+                        "$in": [task_name_contain_meeting_date] + FA2_NEEDS_TASK_NAMES + village_priorities_tasks_name
                     }
-                }, options['validated']))
+                }, options['validated'])))
 
                 ranking_priority = {
                     "coso": 0,
                     "fa-coso": 1,
-                    "purs": 2
+                    "fa2-coso": 2,
+                    "purs": 3
                 }
                 priorities_document = sorted([document for document in db if document.get('name') in village_priorities_tasks_name], key=lambda x: ranking_priority.get(x.get("project_name", "").lower(), 99))
-                meeting_dates = {f"{document['administrative_level_id']}_{document['project_name']}": (document['form_response'][0]['dateDeLaReunion'] if document['form_response'] else None) for document in db if document.get('name') == task_name_contain_meeting_date}
+                # date de réunion : la tâche « Présenter les activités » de la même phase que les priorités
+                meeting_dates = {
+                    (document['administrative_level_id'], document['project_name'], document.get('phase_name')): (document['form_response'][0].get('dateDeLaReunion') if document['form_response'] else None)
+                    for document in db if document.get('name') == task_name_contain_meeting_date
+                }
+                needs_works_types = collect_needs_works_types(document for document in db if document.get('name') in FA2_NEEDS_TASK_NAMES)
 
                 print(db_name, len(priorities_document))
 
@@ -95,9 +146,10 @@ class Command(BaseCommand):
                     # try:
                         sync_priorities_document(
                             document,
-                            meeting_dates.get(f"{document['administrative_level_id']}_{document['project_name']}"),
+                            meeting_dates.get((document['administrative_level_id'], document['project_name'], document.get('phase_name'))),
                             adm_index,
                             is_considerate_sync_date,
+                            needs_works_types.get((document['administrative_level_id'], document['project_name']), {}),
                         )
                     # except Exception as e:
                     #     print(e, "Error syncing priorities document", document.get('project_name'), document.get('administrative_level_name'), document.get('administrative_level_id'))
@@ -114,7 +166,7 @@ class Command(BaseCommand):
             .filter(total__gt=1)
         )
         self.stdout.write(self.style.WARNING(f'{len(duplicated_list)} duplication found'))
-        for investment_multiple in duplicated_list:
+        for investment_multiple in progress_iter(duplicated_list, "Doublons de priorités"):
             investments_multiple_objects = Investment.objects.filter(
                 title=investment_multiple[0], 
                 administrative_level__id=investment_multiple[1], 
@@ -138,6 +190,7 @@ COMPONENT_LABELS = {
     'Composante1': 'Composante 1',
     'Composante2': 'Composante 2',
     'Composante3': 'Composante 3',
+    'listePriorites': 'Composante 1',  # FA2-COSO : une seule composante d'investissements communautaires
 }
 SOUS_COMPOSANTE_KEYS = {'sousComposante11', 'sousComposante12a', 'sousComposante12b', 'sousComposante13'}
 
@@ -177,6 +230,13 @@ FLAT_COMPONENT_CONFIG = {
         'contribution_field': 'contributionSecurite',
         'is_climate': False,
     },
+    # FA2-COSO : `priorite` porte déjà le nom du type d'ouvrage du MIS
+    'listePriorites': {
+        'sector_map': {},
+        'default_category': 'Autre',
+        'contribution_field': 'contributionClimatique',
+        'is_climate': True,
+    },
 }
 
 
@@ -190,7 +250,8 @@ def get_component_for_key(project, key):
     return get_or_create_component(project, label)
 
 
-def sync_priorities_document(priorities_document, meeting_date, adm_index, is_considerate_sync_date=True):
+def sync_priorities_document(priorities_document, meeting_date, adm_index, is_considerate_sync_date=True,
+                             needs_works_types=None):
     adm_id = priorities_document['administrative_level_id']
 
     try:
@@ -200,6 +261,9 @@ def sync_priorities_document(priorities_document, meeting_date, adm_index, is_co
         return
 
     project = Project.objects.filter(name=priorities_document.get('project_name')).first()
+    if not project:
+        print("Project not found in the LDP", priorities_document.get('project_name'), adm_id)
+        return
     document_date = parse_document_date(priorities_document)
 
     start_date = None
@@ -221,6 +285,7 @@ def sync_priorities_document(priorities_document, meeting_date, adm_index, is_co
                 sync_flat_priorities(
                     payload, administrative_level, component, project, start_date,
                     document_date, is_considerate_sync_date, FLAT_COMPONENT_CONFIG[key],
+                    needs_works_types or {},
                 )
             elif key == 'sousComposante12a':
                 sync_market_priorities(
@@ -237,7 +302,7 @@ def sync_priorities_document(priorities_document, meeting_date, adm_index, is_co
 
 
 def sync_flat_priorities(payload, administrative_level, component, project, start_date,
-                          document_date, is_considerate_sync_date, config):
+                          document_date, is_considerate_sync_date, config, needs_works_types=None):
     """Sous-composantes 1.1/1.3 (COSO/FA-COSO) et Composante1/2/3 (PURS) : un
     array de priorités chiffrées, chacune devenant un Investment."""
     items = payload.get('prioritesDuVillage') or payload.get('classement') or []
@@ -286,10 +351,21 @@ def sync_flat_priorities(payload, administrative_level, component, project, star
 
         investment.title = title
         investment.description = description
-        investment.sector = sector
+        # Une priorité financée porte le type exact de son sous-projet MIS (sync_subprojects_from_api) :
+        # le libellé générique du formulaire ne le remplace pas.
+        if not investment.imported_project_id:
+            investment.sector = sector
+            # type de travaux : saisi sur la priorité (FA2-COSO), sinon sur le même besoin dans la liste des
+            # besoins des groupes, sinon déduit du libellé (« Construction CMS ») ou de l'intitulé du sous-projet
+            works_type = works_type_for(
+                priority.get('TypeDeTravaux') or priority.get('typeDeTravaux'),
+                (needs_works_types or {}).get(normalize_label(priorite_value)),
+            ) or label_works_type(priorite_value, intitule, description)
+            if works_type:
+                investment.works_type = works_type
         investment.component = component
         investment.ranking = idx + 1
-        investment.estimated_cost = priority.get('coutEstime')
+        investment.estimated_cost = priority.get('coutEstime') or priority.get('coutEstime2')
         investment.beneficiaries = priority.get('nombreEstimeDeBeneficiaires')
         if start_date:
             investment.start_date = start_date
@@ -344,6 +420,9 @@ def sync_market_priorities(payload, administrative_level, component, project,
             continue
         if should_skip_for_sync_date(investment, document_date, is_considerate_sync_date):
             continue
+        if not investment.imported_project_id:
+            investment.sector = sector_for_market_item(investment.title)
+            investment.works_type = label_works_type(investment.title) or investment.works_type
 
         # Les groupes ayant proposé les équipements de ce marché sont répliqués
         # sur chaque Investment (endorsement cumulatif, pas remplacé).

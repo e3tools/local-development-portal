@@ -392,6 +392,21 @@ class Sector(BaseModel): # Considered as a Type of Structure
         return self.name
 
 
+class WorksType(BaseModel):
+    """Type de travaux d'une priorité / d'un sous-projet (Construction, Réhabilitation, Equipement...).
+    Même liste que WorksType du MIS ; renseigné par TypeDeTravaux des tâches CouchDB (FA2-COSO), par le MIS
+    (works_type) ou, à défaut, déduit du début de l'ancien libellé (« Construction CMS »)."""
+    name = models.CharField(max_length=255, unique=True, verbose_name=_("Name"))
+
+    class Meta:
+        ordering = ['name']
+        verbose_name = _("Works type")
+        verbose_name_plural = _("Works types")
+
+    def __str__(self):
+        return self.name
+
+
 class Project(BaseModel):
     name = models.CharField(max_length=255)
     description = models.TextField(null=True, blank=True, verbose_name=_("Description"))

@@ -11,7 +11,7 @@ from cosomis.models_base import BaseModel
 from django.utils.translation import gettext_lazy as _
 
 from administrativelevels.models import (
-    AdministrativeLevel, Project, Task, Sector, Component, GroupeSocioeconomique,
+    AdministrativeLevel, Project, Task, Sector, Component, GroupeSocioeconomique, WorksType,
 )
 from usermanager.models import User
 
@@ -97,6 +97,10 @@ class Investment(BaseModel): # Investment module
     )
     sector = models.ForeignKey(
         Sector, on_delete=models.CASCADE, related_name="investments"
+    )
+    works_type = models.ForeignKey(
+        WorksType, on_delete=models.SET_NULL, related_name="investments", null=True, blank=True,
+        verbose_name=_("Works type"),
     )
     # Nullable : les besoins des sous-composantes 1.2a/1.2b n'ont ni coût estimé
     # ni nombre de bénéficiaires dans le formulaire de terrain.

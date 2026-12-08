@@ -20,6 +20,7 @@ from administrativelevels.models import AdministrativeLevel, Category, Sector, C
 from administrativelevels.utils.functions import normalize_text
 from investments.models import Investment, GroupInvestment
 from administrativelevels.libraries.functions import safe_parse_date
+from administrativelevels.mis_subproject_types import sector_for_market_item, sector_for_priority_label
 
 
 _component_cache = {}
@@ -184,7 +185,7 @@ def find_or_create_group_investment_item(group_investment, type_de_developpement
     return Investment.objects.create(
         title=label,
         administrative_level=group_investment.administrative_level or fallback_administrative_level,
-        sector=resolve_sector(label, category_name),
+        sector=sector_for_market_item(label),
         ranking=ranking,
         component=component,
         group_investment=group_investment,
@@ -233,24 +234,10 @@ def resolve_group_investment_location(index, nom_marche, lieu_marche, declaring_
 # Secteurs : priorite (enum fermé) -> Sector
 # ---------------------------------------------------------------------------
 
-_sector_cache = {}
-
-
 def resolve_sector(value, category_name="Autre"):
-    """Recherche d'abord un Sector du même nom (comme le fait déjà le script
-    actuel pour la 1.1, où ces Sector existent en base) ; n'en crée un nouveau
-    (avec sa Category si besoin) que si aucun n'existe encore."""
-    if not value:
-        value = "Autre"
-    cache_key = value
-    if cache_key in _sector_cache:
-        return _sector_cache[cache_key]
-    sector = Sector.objects.filter(name=value).order_by('id').first()
-    if not sector:
-        category, _ = Category.objects.get_or_create(name=category_name)
-        sector = Sector.objects.create(name=value, category=category)
-    _sector_cache[cache_key] = sector
-    return sector
+    """Sector (= type d'ouvrage MIS) d'une priorité CouchDB : le type MIS de son libellé s'il en a un, sinon le
+    libellé lui-même, rangé dans la Category (= secteur MIS) `category_name`. Voir mis_subproject_types."""
+    return sector_for_priority_label(value or "Autre", category_name)
 
 
 # 1.1 (COSO/FA-COSO) — les 25 valeurs sont déjà exploitées telles quelles par le

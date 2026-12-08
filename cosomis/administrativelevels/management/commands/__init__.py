@@ -277,4 +277,71 @@ TYPE_OF_STRUCTURES_TO_PRIORITY_CATEGORY = {
     # 'Latrines dans les terrains de football': 'Aménagement/équipement terrain de foot', # -
     # 'Logements du personnel de santé': 'Réhabilitation CHP',
 }
+
+# Nouveaux noms de types d'ouvrage du MIS (feuille « priorites_ok » de priorites_definies.1.1_vf.xlsx).
+# Chacun reprend la catégorie de son ancien nom (OLD_TYPES de import_subproject_types.py côté MIS).
+TYPE_OF_STRUCTURES_TO_PRIORITY_CATEGORY.update({
+    'Bloc administratif au CEG': 'Construction Bâtiment scolaire EPP',  # ex Bloc administratif d'école
+    'Bloc administratif au lycée': 'Construction Bâtiment scolaire EPP',  # ex Bloc administratif d'école
+    'Bloc administratif du marché': "Construction d'infrastructures de marché",  # ex Bloc administratif de marché
+    'Bloc de latrines du centre de santé': 'Construction Latrine communautaire',  # ex Blocs latrines dans les centres de santé
+    'Bloc de latrines du marché': 'Construction Latrine communautaire',  # ex Blocs de latrines dans les marchés
+    'Boutique': "Construction d'infrastructures de marché",  # ex Boutiques
+    'Bâtiment scolaire au CEG': 'Construction Bâtiment scolaire CEG',  # ex Bâtiment Scolaire au CEG ; Bâtiments scolaires au premier cycle du secondaire (CEG)
+    'Bâtiment scolaire au lycée': 'Construction Bâtiment scolaire Lycée',  # ex Bâtiments scolaires au second cycle du secondaire (Lycée)
+    'Bâtiment scolaire primaire': 'Construction Bâtiment scolaire EPP',  # ex Bâtiment Scolaire au Primaire ; Bâtiments scolaires au primaire
+    'Bâtiment scolaire préscolaire': 'Construction Bâtiment scolaire EPP',  # ex Bâtiment Scolaire au Pré-scolaire ; Bâtiments scolaires au préscolaire
+    'CMS (Centre Médico-Social)': 'Construction CMS',  # ex Centre Médico-Social (CMS)
+    'Centre communautaire': 'Construction Centre communautaire',  # ex Centre Communautaire
+    'Clôture de façade du marché': "Construction d'infrastructures de marché",  # ex Clôture/Façade de marché
+    'Clôture du site de maraîchage': 'Appui groupements maraichers',  # ex Clôture du site de maraichage
+    'Clôture du terrain de jeux': 'Aménagement/équipement terrain de foot',  # ex Clôture de terrain de jeux
+    'Extension du réseau de la TdE': "Travaux d'adduction et de distribution d'eau",  # ex Extension du réseau d'eau (TDE)
+    'Extension réseau électrique en communauté (Basse tension)': 'Extension réseau électrique',  # ex Extension du réseau électrique ; Extension réseau électrique
+    'Forage photovoltaïque au marché': 'Réalisation Forage photovoltaïque AEP',  # ex Forages photovoltaïques dans les marchés pour eau de boisson
+    'Forage photovoltaïque de la maison des jeunes': 'Réalisation Forage photovoltaïque AEP',  # ex Forage Photovoltaïque (Maison des jeunes)
+    'Forage photovoltaïque de la salle de réunion': 'Réalisation Forage photovoltaïque AEP',  # ex Forage Photovoltaïque (Salle de réunion)
+    'Forage photovoltaïque du centre communautaire': 'Réalisation Forage photovoltaïque AEP',  # ex Forage Photovoltaïque (Centre communautaire)
+    'Forage photovoltaïque en communauté pour l’eau potable': 'Réalisation Forage photovoltaïque AEP',  # ex Forage Photovoltaïque (Boisson) ; Forages photovoltaïques dans les communautés pour eau de boisson
+    'Forage photovoltaïque pour le maraîchage + kit maraîcher': 'Réalisation Forage photovoltaïque Agri',  # ex Forage Photovoltaïque (Maraichage) ; Forages photovoltaïques pour les activités maraîchères
+    'Forage photovoltaïque à l’école': 'Réalisation Forage photovoltaïque AEP',  # ex Forage Photovoltaïque (Ecole) ; Forages photovoltaïques dans les établissements scolaires ; PMH à réhabiliter/transformer en Forages photovoltaïques dans les établissements scolaires ; Réhabilitation PMH en Forage Photovoltaïque (Ecole)
+    'Hangars de gare routière': "Construction d'infrastructures de marché",  # ex Hangar de Gare routière
+    'Hangars de marché (type cantonal)': "Construction d'infrastructures de marché",  # ex Hangar de type cantonal
+    'Latrines communautaires': 'Construction Latrine communautaire',  # ex Latrine Communautaire
+    'Magasin de stockage du marché (100 tonnes)': 'Construction magasin de stockage',  # ex Magasin ; Magasin de stockage
+    'Magasin de stockage du marché (150 tonnes)': 'Construction magasin de stockage',  # ex Magasin ; Magasin de stockage
+    'Magasin de stockage du marché (200 tonnes)': 'Construction magasin de stockage',  # ex Magasin ; Magasin de stockage
+    'Magasin de stockage du marché (250 tonnes)': 'Construction magasin de stockage',  # ex Magasin ; Magasin de stockage
+    'Magasin de stockage du marché (350 tonnes)': 'Construction magasin de stockage',  # ex Magasin ; Magasin de stockage
+    'Magasin de stockage du marché (50 tonnes)': 'Construction magasin de stockage',  # ex Magasin ; Magasin de stockage
+    'Magasin de stockage du marché (75 tonnes)': 'Construction magasin de stockage',  # ex Magasin ; Magasin de stockage
+    'Magasin de stockage en communauté (100 tonnes)': 'Construction magasin de stockage',  # ex Magasin ; Magasin de stockage
+    'Magasin de stockage en communauté (150 tonnes)': 'Construction magasin de stockage',  # ex Magasin ; Magasin de stockage
+    'Magasin de stockage en communauté (200 tonnes)': 'Construction magasin de stockage',  # ex Magasin ; Magasin de stockage
+    'Magasin de stockage en communauté (250 tonnes)': 'Construction magasin de stockage',  # ex Magasin ; Magasin de stockage
+    'Magasin de stockage en communauté (350 tonnes)': 'Construction magasin de stockage',  # ex Magasin ; Magasin de stockage
+    'Magasin de stockage en communauté (50 tonnes)': 'Construction magasin de stockage',  # ex Magasin ; Magasin de stockage
+    'Magasin de stockage en communauté (75 tonnes)': 'Construction magasin de stockage',  # ex Magasin ; Magasin de stockage
+    'Mini-forage': 'Réalisation Forage photovoltaïque Agri',  # ex Forage Photovoltaïque (Maraichage) ; Forages photovoltaïques pour les activités maraîchères
+    'PMH (Pompe à motricité humaine)': 'Equipement de forage',  # ex Pompe à motricité humaine (PMH) ; Réhabilitation PMH
+    'Parking automobiles': "Construction d'infrastructures de marché",  # ex Parking auto/moto
+    'Parking motos': "Construction d'infrastructures de marché",  # ex Parking moto
+    'Ponceau / dalot de franchissement sur piste': 'Construction Ponceaux',  # ex Ouvrage de franchissement sur la voie publique ; Pistes
+    'Ponceau / dalot d’accès au centre communautaire': 'Construction Ponceaux',  # ex Ouvrage de franchissement au niveau du centre communautaire
+    'Ponceau / dalot d’accès au magasin de stockage': 'Construction Ponceaux',  # ex Ouvrage de franchissement au niveau du Magasin de stockage
+    'Ponceau / dalot d’accès au marché': 'Construction Ponceaux',  # ex Ouvrage de franchissement au niveau du marché
+    "Ponceau / dalot d’accès à la retenue d'eau": 'Construction Ponceaux',  # ex Ouvrage de franchissement au niveau de la retenue d'eau
+    'Ponceau / dalot d’accès à l’école': 'Construction Ponceaux',  # ex Ouvrage de franchissement au niveau de l'établissement scolaire ; Ouvrage de franchissement au niveau de l'établissment scolaire
+    'Retenue d’eau': "Réhabiliter des barrages et retenu d'eau",  # ex Retenue d'eau ; Retenues d'eau
+    'Terrain de jeux': 'Aménagement/équipement terrain de foot',  # ex Terrain de Foot
+    'Tribune': 'Aménagement/équipement terrain de foot',  # ex Tribune de terrain de Foot
+    'USP (Unité de soins périphériques)': 'Construction USP',  # ex Unité de soins périphériques (USP)
+    'Vestiaires': 'Aménagement/équipement terrain de foot',  # ex Vestiaires de Terrain de Foot
+    'Électrification hors réseau avec lampadaires solaires au centre de santé': 'Electrification avec Panneaux solaires',  # ex Electrification hors réseau avec des lampadaires solaires ; Electrification hors réseau avec lampadaires solaires
+    'Électrification hors réseau avec lampadaires solaires au marché': 'Electrification avec Panneaux solaires',  # ex Electrification hors réseau avec des lampadaires solaires ; Electrification hors réseau avec lampadaires solaires
+    'Électrification hors réseau avec lampadaires solaires au terrain de jeux': 'Electrification avec Panneaux solaires',  # ex Electrification hors réseau avec des lampadaires solaires ; Electrification hors réseau avec lampadaires solaires
+    'Électrification hors réseau avec lampadaires solaires en communauté': 'Electrification avec Panneaux solaires',  # ex Electrification hors réseau avec des lampadaires solaires ; Electrification hors réseau avec lampadaires solaires
+    'Électrification hors réseau avec lampadaires solaires à l’école': 'Electrification avec Panneaux solaires',  # ex Electrification hors réseau avec des lampadaires solaires ; Electrification hors réseau avec lampadaires solaires
+    'Équipement du centre de santé': 'Equipement CMS',  # ex Equipement de centre de santé
+})
 TYPE_OF_STRUCTURES_TO_PRIORITY_CATEGORY_IGNORE_ACCENTS = {strip_accents(k): v for k, v in TYPE_OF_STRUCTURES_TO_PRIORITY_CATEGORY.items()}

@@ -1,6 +1,6 @@
 from django.contrib import admin
 from .models import (
-    AdministrativeLevel, GeographicalUnit, Phase, Activity, Task, Project, Sector, Category, GeoSegment,
+    AdministrativeLevel, GeographicalUnit, Phase, Activity, Task, Project, Sector, Category, WorksType, GeoSegment,
     Component, GroupeSocioeconomique,
 )
 
@@ -41,6 +41,7 @@ admin.site.register(Task)
 admin.site.register(Project)
 admin.site.register(Sector)
 admin.site.register(Category)
+admin.site.register(WorksType)
 admin.site.register(GeoSegment)
 
 
