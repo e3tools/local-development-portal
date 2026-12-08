@@ -3,6 +3,8 @@ from django.core.management.base import BaseCommand, CommandError
 from no_sql_client import NoSQLClient
 from administrativelevels.models import AdministrativeLevel, Task, Activity, Phase
 from administrativelevels.management.commands._couch_sync import add_validated_argument, with_validated
+from administrativelevels.management.commands._apply import add_apply_argument, dry_run_unless_apply
+from commands_runner.progress import iterate as progress_iter, report as report_progress
 
 
 def parse_fields(fields, field_types, response):
@@ -65,6 +67,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         add_validated_argument(parser)
+        add_apply_argument(parser)
         parser.add_argument(
             '--noinput', '--no-input', action='store_false', dest='interactive',
             help="Ne pas demander de confirmation avant de modifier les tasks.",
@@ -95,13 +98,14 @@ class Command(BaseCommand):
                 return False
         return False
 
+    @dry_run_unless_apply
     def handle(self, *args, **options):
         if options['interactive'] and not self.confirm(options['validated']):
             self.stdout.write('Annulé : aucune task modifiée.')
             return
         self.nsc = NoSQLClient()
         facilitator_dbs = self.nsc.list_all_databases('facilitator')
-        for db_name in facilitator_dbs:
+        for db_name in progress_iter(facilitator_dbs, "Bases des facilitateurs"):
             if self.check_for_valid_facilitator(db_name):
                 db = self.nsc.get_db(db_name).get_query_result(with_validated({
                     "type": "task",

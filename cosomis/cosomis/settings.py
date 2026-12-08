@@ -92,6 +92,7 @@ CREATED_APPS = [
     'cdd_funnel',
     'utils',
     'assistant',
+    'commands_runner',
 ]
 
 THIRD_PARTY_APPS = [

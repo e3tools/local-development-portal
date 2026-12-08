@@ -4,15 +4,17 @@ from no_sql_client import NoSQLClient
 from cloudant.result import Result
 from cloudant.document import Document
 from administrativelevels.models import AdministrativeLevel
+from administrativelevels.management.commands._apply import add_apply_argument, dry_run_unless_apply
+from commands_runner.progress import iterate as progress_iter, report as report_progress
 
 
 class Command(BaseCommand):
     help = 'Description of your command'
 
     def add_arguments(self, parser):
-        # You can add command-line arguments here, if needed
-        pass
+        add_apply_argument(parser)
 
+    @dry_run_unless_apply
     def handle(self, *args, **options):
         # Your command logic here
         self.nsc = NoSQLClient()
@@ -22,6 +24,8 @@ class Command(BaseCommand):
             "administrative_level": "Country"
         }
         docs = db.get_query_result(selector)
+        _processed[0] = 0
+        report_progress(phase="Niveaux administratifs traités")
         for document in docs:
             create_or_update_adm(document)
             recursive_administrative_level(document, db)
@@ -50,7 +54,12 @@ def recursive_administrative_level(administrative_level, database):
         recursive_administrative_level(document, database)
 
 
+_processed = [0]
+
+
 def create_or_update_adm(administrative_level_data):
+    _processed[0] += 1
+    report_progress(done=_processed[0], current=administrative_level_data.get('name', ''))
     # Extract the administrative_level_id and other fields from the data
     adm_id = administrative_level_data.get('administrative_id')
     adm_name = administrative_level_data.get('name')

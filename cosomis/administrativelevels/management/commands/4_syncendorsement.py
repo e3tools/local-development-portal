@@ -6,6 +6,8 @@ from cloudant.document import Document
 from investments.models import Investment
 from administrativelevels.models import AdministrativeLevel, Category
 from administrativelevels.management.commands._couch_sync import add_validated_argument, with_validated
+from administrativelevels.management.commands._apply import add_apply_argument, dry_run_unless_apply
+from commands_runner.progress import iterate as progress_iter, report as report_progress
 from investments.models import Sector
 
 
@@ -14,6 +16,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         add_validated_argument(parser)
+        add_apply_argument(parser)
 
     def check_for_valid_facilitator(self, facilitator):
         db = self.nsc.get_db(facilitator).get_query_result({
@@ -27,6 +30,7 @@ class Command(BaseCommand):
                 return False
         return False
 
+    @dry_run_unless_apply
     def handle(self, *args, **options):
         # Your command logic here
         self.nsc = NoSQLClient()
@@ -37,7 +41,7 @@ class Command(BaseCommand):
             "Identification et établissement de la liste des besoins prioritaires pour la composante 1 (amélioration de l'accès des populations aux services sociaux de base)" # PURS
         ]
 
-        for db_name in facilitator_dbs:
+        for db_name in progress_iter(facilitator_dbs, "Bases des facilitateurs"):
             if self.check_for_valid_facilitator(db_name):
                 db = self.nsc.get_db(db_name).get_query_result(with_validated({
                     "type": "task",

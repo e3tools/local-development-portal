@@ -122,7 +122,7 @@ class UpdateTaskResponsesConfirmationTests(SimpleTestCase):
         out = StringIO()
         with mock.patch.object(module, 'NoSQLClient', return_value=FakeCouch()) as client, \
                 mock.patch.object(module, 'input', create=True, side_effect=answer) as prompt:
-            call_command('7_updatetaskresponses', *args, stdout=out, stderr=StringIO())
+            call_command('7_updatetaskresponses', '--apply', *args, stdout=out, stderr=StringIO())
         return client, prompt, out.getvalue()
 
     def test_anything_but_yes_cancels_before_reading_couchdb(self):

@@ -44,6 +44,7 @@ urlpatterns += i18n_patterns(
     path('cdd-funnel/', include('cdd_funnel.urls')),
     path('alert-examples/', views.alert_examples, name='alert_examples'),
     path('assistant/', include('assistant.urls')),
+    path('commands/sync/', include('commands_runner.urls')),  # superutilisateurs seulement
 )
 if settings.DEBUG:
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

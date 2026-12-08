@@ -111,6 +111,24 @@
                     </a>
                 </li>
                 {% endif %}
+                {% if CAN_REGISTER_USERS %}
+                <li class="nav-item">
+                    <a href="{% url 'usermanager:register_users_by_excel' %}"
+                       class="nav-link {% nav_active 'usermanager:register_users_by_excel' %}">
+                        <i class="nav-icon fa fa-user-plus"></i>
+                        <p>{% translate "Create users" %}</p>
+                    </a>
+                </li>
+                {% endif %}
+                {% if CAN_USE_ADMIN_TOOLS %}
+                <li class="nav-item">
+                    <a href="{% url 'commands_runner:index' %}"
+                       class="nav-link {% nav_active 'commands_runner:index' %}">
+                        <i class="nav-icon fa fa-terminal"></i>
+                        <p>{% translate "Commands / sync" %}</p>
+                    </a>
+                </li>
+                {% endif %}
             </ul>
         </nav>
         <nav class="toogle-sidebar-button">
