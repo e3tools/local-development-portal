@@ -6447,3 +6447,313 @@ msgstr "Pas assez de fonds"
 
 #~ msgid "not Funded"
 #~ msgstr "non financée"
+
+# Création des comptes par fichier Excel (usermanager.views_register_users)
+
+msgid "Missing or invalid e-mail address: the line is ignored."
+msgstr "Adresse e-mail absente ou invalide : la ligne est ignorée."
+
+#, python-format
+msgid "E-mail already present on line %(line)s of the file: this line is ignored."
+msgstr "E-mail déjà présent à la ligne %(line)s du fichier : cette ligne est ignorée."
+
+msgid "An account already exists: only its phone number will be updated."
+msgstr "Un compte existe déjà : seul son numéro de téléphone sera mis à jour."
+
+msgid "An account already exists: nothing will be changed."
+msgstr "Un compte existe déjà : rien ne sera modifié."
+
+msgid "No password: the line is ignored."
+msgstr "Pas de mot de passe : la ligne est ignorée."
+
+#, python-format
+msgid "Weak password (less than %(n)s characters)."
+msgstr "Mot de passe faible (moins de %(n)s caractères)."
+
+#, python-format
+msgid "Column %(column)s is empty: no organization, the account will not be created."
+msgstr "La colonne %(column)s est vide : aucune organisation, le compte ne sera pas créé."
+
+msgid "No matching organization: the account will not be created."
+msgstr "Aucune organisation correspondante : le compte ne sera pas créé."
+
+#, python-format
+msgid "Several organizations match (%(names)s): \"%(chosen)s\" will be used."
+msgstr "Plusieurs organisations correspondent (%(names)s) : « %(chosen)s » sera utilisée."
+
+msgid "No name: the account will be created without a first or last name."
+msgstr "Pas de nom : le compte sera créé sans nom ni prénom."
+
+msgid "Only one word in the name: it will be used as the last name, the first name will be empty."
+msgstr "Un seul mot dans le nom : il sera utilisé comme nom de famille, le prénom sera vide."
+
+msgid "No phone number."
+msgstr "Pas de numéro de téléphone."
+
+msgid "Town hall of the COMMUNE column"
+msgstr "Mairie de la colonne COMMUNE"
+
+msgid "Prefecture of the PREFECTURE column"
+msgstr "Préfecture de la colonne PREFECTURE"
+
+msgid "Governorate of the REGION column"
+msgstr "Gouvernorat de la colonne REGION"
+
+msgid "Please choose an Excel file."
+msgstr "Veuillez choisir un fichier Excel."
+
+msgid "The file must be an Excel file (.xlsx or .xls)."
+msgstr "Le fichier doit être un fichier Excel (.xlsx ou .xls)."
+
+msgid "Please choose the organization of the users."
+msgstr "Veuillez choisir l'organisation des utilisateurs."
+
+#, python-format
+msgid "The file could not be read: %(error)s"
+msgstr "Le fichier n'a pas pu être lu : %(error)s"
+
+#, python-format
+msgid "Missing columns in the file: %(columns)s"
+msgstr "Colonnes manquantes dans le fichier : %(columns)s"
+
+msgid "The file does not contain any user."
+msgstr "Le fichier ne contient aucun utilisateur."
+
+msgid "The preview has expired. Please upload the file again."
+msgstr "L'aperçu a expiré. Veuillez renvoyer le fichier."
+
+msgid "Invalid data. Please upload the file again."
+msgstr "Données invalides. Veuillez renvoyer le fichier."
+
+msgid "No line was selected: nothing was saved."
+msgstr "Aucune ligne sélectionnée : rien n'a été enregistré."
+
+msgid "Create users"
+msgstr "Créer des utilisateurs"
+
+msgid "Step 1/3: create users from an Excel file"
+msgstr "Étape 1/3 : créer des utilisateurs à partir d'un fichier Excel"
+
+msgid "Step 2/3: check the accounts before saving"
+msgstr "Étape 2/3 : vérifier les comptes avant l'enregistrement"
+
+msgid "Step 3/3: result"
+msgstr "Étape 3/3 : résultat"
+
+msgid "File:"
+msgstr "Fichier :"
+
+msgid "Organization:"
+msgstr "Organisation :"
+
+msgid "Accounts to create"
+msgstr "Comptes à créer"
+
+msgid "To create, with points of attention"
+msgstr "À créer, avec points d'attention"
+
+msgid "Already existing"
+msgstr "Déjà existants"
+
+msgid "Ignored lines"
+msgstr "Lignes ignorées"
+
+msgid "No account can be created from this file. Fix the lines in red and upload the file again."
+msgstr "Aucun compte ne peut être créé à partir de ce fichier. Corrigez les lignes en rouge et renvoyez le fichier."
+
+msgid "Each created account is approved and activated immediately, and the user receives their password by e-mail. This cannot be undone from this page."
+msgstr "Chaque compte créé est approuvé et activé immédiatement, et l'utilisateur reçoit son mot de passe par e-mail. Cette action ne peut pas être annulée depuis cette page."
+
+msgid "Select all"
+msgstr "Tout sélectionner"
+
+msgid "Line"
+msgstr "Ligne"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "Phone"
+msgstr "Téléphone"
+
+msgid "Points of attention"
+msgstr "Points d'attention"
+
+msgid "Already exists"
+msgstr "Existe déjà"
+
+msgid "Ignored"
+msgstr "Ignorée"
+
+msgid "Confirm and save"
+msgstr "Confirmer et enregistrer"
+
+msgid "Cancel and upload another file"
+msgstr "Annuler et envoyer un autre fichier"
+
+msgid "Creating the users and sending the e-mails, please wait…"
+msgstr "Création des utilisateurs et envoi des e-mails, veuillez patienter…"
+
+msgid "The import stopped because of an error:"
+msgstr "L'import s'est arrêté à cause d'une erreur :"
+
+msgid "The users listed below were processed before the error."
+msgstr "Les utilisateurs listés ci-dessous ont été traités avant l'erreur."
+
+msgid "Result"
+msgstr "Résultat"
+
+msgid "Users created"
+msgstr "Utilisateurs créés"
+
+msgid "Users that already exist"
+msgstr "Utilisateurs déjà existants"
+
+msgid "E-mails not sent"
+msgstr "E-mails non envoyés"
+
+msgid "Users without a matching organization (not created)"
+msgstr "Utilisateurs sans organisation correspondante (non créés)"
+
+msgid "Import another file"
+msgstr "Importer un autre fichier"
+
+msgid "Excel file"
+msgstr "Fichier Excel"
+
+msgid "Required columns:"
+msgstr "Colonnes obligatoires :"
+
+msgid "Optional columns:"
+msgstr "Colonnes facultatives :"
+
+msgid "Depending on the organization chosen, also"
+msgstr "Selon l'organisation choisie, également"
+
+msgid "Organization of the users"
+msgstr "Organisation des utilisateurs"
+
+msgid "Found from a column of the file"
+msgstr "Retrouvée à partir d'une colonne du fichier"
+
+msgid "Same organization for every user"
+msgstr "Même organisation pour tous les utilisateurs"
+
+msgid "Nothing is saved at this step: you will see a preview of the accounts, with the points of attention, before confirming."
+msgstr "Rien n'est enregistré à cette étape : vous verrez un aperçu des comptes, avec les points d'attention, avant de confirmer."
+
+msgid "Preview the accounts"
+msgstr "Aperçu des comptes"
+
+msgid "Save the selected lines? New accounts will receive their password by e-mail."
+msgstr "Enregistrer les lignes sélectionnées ? Les nouveaux comptes recevront leur mot de passe par e-mail."
+
+#, python-format
+msgid "%(n)s accounts selected: the creation takes at least %(seconds)s seconds (one e-mail every 2 seconds) and may exceed the server time limit. Above %(limit)s accounts, untick some lines and run the import in several batches; accounts already created are recognised as existing on the next run and do not receive the e-mail again."
+msgstr "%(n)s comptes sélectionnés : la création prend au moins %(seconds)s secondes (un e-mail toutes les 2 secondes) et peut dépasser le délai du serveur. Au-delà de %(limit)s comptes, décochez des lignes et faites l'import en plusieurs fois ; les comptes déjà créés sont reconnus comme existants à l'import suivant et ne reçoivent pas l'e-mail une seconde fois."
+
+#, python-format
+msgid "%(counter)s line will be ignored (see the reason in the table)."
+msgid_plural "%(counter)s lines will be ignored (see the reason in the table)."
+msgstr[0] "%(counter)s ligne sera ignorée (voir la raison dans le tableau)."
+msgstr[1] "%(counter)s lignes seront ignorées (voir la raison dans le tableau)."
+
+#, python-format
+msgid "%(counter)s account to create has points of attention: check it before confirming."
+msgid_plural "%(counter)s accounts to create have points of attention: check them before confirming."
+msgstr[0] "%(counter)s compte à créer a des points d'attention : vérifiez-le avant de confirmer."
+msgstr[1] "%(counter)s comptes à créer ont des points d'attention : vérifiez-les avant de confirmer."
+
+msgid "Commands / sync"
+msgstr "Commandes / sync"
+
+msgid "Starting"
+msgstr "Démarrage"
+
+msgid "Finished"
+msgstr "Terminée"
+
+msgid "Failed"
+msgstr "Échec"
+
+msgid "Stopped"
+msgstr "Arrêtée"
+
+msgid "Interrupted (no news from the process)"
+msgstr "Interrompue (plus de nouvelles du processus)"
+
+msgid "Writes"
+msgstr "Écrit"
+
+msgid "Simulation / read only"
+msgstr "Simulation / lecture seule"
+
+msgid "started by"
+msgstr "lancée par"
+
+msgid "duration"
+msgstr "durée"
+
+msgid "last news"
+msgstr "dernière nouvelle"
+
+msgid "peak memory"
+msgstr "pic mémoire"
+
+msgid "Command output"
+msgstr "Sortie de la commande"
+
+msgid "No run yet for this command."
+msgstr "Aucune exécution de cette commande."
+
+msgid "Stop"
+msgstr "Arrêter"
+
+msgid "Stop this command? What is already written stays written."
+msgstr "Arrêter cette commande ? Ce qui est déjà écrit le reste."
+
+msgid "Stop requested…"
+msgstr "Arrêt demandé…"
+
+msgid "This command WRITES (database or S3). Run it?"
+msgstr "Cette commande ÉCRIT (base de données ou S3). La lancer ?"
+
+msgid "Another command is running: wait for it to finish (one command at a time)."
+msgstr "Une autre commande est en cours : attendez qu'elle se termine (une commande à la fois)."
+
+msgid "(all)"
+msgstr "(tous)"
+
+msgid "No option."
+msgstr "Aucune option."
+
+msgid "Equivalent command"
+msgstr "Commande équivalente"
+
+msgid "Choose a command above."
+msgstr "Choisissez une commande ci-dessus."
+
+msgid "Unknown command."
+msgstr "Commande inconnue."
+
+msgid "Invalid options."
+msgstr "Options invalides."
+
+msgid "Command"
+msgstr "Commande"
+
+msgid "Command in progress"
+msgstr "Commande en cours"
+
+msgid "Run in the background"
+msgstr "Lancer en arrière-plan"
+
+msgid "Last run of this command"
+msgstr "Dernière exécution de cette commande"
+
+msgid "Previous runs"
+msgstr "Exécutions précédentes"
+
+#, python-format
+msgid "Reserved for members of the &quot;Admin tools&quot; group whose email is authorized. The command runs in the background in a separate process with a low priority (the web server stays responsive), stopped above %(mb)s MB of memory. One command at a time; you can leave the page and come back to follow it."
+msgstr "Réservé aux membres du groupe « Outils d'administration » dont l'e-mail est autorisé. La commande tourne en arrière-plan dans un processus séparé à priorité basse (le serveur web reste réactif), arrêtée au-delà de %(mb)s Mo de mémoire. Une commande à la fois ; vous pouvez quitter la page et revenir la suivre."
