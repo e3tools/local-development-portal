@@ -102,7 +102,7 @@
                                     </span>
                                     {% else %}
                                     <strong>{{ item.investment.title }}</strong>
-                                    {% endif %}
+                                    {% endif %}{% include 'shared/works_type_line.html' with inv=item.investment %}
                                 </td>
                                 <td>
                                     {{ item.investment.administrative_level.type }}

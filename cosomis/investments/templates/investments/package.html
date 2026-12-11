@@ -203,7 +203,7 @@
                             </span>
                             {% else %}
                             {{ investment.title }}
-                            {% endif %}
+                            {% endif %}{% include 'shared/works_type_line.html' with inv=investment %}
                         </td>
                         <td>
                             {{ investment.administrative_level.type }}

@@ -304,7 +304,7 @@
 										{{ investment.title }} <span class="inv-title-extra text-muted">[{{ investment.description }}]</span>
 									{% else %}
 										{{ investment.title }}
-									{% endif %}
+									{% endif %}{% include 'shared/works_type_line.html' with inv=investment %}
 								</td>
 								<td>
 									<a href="{% url 'administrativelevels:detail' investment.administrative_level.id %}">
@@ -427,7 +427,7 @@
 										{{ investment.title }} <span class="inv-title-extra text-muted">[{{ investment.description }}]</span>
 									{% else %}
 										{{ investment.title }}
-									{% endif %}
+									{% endif %}{% include 'shared/works_type_line.html' with inv=investment %}
 								</td>
 								<td>{{ investment.sector.category.name }}</td>
 								<td class="text-center">{% if investment.endorsed_by_youth %}✓{% endif %}</td>

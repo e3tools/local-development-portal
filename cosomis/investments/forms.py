@@ -156,7 +156,7 @@ class InvestmentAnomalyEditForm(forms.ModelForm):
         model = Investment
         fields = [
             'title', 'description', 'responsible_structure',
-            'administrative_level', 'administrative_levels', 'sector', 'component',
+            'administrative_level', 'administrative_levels', 'sector', 'works_type', 'component',
             'group_investment', 'groupes_socioeconomiques', 'ranking',
             'investment_status', 'project_status', 'funded_by',
             'estimated_cost', 'real_cost', 'beneficiaries',

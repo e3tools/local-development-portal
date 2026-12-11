@@ -600,6 +600,8 @@
                     '<table style="width:100%;font-size:11px;border-collapse:collapse;">' +
                         '<tr><td style="padding:2px 0;color:var(--brand-muted);width:45%;">{% translate "Sector" %}</td>' +
                             '<td style="padding:2px 0;font-weight:600;">' + sectorLabel + '</td></tr>' +
+                        '<tr><td style="padding:2px 0;color:var(--brand-muted);">{% translate "Type of works" %}</td>' +
+                            '<td style="padding:2px 0;font-weight:600;">' + (subproject.works_type__name || '-') + '</td></tr>' +
                         '<tr><td style="padding:2px 0;color:var(--brand-muted);">{% translate "Status" %}</td>' +
                             '<td style="padding:2px 0;font-weight:600;">' + statusDisplay + '</td></tr>' +
                         '<tr><td style="padding:2px 0;color:var(--brand-muted);">{% translate "Physical rate" %}</td>' +

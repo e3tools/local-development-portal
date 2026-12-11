@@ -47,6 +47,17 @@ class InvestmentSerializer(serializers.ModelSerializer):
         )
 
     def get_title(self, obj):
+        """Titre, puis en dessous le type d'ouvrage (Sector) et le type de travaux."""
+        html = self._title_html(obj)
+        details = [d for d in (
+            obj.sector.name if obj.sector_id else None,
+            obj.works_type.name if obj.works_type_id else None,
+        ) if d]
+        if not details:
+            return html
+        return format_html('{}<br><small class="inv-muted inv-works">{}</small>', html, ' · '.join(details))
+
+    def _title_html(self, obj):
         title = obj.title or ''
         description = obj.description or ''
         if title == 'Autre' and description:

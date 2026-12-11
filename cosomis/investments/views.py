@@ -16,7 +16,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext_lazy as _
 from django.views import generic
 
-from administrativelevels.models import AdministrativeLevel, Category, Sector, Project
+from administrativelevels.models import AdministrativeLevel, Category, Sector, Project, WorksType
 from static.config.datatable import get_datatable_config
 from usermanager.forms import OrganizationProfileForm, ProfileForm
 from usermanager.models import User
@@ -225,6 +225,7 @@ class IndexListView(
         kwargs["villages"] = villages_qs
 
         kwargs["categories"] = Category.objects.all()
+        kwargs["works_types"] = WorksType.objects.all()
         if "category-filter" in self.request.GET:
             kwargs["sectors"] = Sector.objects.filter(
                 category=self.request.GET["category-filter"]
@@ -386,6 +387,8 @@ class IndexListView(
             "sector-filter"
         ] not in ["", None]:
             queryset = queryset.filter(sector__id=self.request.GET["sector-filter"])
+        if self.request.GET.get("works-type-filter") not in ["", None]:
+            queryset = queryset.filter(works_type__id=self.request.GET["works-type-filter"])
         if "category-filter" in self.request.GET and self.request.GET[
             "category-filter"
         ] not in ["", None]:
@@ -472,6 +475,10 @@ class IndexListView(
                         id__in=[int(value)],
                     ).values_list("name", flat=True)
                 )
+            if key == "works-type-filter":
+                resp["Type of works"] = ", ".join(
+                    WorksType.objects.filter(id__in=[int(value)]).values_list("name", flat=True)
+                )
             if key == "subpopulation-filter":
                 resp["Subpopulations"] = " ".join(value.split("_"))
 
@@ -521,7 +528,7 @@ class PackageDetailView(IsInvestorMixin, PageMixin, generic.DetailView):
         ]
         context["package_investments"] = (
             PackageFundedInvestment.objects
-            .select_related('investment', 'investment__sector', 'investment__sector__category',
+            .select_related('investment', 'investment__sector', 'investment__sector__category', 'investment__works_type',
                             'investment__administrative_level',
                             'investment__administrative_level__parent',
                             'investment__administrative_level__parent__parent',
@@ -969,6 +976,7 @@ class ModeratorPackageReviewView(
         kwargs["query_strings_raw"] = self.request.GET.copy()
 
         kwargs["categories"] = Category.objects.all()
+        kwargs["works_types"] = WorksType.objects.all()
         if "category-filter" in self.request.GET:
             kwargs["sectors"] = Sector.objects.filter(
                 category=self.request.GET["category-filter"]
@@ -1020,6 +1028,10 @@ class ModeratorPackageReviewView(
                     Sector.objects.filter(
                         id__in=[int(value)],
                     ).values_list("name", flat=True)
+                )
+            if key == "works-type-filter":
+                resp["Type of works"] = ", ".join(
+                    WorksType.objects.filter(id__in=[int(value)]).values_list("name", flat=True)
                 )
             if key == "subpopulation-filter":
                 resp["Subpopulations"] = " ".join(value.split("_"))
@@ -1073,6 +1085,8 @@ class ModeratorPackageReviewView(
             "sector-filter"
         ] not in ["", None]:
             queryset = queryset.filter(sector__id=self.request.GET["sector-filter"])
+        if self.request.GET.get("works-type-filter") not in ["", None]:
+            queryset = queryset.filter(works_type__id=self.request.GET["works-type-filter"])
         if "category-filter" in self.request.GET and self.request.GET[
             "category-filter"
         ] not in ["", None]:
@@ -1119,7 +1133,7 @@ class InvestorPackageReviewView(IsInvestorMixin, PageMixin, generic.DetailView):
         context = super().get_context_data(**kwargs)
         context["package_investments"] = (
             PackageFundedInvestment.objects
-            .select_related('investment', 'investment__administrative_level',
+            .select_related('investment', 'investment__sector', 'investment__works_type', 'investment__administrative_level',
                             'investment__administrative_level__parent',
                             'investment__administrative_level__parent__parent',
                             'investment__administrative_level__parent__parent__parent',

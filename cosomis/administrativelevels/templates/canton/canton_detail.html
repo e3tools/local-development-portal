@@ -331,7 +331,7 @@
 																	{% if subproject.description %}{{ subproject.description }}{% else %}-{% endif %}">
 																{{ subproject.title }}
 															</a>
-														</td>
+														{% include 'shared/works_type_line.html' with inv=subproject %}</td>
 													{% else %}
 														<td class="border-sides--light">
                 
@@ -340,7 +340,7 @@
 															{% endif %}
 															
 															{{ subproject.title }}
-														</td>
+														{% include 'shared/works_type_line.html' with inv=subproject %}</td>
 													{% endif %}
 													<td class="border-sides--light">
 														{% if subproject.endorsed_by_youth %}✓{% endif %}</td>

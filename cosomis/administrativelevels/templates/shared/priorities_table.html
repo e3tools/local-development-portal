@@ -74,7 +74,7 @@
                             title="{{ investment.title }}{% if investment.description %} {{ investment.description }}{% endif %}">
                             {{ investment.title }}
                         </span>
-                    {% endif %}
+                    {% endif %}{% include 'shared/works_type_line.html' with inv=investment %}
                 </td>
                 <td class="border-sides--light">
                     {% if investment.endorsed_by_youth %}✓{% endif %}</td>

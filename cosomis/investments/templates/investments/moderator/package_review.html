@@ -100,6 +100,17 @@
                                             </select>
                                         </div>
                                     </div>
+                                    <div class="col-4">
+                                        <div class="form-group">
+                                            <label for="works-type-select-id">{% translate 'Type of works' %}</label>
+                                            <select class="form-control" name="works-type-filter" id="works-type-select-id" style="width: 100%;">
+                                                <option value="">{% translate 'Type of works' %}</option>
+                                                {% for works_type in works_types %}
+                                                    <option value="{{ works_type.id }}" {% if query_strings_raw|get_item:'works-type-filter' == works_type.id %}selected{% endif %}>{{ works_type.name }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-3">
@@ -424,7 +435,7 @@
                                 </span>
                                 {% else %}
                                 {{ package_investment.investment.title }}
-                                {% endif %}
+                                {% endif %}{% include 'shared/works_type_line.html' with inv=package_investment.investment %}
                             </td>
                             <td>
                                 {{ package_investment.investment.administrative_level.type }}

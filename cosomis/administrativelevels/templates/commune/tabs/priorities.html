@@ -205,7 +205,7 @@
 									{{ investment.title }} <span class="inv-title-extra text-muted">[{{ investment.description }}]</span>
 								{% else %}
 									{{ investment.title }}
-								{% endif %}
+								{% endif %}{% include 'shared/works_type_line.html' with inv=investment %}
 							</td>
 							<td>{% if investment.estimated_cost and investment.project_status == investment.NOT_FUNDED %}
 								{{ investment.estimated_cost|intcomma }}{% else %}-{% endif %}</td>
@@ -307,7 +307,7 @@
 									{{ investment.title }} <span class="inv-title-extra text-muted">[{{ investment.description }}]</span>
 								{% else %}
 									{{ investment.title }}
-								{% endif %}
+								{% endif %}{% include 'shared/works_type_line.html' with inv=investment %}
 							</td>
 							<td>{% if investment.endorsed_by_youth %}✓{% endif %}</td>
 							<td>{% if investment.endorsed_by_women %}✓{% endif %}</td>

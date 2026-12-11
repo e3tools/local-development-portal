@@ -1,0 +1,4 @@
+{% comment %}
+Type d'ouvrage (Sector) et type de travaux d'une priorité, affichés sous son titre.
+Usage : {% include 'shared/works_type_line.html' with inv=investment %}
+{% endcomment %}{% if inv.sector_id or inv.works_type_id %}<br><small class="text-muted inv-works">{% if inv.sector_id %}{{ inv.sector.name }}{% endif %}{% if inv.sector_id and inv.works_type_id %} · {% endif %}{% if inv.works_type_id %}{{ inv.works_type.name }}{% endif %}</small>{% endif %}

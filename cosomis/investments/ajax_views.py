@@ -171,6 +171,8 @@ def get_selectable_investments_queryset(get_params):
 
     if "sector-filter" in get_params and get_params["sector-filter"] not in ["", None]:
         queryset = queryset.filter(sector__id=get_params["sector-filter"])
+    if get_params.get("works-type-filter") not in ["", None]:
+        queryset = queryset.filter(works_type__id=get_params["works-type-filter"])
     if "category-filter" in get_params and get_params["category-filter"] not in ["", None]:
         queryset = queryset.filter(sector__category__id=get_params["category-filter"])
 
@@ -274,7 +276,7 @@ class InvestmentModelViewSet(ModelViewSet):
         return context
 
     def get_queryset(self):
-        return get_selectable_investments_queryset(self.request.GET)
+        return get_selectable_investments_queryset(self.request.GET).select_related('sector', 'works_type')
 
 
 class SubtreeInvestmentsViewSet(ReadOnlyModelViewSet):
@@ -297,7 +299,7 @@ class SubtreeInvestmentsViewSet(ReadOnlyModelViewSet):
         return Investment.objects.filter(
             administrative_level_id__in=village_ids
         ).select_related(
-            'administrative_level', 'funded_by', 'component', 'group_investment'
+            'administrative_level', 'funded_by', 'component', 'group_investment', 'sector', 'works_type'
         ).annotate(
             status_order=Case(
                 When(project_status=Investment.NOT_FUNDED, then=0),
@@ -472,6 +474,7 @@ class StatisticsView(View):
             'longitude',
             'sector__name',
             'sector__category__name',
+            'works_type__name',
             'physical_execution_rate'
         )
 
