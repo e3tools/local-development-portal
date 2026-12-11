@@ -3508,9 +3508,17 @@ msgstr "Total priorités communautaires"
 msgid "Total Selected Infrastructures"
 msgstr "Total des infrastructures sélectionnées"
 
+#: .\dashboard\templates\dashboard_summary.html:241
+msgid "Total of selected investments"
+msgstr "Total des investissements sélectionnés"
+
 #: .\dashboard\templates\dashboard_summary.html:254
 msgid "Completed Infrastructures"
 msgstr "Infrastructures achevées"
+
+#: .\dashboard\templates\dashboard_summary.html:254
+msgid "Completed investments"
+msgstr "Investissements achevés"
 
 #: .\dashboard\templates\dashboard_summary.html:270
 msgid "Total Amount Funded / Total Amount Unfunded"
