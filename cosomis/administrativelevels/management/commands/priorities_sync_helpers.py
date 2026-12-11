@@ -26,6 +26,14 @@ from administrativelevels.mis_subproject_types import sector_for_market_item, se
 _component_cache = {}
 
 
+def clear_caches():
+    """Vide les caches de résolution (composantes, Sector/Category/type de travaux) : à appeler au début de chaque
+    exécution, pour ne jamais réutiliser une ligne d'une exécution précédente."""
+    from administrativelevels.mis_subproject_types import clear_cache
+    _component_cache.clear()
+    clear_cache()
+
+
 def get_or_create_component(project, name, parent=None):
     if not project:
         return None
@@ -114,6 +122,20 @@ class AdministrativeLevelIndex:
 
 GROUP_INVESTMENT_TITLE_MATCH_THRESHOLD = 90
 GROUP_INVESTMENT_ITEM_MATCH_THRESHOLD = 85
+# au-delà : simple variante d'écriture (« Extention » / « Extension »), acceptée même entre types d'ouvrage différents
+SPELLING_VARIANT_THRESHOLD = 95
+
+
+def is_close_title(candidate, compact_label, same_type):
+    """Comparaison approximative de deux intitulés compactés : une variante d'écriture (>= 95) est toujours
+    acceptée ; une ressemblance plus faible (>= 85) seulement pour le même type d'ouvrage (même Sector). Sans
+    cela « Forage photovoltaïque AEP » devenait « ... Agri », « Construction CMS » devenait « ... USP »."""
+    score = fuzz.ratio(compact(candidate.title), compact_label)
+    if score >= SPELLING_VARIANT_THRESHOLD:
+        return score
+    if score >= GROUP_INVESTMENT_ITEM_MATCH_THRESHOLD and same_type(candidate):
+        return score
+    return 0
 
 
 def find_or_create_group_investment(index, nom_marche, lieu_marche, declaring_administrative_level, component, project):
@@ -155,11 +177,12 @@ def find_or_create_group_investment(index, nom_marche, lieu_marche, declaring_ad
 
 
 def find_or_create_group_investment_item(group_investment, type_de_developpement, ranking, component,
-                                          fallback_administrative_level, category_name="Marché et commerce"):
+                                          fallback_administrative_level, category_name="Marché et commerce",
+                                          exclude_ids=()):
     """Équipement demandé pour un marché (1.2a) : réutilise un Investment déjà
     créé pour ce même GroupInvestment si son libellé est le même (ou très
     proche), pour qu'un même équipement cité par deux villages ne soit pas
-    dupliqué dans le canton."""
+    dupliqué dans le canton. `exclude_ids` : équipements déjà repris par une autre ligne du même formulaire."""
     label = (type_de_developpement or "").strip()
     if not label:
         return None
@@ -168,24 +191,25 @@ def find_or_create_group_investment_item(group_investment, type_de_developpement
     siblings = list(group_investment.investments.filter(
         Q(came_from__id=component.project.id) | 
         Q(~Q(came_from__id=component.project.id) & Q(project_status=Investment.NOT_FUNDED))
-    ).all().distinct())
+    ).exclude(pk__in=exclude_ids).all().distinct())
 
     for inv in siblings:
         if compact(inv.title) == compact_label:
             return inv
 
+    sector = sector_for_market_item(label)
     best, best_score = None, 0
     for inv in siblings:
-        score = fuzz.ratio(compact(inv.title), compact_label)
+        score = is_close_title(inv, compact_label, lambda candidate: candidate.sector_id == sector.id)
         if score > best_score:
             best_score, best = score, inv
-    if best and best_score >= GROUP_INVESTMENT_ITEM_MATCH_THRESHOLD:
+    if best:
         return best
 
     return Investment.objects.create(
         title=label,
         administrative_level=group_investment.administrative_level or fallback_administrative_level,
-        sector=sector_for_market_item(label),
+        sector=sector,
         ranking=ranking,
         component=component,
         group_investment=group_investment,
@@ -409,16 +433,20 @@ PRIORITE_PURS_C3_TO_CATEGORY = {
 }
 
 
-def find_existing_flat_investment(administrative_level, component, title, description=None, disambiguate_by_description=False):
+def find_existing_flat_investment(administrative_level, component, title, description=None, disambiguate_by_description=False,
+                                  exclude_ids=(), sector=None):
     """Retrouve un Investment déjà synchronisé pour 1.1/1.3/Composante1/2/3.
     Cherche d'abord avec le `component` résolu, puis (compatibilité) parmi les
     Investment synchronisés avant l'introduction de ce champ (component NULL),
-    pour les adopter au lieu d'en recréer un doublon."""
+    pour les adopter au lieu d'en recréer un doublon.
+    `exclude_ids` : Investment déjà synchronisés depuis le même formulaire ; sans cela, deux priorités « Autre »
+    sans intitulé (« Moulin », « Séchoir ») retombaient sur le même Investment et la seconde écrasait la première.
+    `sector` : type d'ouvrage de la ligne ; un intitulé seulement proche n'est repris que s'il a ce même type."""
 
     investments = Investment.objects.filter(
         Q(came_from__id=component.project.id) | 
         Q(~Q(came_from__id=component.project.id) & Q(project_status=Investment.NOT_FUNDED))
-    ).distinct()
+    ).exclude(pk__in=exclude_ids).distinct()
 
     filters = dict(administrative_level=administrative_level, title=title)
     if disambiguate_by_description:
@@ -447,10 +475,11 @@ def find_existing_flat_investment(administrative_level, component, title, descri
     
         best, best_score = None, 0
         for inv in siblings:
-            score = fuzz.ratio(compact(inv.title), compact_label)
+            score = is_close_title(inv, compact_label,
+                                   lambda candidate: sector is not None and candidate.sector_id == sector.id)
             if score > best_score:
                 best_score, best = score, inv
-        if best and best_score >= GROUP_INVESTMENT_ITEM_MATCH_THRESHOLD:
+        if best:
             return best
     
     return investment

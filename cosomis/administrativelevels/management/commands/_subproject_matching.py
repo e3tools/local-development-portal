@@ -56,6 +56,11 @@ LABELS_BY_TYPE = _build_labels_by_type()
 _adm_index = None
 
 
+def reset_group_index():
+    global _adm_index
+    _adm_index = None
+
+
 def _group_index():
     global _adm_index
     if _adm_index is None:
@@ -130,7 +135,12 @@ def find_priority_for_subproject(context, project_id, claimed_ids, active_import
         came_from__id=project_id,
     ).exclude(pk__in=claimed_ids).distinct()
 
-    linked = list(base.filter(imported_project_id=context.investment_id).order_by('-created_date'))
+    # l'identifiant MIS suffit : la priorité déjà liée est retrouvée même si la synchro des priorités l'a rangée
+    # dans une autre composante (sinon le sous-projet serait recréé et la priorité supprimée comme doublon)
+    linked = list(
+        Investment.objects.filter(imported_project_id=context.investment_id)
+        .exclude(pk__in=claimed_ids).order_by('created_date', 'id')  # à égalité : la plus ancienne, celle gardée
+    )
     if linked:
         return max(linked, key=lambda inv: _title_score(inv, context))
 

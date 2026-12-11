@@ -4,8 +4,9 @@ from administrativelevels.models import Project
 from investments.models import Investment
 from administrativelevels.management.commands._apply import add_apply_argument, dry_run_unless_apply
 from administrativelevels.management.commands._subproject_matching import (
-    apply_subproject, find_priority_for_subproject, subproject_context,
+    apply_subproject, find_priority_for_subproject, reset_group_index, subproject_context,
 )
+from administrativelevels.management.commands.priorities_sync_helpers import clear_caches
 from administrativelevels.mis_subproject_types import clear_cache as clear_mis_cache
 from commands_runner.progress import iterate as progress_iter, report as report_progress
 from django.conf import settings
@@ -77,6 +78,8 @@ class Command(BaseCommand):
             )
 
         clear_mis_cache()
+        clear_caches()
+        reset_group_index()
         creating = 0
         count = 0
         count_unfunded = 0
@@ -187,19 +190,22 @@ class Command(BaseCommand):
         for investment_multiple_object in progress_iter(duplicated_imported_ids, "Doublons (identifiant MIS)"):
             investments_multiple_objects = Investment.objects.filter(
                 imported_project_id=investment_multiple_object
-            ).order_by('created_date')
-            _last = investments_multiple_objects.last()
-            # Delete Old/First Investment
-            investments_multiple_objects.exclude(id=_last.id).delete()
+            ).order_by('created_date', 'id')
+            # on garde la plus ancienne (la priorité du village, son historique, ses rattachements)
+            # et on supprime les plus récentes
+            _first = investments_multiple_objects.first()
+            investments_multiple_objects.exclude(id=_first.id).delete()
         if duplicated_imported_ids:
             self.stdout.write(self.style.SUCCESS(f"Deleted { len(duplicated_imported_ids) } Investment with multiple objects"))
 
         print()
         self.stdout.write(self.style.WARNING(f'Checking phantom investments (imported_project_id not found in the API for the {project.name} project)...'))
+        # seulement les identifiants de CE projet (« COSO.… ») : une priorité COSO financée par FA-COSO
+        # (« FA-COSO.… ») n'est pas un fantôme de COSO
         phantom_investments = (
             Investment.objects
-                .filter(came_from__id=project_id)
-                .exclude(Q(imported_project_id__isnull=True) | Q(imported_project_id__in=imported_project_ids_found))
+                .filter(came_from__id=project_id, imported_project_id__startswith=f'{project.name}.')
+                .exclude(imported_project_id__in=imported_project_ids_found)
         )
         phantom_count = phantom_investments.count()
         self.stdout.write(self.style.WARNING(f'{phantom_count} phantom investments found'))
@@ -224,9 +230,9 @@ class Command(BaseCommand):
                 administrative_level__id=investment_multiple[1], 
                 description=investment_multiple[2], 
                 component__id=investment_multiple[3]
-            ).order_by('created_date')
-            _last = investments_multiple_objects.last()
-            # Delete Old/First Investment
-            investments_multiple_objects.exclude(id=_last.id).delete()
+            ).order_by('created_date', 'id')
+            # on garde le plus ancien (son id, ses rattachements) et on supprime les plus récents
+            _first = investments_multiple_objects.first()
+            investments_multiple_objects.exclude(id=_first.id).delete()
         if duplicated_list:
             self.stdout.write(self.style.SUCCESS(f"Deleted { len(duplicated_list) } Investments duplicated"))

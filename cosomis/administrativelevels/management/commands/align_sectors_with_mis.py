@@ -41,6 +41,8 @@ class Command(BaseCommand):
     @dry_run_unless_apply
     def handle(self, *args, **options):
         clear_cache()
+        from administrativelevels.management.commands.priorities_sync_helpers import clear_caches
+        clear_caches()
         self.align_categories()
         clear_cache()
         type_sector_ids = self.ensure_type_sectors()

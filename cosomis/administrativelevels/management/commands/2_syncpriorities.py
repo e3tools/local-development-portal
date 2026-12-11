@@ -15,6 +15,7 @@ from commands_runner.progress import iterate as progress_iter, report as report_
 from administrativelevels.management.commands.priorities_sync_helpers import (
     AdministrativeLevelIndex,
     apply_endorsements,
+    clear_caches,
     ensure_predefined_groupes_socioeconomiques,
     find_cdd_imported_investment,
     find_existing_flat_investment,
@@ -111,6 +112,7 @@ class Command(BaseCommand):
             FA2_PRIORITIES_TASK_NAME, # FA2-COSO (phase MOBILISATION COMMUNAUTAIRE)
         ]
 
+        clear_caches()
         ensure_predefined_groupes_socioeconomiques()
         adm_index = AdministrativeLevelIndex()
 
@@ -172,10 +174,10 @@ class Command(BaseCommand):
                 administrative_level__id=investment_multiple[1], 
                 description=investment_multiple[2], 
                 component__id=investment_multiple[3]
-            ).order_by('created_date')
-            _last = investments_multiple_objects.last()
-            # Delete Old/First Investment
-            investments_multiple_objects.exclude(id=_last.id).delete()
+            ).order_by('created_date', 'id')
+            # on garde le plus ancien (son id, ses rattachements) et on supprime les plus récents
+            _first = investments_multiple_objects.first()
+            investments_multiple_objects.exclude(id=_first.id).delete()
         if duplicated_list:
             self.stdout.write(self.style.SUCCESS(f"Deleted { len(duplicated_list) } Investments duplicated"))
 
@@ -276,6 +278,9 @@ def sync_priorities_document(priorities_document, meeting_date, adm_index, is_co
         administrative_level.identified_priority = start_date
         administrative_level.save()
 
+    # Investment déjà repris par une ligne de CE formulaire (toutes sous-composantes de la Composante 1 confondues :
+    # 1.1, 1.2a, 1.2b, 1.3...) : une autre ligne ne peut plus les reprendre, chaque ligne reste une priorité séparée
+    synced_ids = set()
     for entry in priorities_document.get('form_response') or []:
         for key, payload in entry.items():
             if not payload:
@@ -285,27 +290,29 @@ def sync_priorities_document(priorities_document, meeting_date, adm_index, is_co
                 sync_flat_priorities(
                     payload, administrative_level, component, project, start_date,
                     document_date, is_considerate_sync_date, FLAT_COMPONENT_CONFIG[key],
-                    needs_works_types or {},
+                    needs_works_types or {}, synced_ids,
                 )
             elif key == 'sousComposante12a':
                 sync_market_priorities(
                     payload, administrative_level, component, project,
-                    document_date, is_considerate_sync_date, adm_index,
+                    document_date, is_considerate_sync_date, adm_index, synced_ids,
                 )
             elif key == 'sousComposante12b':
                 sync_socioeconomic_needs(
                     payload, administrative_level, component, project,
-                    document_date, is_considerate_sync_date,
+                    document_date, is_considerate_sync_date, synced_ids,
                 )
 
     time.sleep(1)
 
 
 def sync_flat_priorities(payload, administrative_level, component, project, start_date,
-                          document_date, is_considerate_sync_date, config, needs_works_types=None):
+                          document_date, is_considerate_sync_date, config, needs_works_types=None, synced_ids=None):
     """Sous-composantes 1.1/1.3 (COSO/FA-COSO) et Composante1/2/3 (PURS) : un
     array de priorités chiffrées, chacune devenant un Investment."""
     items = payload.get('prioritesDuVillage') or payload.get('classement') or []
+    synced_ids = set() if synced_ids is None else synced_ids  # partagé par tout le formulaire
+    seen_lines = set()
 
     for idx, priority in enumerate(items):
         priorite_value = priority.get('priorite')
@@ -329,15 +336,22 @@ def sync_flat_priorities(payload, administrative_level, component, project, star
         # partagent le même title générique : la description les distingue.
         disambiguate = priorite_value == 'Autre' and not intitule
 
+        # ligne répétée à l'identique (même intitulé, description, sous-composante) : une seule priorité
+        line_key = ('flat', component.pk if component else None, title, description)
+        if line_key in seen_lines:
+            continue
+        seen_lines.add(line_key)
+
         investment = find_existing_flat_investment(
-            administrative_level, component, title, description, disambiguate,
+            administrative_level, component, title, description, disambiguate, exclude_ids=synced_ids, sector=sector,
         )
         if investment and should_skip_for_sync_date(investment, document_date, is_considerate_sync_date):
+            synced_ids.add(investment.pk)
             continue
 
         if not investment and priorite_value != 'Autre':
             cdd_match = find_cdd_imported_investment(administrative_level, sector, title)
-            if cdd_match:
+            if cdd_match and cdd_match.pk not in synced_ids:
                 investment = cdd_match
 
         if not investment:
@@ -363,7 +377,8 @@ def sync_flat_priorities(payload, administrative_level, component, project, star
             ) or label_works_type(priorite_value, intitule, description)
             if works_type:
                 investment.works_type = works_type
-        investment.component = component
+            # la composante d'une priorité financée est celle de son sous-projet MIS
+            investment.component = component
         investment.ranking = idx + 1
         investment.estimated_cost = priority.get('coutEstime') or priority.get('coutEstime2')
         investment.beneficiaries = priority.get('nombreEstimeDeBeneficiaires')
@@ -386,6 +401,7 @@ def sync_flat_priorities(payload, administrative_level, component, project, star
 
         mark_synced(investment, document_date)
         investment.save()
+        synced_ids.add(investment.pk)
 
         if project:
             investment.came_from.add(project)
@@ -394,7 +410,7 @@ def sync_flat_priorities(payload, administrative_level, component, project, star
 
 
 def sync_market_priorities(payload, administrative_level, component, project,
-                            document_date, is_considerate_sync_date, adm_index):
+                            document_date, is_considerate_sync_date, adm_index, synced_ids=None):
     """Sous-composante 1.2a : le marché cantonal le plus important pour le
     village et les équipements/infrastructures qu'il y souhaite."""
     nom_marche = payload.get('nomDuMarcheLePlusImportant')
@@ -409,15 +425,23 @@ def sync_market_priorities(payload, administrative_level, component, project,
     if not group_investment:
         return
 
+    seen_labels = set()
     for idx, item in enumerate(payload.get('typesInfrastructuresEtEquipements') or []):
         label = item.get('typeDeDeveloppement')
         if not label:
             continue
+        # équipement répété à l'identique dans ce formulaire : un seul
+        if label.strip() in seen_labels:
+            continue
+        seen_labels.add(label.strip())
         investment = find_or_create_group_investment_item(
             group_investment, label, idx + 1, component, administrative_level,
+            exclude_ids=synced_ids if synced_ids is not None else (),
         )
         if not investment:
             continue
+        if synced_ids is not None:
+            synced_ids.add(investment.pk)
         if should_skip_for_sync_date(investment, document_date, is_considerate_sync_date):
             continue
         if not investment.imported_project_id:
@@ -440,7 +464,7 @@ def sync_market_priorities(payload, administrative_level, component, project,
 
 
 def sync_socioeconomic_needs(payload, administrative_level, component, project,
-                              document_date, is_considerate_sync_date):
+                              document_date, is_considerate_sync_date, synced_ids=None):
     """Sous-composante 1.2b : les besoins socio-économiques et de renforcement
     de capacités des groupes économiques du village deviennent chacun un
     Investment, rattaché (si possible) au(x) groupe(s) socio-économique(s)
@@ -458,16 +482,24 @@ def sync_socioeconomic_needs(payload, administrative_level, component, project,
         payload.get('principauxBesoinsEnRenforcementDeCapacites') or [],
     ]
 
+    synced_ids = set() if synced_ids is None else synced_ids
+    seen_needs = set()
     idx = 0
     for entries in besoin_sources:
         for entry in entries:
             besoin = entry.get('besoin')
             if not besoin:
                 continue
+            # besoin répété à l'identique dans ce formulaire : un seul
+            if besoin.strip() in seen_needs:
+                continue
+            seen_needs.add(besoin.strip())
             idx += 1
 
-            investment = find_existing_flat_investment(administrative_level, component, besoin)
+            investment = find_existing_flat_investment(
+                administrative_level, component, besoin, exclude_ids=synced_ids, sector=sector)
             if investment and should_skip_for_sync_date(investment, document_date, is_considerate_sync_date):
+                synced_ids.add(investment.pk)
                 continue
 
             if not investment:
@@ -488,6 +520,7 @@ def sync_socioeconomic_needs(payload, administrative_level, component, project,
 
             mark_synced(investment, document_date)
             investment.save()
+            synced_ids.add(investment.pk)
 
             groups = find_matching_groupes_socioeconomiques(besoin, village_group_names)
             if groups:

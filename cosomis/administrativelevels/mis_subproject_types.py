@@ -20,8 +20,9 @@ OTHER = 'Autre'
 
 def normalize(text):
     """Comparable : sans accents, minuscules, apostrophes, tirets et espaces uniformisés."""
-    text = unicodedata.normalize('NFKD', str(text or '')).encode('ascii', 'ignore').decode()
-    text = re.sub(r"[’'`–\-_]", ' ', text).lower()
+    # apostrophes et tirets typographiques remplacés avant la conversion ASCII qui les supprimerait
+    text = re.sub(r"[’‘'`´–—\-_]", ' ', str(text or ''))
+    text = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()
     return re.sub(r'\s+', ' ', text).strip()
 
 
@@ -221,6 +222,7 @@ def clear_cache():
     _category_cache.clear()
     _sector_cache.clear()
     _works_type_cache.clear()
+    _known_works_types_cache.clear()
 
 
 def get_category(name):
@@ -253,9 +255,17 @@ def get_sector(name, category_name):
             (s for s in Sector.objects.order_by('id') if normalize(s.name) == key), None)
     if sector is None:
         sector = Sector.objects.create(name=name, category=category)
-    elif sector.category_id != category.id:
-        sector.category = category
-        sector.save(update_fields=['category'])
+    else:
+        fields = []
+        if sector.name != name and name in TYPE_SECTOR:
+            # un type MIS écrit autrement dans le PDL prend l'orthographe exacte du MIS
+            sector.name = name
+            fields.append('name')
+        if sector.category_id != category.id:
+            sector.category = category
+            fields.append('category')
+        if fields:
+            sector.save(update_fields=fields)
     _sector_cache[name] = sector
     return sector
 
@@ -359,8 +369,25 @@ def works_type_name(value):
     key = normalize(value).replace('/', ' / ')
     if not key:
         return None
-    exact = {normalize(name): name for name in MIS_WORKS_TYPES}.get(key)
+    exact = _known_works_types().get(key)
     return exact or _works_type_from_set(_works_of(key))
+
+
+_known_works_types_cache = {}
+
+
+def _known_works_types():
+    """{nom normalisé: nom} des types de travaux connus : liste du MIS d'origine et ceux enregistrés dans le PDL
+    (par exemple depuis l'onglet « Types de travaux du MIS » des Anomalies de données)."""
+    if not _known_works_types_cache:
+        names = list(MIS_WORKS_TYPES)
+        try:
+            from administrativelevels.models import WorksType
+            names += list(WorksType.objects.values_list('name', flat=True))
+        except Exception:  # base pas encore migrée
+            pass
+        _known_works_types_cache.update({normalize(name): name for name in names})
+    return _known_works_types_cache
 
 
 def works_type_from_label(label):
@@ -400,4 +427,67 @@ def label_works_type(*labels):
         name = works_type_from_label(label)
         if name:
             return get_works_type(name)
+    return None
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Type d'ouvrage suggéré pour un intitulé libre (priorités « Autre ») : signalé dans « Anomalies de données »,
+# jamais appliqué automatiquement.
+# ---------------------------------------------------------------------------------------------------------------
+COMMUNITY_KEYWORD_TYPES = [
+    (r'plateforme multifonctionnelle|plate forme multifonctionnelle', 'Plateforme multifonctionnelle'),
+    (r'paillote.*(sante|cms|usp)', 'Paillote du centre de santé'),
+    (r'paillote', "Paillote à l'école"),
+    (r'gendarmerie', 'Brigades de gendarmerie'),
+    (r'commissariat|police', 'Commissariat de police'),
+    (r'maison de justice|tribunal', 'Maison de justice'),
+    (r'betail', 'Marché à bétail'),
+    (r'\bmarche\b', None),  # équipement de marché : voir type_for_market_item
+    (r'terrain|football|\bfoot\b|stade', 'Terrain de jeux'),
+    (r'maternite', 'Maternité'),
+    (r'\busp\b|unite de soins', 'USP (Unité de soins périphériques)'),
+    (r'\bcms\b|centre medico|centre de sante|dispensaire|\bpsp\b', 'CMS (Centre Médico-Social)'),
+    (r'\bchp\b|hopital', 'CHP (Centre hospitalier préfectoral)'),
+    (r'pharmacie', 'Pharmacie communautaire'),
+    (r'lycee', 'Bâtiment scolaire au lycée'),
+    (r'\bceg\b|college', 'Bâtiment scolaire au CEG'),
+    (r'prescolaire|pre scolaire|jardin d enfant|\bjep\b|maternelle', 'Bâtiment scolaire préscolaire'),
+    (r'cantine', 'Bâtiment de cantine scolaire'),
+    (r'\bepp\b|ecole|classe|scolaire|primaire', 'Bâtiment scolaire primaire'),
+    (r'latrine|toilette|\bwc\b|sanitaire', 'Latrines communautaires'),
+    (r'\bpmh\b|pompe', 'PMH (Pompe à motricité humaine)'),
+    (r'\btde\b|adduction|reseau d eau|canalisation', 'Extension du réseau de la TdE'),
+    (r'maraich', 'Forage photovoltaïque pour le maraîchage + kit maraîcher'),
+    (r'forage|eau potable|eau de boisson|\bpuits\b|borne fontaine', 'Forage photovoltaïque en communauté pour l’eau potable'),
+    (r'retenue|barrage', 'Retenue d’eau'),
+    (r'lampadaire|eclairage|solaire', 'Électrification hors réseau avec lampadaires solaires en communauté'),
+    (r'electri|courant|ceet', 'Extension réseau électrique en communauté (Basse tension)'),
+    (r'\bpont\b', 'Pont'),
+    (r'ponceau|dalot', 'Ponceau / dalot de franchissement sur piste'),
+    (r'radier', 'Radier de franchissement sur piste'),
+    (r'piste|route', 'Aménagement de pistes'),
+    (r'magasin|stockage|entrepot', 'Magasin de stockage en communauté (100 tonnes)'),
+    (r'maison des jeunes', 'Maison des jeunes'),
+    (r'salle de reunion', 'Salle de réunion'),
+    (r'centre communautaire|foyer', 'Centre communautaire'),
+    (r'reboisement|arbre', 'Reboisement d’un site communautaire non boisé'),
+    (r'moulin', 'Abris de moulin'),
+    (r'sechage', 'Aire de séchage'),
+]
+_COMMUNITY_RULES = [(re.compile(pattern), type_name) for pattern, type_name in COMMUNITY_KEYWORD_TYPES]
+
+
+def suggest_type_for_text(*texts):
+    """Type MIS probable pour un intitulé libre (« Construction de trois blocs latrines dans le village »), sinon
+    None. Le premier texte qui donne un type l'emporte."""
+    for text in texts:
+        if not text:
+            continue
+        found = type_for_priority_label(text)
+        if found:
+            return found
+        key = normalize(text)
+        for pattern, type_name in _COMMUNITY_RULES:
+            if pattern.search(key):
+                return type_name or type_for_market_item(text)
     return None
