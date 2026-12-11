@@ -332,6 +332,14 @@ class AdministrativeLevelDetailView(PageMixin, GRMMixin, LoginRequiredApproveReq
             context['selected_planning_project'] = selected_planning_project
             context['phases'] = self._get_planning_cycle(selected_planning_project)
             context['development_plans'] = village_development_plans(admin_level)
+            # Climate tab map: the template inlines children_coordinates into
+            # JS, so it must always be a JSON array (a village returns a dict,
+            # or [] when it has no coordinates).
+            village_coordinates = admin_level.get_villages_coordinates()
+            if isinstance(village_coordinates, dict):
+                village_coordinates = [village_coordinates]
+            context['children_coordinates'] = json.dumps(village_coordinates)
+            context["mapbox_access_token"] = os.environ.get("MAPBOX_ACCESS_TOKEN")
         else:
             context['phases'] = self._get_planning_cycle()
 
@@ -672,7 +680,7 @@ class CommunePrioritiesMixin:
                     parent__parent=admin_level
                 ).values_list("id", flat=True)
             )
-        ).select_related("sector__category", "administrative_level__parent")
+        ).select_related("sector__category", "works_type", "administrative_level__parent")
         return self._get_queryset(base_qs)
 
     def _build_priorities_context(self, admin_level):
@@ -773,6 +781,7 @@ class CantonPrioritiesMixin:
         ).select_related(
             "administrative_level",
             "sector__category",
+            "works_type",
             "funded_by",
         ).annotate(
             funding_order=Case(
@@ -1004,7 +1013,7 @@ class CommuneDetailView(PageMixin, GRMMixin, LoginRequiredApproveRequiredMixin, 
                     parent__parent=admin_level
                 ).values_list('id', flat=True)
             )
-        ).exclude(project_status=Investment.NOT_FUNDED)
+        ).exclude(project_status=Investment.NOT_FUNDED).select_related('sector', 'works_type')
 
         # Add planning status information
         tasks_qs = Task.objects.filter(activity__phase__village=admin_level)
@@ -1291,8 +1300,8 @@ class CantonDetailView(PageMixin, GRMMixin, LoginRequiredApproveRequiredMixin, C
                 AdministrativeLevel.VILLAGE,
                 field="administrative_level__type",
             ),
-        ).exclude(project_status=Investment.NOT_FUNDED).only(
-            "id", "ranking", "title", "description",
+        ).exclude(project_status=Investment.NOT_FUNDED).select_related('sector', 'works_type').only(
+            "id", "ranking", "title", "description", "sector__name", "works_type__name",
             "endorsed_by_youth", "endorsed_by_women",
             "endorsed_by_pastoralist", "endorsed_by_agriculturist",
             "estimated_cost", "project_status", "funded_by",
@@ -1578,7 +1587,7 @@ class ProjectDetailView(PageMixin, IsInvestorMixin, BaseFormView, DetailView):
                 longitude__isnull=False,
             ).values(
                 'id', 'title', 'latitude', 'longitude',
-                'sector__name', 'sector__category__name',
+                'sector__name', 'sector__category__name', 'works_type__name',
                 'physical_execution_rate', 'project_status',
                 'description',
                 'administrative_level__id',

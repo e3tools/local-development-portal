@@ -220,7 +220,10 @@ function loadGeoJsonMap(
                         .catch(error => console.log(`Error loading GeoJSON from ${source.url}:`, error));
                 });
 
-            }else{
+            } else if (admin_level_coordinates.length === 1) {
+                // A single point (a village): centre on it instead of all of Togo.
+                mymap.jumpTo({center: admin_level_coordinates[0].coordinates, zoom: 11});
+            } else {
                 mymap.fitBounds([
                     [0.05, 6.1], // Southwest corner
                     [1.8, 11.1]  // Northeast corner
@@ -253,5 +256,16 @@ function loadGeoJsonMap(
             }, 1000);
         });
 
+        // A bad token or a blocked style never fires 'load': do not leave the
+        // spinner covering the map.
+        mymap.on('error', (e) => {
+            console.error('Climate map error:', e && e.error);
+            map_spin.hide();
+        });
+
+    })
+    .catch(error => {
+        console.error('Climate map could not be loaded:', error);
+        $('.map-spin').hide();
     });
 }

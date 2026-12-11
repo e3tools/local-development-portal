@@ -90,7 +90,8 @@
 	</div>
 </div>
 
-	<script src="{% static 'plugins/mapbox-gl-js/v2.6.1/mapbox-gl.js' %}"></script>
+	{# Must match the CSS version above: outdoors-v12 uses the globe projection, unknown to v2.6.1. #}
+	<script src="{% static 'plugins/mapbox-gl-js/v3.2.0/mapbox-gl.js' %}"></script>
 	<script src="{% static 'js/climateMapbox.js' %}"></script>
 	<script>
         var climateMapInitialized = false;
@@ -98,19 +99,17 @@
             if (climateMapInitialized) return;
             climateMapInitialized = true;
             
-            var children_coords = {{ children_coordinates|safe }};
-            if (!children_coords || children_coords === "None" || children_coords === "" || (Array.isArray(children_coords) && children_coords.length === 0)) {
-                // If no children_coordinates (like in Village detail), use the object itself
-                children_coords = [{
-                    id: "{{ object.id }}",
-                    name: "{{ object.name|escapejs }}",
-                    coordinates: [{{ object.longitude|default:0 }}, {{ object.latitude|default:0 }}]
-                }];
+            // Always a JSON array from the views; default keeps the script
+            // valid if a view forgets it (an empty value was a syntax error
+            // that left the spinner over the map forever).
+            var children_coords = {{ children_coordinates|default:"[]"|safe }};
+            if (!Array.isArray(children_coords)) {
+                children_coords = children_coords ? [children_coords] : [];
             }
-            
+
             loadGeoJsonMap(
                 '{% static "geojson/togo.geojson" %}',
-                '{{ mapbox_access_token }}',
+                '{{ mapbox_access_token|default:"" }}',
                 "{% url 'administrativelevels:detail' 0 %}",
                 children_coords,
                 '{{ object.type.lower }}',
