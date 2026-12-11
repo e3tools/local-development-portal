@@ -7,7 +7,7 @@ from .views import (
     ModeratorPackageReviewView, PackageDetailView, InvestorApprovesListView,
     InvestorPackageReviewView,
 )
-from .views_anomalies import AnomaliesReportView, AnomalyObjectDeleteView, AnomalyObjectEditView
+from .views_anomalies import AnomaliesReportView, AnomalyObjectDeleteView, AnomalyObjectEditView, MisWorksTypeRegisterView
 from .ajax_views import (
     FillAdmLevelsSelectFilters, FillSectorsSelectFilters, InvestmentModelViewSet,
     SubtreeInvestmentsViewSet,
@@ -26,6 +26,7 @@ urlpatterns = [
     path('anomalies', AnomaliesReportView.as_view(), name='anomalies'),
     path('anomalies/delete/<str:model>/<int:pk>/', AnomalyObjectDeleteView.as_view(), name='anomaly_delete'),
     path('anomalies/edit/<str:model>/<int:pk>/', AnomalyObjectEditView.as_view(), name='anomaly_edit'),
+    path('anomalies/mis-works-types/register/', MisWorksTypeRegisterView.as_view(), name='anomaly_mis_works_type_register'),
     path('anomalies/<str:tab_key>', AnomaliesReportView.as_view(), name='anomalies_tab'),
     path('moderator/', include([
         path('notifications', ModeratorApprovalsListView.as_view(), name='notifications'),

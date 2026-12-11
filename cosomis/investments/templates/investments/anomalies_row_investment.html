@@ -3,6 +3,8 @@
 <tr>
     <td>{{ inv.title }}</td>
     <td>{{ inv.sector|default:"-" }}</td>
+    {% if show_suggestion %}<td>{% if inv.suggested_type %}<strong>{{ inv.suggested_type }}</strong>{% if inv.suggested_category %}<br><small class="text-muted">{{ inv.suggested_category }}</small>{% endif %}{% else %}-{% endif %}</td>{% endif %}
+    <td>{{ inv.works_type|default:"-" }}</td>
     <td>{{ inv.administrative_level|default:"-" }}</td>
     <td>{{ inv.group_investment|default:"-" }}</td>
     <td>{{ inv.get_project_status_display }}</td>

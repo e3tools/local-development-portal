@@ -19,6 +19,7 @@ anomaly row. Needs: inv, tab_key (side is optional, for A/B pairs).
                     <div class="col-12"><b>{% translate "Description" %}</b><div>{{ inv.description|default:"-" }}</div></div>
                     <div class="col-md-6"><b>{% translate "Responsible structure" %}</b><div>{{ inv.responsible_structure|default:"-" }}</div></div>
                     <div class="col-md-6"><b>{% translate "Sector" %}</b><div>{{ inv.sector|default:"-" }}</div></div>
+                    <div class="col-md-6"><b>{% translate "Type of works" %}</b><div>{{ inv.works_type|default:"-" }}</div></div>
                     <div class="col-md-6"><b>{% translate "Administrative level" %}</b><div>{{ inv.administrative_level|default:"-" }}</div></div>
                     <div class="col-md-6"><b>{% translate "Other supporting villages" %}</b><div>{% for a in inv.administrative_levels.all %}{{ a }}{% if not forloop.last %}, {% endif %}{% empty %}-{% endfor %}</div></div>
                     <div class="col-md-6"><b>{% translate "Component" %}</b><div>{{ inv.component|default:"-" }}</div></div>

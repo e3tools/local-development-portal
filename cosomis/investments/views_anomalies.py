@@ -13,7 +13,11 @@ from django.views import generic
 from cosomis.mixins import PageMixin, LoginRequiredApproveRequiredMixin
 from usermanager.permissions import CanViewAnomaliesMixin, CanEditAnomaliesMixin
 from administrativelevels.utils.functions import normalize_text
+from administrativelevels.mis_subproject_types import TYPE_SECTOR, suggest_type_for_text, works_type_from_label
+from administrativelevels.models import WorksType
+from administrativelevels import mis_subproject_types
 from .models import Investment, GroupInvestment
+from .mis_works_types import MisWorksTypesError, NEW, OK, compare_works_types, fetch_mis_works_types
 from .forms import InvestmentAnomalyEditForm, GroupInvestmentAnomalyEditForm
 
 DISPLAY_LIMIT = 500
@@ -54,10 +58,10 @@ class AnomaliesReportView(LoginRequiredApproveRequiredMixin, CanViewAnomaliesMix
         ).select_related('component', 'administrative_level').order_by('title')
         investments_no_admin_level = Investment.objects.filter(
             administrative_level__isnull=True
-        ).select_related('sector', 'component').order_by('title')
+        ).select_related('sector', 'works_type', 'component').order_by('title')
         investments_group_no_support = Investment.objects.filter(
             group_investment__isnull=False, administrative_levels__isnull=True
-        ).select_related('administrative_level', 'group_investment', 'sector').order_by('title')
+        ).select_related('administrative_level', 'group_investment', 'sector', 'works_type').order_by('title')
 
         duplicated_imported_ids = (
             Investment.objects.exclude(imported_project_id__isnull=True)
@@ -72,11 +76,16 @@ class AnomaliesReportView(LoginRequiredApproveRequiredMixin, CanViewAnomaliesMix
                 'imported_project_id': row['imported_project_id'],
                 'investments': list(
                     Investment.objects.filter(imported_project_id=row['imported_project_id'])
-                    .select_related('administrative_level', 'sector', 'component', 'group_investment')
+                    .select_related('administrative_level', 'sector', 'works_type', 'component', 'group_investment')
                 ),
             }
             for row in duplicated_imported_ids[:DISPLAY_LIMIT]
         ]
+
+        other_with_known_type = find_other_with_known_type()
+        investments_no_works_type = Investment.objects.filter(
+            works_type__isnull=True
+        ).select_related('administrative_level', 'sector', 'works_type', 'group_investment').order_by('title')
 
         near_duplicate_group_investments = find_near_duplicates(
             GroupInvestment.objects.select_related('component', 'administrative_level'),
@@ -133,6 +142,36 @@ class AnomaliesReportView(LoginRequiredApproveRequiredMixin, CanViewAnomaliesMix
                 'total': duplicated_imported_ids.count(),
             },
             {
+                'key': 'other_known_type',
+                'label': _("« Other » priority describing a known type of structure"),
+                'icon': 'fa-tags',
+                'kind': 'investment_list',
+                'show_suggestion': True,
+                'items': other_with_known_type[:DISPLAY_LIMIT],
+                'total': len(other_with_known_type),
+            },
+            {
+                'key': 'no_works_type',
+                'label': _("Priority without a type of works"),
+                'icon': 'fa-hard-hat',
+                'kind': 'investment_list',
+                'show_suggestion': True,
+                'suggestion_label': _("Suggested type of works"),
+                # suggestion calculée seulement pour la page affichée
+                'suggest': suggest_works_type,
+                'items': investments_no_works_type,
+                'total': investments_no_works_type.count(),
+            },
+            {
+                # liste lue dans le MIS seulement quand l'onglet est ouvert (voir plus bas)
+                'key': 'mis_works_types',
+                'label': _("Types of works of the MIS"),
+                'icon': 'fa-sync-alt',
+                'kind': 'mis_works_types',
+                'items': [],
+                'total': None,
+            },
+            {
                 'key': 'dup_group_investment',
                 'label': _("GroupInvestment near-duplicates"),
                 'icon': 'fa-clone',
@@ -160,6 +199,13 @@ class AnomaliesReportView(LoginRequiredApproveRequiredMixin, CanViewAnomaliesMix
             tab['url'] = reverse('investments:anomalies_tab', kwargs={'tab_key': tab['key']})
             if tab['key'] != active_tab_key:
                 continue
+            if tab['kind'] == 'mis_works_types':
+                try:
+                    tab['rows'] = compare_works_types(fetch_mis_works_types())
+                    tab['total'] = sum(1 for row in tab['rows'] if row['status'] != OK)
+                except MisWorksTypesError as exc:
+                    tab['error'] = str(exc)
+                continue
             page_param = f"page_{tab['key']}"
             # Each duplicated-imported-id "row" is itself a small table of
             # investments, so a full PAGE_SIZE of those per page would be a
@@ -168,6 +214,9 @@ class AnomaliesReportView(LoginRequiredApproveRequiredMixin, CanViewAnomaliesMix
             paginator = Paginator(tab['items'], page_size)
             page_number = self.request.GET.get(page_param) or 1
             tab['page_obj'] = paginator.get_page(page_number)
+            if tab.get('suggest'):
+                for obj in tab['page_obj']:
+                    tab['suggest'](obj)
             tab['page_param'] = page_param
 
         context.update({
@@ -178,6 +227,32 @@ class AnomaliesReportView(LoginRequiredApproveRequiredMixin, CanViewAnomaliesMix
             'current_path': self.request.get_full_path(),
         })
         return context
+
+
+class MisWorksTypeRegisterView(CanEditAnomaliesMixin, generic.View):
+    """Enregistre dans le PDL un type de travaux présent dans le MIS (onglet « Types de travaux du MIS »).
+    Le nom est relu dans le MIS avant l'enregistrement : seul un type que le MIS connaît peut être créé."""
+
+    def post(self, request, *args, **kwargs):
+        if not (request.user.is_superuser or request.user.is_anomaly_corrector):
+            raise PermissionDenied
+        next_url = reverse('investments:anomalies_tab', kwargs={'tab_key': 'mis_works_types'})
+        name = (request.POST.get('name') or '').strip()
+        try:
+            mis_names = {item['name'] for item in fetch_mis_works_types()}
+        except MisWorksTypesError as exc:
+            messages.error(request, str(exc), extra_tags='danger')
+            return redirect(next_url)
+        if name not in mis_names:
+            messages.error(request, _('"%(name)s" is not a type of works of the MIS.') % {'name': name}, extra_tags='danger')
+            return redirect(next_url)
+        works_type, created = WorksType.objects.get_or_create(name=name)
+        mis_subproject_types.clear_cache()
+        if created:
+            messages.success(request, _('The type of works "%(name)s" has been recorded.') % {'name': name}, extra_tags='success')
+        else:
+            messages.info(request, _('The type of works "%(name)s" already exists.') % {'name': name}, extra_tags='info')
+        return redirect(next_url)
 
 
 class AnomalyObjectDeleteView(CanEditAnomaliesMixin, generic.View):
@@ -257,6 +332,33 @@ class AnomalyObjectEditView(CanEditAnomaliesMixin, generic.View):
             'next_url': next_url,
             'title': _("Edit %(label)s") % {'label': str(obj)},
         })
+
+
+def suggest_works_type(inv):
+    """Type de travaux déduit du début du titre ou de la description (« Construction de... », « Réhabilitation... »).
+    Seulement suggéré : la correction se fait à la main (bouton Modifier, champ Type de travaux)."""
+    inv.suggested_type = works_type_from_label(inv.title) or works_type_from_label(inv.description)
+    inv.suggested_category = None
+
+
+def find_other_with_known_type():
+    """Investment rangés dans le Sector « Autre » alors que leur titre ou leur description décrit un type d'ouvrage
+    du MIS (« Construction de trois blocs latrines... » -> Latrines communautaires). Le type est seulement suggéré :
+    la correction se fait à la main (bouton Modifier, champ Secteur)."""
+    investments = (
+        Investment.objects.filter(sector__name='Autre')
+        .select_related('administrative_level', 'sector', 'works_type', 'group_investment', 'funded_by')
+        .prefetch_related('came_from')
+        .order_by('title')
+    )
+    flagged = []
+    for inv in investments:
+        suggested = suggest_type_for_text(inv.title, inv.description)
+        if suggested:
+            inv.suggested_type = suggested
+            inv.suggested_category = TYPE_SECTOR[suggested]
+            flagged.append(inv)
+    return flagged
 
 
 def find_near_duplicates(queryset, key, bucket):

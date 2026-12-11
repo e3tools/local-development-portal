@@ -90,7 +90,7 @@
                 <a class="anomaly-tab {% if tab.key == active_tab_key %}is-active{% endif %}" href="{{ tab.url }}" role="tab">
                     <span class="anomaly-tab-icon"><i class="fas {{ tab.icon }}"></i></span>
                     {{ tab.label }}
-                    <span class="anomaly-count {% if tab.total == 0 %}is-zero{% endif %}">{{ tab.total }}</span>
+                    <span class="anomaly-count {% if tab.total == 0 %}is-zero{% endif %}">{{ tab.total|default_if_none:"?" }}</span>
                 </a>
                 {% endfor %}
             </nav>
@@ -137,6 +137,8 @@
                                     <tr>
                                         <th>{% translate "Title" %}</th>
                                         <th>{% translate "Sector" %}</th>
+                                        {% if tab.show_suggestion %}<th>{% if tab.suggestion_label %}{{ tab.suggestion_label }}{% else %}{% translate "Suggested type of structure" %}{% endif %}</th>{% endif %}
+                                        <th>{% translate "Type of works" %}</th>
                                         <th>{% translate "Administrative level" %}</th>
                                         <th>{% translate "Market" %}</th>
                                         <th>{% translate "Status" %}</th>
@@ -146,7 +148,7 @@
                                 </thead>
                                 <tbody>
                                     {% for inv in tab.page_obj %}
-                                        {% include 'investments/anomalies_row_investment.html' with inv=inv tab_key=tab.key current_path=current_path %}
+                                        {% include 'investments/anomalies_row_investment.html' with inv=inv tab_key=tab.key current_path=current_path show_suggestion=tab.show_suggestion %}
                                     {% endfor %}
                                 </tbody>
                             </table>
@@ -170,6 +172,7 @@
                                             <tr>
                                                 <th>{% translate "Title" %}</th>
                                                 <th>{% translate "Sector" %}</th>
+                                                <th>{% translate "Type of works" %}</th>
                                                 <th>{% translate "Administrative level" %}</th>
                                                 <th>{% translate "Market" %}</th>
                                                 <th>{% translate "Status" %}</th>
@@ -236,6 +239,9 @@
                         {% else %}
                             <p class="anomaly-empty">{% translate "No anomaly detected." %}</p>
                         {% endif %}
+
+                    {% elif tab.kind == 'mis_works_types' %}
+                        {% include 'investments/anomalies_mis_works_types.html' %}
 
                     {% elif tab.kind == 'investment_pairs' %}
                         {% if tab.page_obj.object_list %}

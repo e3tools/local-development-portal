@@ -6879,3 +6879,90 @@ msgstr "Veuillez compléter votre profil avant d'utiliser le portail."
 msgid "Required to access the portal:"
 msgstr "Obligatoire pour accéder au portail :"
 
+
+msgid "Type of works"
+msgstr "Type de travaux"
+
+msgid "Works type"
+msgstr "Type de travaux"
+
+msgid "Works types"
+msgstr "Types de travaux"
+
+msgid "Suggested type of structure"
+msgstr "Type d'ouvrage suggéré"
+
+msgid "« Other » priority describing a known type of structure"
+msgstr "Priorités « Autre » décrivant un type d'ouvrage connu"
+
+msgid "Priority without a type of works"
+msgstr "Priorités sans type de travaux"
+
+msgid "Suggested type of works"
+msgstr "Type de travaux suggéré"
+
+msgid "Types of works of the MIS"
+msgstr "Types de travaux du MIS"
+
+msgid "New in the MIS"
+msgstr "Nouveau dans le MIS"
+
+msgid "Spelling difference"
+msgstr "Écart d'écriture"
+
+msgid "Only in the PDL"
+msgstr "Seulement dans le PDL"
+
+msgid "Identical"
+msgstr "Identique"
+
+msgid "The MIS cannot be reached (%(error)s)."
+msgstr "Le MIS est injoignable (%(error)s)."
+
+msgid "The MIS answered with the error %(status)s."
+msgstr "Le MIS a répondu par l'erreur %(status)s."
+
+msgid "The MIS answer could not be read."
+msgstr "La réponse du MIS est illisible."
+
+msgid "\"%(name)s\" is not a type of works of the MIS."
+msgstr "« %(name)s » n'est pas un type de travaux du MIS."
+
+msgid "The type of works \"%(name)s\" has been recorded."
+msgstr "Le type de travaux « %(name)s » a été enregistré."
+
+msgid "The type of works \"%(name)s\" already exists."
+msgstr "Le type de travaux « %(name)s » existe déjà."
+
+msgid ""
+"The list is read from the MIS each time this tab is opened. A type of works "
+"missing from the PDL is not recognized by the synchronizations until it is "
+"recorded here."
+msgstr ""
+"La liste est lue dans le MIS à chaque ouverture de cet onglet. Un type de "
+"travaux absent du PDL n'est pas reconnu par les synchronisations tant qu'il "
+"n'est pas enregistré ici."
+
+msgid "Type of works (MIS)"
+msgstr "Type de travaux (MIS)"
+
+msgid "Type of works (PDL)"
+msgstr "Type de travaux (PDL)"
+
+msgid "MIS sub-projects"
+msgstr "Sous-projets MIS"
+
+msgid "PDL priorities"
+msgstr "Priorités PDL"
+
+msgid "Record the type of works “%(name)s” in the PDL?"
+msgstr "Enregistrer le type de travaux « %(name)s » dans le PDL ?"
+
+msgid "Record"
+msgstr "Enregistrer"
+
+msgid "Correct the name in the Django admin (Works types)."
+msgstr "Corriger le nom dans l'admin Django (Types de travaux)."
+
+msgid "No type of works."
+msgstr "Aucun type de travaux."

@@ -1,0 +1,55 @@
+{% load i18n %}
+{% comment %}
+Onglet « Types de travaux du MIS » : compare la liste WorksType du MIS (API get-works-types) avec celle du PDL.
+Needs: tab (rows ou error), can_edit_anomalies.
+{% endcomment %}
+<p class="text-muted small">
+    {% blocktranslate %}The list is read from the MIS each time this tab is opened. A type of works missing from the PDL is not recognized by the synchronizations until it is recorded here.{% endblocktranslate %}
+</p>
+{% if tab.error %}
+    <div class="alert alert-warning">{{ tab.error }}</div>
+{% else %}
+<div class="table-responsive">
+    <table class="anomaly-table">
+        <thead>
+            <tr>
+                <th>{% translate "Type of works (MIS)" %}</th>
+                <th>{% translate "Type of works (PDL)" %}</th>
+                <th>{% translate "Status" %}</th>
+                <th>{% translate "MIS sub-projects" %}</th>
+                <th>{% translate "PDL priorities" %}</th>
+                <th>{% translate "Actions" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in tab.rows %}
+            <tr>
+                <td>{% if row.status != 'pdl_only' %}{{ row.name }}{% else %}-{% endif %}</td>
+                <td>{{ row.pdl_name|default:"-" }}</td>
+                <td>
+                    <span class="badge {% if row.status == 'new' %}badge-danger{% elif row.status == 'spelling' or row.status == 'pdl_only' %}badge-warning{% else %}badge-success{% endif %}">{{ row.status_label }}</span>
+                </td>
+                <td>{{ row.mis_count|default_if_none:"-" }}</td>
+                <td>{{ row.pdl_count|default_if_none:"-" }}</td>
+                <td class="anomaly-actions">
+                    {% if row.status == 'new' and can_edit_anomalies %}
+                    <form method="post" action="{% url 'investments:anomaly_mis_works_type_register' %}" class="d-inline"
+                          onsubmit="return confirm('{% blocktranslate with name=row.name|escapejs %}Record the type of works “{{ name }}” in the PDL?{% endblocktranslate %}');">
+                        {% csrf_token %}
+                        <input type="hidden" name="name" value="{{ row.name }}">
+                        <button type="submit" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-save"></i> {% translate "Record" %}
+                        </button>
+                    </form>
+                    {% elif row.status == 'spelling' %}
+                    <small class="text-muted">{% translate "Correct the name in the Django admin (Works types)." %}</small>
+                    {% else %}-{% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6"><p class="anomaly-empty">{% translate "No type of works." %}</p></td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
