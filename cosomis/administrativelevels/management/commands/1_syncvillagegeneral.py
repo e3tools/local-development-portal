@@ -1,109 +1,71 @@
+"""Niveaux administratifs du PDL (régions -> villages) synchronisés depuis le SIG/MIS.
+
+Le SIG n'écrit plus les niveaux administratifs dans la base CouchDB `administrative_levels` : la commande les lit
+avec l'API du SIG (voir administrativelevels/mis_administrative_levels.py).
+
+    python manage.py 1_syncvillagegeneral            # simulation : affiche, puis annule tout
+    python manage.py 1_syncvillagegeneral --apply    # écrit
+"""
 from django.core.management.base import BaseCommand, CommandError
-import time
-from no_sql_client import NoSQLClient
-from cloudant.result import Result
-from cloudant.document import Document
-from administrativelevels.models import AdministrativeLevel
+
 from administrativelevels.management.commands._apply import add_apply_argument, dry_run_unless_apply
-from commands_runner.progress import iterate as progress_iter, report as report_progress
+from administrativelevels.mis_administrative_levels import (
+    MisAdministrativeLevelsError, fetch_mis_administrative_levels, sync_administrative_levels,
+)
+from administrativelevels.models import AdministrativeLevel
+from commands_runner.progress import report as report_progress
+
+LIST_LIMIT = 30  # niveaux détaillés par rubrique dans le compte rendu
 
 
 class Command(BaseCommand):
-    help = 'Description of your command'
+    help = "Crée ou met à jour les niveaux administratifs du PDL (régions -> villages) d'après l'API du SIG/MIS."
 
     def add_arguments(self, parser):
         add_apply_argument(parser)
+        parser.add_argument('--url', default=None,
+                            help="URL complète de l'API du SIG (défaut : MIS_URL + get-administrative-levels-for-pdl).")
 
     @dry_run_unless_apply
     def handle(self, *args, **options):
-        # Your command logic here
-        self.nsc = NoSQLClient()
-        db = self.nsc.get_db('administrative_levels')
-        selector = {
-            "type": "administrative_level",
-            "administrative_level": "Country"
-        }
-        docs = db.get_query_result(selector)
-        _processed[0] = 0
-        report_progress(phase="Niveaux administratifs traités")
-        for document in docs:
-            create_or_update_adm(document)
-            recursive_administrative_level(document, db)
+        report_progress(phase="Lecture de l'API du SIG")
+        try:
+            levels = fetch_mis_administrative_levels(options['url'])
+        except MisAdministrativeLevelsError as exc:
+            raise CommandError(f"{exc} Rien n'a été modifié.")
+        self.stdout.write(f"{len(levels)} niveaux administratifs lus dans le SIG.")
 
-        # delete all Country administrative levels and set parent to null for Region administrative levels for Togo
-        if AdministrativeLevel.objects.filter(type__icontains='Country', name__icontains='Togo').exists():
+        result = sync_administrative_levels(levels)
+
+        # Ancien import CouchDB : le PDL n'a pas de niveau « Country », les régions sont ses racines.
+        if AdministrativeLevel.objects.filter(type__iexact='Country').exists():
             set_region_parent_null_and_delete_country_administrative_levels()
-            self.stdout.write(self.style.SUCCESS('Successfully set parent to null for Region administrative levels and deleted Country administrative levels for Togo!'))
+            self.stdout.write("Niveaux « Country » supprimés, régions sans parent.")
 
-        self.stdout.write(self.style.SUCCESS('Successfully executed mycommand!'))
+        self._list("Créés", result.created, lambda i: f"{i['type']} {i['name']} (SIG {i['id']})")
+        self._list("Mis à jour", result.updated, lambda i: f"{i['type']} {i['name']} (SIG {i['id']})")
+        self._list("Rattachés au SIG (même nom, parent et type, sans identifiant SIG)", result.adopted,
+                   lambda i: f"{i['type']} {i['name']} (SIG {i['id']})")
+        self.stdout.write(f"Inchangés : {result.unchanged}")
+        self._list("Conflits non traités (nom, parent et type déjà pris par un autre niveau du PDL)", result.conflicts,
+                   lambda c: f"{c[0]['type']} {c[0]['name']} (SIG {c[0]['id']}) <> PDL {c[1].pk} "
+                             f"(no_sql_db_id {c[1].no_sql_db_id})", warning=True)
+        self._list("Non créés, parent introuvable", result.without_parent,
+                   lambda i: f"{i['type']} {i['name']} (SIG {i['id']}, parent SIG {i['parent_id']})", warning=True)
+        self._list("Dans le PDL mais pas dans le SIG (non supprimés, à vérifier)", result.missing_in_mis,
+                   lambda l: f"{l['type']} {l['name']} (PDL {l['id']}, no_sql_db_id {l['no_sql_db_id']})", warning=True)
+        self.stdout.write(self.style.SUCCESS("Synchronisation des niveaux administratifs terminée."))
 
-
-def recursive_administrative_level(administrative_level, database):
-    print(
-        administrative_level['name'],
-        administrative_level['administrative_level'],
-        administrative_level['administrative_id']
-    )
-    selector = {
-        "type": "administrative_level",
-        "parent_id": administrative_level['administrative_id']
-    }
-    docs = database.get_query_result(selector)
-    for document in docs:
-        create_or_update_adm(document)
-        recursive_administrative_level(document, database)
-
-
-_processed = [0]
-
-
-def create_or_update_adm(administrative_level_data):
-    _processed[0] += 1
-    report_progress(done=_processed[0], current=administrative_level_data.get('name', ''))
-    # Extract the administrative_level_id and other fields from the data
-    adm_id = administrative_level_data.get('administrative_id')
-    adm_name = administrative_level_data.get('name')
-    adm_parent_id = administrative_level_data.get('parent_id')
-    adm_type = administrative_level_data.get('administrative_level')
-    is_headquarters = administrative_level_data.get('is_headquarters', False)  # Default to False if not provided
-    # Other fields can be added as needed
-
-    # Check if an AdministrativeLevel with the given adm_id exists
-    try:
-        adm_level = AdministrativeLevel.objects.get(no_sql_db_id=adm_id)
-        # If the record exists, update it
-        adm_level.name = adm_name
-        adm_level.type = adm_type
-        if adm_parent_id:
-            # Set the parent if a parent_id is provided, otherwise leave it unchanged
-            parent = AdministrativeLevel.objects.get(no_sql_db_id=adm_parent_id)
-            adm_level.parent = parent
-        adm_level.is_headquarters = is_headquarters
-        # You can add more fields to update as necessary
-        adm_level.save()
-    except AdministrativeLevel.DoesNotExist:
-        # If the record does not exist, create a new one
-        parent = None
-        if adm_parent_id:
-            # Set the parent if a parent_id is provided, otherwise leave it unchanged
-            parent = AdministrativeLevel.objects.get(no_sql_db_id=adm_parent_id)
-        adm_level = AdministrativeLevel(
-            no_sql_db_id=adm_id,
-            name=adm_name,
-            # Assuming the 'parent' field is a ForeignKey to another AdministrativeLevel
-            parent=parent,
-            type=adm_type,
-            is_headquarters=is_headquarters,
-            # Set other fields with defaults or extract from administrative_level_data
-        )
-        adm_level.save()
-
-    # The record is now saved or updated in the Django model
+    def _list(self, title, items, label, warning=False):
+        style = self.style.WARNING if warning and items else (lambda text: text)
+        self.stdout.write(style(f"{title} : {len(items)}"))
+        for item in items[:LIST_LIMIT]:
+            self.stdout.write(f"  - {label(item)}")
+        if len(items) > LIST_LIMIT:
+            self.stdout.write(f"  ... et {len(items) - LIST_LIMIT} autres")
 
 
 def set_region_parent_null_and_delete_country_administrative_levels():
-    # sets the parent field to null for all AdministrativeLevel records with type 'Region'
-    AdministrativeLevel.objects.filter(type__icontains='Region').update(parent=None) # Important to set parent to null before deleting Country 
-    
-    # deletes all AdministrativeLevel records with type 'Country'
-    AdministrativeLevel.objects.filter(type__icontains='Country').delete()
+    # les régions perdent leur parent AVANT la suppression des « Country » (suppression en cascade)
+    AdministrativeLevel.objects.filter(type__icontains='Region').update(parent=None)
+    AdministrativeLevel.objects.filter(type__iexact='Country').delete()

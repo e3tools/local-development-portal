@@ -75,11 +75,12 @@ COMMANDS = [
     {
         "name": "1_syncvillagegeneral",
         "title": "1. Informations générales des villages",
-        "summary": "Lit la base CouchDB administrative_levels et met à jour les informations générales des villages "
-                   "(AdministrativeLevel) du LDP.",
+        "summary": "Lit les niveaux administratifs du SIG (API get-administrative-levels-for-pdl) et crée ou met à "
+                   "jour les régions, préfectures, communes, cantons et villages (AdministrativeLevel) du LDP.",
         "details": [
-            "Lecture seule dans CouchDB ; écrit dans la base du LDP.",
-            "Aucune option.",
+            "Nom, type, parent, village chef-lieu et coordonnées (si le SIG en a) ; lecture seule dans le SIG.",
+            "Un niveau du LDP absent du SIG n'est jamais supprimé : il est seulement listé dans le compte rendu.",
+            "Si le SIG ne répond pas ou ne renvoie rien, rien n'est modifié.",
         ],
         "writes": "always",
         "duration": "quelques minutes",
