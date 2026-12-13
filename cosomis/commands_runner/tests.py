@@ -71,6 +71,13 @@ class RegistryTests(TestCase):
         with self.assertRaises(ValidationError):
             registry.clean(cmd, qd(project_id=str(self.project.id), url_default="ftp://x"))
 
+    def test_align_sectors_simulates_unless_apply(self):
+        cmd = registry.BY_NAME["align_sectors_with_mis"]
+        _, _, _, line, _ = registry.build(cmd, registry.clean(cmd, qd()))
+        self.assertEqual(line, "python manage.py align_sectors_with_mis")
+        _, _, _, line, _ = registry.build(cmd, registry.clean(cmd, qd(apply="1")))
+        self.assertEqual(line, "python manage.py align_sectors_with_mis --apply")
+
     def test_backup_dry_run_does_not_write(self):
         cmd = registry.BY_NAME["backup_postgres_db_sql"]
         data = qd(s3_uri="s3://bucket/ldp/", name="ldp", workdir="", min_free_mb="500", dry_run="1")

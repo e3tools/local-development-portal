@@ -194,6 +194,24 @@ COMMANDS = [
         "fields": _mis_fields(),
     },
     {
+        "name": "align_sectors_with_mis",
+        "title": "Aligner les types d'ouvrage et secteurs sur le MIS",
+        "summary": "Remet les Sector (types d'ouvrage) et Category (secteurs) du LDP sur le référentiel du MIS, passe "
+                   "chaque priorité sur le Sector de son type MIS et déduit le type de travaux manquant de son titre.",
+        "details": [
+            "Les anciennes catégories prennent le nom du secteur MIS (fusionnées s'il existe déjà) ; les 179 types "
+            "d'ouvrage du MIS sont créés si besoin.",
+            "Le titre des priorités ne change pas ; les Sector et Category devenus vides sont supprimés (jamais un "
+            "Sector encore utilisé).",
+            "Peut être relancée : elle ne refait que ce qui reste à faire. Lancer ensuite « Sous-projets depuis "
+            "l'API MIS » pour que les priorités financées prennent le type exact de leur sous-projet.",
+            "N'appelle ni CouchDB ni le MIS ; écrit dans la base du LDP.",
+        ],
+        "writes": "always",
+        "duration": "quelques minutes",
+        "fields": [],
+    },
+    {
         "name": "backup_postgres_db_sql",
         "title": "Sauvegarde PostgreSQL (.sql.gz) vers S3",
         "summary": "Exporte la base PostgreSQL du LDP en SQL compressé (.sql.gz, export_postgres_db_sql), l'envoie sur "
