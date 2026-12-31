@@ -7,6 +7,27 @@ Version **v1.4.1** (31/12/2026, image `cosobenin/ldp-app:v1.4.1`) = the `[v1.4.1
 
 Version **v1.4.0** (29/11/2026, image `cosobenin/ldp-app:v1.4.0`) = every `[v1.4.0]` entry below, since v1.3.0 (commit `e3289519`).
 
+## [Unreleased]
+
+### Added
+
+- `sync_edcc` (`--dry-run`): updates the localities, the planning cycle, the answers
+  and the files from the API of eDCC, in one transaction. Needs, sub-projects,
+  population, coordinates, aliases and sub-project photos are never changed; rows that
+  did not change keep their id. Settings `EDCC_URL`, `EDCC_API_KEY`.
+- The last update from eDCC, its changes and its failures at the bottom of the pages of
+  superusers.
+
+### Fixed
+
+- Task pages failed when an answer had no matching question in the form.
+
+### Removed
+
+- `2_syncpriorities_bj` (it created again the needs renamed since), `5_synctasks_bj`,
+  `7_updatetaskresponses_bj`, `9_syncattachments_bj` and
+  `list_facilitator_with_specific_uncompleted_task_bj`.
+
 ## [v1.4.1] — 2026-12-31 (files served by the portal)
 
 ### Fixed

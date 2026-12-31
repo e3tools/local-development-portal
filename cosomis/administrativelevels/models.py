@@ -1,6 +1,9 @@
 import json
+from datetime import timedelta
+
 from django.db import models
 from django.db.models import Q
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from usermanager.models import User, Organization
 from cosomis.models_base import BaseModel
@@ -510,8 +513,32 @@ class Task(BaseModel):
             return dict()
 
 
+class SyncRun(models.Model):
+    """One update of the portal from eDCC (`sync_edcc`), shown to the administrator."""
+    # a run without an end after this time has been killed
+    ABANDONED_AFTER = timedelta(hours=1)
+    # the update runs every night
+    LATE_AFTER = timedelta(hours=36)
 
+    started_at = models.DateTimeField(default=timezone.now)
+    finished_at = models.DateTimeField(null=True, blank=True)
+    succeeded = models.BooleanField(default=False)
+    # what was sent by the phones before this time is in the portal
+    data_date = models.DateTimeField(null=True, blank=True)
+    changes = models.JSONField(default=dict)
+    error = models.TextField(blank=True)
 
+    class Meta:
+        ordering = ["-started_at"]
 
+    def __str__(self):
+        return f"{self.started_at:%Y-%m-%d %H:%M}"
 
+    @classmethod
+    def is_running(cls):
+        since = timezone.now() - cls.ABANDONED_AFTER
+        return cls.objects.filter(finished_at=None, started_at__gt=since).exists()
 
+    @property
+    def is_late(self):
+        return self.finished_at < timezone.now() - self.LATE_AFTER

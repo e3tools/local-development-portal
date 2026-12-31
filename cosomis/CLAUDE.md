@@ -211,8 +211,11 @@ total, dashboard and partner cart ignores them without extra filtering.
 exceptions:
 
 - **Mapbox** (`MAPBOX_ACCESS_TOKEN`) — maps fall back gracefully if blank.
-- **CouchDB** (`NO_SQL_*`) — the facilitators' app data, read by the Benin
-  sync commands and the new-needs pipeline through `no_sql_client.py`.
+- **eDCC** (`EDCC_*`) — the facilitators' work, read every night by `sync_edcc`
+  (`administrativelevels/edcc.py`, `edcc_sync.py`). It must never write what the
+  portal adds afterwards: see `docs/commandes-gestion.md`.
+- **CouchDB** (`NO_SQL_*`) — the former source, still read by
+  `1_syncvillagegeneral_bj` and `extract_new_needs_bj` through `no_sql_client.py`.
 - **S3** (`S3_*`) — `DEFAULT_FILE_STORAGE` is S3-backed; locally uploads
   will fail. Most flows don't touch uploads.
 - **Mixpanel** (`MIXPANEL_*`) — `Error tracking event: Mixpanel error: $token,

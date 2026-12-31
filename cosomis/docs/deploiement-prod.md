@@ -112,7 +112,33 @@ Valeurs **non secrètes** à connaître (les mots de passe et clés restent uniq
 | `PROGRAM_NAME` | `Programme pour la résilience et la prévention au Bénin` | Nom affiché (connexion, inscription, e-mails). Sans elle : texte anglais du Togo |
 | `PARTNER_EMAILS_ENABLED` | `False` (tant qu'il n'y a pas de service d'envoi d'e-mails) | E-mails de l'espace partenaire ; les notifications passent par la cloche |
 | `ALLOWED_HOSTS` | domaine(s) du site | Sécurité Django |
+| `EDCC_URL`, `EDCC_API_KEY` | adresse d'eDCC ; clé (secrète) | Lecture d'eDCC par `sync_edcc` |
 | `MAX_RESPONSE_DAYS` | `3` par défaut | Délai après lequel une demande en attente passe en rouge dans la cloche |
+
+---
+
+## Prochaine version (écart avec `v1.4.1`)
+
+**Contenu** : mise à jour depuis l'API d'eDCC (`sync_edcc`), dernière mise à jour affichée à l'administrateur.
+
+- **Migration** : `administrativelevels` 0039 (nouvelle table).
+- **eDCC d'abord** : sa version doit fournir `/api/export/v1/`.
+- **Variables à ajouter** dans `env_vars.env` : `EDCC_URL` (adresse du site eDCC, sans `/` final) et `EDCC_API_KEY` (la
+  valeur de `EXPORT_API_KEY` d'eDCC). `EDCC_FILES_BUCKET` est facultative (`cdd` par défaut).
+
+Après la mise en service, sauvegarder la base, puis :
+
+```bash
+sudo docker compose exec django-app python manage.py sync_edcc --dry-run
+sudo docker compose exec django-app python manage.py sync_edcc
+```
+
+Relancée ensuite avec `--dry-run`, la commande ne doit plus annoncer de tâche ni de pièce à changer. Une fois le résultat
+vérifié sur le site, la programmer chaque nuit (`sudo crontab -e`, dossier et fichier de journal à adapter) :
+
+```
+30 2 * * * cd <dossier du compose> && docker compose exec -T django-app python manage.py sync_edcc >> /var/log/ldp-sync.log 2>&1
+```
 
 ---
 

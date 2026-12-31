@@ -81,10 +81,15 @@ Si un élément doit vraiment revenir, retirer sa ligne du registre dans le mêm
 | `administrativelevels/locality_stats.py` | Fusionné dans `administrativelevels/locality.py` | benin/refactor-service-localite |
 | `administrativelevels/views.py` | Découpé en paquet `administrativelevels/views/` (un module par thème) : reporter les changements dans le module concerné, ne pas recréer le fichier | benin/refactor-decoupage-vues |
 | `administrativelevels/management/commands/1_syncvillagegeneral.py` | Version Togo, remplacée par 1_syncvillagegeneral_bj | benin/chore-commandes-gestion |
-| `administrativelevels/management/commands/2_syncpriorities.py` | Version Togo, remplacée par 2_syncpriorities_bj | benin/chore-commandes-gestion |
-| `administrativelevels/management/commands/5_synctasks.py` | Version Togo, remplacée par 5_synctasks_bj | benin/chore-commandes-gestion |
-| `administrativelevels/management/commands/7_updatetaskresponses.py` | Version Togo, remplacée par 7_updatetaskresponses_bj | benin/chore-commandes-gestion |
-| `administrativelevels/management/commands/9_syncattachments.py` | Version Togo, remplacée par 9_syncattachments_bj | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/2_syncpriorities.py` | Version Togo, remplacée par 2_syncpriorities_bj, elle-même supprimée | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/5_synctasks.py` | Version Togo, remplacée par 5_synctasks_bj, elle-même supprimée | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/7_updatetaskresponses.py` | Version Togo, remplacée par 7_updatetaskresponses_bj, elle-même supprimée | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/9_syncattachments.py` | Version Togo, remplacée par 9_syncattachments_bj, elle-même supprimée | benin/chore-commandes-gestion |
+| `administrativelevels/management/commands/5_synctasks_bj.py` | Remplacée par `sync_edcc` | benin/feat-synchro-edcc |
+| `administrativelevels/management/commands/9_syncattachments_bj.py` | Remplacée par `sync_edcc` | benin/feat-synchro-edcc |
+| `administrativelevels/management/commands/7_updatetaskresponses_bj.py` | Remplacée par `sync_edcc` ; écrivait les réponses sous une forme que la page d'une tâche ne lit pas | benin/feat-synchro-edcc |
+| `administrativelevels/management/commands/2_syncpriorities_bj.py` | Dangereuse : recréait les besoins déjà renommés ou arbitrés | benin/feat-synchro-edcc |
+| `administrativelevels/management/commands/list_facilitator_with_specific_uncompleted_task_bj.py` | Listes d'eDCC (tâches et agents) | benin/feat-synchro-edcc |
 | `administrativelevels/management/commands/3_syncpopulation.py` | Synchro CouchDB de l'ancien cycle (Togo), sans équivalent Bénin utilisé | benin/chore-commandes-gestion |
 | `administrativelevels/management/commands/4_syncendorsement.py` | Ancien cycle ; les cases « porté par » viennent de populate_endorsed_booleans | benin/chore-commandes-gestion |
 | `administrativelevels/management/commands/6_updatecurrenttask.py` | Ancien cycle (Togo) | benin/chore-commandes-gestion |

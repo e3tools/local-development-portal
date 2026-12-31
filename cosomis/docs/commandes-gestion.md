@@ -8,19 +8,24 @@ En production, elles se lancent dans le conteneur de l'application :
 voir `docs/deploiement-prod.md`, section « Lancer une commande d'import en production ».
 Toujours commencer par `--dry-run` quand la commande le propose.
 
-## 1. Synchronisation depuis CouchDB (application des animateurs)
-
-Utilisent `no_sql_client.py` et les variables `NO_SQL_*`.
+## 1. Mise à jour depuis eDCC (application des animateurs)
 
 | Commande | Rôle |
 |---|---|
-| `1_syncvillagegeneral_bj` | Niveaux administratifs (nom, type, parent) |
-| `2_syncpriorities_bj` | Besoins prioritaires des villages |
-| `5_synctasks_bj` | Cycle de planification : phases, activités, tâches et statut |
-| `7_updatetaskresponses_bj` | Réponses aux formulaires des tâches |
-| `9_syncattachments_bj` | Pièces jointes (photos, documents) des tâches |
+| `sync_edcc` | Localités (nom, type, parent), cycle de planification, réponses et pièces jointes, lus dans l'API d'eDCC. `--dry-run` montre ce qui changerait |
+| `1_syncvillagegeneral_bj` | Niveaux administratifs lus dans CouchDB ; remplacée par `sync_edcc` |
 | `fix_attachment_localities_bj` | Redonne à chaque pièce jointe la localité de sa tâche (`--dry-run` d'abord) |
-| `list_facilitator_with_specific_uncompleted_task_bj` | Export des animateurs n'ayant pas terminé la tâche EPB |
+
+`sync_edcc` se lance chaque nuit par cron (voir `docs/deploiement-prod.md`). L'administrateur (superutilisateur) voit la
+dernière mise à jour en bas des pages.
+
+- **Tout ou rien** : si eDCC ne répond pas ou répond à moitié, rien ne change et l'erreur s'affiche dans la bannière.
+- **Jamais modifiés** : besoins et sous-projets (catégorie, titre, coût, état), population, coordonnées et autres noms des
+  localités, photos de réalisation. Une valeur vide d'eDCC ne remplace jamais celle du portail.
+- Une pièce qui n'a pas changé garde son identifiant : les liens et l'ordre des photos en dépendent.
+- Une tâche qui n'est plus dans eDCC (localité retirée à un animateur) est supprimée si rien n'a été fait, gardée sinon.
+  Au-delà de 5 % de tâches à supprimer, la mise à jour s'arrête.
+- Les réponses gardent la forme écrite par le téléphone, la seule que lit la page d'une tâche.
 
 ## 2. Pipeline des nouveaux besoins
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 02:28+0000\n"
+"POT-Creation-Date: 2026-12-31 23:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,40 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#: administrativelevels/edcc.py:26
+#, python-format
+msgid "eDCC does not answer (%s)."
+msgstr "eDCC ne répond pas (%s)."
+
+#: administrativelevels/edcc.py:28
+#, python-format
+msgid "eDCC refused the request (code %(code)s, “%(name)s”)."
+msgstr "eDCC a refusé la demande (code %(code)s, « %(name)s »)."
+
+#: administrativelevels/edcc.py:32 administrativelevels/edcc.py:34
+#: administrativelevels/edcc.py:74
+#, python-format
+msgid "The answer of eDCC cannot be read (“%s”)."
+msgstr "La réponse d'eDCC est illisible (« %s »)."
+
+#: administrativelevels/edcc.py:45 administrativelevels/edcc.py:48
+#: administrativelevels/edcc.py:76
+msgid "The answer of eDCC is incomplete."
+msgstr "La réponse d'eDCC est incomplète."
+
+#: administrativelevels/edcc.py:55
+msgid "The settings EDCC_URL and EDCC_API_KEY are missing."
+msgstr "Les réglages EDCC_URL et EDCC_API_KEY sont absents."
+
+#: administrativelevels/edcc_sync.py:84
+msgid "The localities of eDCC have parents in a loop."
+msgstr "Les localités d'eDCC ont des parents en boucle."
+
+#: administrativelevels/edcc_sync.py:268
+#, python-format
+msgid "%(removed)d tasks out of %(total)d would be removed: check eDCC first."
+msgstr "%(removed)d tâches sur %(total)d seraient supprimées : vérifier d'abord eDCC."
+
 #: administrativelevels/forms.py:23
 msgid "Start Date"
 msgstr "Date de début"
@@ -25,7 +59,7 @@ msgstr "Date de début"
 msgid "End Date"
 msgstr "Date de fin"
 
-#: administrativelevels/forms.py:34 administrativelevels/models.py:74
+#: administrativelevels/forms.py:34 administrativelevels/models.py:77
 #: administrativelevels/templates/canton/canton_detail.html:167
 #: administrativelevels/templates/commune/commune_detail.html:176
 #: administrativelevels/templates/components/download.html:39
@@ -44,7 +78,7 @@ msgstr "Date de fin"
 msgid "Name"
 msgstr "Nom"
 
-#: administrativelevels/forms.py:35 administrativelevels/models.py:365
+#: administrativelevels/forms.py:35 administrativelevels/models.py:368
 #: usermanager/models.py:100
 #: usermanager/templates/partners/_organizations.html:8
 #: usermanager/templates/partners/_organizations.html:20
@@ -55,7 +89,7 @@ msgstr "Description"
 #: administrativelevels/forms.py:36
 #: administrativelevels/templates/project/detail.html:27
 #: dashboard/templates/dashboard_summary.html:107
-#: dashboard/templates/dashboard_summary.html:110 investments/models.py:289
+#: dashboard/templates/dashboard_summary.html:110 investments/models.py:290
 #: investments/templates/investments/profile.html:18
 #: investments/templates/investments/staff_positionings/_positionings.html:8
 #: investments/templates/investments/staff_positionings/page.html:15
@@ -74,11 +108,11 @@ msgstr "Description"
 msgid "Organization"
 msgstr "Organisation"
 
-#: administrativelevels/forms.py:37 administrativelevels/models.py:372
+#: administrativelevels/forms.py:37 administrativelevels/models.py:375
 msgid "Start date"
 msgstr "Date de début"
 
-#: administrativelevels/forms.py:38 administrativelevels/models.py:373
+#: administrativelevels/forms.py:38 administrativelevels/models.py:376
 msgid "End date"
 msgstr "Date de fin"
 
@@ -102,7 +136,7 @@ msgstr "Total des fonds"
 msgid "Sector"
 msgstr "Secteur"
 
-#: administrativelevels/forms.py:41 administrativelevels/models.py:377
+#: administrativelevels/forms.py:41 administrativelevels/models.py:380
 msgid "Source of financing"
 msgstr "Source de financement"
 
@@ -146,16 +180,16 @@ msgstr ""
 msgid "All countries"
 msgstr "Tous les pays"
 
-#: administrativelevels/forms.py:166 administrativelevels/models.py:47
-#: administrativelevels/models.py:189
+#: administrativelevels/forms.py:166 administrativelevels/models.py:50
+#: administrativelevels/models.py:192
 #: administrativelevels/templates/administrative_level/list.html:391
 #: administrativelevels/templates/climate/tabs/mapbox.html:34
 #: administrativelevels/templates/components/download.html:31
 msgid "Country"
 msgstr "Pays"
 
-#: administrativelevels/forms.py:173 administrativelevels/models.py:46
-#: administrativelevels/models.py:189
+#: administrativelevels/forms.py:173 administrativelevels/models.py:49
+#: administrativelevels/models.py:192
 #: administrativelevels/templates/administrative_level/list.html:396
 #: administrativelevels/templates/components/download.html:32
 #: administrativelevels/templates/project/detail.html:120
@@ -164,8 +198,8 @@ msgstr "Pays"
 msgid "Department"
 msgstr "Département"
 
-#: administrativelevels/forms.py:178 administrativelevels/models.py:45
-#: administrativelevels/models.py:189
+#: administrativelevels/forms.py:178 administrativelevels/models.py:48
+#: administrativelevels/models.py:192
 #: administrativelevels/templates/administrative_level/list.html:402
 #: administrativelevels/templates/components/download.html:33
 #: administrativelevels/templates/project/detail.html:119
@@ -174,8 +208,8 @@ msgstr "Département"
 msgid "Commune"
 msgstr "Commune"
 
-#: administrativelevels/forms.py:183 administrativelevels/models.py:44
-#: administrativelevels/models.py:189
+#: administrativelevels/forms.py:183 administrativelevels/models.py:47
+#: administrativelevels/models.py:192
 #: administrativelevels/templates/administrative_level/list.html:408
 #: administrativelevels/templates/commune/commune_detail.html:180
 #: administrativelevels/templates/components/download.html:34
@@ -186,13 +220,13 @@ msgstr "Arrondissement"
 
 #: administrativelevels/forms.py:211
 #: administrativelevels/templates/attachments/_grid.html:36
-#: administrativelevels/views/attachments.py:248 investments/models.py:367
+#: administrativelevels/views/attachments.py:255 investments/models.py:368
 msgid "Photo"
 msgstr "Photo"
 
 #: administrativelevels/forms.py:212
 #: administrativelevels/templates/attachments/_grid.html:47
-#: administrativelevels/views/attachments.py:248 investments/models.py:367
+#: administrativelevels/views/attachments.py:255 investments/models.py:368
 msgid "Document"
 msgstr "Document"
 
@@ -200,11 +234,11 @@ msgstr "Document"
 msgid "Both"
 msgstr "Les deux"
 
-#: administrativelevels/forms.py:215 administrativelevels/models.py:66
-#: administrativelevels/models.py:359
+#: administrativelevels/forms.py:215 administrativelevels/models.py:69
+#: administrativelevels/models.py:362
 #: administrativelevels/templates/shared/children_list_table.html:8
 #: administrativelevels/templates/shared/locality_priorities.html:50
-#: administrativelevels/views/attachments.py:251
+#: administrativelevels/views/attachments.py:258
 #: dashboard/templates/dashboard_summary.html:97
 #: dashboard/templates/dashboard_summary.html:100 investments/export/xlsx.py:33
 #: investments/templates/investments/list.html:675
@@ -218,22 +252,22 @@ msgstr "Type"
 #: administrativelevels/forms.py:216
 #: administrativelevels/templates/administrative_level/detail/index.html:119
 #: administrativelevels/templates/attachments/attachments.html:565
-#: administrativelevels/views/attachments.py:276
+#: administrativelevels/views/attachments.py:283
 msgid "Phase"
 msgstr "Phase"
 
 #: administrativelevels/forms.py:217
 #: administrativelevels/templates/administrative_level/detail/index.html:123
 #: administrativelevels/templates/attachments/attachments.html:582
-#: administrativelevels/views/attachments.py:281
+#: administrativelevels/views/attachments.py:288
 msgid "Activity"
 msgstr "Activité"
 
 #: administrativelevels/forms.py:218
 #: administrativelevels/templates/administrative_level/detail/index.html:127
 #: administrativelevels/templates/attachments/attachments.html:592
-#: administrativelevels/views/attachments.py:282
-#: administrativelevels/views/attachments.py:283
+#: administrativelevels/views/attachments.py:289
+#: administrativelevels/views/attachments.py:290
 msgid "Task"
 msgstr "Tâche"
 
@@ -241,39 +275,39 @@ msgstr "Tâche"
 msgid "Administrative level"
 msgstr "Niveau administrative"
 
-#: administrativelevels/models.py:19
+#: administrativelevels/models.py:22
 msgid "Lime Green"
 msgstr "Vert Citron"
 
-#: administrativelevels/models.py:20
+#: administrativelevels/models.py:23
 msgid "Dark Green"
 msgstr "Vert Foncé"
 
-#: administrativelevels/models.py:21
+#: administrativelevels/models.py:24
 msgid "Orange"
 msgstr "Orange"
 
-#: administrativelevels/models.py:22
+#: administrativelevels/models.py:25
 msgid "Red"
 msgstr "Rouge"
 
-#: administrativelevels/models.py:30
+#: administrativelevels/models.py:33
 msgid "Early"
 msgstr "Tôt"
 
-#: administrativelevels/models.py:31
+#: administrativelevels/models.py:34
 msgid "Normal"
 msgstr "Normale"
 
-#: administrativelevels/models.py:32
+#: administrativelevels/models.py:35
 msgid "Late"
 msgstr "En retard"
 
-#: administrativelevels/models.py:33
+#: administrativelevels/models.py:36
 msgid "Blocked"
 msgstr "Bloqué"
 
-#: administrativelevels/models.py:43 administrativelevels/models.py:189
+#: administrativelevels/models.py:46 administrativelevels/models.py:192
 #: administrativelevels/templates/canton/tabs/planning_cycle.html:61
 #: administrativelevels/templates/canton/tabs/planning_cycle.html:117
 #: administrativelevels/templates/components/download.html:35
@@ -287,65 +321,65 @@ msgstr "Bloqué"
 msgid "Village"
 msgstr "Village"
 
-#: administrativelevels/models.py:65
+#: administrativelevels/models.py:68
 msgid "Parent"
 msgstr "Parent"
 
-#: administrativelevels/models.py:76
+#: administrativelevels/models.py:79
 msgid "Rural"
 msgstr "Rural"
 
-#: administrativelevels/models.py:77
+#: administrativelevels/models.py:80
 msgid "Frontalier"
 msgstr "Frontalier"
 
-#: administrativelevels/models.py:95 administrativelevels/models.py:240
-#: administrativelevels/models.py:242 administrativelevels/models.py:244
-#: administrativelevels/models.py:246
+#: administrativelevels/models.py:98 administrativelevels/models.py:243
+#: administrativelevels/models.py:245 administrativelevels/models.py:247
+#: administrativelevels/models.py:249
 #: administrativelevels/templates/project/detail.html:302
-#: investments/models.py:147
+#: investments/models.py:148
 msgid "Latitude"
 msgstr "Latitude"
 
-#: administrativelevels/models.py:96 administrativelevels/models.py:241
-#: administrativelevels/models.py:243 administrativelevels/models.py:245
-#: administrativelevels/models.py:247
+#: administrativelevels/models.py:99 administrativelevels/models.py:244
+#: administrativelevels/models.py:246 administrativelevels/models.py:248
+#: administrativelevels/models.py:250
 #: administrativelevels/templates/project/detail.html:310
-#: investments/models.py:148
+#: investments/models.py:149
 msgid "Longitude"
 msgstr "Longitude"
 
-#: administrativelevels/models.py:97
+#: administrativelevels/models.py:100
 msgid "Geo segment"
 msgstr "Segment géographique"
 
-#: administrativelevels/models.py:98
+#: administrativelevels/models.py:101
 msgid "Code location"
 msgstr "Emplacement des code"
 
-#: administrativelevels/models.py:249
+#: administrativelevels/models.py:252
 #: administrativelevels/templates/climate/tabs/mapbox.html:31
 msgid "Cluster ID"
 msgstr "ID du cluster"
 
-#: administrativelevels/models.py:250
+#: administrativelevels/models.py:253
 msgid "Country code"
 msgstr "Code du pays"
 
-#: administrativelevels/models.py:251
+#: administrativelevels/models.py:254
 msgid "LC gencat 20"
 msgstr "LC gencat 20"
 
-#: administrativelevels/models.py:252
+#: administrativelevels/models.py:255
 #: administrativelevels/templates/climate/tabs/mapbox.html:37
 msgid "Region"
 msgstr "Région"
 
-#: administrativelevels/models.py:257
+#: administrativelevels/models.py:260
 msgid "Grid ID"
 msgstr "ID de grille"
 
-#: administrativelevels/models.py:346
+#: administrativelevels/models.py:349
 #: administrativelevels/templates/project/list.html:72
 #: investments/templates/investments/partner/_project_badge.html:1
 #: investments/templates/investments/partner/positioning_detail.html:13
@@ -353,31 +387,31 @@ msgstr "ID de grille"
 msgid "Project"
 msgstr "Projet"
 
-#: administrativelevels/models.py:347
+#: administrativelevels/models.py:350
 #: investments/templates/investments/partner/_project_badge.html:1
 msgid "Funding source"
 msgstr "Source de financement"
 
-#: administrativelevels/models.py:353 cosomis/constants.py:38
-#: investments/models.py:248 investments/models.py:306 usermanager/models.py:94
+#: administrativelevels/models.py:356 cosomis/constants.py:38
+#: investments/models.py:249 investments/models.py:307 usermanager/models.py:94
 #: usermanager/templates/partners/_projects.html:11
 msgid "Approved"
 msgstr "Approuvé"
 
-#: administrativelevels/models.py:354
+#: administrativelevels/models.py:357
 #: investments/templates/investments/partner/_project_badge.html:1
 #: usermanager/models.py:95 usermanager/templates/partners/_projects.html:11
 msgid "Pending review"
 msgstr "En attente de validation"
 
-#: administrativelevels/models.py:355 investments/models.py:249
-#: investments/models.py:307
+#: administrativelevels/models.py:358 investments/models.py:250
+#: investments/models.py:308
 #: investments/templates/investments/partner/_project_badge.html:1
 #: usermanager/models.py:96 usermanager/templates/partners/_projects.html:11
 msgid "Rejected"
 msgstr "Rejeté"
 
-#: administrativelevels/models.py:360
+#: administrativelevels/models.py:363
 #: administrativelevels/templates/project/detail.html:125
 #: administrativelevels/templates/project/detail.html:195
 #: administrativelevels/templates/project/detail.html:198
@@ -391,24 +425,24 @@ msgstr "Rejeté"
 msgid "Status"
 msgstr "Statut"
 
-#: administrativelevels/models.py:363 usermanager/models.py:104
+#: administrativelevels/models.py:366 usermanager/models.py:104
 msgid "Submitted by"
 msgstr "Proposée par"
 
-#: administrativelevels/models.py:368
+#: administrativelevels/models.py:371
 msgid "Implementation agency"
 msgstr "Agence de mise en œuvre"
 
-#: administrativelevels/models.py:375
+#: administrativelevels/models.py:378
 #: administrativelevels/templates/project/create/bulk_upload_investments.html:16
 msgid "Sectors"
 msgstr "Secteur"
 
-#: administrativelevels/models.py:376
+#: administrativelevels/models.py:379
 msgid "e.g., WORLD BANK,UNFPA,WFP"
 msgstr "Par exemple, WORLD BANK,UNFPA,WFP"
 
-#: administrativelevels/models.py:376
+#: administrativelevels/models.py:379
 msgid "Implementation partner"
 msgstr "Partenaire de mise en œuvre"
 
@@ -498,7 +532,7 @@ msgstr "Cycle de Planification"
 #: administrativelevels/templates/commune/commune_detail.html:95
 #: cdd_funnel/services.py:100 cdd_funnel/templates/cdd_funnel.html:185
 #: cdd_funnel/views.py:19 cdd_funnel/views.py:34 cosomis/constants.py:46
-#: investments/models.py:65
+#: investments/models.py:66
 msgid "Completed"
 msgstr "Achevé"
 
@@ -971,7 +1005,7 @@ msgstr "sous-projets actifs"
 
 #: administrativelevels/templates/canton/tabs/map_tab.html:121
 #: administrativelevels/templates/canton/tabs/planning_cycle.html:23
-#: investments/models.py:64
+#: investments/models.py:65
 msgid "In Progress"
 msgstr "En cours"
 
@@ -993,7 +1027,7 @@ msgid "Subproject"
 msgstr "Sous-projet"
 
 #: administrativelevels/templates/canton/tabs/map_tab.html:126
-#: investments/models.py:84
+#: investments/models.py:85
 msgid "Priority"
 msgstr "Priorité"
 
@@ -1551,7 +1585,7 @@ msgstr "Coût estimé"
 
 #: administrativelevels/templates/shared/locality_priorities.html:111
 #: cdd_funnel/services.py:86 cdd_funnel/views.py:32
-#: dashboard/templates/dashboard_summary.html:280 investments/models.py:63
+#: dashboard/templates/dashboard_summary.html:280 investments/models.py:64
 msgid "Funded"
 msgstr "Financé"
 
@@ -1725,7 +1759,7 @@ msgid "By the sub-project of %(village)s"
 msgstr "Par le sous-projet de %(village)s"
 
 #: administrativelevels/templates/shared/priorities_table.html:92
-#: investments/models.py:62
+#: investments/models.py:63
 msgid "Not Funded"
 msgstr "Non financé"
 
@@ -1762,7 +1796,7 @@ msgid "Project tracking"
 msgstr "Suivi des projets"
 
 #: administrativelevels/templatetags/custom_tags.py:132
-#: administrativelevels/views/attachments.py:35
+#: administrativelevels/views/attachments.py:42
 #: cosomis/templates/layouts/sidebar.html:76
 msgid "Gallery"
 msgstr "Galerie"
@@ -1854,6 +1888,55 @@ msgstr "Infrastructure"
 #: usermanager/models.py:191
 msgid "User"
 msgstr "Utilisateur"
+
+#: administrativelevels/templatetags/edcc.py:15
+#, python-format
+msgid "%d task completed"
+msgid_plural "%d tasks completed"
+msgstr[0] "%d tâche terminée"
+msgstr[1] "%d tâches terminées"
+
+#: administrativelevels/templatetags/edcc.py:16
+#, python-format
+msgid "%d task reopened"
+msgid_plural "%d tasks reopened"
+msgstr[0] "%d tâche rouverte"
+msgstr[1] "%d tâches rouvertes"
+
+#: administrativelevels/templatetags/edcc.py:17
+#, python-format
+msgid "%d new task"
+msgid_plural "%d new tasks"
+msgstr[0] "%d nouvelle tâche"
+msgstr[1] "%d nouvelles tâches"
+
+#: administrativelevels/templatetags/edcc.py:18
+#, python-format
+msgid "%d task removed"
+msgid_plural "%d tasks removed"
+msgstr[0] "%d tâche retirée"
+msgstr[1] "%d tâches retirées"
+
+#: administrativelevels/templatetags/edcc.py:19
+#, python-format
+msgid "%d new file"
+msgid_plural "%d new files"
+msgstr[0] "%d nouvelle pièce"
+msgstr[1] "%d nouvelles pièces"
+
+#: administrativelevels/templatetags/edcc.py:20
+#, python-format
+msgid "%d file removed"
+msgid_plural "%d files removed"
+msgstr[0] "%d pièce retirée"
+msgstr[1] "%d pièces retirées"
+
+#: administrativelevels/templatetags/edcc.py:22
+#, python-format
+msgid "%d new locality"
+msgid_plural "%d new localities"
+msgstr[0] "%d nouvelle localité"
+msgstr[1] "%d nouvelles localités"
 
 #: administrativelevels/views/projects.py:29
 msgid "Projects"
@@ -2158,7 +2241,7 @@ msgstr "Erreur"
 msgid "Not funded"
 msgstr "Non financé"
 
-#: cdd_funnel/views.py:35 investments/models.py:66
+#: cdd_funnel/views.py:35 investments/models.py:67
 msgid "Paused"
 msgstr "En suspens"
 
@@ -2288,6 +2371,33 @@ msgstr "Fil d’Ariane"
 #: cosomis/templates/layouts/breadcrumb.html:16
 msgid "Home"
 msgstr "Accueil"
+
+#: cosomis/templates/layouts/edcc_update.html:6
+msgid "The portal has never been updated from eDCC."
+msgstr "Le portail n'a encore jamais été mis à jour depuis eDCC."
+
+#: cosomis/templates/layouts/edcc_update.html:9
+#, python-format
+msgid "Last update from eDCC: <strong>%(date)s</strong>"
+msgstr "Dernière mise à jour depuis eDCC : <strong>%(date)s</strong>"
+
+#: cosomis/templates/layouts/edcc_update.html:14
+#, python-format
+msgid "data sent by the phones up to %(date)s"
+msgstr "données envoyées par les téléphones jusqu'au %(date)s"
+
+#: cosomis/templates/layouts/edcc_update.html:20
+msgid "nothing new"
+msgstr "rien de nouveau"
+
+#: cosomis/templates/layouts/edcc_update.html:23
+msgid "The nightly update no longer runs."
+msgstr "La mise à jour de nuit ne se fait plus."
+
+#: cosomis/templates/layouts/edcc_update.html:28
+#, python-format
+msgid "The update of %(date)s failed, nothing was changed: %(error)s"
+msgstr "La mise à jour du %(date)s a échoué, rien n'a été modifié : %(error)s"
 
 #: cosomis/templates/layouts/foot.html:40
 msgid "Network error — please check your connection and try again."
@@ -2577,7 +2687,7 @@ msgstr "NoSQL ID"
 msgid "Unfunded needs"
 msgstr "Non financé"
 
-#: investments/filters.py:35 investments/models.py:67
+#: investments/filters.py:35 investments/models.py:68
 msgid "Funded — not started"
 msgstr "Financé — non démarré"
 
@@ -2601,84 +2711,84 @@ msgstr "Priorité 1 et 2"
 msgid "Priorities 1 to 3"
 msgstr "Priorités 1 à 3"
 
-#: investments/models.py:68
+#: investments/models.py:69
 msgid "Covered by a funded sub-project"
 msgstr "Couvert par un sous-projet financé"
 
-#: investments/models.py:85
+#: investments/models.py:86
 msgid "SubProject"
 msgstr "Sous-projet"
 
-#: investments/models.py:93
+#: investments/models.py:94
 msgid "1.1"
 msgstr "1.1"
 
-#: investments/models.py:94
+#: investments/models.py:95
 msgid "1.2a"
 msgstr "1.2a"
 
-#: investments/models.py:95
+#: investments/models.py:96
 msgid "1.2b"
 msgstr "1.2b"
 
-#: investments/models.py:96
+#: investments/models.py:97
 msgid "1.3"
 msgstr "1.3"
 
-#: investments/models.py:104
+#: investments/models.py:105
 msgid "Sub Component"
 msgstr "Composante"
 
-#: investments/models.py:127 investments/models.py:128
+#: investments/models.py:128 investments/models.py:129
 msgid "In days"
 msgstr "En quelques jours"
 
-#: investments/models.py:129 investments/models.py:131
+#: investments/models.py:130 investments/models.py:132
 msgid "Percentage"
 msgstr "Pourcentage"
 
-#: investments/models.py:230
+#: investments/models.py:231
 msgid "Sector change"
 msgstr "Changement de sous-catégorie"
 
-#: investments/models.py:231
+#: investments/models.py:232
 msgid "Sector changes"
 msgstr "Changements de sous-catégorie"
 
-#: investments/models.py:246
+#: investments/models.py:247
 msgid "Pending Submission"
 msgstr "En attente de soumission"
 
-#: investments/models.py:247 investments/models.py:305
+#: investments/models.py:248 investments/models.py:306
 msgid "Pending Approval"
 msgstr "En attente d'approbation"
 
-#: investments/models.py:250
+#: investments/models.py:251
 msgid "Under Execution"
 msgstr "En construction"
 
-#: investments/models.py:251
+#: investments/models.py:252
 msgid "Partially Approved"
 msgstr "Approbation Partielle"
 
-#: investments/models.py:252
+#: investments/models.py:253
 msgid "Selected by Government"
 msgstr "Sélectionné par le gouvernement"
 
-#: investments/models.py:267
+#: investments/models.py:268
 msgid "Source of the funding, e.g., a particular organization or grant"
 msgstr ""
 "Source de financement, par exemple une organisation ou une subvention "
 "particulière"
 
-#: investments/models.py:277
+#: investments/models.py:278
 msgid ""
 "User who reviews the status of the Package. This user must be a moderator."
 msgstr ""
 "Utilisateur qui examine le statut du dossier. Cet utilisateur doit être un "
 "modérateur."
 
-#: investments/models.py:282
+#: investments/models.py:283
 #: investments/templates/investments/partner/organization.html:84
 #: investments/templates/investments/partner/positioning_detail.html:12
 #: investments/templates/investments/partner/positionings.html:16
@@ -2687,34 +2797,34 @@ msgstr ""
 msgid "Submitted at"
 msgstr "Soumis le"
 
-#: investments/models.py:283
+#: investments/models.py:284
 #: investments/templates/investments/partner/positioning_detail.html:20
 #: investments/templates/investments/staff_positionings/detail.html:23
 msgid "Message from the partner"
 msgstr "Message du partenaire"
 
-#: investments/models.py:284
+#: investments/models.py:285
 #: investments/templates/investments/partner/positioning_detail.html:12
 #: investments/templates/investments/staff_positionings/detail.html:14
 msgid "Reviewed at"
 msgstr "Examiné le"
 
-#: investments/models.py:315
+#: investments/models.py:316
 #: investments/templates/investments/partner/_needs_table.html:14
 #: investments/templates/investments/partner/cart.html:97
 #: investments/templates/investments/staff_positionings/detail.html:36
 msgid "Project or funding source"
 msgstr "Projet ou source de financement"
 
-#: investments/models.py:374
+#: investments/models.py:375
 msgid "Community Process"
 msgstr "Processus communautaire"
 
-#: investments/models.py:375
+#: investments/models.py:376
 msgid "Infrastructure in Progress"
 msgstr "L'infrastructure et Services"
 
-#: investments/models.py:376
+#: investments/models.py:377
 msgid "Completed Infrastructure"
 msgstr "Nombre d'infrastuctures"
 

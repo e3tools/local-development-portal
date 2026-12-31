@@ -1,4 +1,4 @@
-{% load static i18n %}
+{% load static i18n edcc %}
 {% get_current_language as LANGUAGE_CODE %}
 
 <!DOCTYPE html>
@@ -62,7 +62,7 @@
     </div>
     <!-- /.content-wrapper -->
 
-    {#    {% include 'layouts/footer.html' %}#}
+    {% edcc_update %}
 
     <!-- Control Sidebar -->
     <aside class="control-sidebar control-sidebar-dark">

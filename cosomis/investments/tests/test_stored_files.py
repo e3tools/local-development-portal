@@ -1,4 +1,3 @@
-from importlib import import_module
 from io import BytesIO, StringIO
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -169,80 +168,6 @@ class CheckStoredFilesTests(StoredFilesTestCase):
         with self.assertRaises(CommandError):
             call_command("check_stored_files", stdout=output)
         self.assertIn("AccessDenied: 1", output.getvalue())
-
-
-def task(level_id, *uris):
-    return {
-        "_id": "t",
-        "type": "task",
-        "administrative_level_id": level_id,
-        "attachments": [{"attachment": {"uri": uri}} for uri in uris],
-    }
-
-
-class FakeCouchDB:
-    databases = {}
-
-    def list_all_databases(self, filter_str):
-        return list(self.databases)
-
-    def get_db(self, name):
-        documents = self.databases[name]
-
-        class Database:
-            def get_query_result(self, selector):
-                if documents is None:
-                    raise ConnectionError("403")
-                return [d for d in documents if d["type"] == selector["type"]]
-
-        return Database()
-
-
-class SyncAttachmentsTests(StoredFilesTestCase):
-    """The command used to empty the table before reading the databases."""
-
-    def setUp(self):
-        super().setUp()
-        self.subproject = self.create(SUBPROJECT, source="realisation_upload")
-
-    def sync(self, databases, **options):
-        module = import_module(
-            "administrativelevels.management.commands.9_syncattachments_bj"
-        )
-        with patch.object(module, "NoSQLClient", FakeCouchDB), patch.object(
-            FakeCouchDB, "databases", databases
-        ):
-            call_command("9_syncattachments_bj", stdout=StringIO(), **options)
-
-    def test_replaces_only_the_community_process(self):
-        uri = "http://storage:9000/cdd/proof_of_work/"
-        real = [
-            {"type": "facilitator"},
-            task("14", uri + "a.jpg?x=1", "file:///data/b.jpg", ""),
-            task("15", uri + "c.pdf"),
-            task("99", uri + "d.pdf"),
-        ]
-        training = [{"type": "facilitator", "training_mode": True}, *real[1:]]
-        databases = {"facilitator_1": real, "facilitator_2": training}
-        self.sync(databases, dry_run=True)
-        self.assertTrue(Attachment.objects.filter(pk=self.photo.pk).exists())
-        self.sync(databases)
-        self.assertEqual(
-            list(
-                Attachment.objects.exclude(pk=self.subproject.pk)
-                .order_by("id")
-                .values_list("adm__name", "type")
-            ),
-            [("Gah", "Photo"), ("Tasso", "Document")],
-        )
-        self.assertTrue(Attachment.objects.filter(pk=self.subproject.pk).exists())
-
-    def test_nothing_changes_after_a_failure(self):
-        for databases in ({"facilitator_1": None}, {}):
-            with self.subTest(databases=databases):
-                with self.assertRaises(CommandError):
-                    self.sync(databases)
-                self.assertEqual(Attachment.objects.count(), 2)
 
 
 class FixLocalitiesTests(StoredFilesTestCase):

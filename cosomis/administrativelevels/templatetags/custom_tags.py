@@ -432,10 +432,11 @@ def structure_the_fields_labels(task):
         form = task.get("form")
         if form is not None:
             for fields in task.get("form_response"):
-                fields_options = form[i].get('options').get('fields')
+                # an answer can come from another version of the form: no label for it
+                fields_options = form[i].get('options').get('fields') if i < len(form) else {}
                 dict_values = {}
-                for field, value in fields.items():
-                    label = fields_options.get(field).get('label')
+                for field, value in (fields or {}).items():
+                    label = fields_options.get(field, {}).get('label')
                     if type(value) in (dict, list):
                         if type(value) == list:
                             _list1 = []
@@ -478,7 +479,7 @@ def structure_the_fields_labels(task):
                             dict2 = {}
                             ii = 0
                             for field5, value5 in value.items():
-                                fields1 = fields_options.get(field).get('fields')
+                                fields1 = fields_options.get(field, {}).get('fields')
                                 try:
                                     label1 = fields1[field5].get('label') if fields1[field5].get(
                                         'label') else utils_structure_the_words(field5)
