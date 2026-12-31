@@ -84,11 +84,29 @@ class CollectTests(NeedsTestCase):
 
     def test_known_places_are_not_proposed(self):
         """The title and the category of a need change in the portal, not its place."""
-        _investment(self.village, self.classroom, "Tout autre titre", sub_component="1.1", ranking=1)
+        _investment(
+            self.village, self.classroom, "Tout autre titre", status="FNS", sub_component="1.1", ranking=1)
         _investment(
             self.village, self.classroom, "Couvert", status=Investment.COVERED, sub_component="1.1", ranking=2)
         self.add_task("t1", answers("Forage", "Pompe", "Dalot"))
         self.assertEqual(self.collect(), ["Dalot"])
+
+    def test_need_replaced_by_the_facilitator(self):
+        """Same rank, but a text which looks like nothing in the sub-component."""
+        old = _investment(self.village, self.classroom, "Hangar", sub_component="1.1", ranking=1)
+        _investment(self.village, self.borehole, "Pompe à eau", sub_component="1.1", ranking=2)
+        task = self.add_task("t1", answers("Jardinage", "Pompe a eau du village"))
+        self.assertEqual(self.collect(), ["Jardinage"])
+        self._login()
+        page = self.client.get(reverse("investments:new_needs"))
+        need = page.context["page_obj"].object_list[0]
+        self.assertTrue(need.is_changed and need.neighbours[0]["same_place"])
+        self.assertEqual(need.neighbours[0]["investment"], old)
+        # written again as in the portal: nothing to decide any more
+        task.form_responses = answers("Hangar", "Pompe")
+        task.save()
+        self.assertEqual(self.collect(), [])
+        self.assertFalse(NewNeed.objects.exists())
 
     def test_decided_needs_never_come_back(self):
         task = self.add_task("t1", answers("Forage", "Dalot"))

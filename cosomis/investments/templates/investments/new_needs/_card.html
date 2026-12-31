@@ -2,6 +2,9 @@
 <article class="review-card need-card{% if just_decided %} is-moved{% endif %}" id="new-need-{{ need.id }}">
     <div class="review-card__head">
         <span class="review-card__sector">{% translate "Sub-component" %} {{ need.sub_component }}<span class="sep">·</span>{% translate "rank" %} {{ need.ranking }}</span>
+        {% if need.is_changed %}
+            <span class="review-badge review-badge--funding">{% translate "Changed by the facilitator" %}</span>
+        {% endif %}
         {% if need.status != "pending" %}
             <span class="review-badge {% if need.status == 'created' %}review-badge--verified{% else %}review-badge--todo{% endif %}">{{ need.get_status_display }}</span>
         {% endif %}
@@ -21,6 +24,9 @@
     <div class="review-card__notice review-card__notice--warning js-error" style="display: none;" role="alert"></div>
 
     {% if need.status == "pending" %}
+    {% if need.is_changed %}
+    <div class="review-card__notice">{% translate "The portal has another need at the same rank (first of the list below). It is kept if you add this one." %}</div>
+    {% endif %}
     <div class="need-card__body">
         <div>
             <h4>
@@ -32,11 +38,12 @@
             <ul class="need-neighbours">
                 {% for row in need.neighbours %}
                 {% with inv=row.investment %}
-                <li{% if row.alike %} class="is-alike"{% endif %}>
+                <li{% if row.alike or row.same_place %} class="is-alike"{% endif %}>
                     <div>
                         {{ inv.title }}
                         <div class="meta">
                             {{ inv.sub_component|default:"—" }}{% if inv.ranking %} · {% translate "rank" %} {{ inv.ranking }}{% endif %} · {{ inv.sector.name }} · {{ inv.get_project_status_display }}{% if inv.funded_by %} ({{ inv.funded_by.name }}){% endif %} · {{ inv.estimated_cost|intcomma }} FCFA
+                            {% if row.same_place %}· <strong>{% translate "same rank" %}</strong>{% endif %}
                             {% if row.alike %}· <strong>{% blocktranslate with score=row.score trimmed %}{{ score }} % alike{% endblocktranslate %}</strong>{% endif %}
                         </div>
                     </div>

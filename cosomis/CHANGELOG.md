@@ -3,11 +3,13 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+Version **v1.5.0** (01/01/2027, image `cosobenin/ldp-app:v1.5.0`) = the `[v1.5.0]` entry below.
+
 Version **v1.4.1** (31/12/2026, image `cosobenin/ldp-app:v1.4.1`) = the `[v1.4.1]` entry below.
 
 Version **v1.4.0** (29/11/2026, image `cosobenin/ldp-app:v1.4.0`) = every `[v1.4.0]` entry below, since v1.3.0 (commit `e3289519`).
 
-## [Unreleased]
+## [v1.5.0] — 2027-01-01 (update from eDCC, new needs)
 
 ### Added
 
@@ -18,7 +20,8 @@ Version **v1.4.0** (29/11/2026, image `cosobenin/ldp-app:v1.4.0`) = every `[v1.4
 - New needs page (`/investments/new-needs/`, staff): the needs found every night in the
   answers wait there, and appear nowhere else, until someone adds them (category,
   funded or not) or marks them as already handled. Decisions are kept, can be undone,
-  and the need is never proposed again. The decisions of the Excel pipeline are taken over.
+  and the need is never proposed again. A need replaced by its facilitator is reported.
+  The decisions of the Excel pipeline are taken over.
 - The bell groups the new needs and the partner requests.
 - The last update from eDCC, its changes and its failures at the bottom of the pages of
   superusers.

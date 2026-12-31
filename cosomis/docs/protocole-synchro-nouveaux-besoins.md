@@ -11,6 +11,8 @@ au portail (LDP) sans jamais écrire en base avant la toute dernière étape.
 1. Chaque nuit, `sync_edcc` lit les réponses de la tâche EPB terminée. Un besoin est **nouveau** si sa place
    `(localité, sous-composante, rang)` est inconnue du portail, s'il n'a jamais été décidé, et si le même texte n'a pas
    déjà été vu dans la même localité et la même sous-composante.
+   Un besoin **non financé** dont le texte ne ressemble à rien (moins de 40 %) dans sa sous-composante a sans doute été
+   remplacé par l'animateur : il est proposé aussi, avec la mention « Modifié par l'animateur ».
 2. Il est gardé à part (`NewNeed`) : il ne compte dans aucune liste, aucun total, aucun tableau de bord, aucun panier.
 3. La carte montre ce qui existe déjà dans la localité : besoins de la même sous-composante (5 au plus dans le
    formulaire), sous-projets financés des autres, et les titres qui se ressemblent.
