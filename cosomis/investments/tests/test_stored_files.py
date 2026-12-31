@@ -9,7 +9,7 @@ from django.core.management import CommandError, call_command
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
-from administrativelevels.models import AdministrativeLevel
+from administrativelevels.models import Activity, AdministrativeLevel, Phase, Task
 from administrativelevels.templatetags.custom_tags import attachments_urls_list
 from investments.models import Attachment
 from investments.stored_files import find_stored_file, get_file_url
@@ -243,3 +243,31 @@ class SyncAttachmentsTests(StoredFilesTestCase):
                 with self.assertRaises(CommandError):
                     self.sync(databases)
                 self.assertEqual(Attachment.objects.count(), 2)
+
+
+class FixLocalitiesTests(StoredFilesTestCase):
+    def test_locality_of_the_task(self):
+        phase = Phase.objects.create(village=self.other_level, name="P", order=1)
+        activity = Activity.objects.create(phase=phase, name="A", order=1)
+        task = Task.objects.create(activity=activity, name="T", order=1)
+        wrong = self.create(PHOTO, task=task)
+        no_level = self.create(PHOTO, task=task)
+        Attachment.objects.filter(pk=no_level.pk).update(adm=None)
+        subproject = self.create(SUBPROJECT, task=task)
+
+        def levels():
+            return list(
+                Attachment.objects.order_by("pk").values_list("adm__name", flat=True)
+            )
+
+        def run(**options):
+            output = StringIO()
+            call_command("fix_attachment_localities_bj", stdout=output, **options)
+            return output.getvalue()
+
+        self.assertIn("In a wrong locality  : 2", run(dry_run=True))
+        self.assertEqual(levels(), ["Gah", "Gah", None, "Gah"])
+        run()
+        self.assertEqual(levels(), ["Gah", "Tasso", "Tasso", "Gah"])
+        self.assertIn("In a wrong locality  : 0", run(dry_run=True))
+        self.assertTrue(wrong.pk < subproject.pk)

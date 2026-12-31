@@ -116,7 +116,7 @@ Valeurs **non secrètes** à connaître (les mots de passe et clés restent uniq
 
 ---
 
-## Prochaine version (écart avec `v1.4.0`, commit `e7d94304`)
+## Version v1.4.1 (écart avec `v1.4.0`, commit `e7d94304`)
 
 **Contenu** : les photos et documents sont lus dans MinIO et servis par le portail aux comptes connectés et approuvés. Aucune migration, aucune variable nouvelle.
 
@@ -127,6 +127,15 @@ sudo docker compose run --rm django-app django check_stored_files
 ```
 
 Chaque compartiment doit afficher `OK`. Sinon, garder la version en service.
+
+Après la mise en service, corriger la localité des pièces déjà enregistrées (sauvegarder la base avant) :
+
+```bash
+sudo docker compose exec django-app python manage.py fix_attachment_localities_bj --dry-run
+sudo docker compose exec django-app python manage.py fix_attachment_localities_bj
+```
+
+Le même essai relancé ensuite doit annoncer 0.
 
 ---
 
@@ -216,3 +225,4 @@ Remettre `cosobenin/ldp-app:v1.3.0` dans `docker-compose.yml` **et restaurer la 
 | v1.2.10 | 29/10/2026 | Corrections, nginx (gzip, cache statique) | — |
 | v1.3.0 | 29/10/2026 | Page de catégorisation (staff), commit `e3289519` | — |
 | v1.4.0 | 29/11/2026 | Voir section 6 (commit `e7d94304`) | **Déployée le 29/11/2026.** Sauvegarde obligatoire, pas de retour arrière sans restauration. Tags antérieurs retirés de Docker Hub |
+| v1.4.1 | 31/12/2026 | Photos et documents servis par le portail, localité des pièces jointes | Aucune migration. `check_stored_files` avant le redémarrage, `fix_attachment_localities_bj` après |
