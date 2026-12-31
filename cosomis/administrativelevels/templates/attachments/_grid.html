@@ -12,7 +12,7 @@
             <article class="gallery-card"
                      data-attachment-id="{{ attachment.id }}"
                      data-count="{{ forloop.counter0 }}"
-                     data-url="{{ attachment.url|imgAWSS3Filter }}"
+                     data-url="{{ attachment.file_url }}"
                      data-download-url="{% url 'administrativelevels:attachment_download_by_id' attachment.id %}"
                      data-type="{{ attachment.type }}"
                      {% if attachment.adm %}
@@ -28,7 +28,7 @@
 
                 {% if attachment.type == 'Photo' and not attachment.url|is_pdf %}
                     <div class="gallery-card__media">
-                        <img src="{{ attachment.url|imgAWSS3Filter }}"
+                        <img src="{{ attachment.file_url }}"
                              alt="{{ attachment.task.name|default:attachment.name }}"
                              loading="lazy">
                     </div>

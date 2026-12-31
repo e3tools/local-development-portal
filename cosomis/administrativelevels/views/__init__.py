@@ -34,6 +34,7 @@ from .attachments import (
     AttachmentListView,
     attachment_download_by_id,
     attachment_download_zip,
+    attachment_file,
 )
 
 __all__ = [

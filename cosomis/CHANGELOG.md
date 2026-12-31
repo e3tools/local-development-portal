@@ -5,6 +5,27 @@ format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Version **v1.4.0** (29/11/2026, image `cosobenin/ldp-app:v1.4.0`) = every `[v1.4.0]` entry below, since v1.3.0 (commit `e3289519`).
 
+## [Unreleased] — 2026-12-31 (files served by the portal)
+
+### Fixed
+
+- Gallery, carousels, task pages, map popups and downloads showed no file any
+  more: the portal used the address of another application, which now asks for
+  its own login. The files are read from the object storage by the portal
+  (`investments/stored_files.py`, route `attachment_file`) and shown to signed-in,
+  approved accounts only. Saved addresses are understood as they are: no
+  migration, no new synchronisation.
+- Single and ZIP downloads no longer save an error page as if it were the file;
+  two files with the same name are both kept in the ZIP.
+- `9_syncattachments_bj` emptied the attachments before reading CouchDB. It now
+  reads everything first, replaces only the files of the community process, in
+  one transaction, and changes nothing if a database cannot be read. Each file
+  gets the locality of its own task, instead of the first one of the facilitator.
+
+### Added
+
+- `check_stored_files`: checks that the server can read the files (read only).
+
 ## [v1.4.0] — 2026-11-29 (legacy code, N6)
 
 ### Removed

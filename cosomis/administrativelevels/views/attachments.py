@@ -1,21 +1,24 @@
 """Photo gallery and attachment downloads."""
 
 import json
-import re
+import logging
+import posixpath
 import zipfile
 from io import BytesIO
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode, urlsplit
 
 import requests
+from botocore.exceptions import BotoCoreError, ClientError
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db.models import QuerySet
-from django.http import HttpResponse
-from django.shortcuts import redirect
+from django.http import Http404, HttpResponse, StreamingHttpResponse
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
 from django.utils import translation
 from django.utils.translation import gettext_lazy as _
+from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.views.generic import ListView
 
 from administrativelevels.forms import AttachmentFilterForm
@@ -24,8 +27,12 @@ from administrativelevels.locality import Locality
 from administrativelevels.carousel import PROCESS_ORDER
 from cosomis.mixins import PageMixin, LoginRequiredApproveRequiredMixin
 from investments.models import Attachment
+from investments.stored_files import find_stored_file, open_stored_file
 from usermanager.roles import is_partner
 
+logger = logging.getLogger(__name__)
+
+CHUNK_SIZE = 64 * 1024
 
 
 # Attachments
@@ -343,57 +350,104 @@ class AttachmentListView(PageMixin, LoginRequiredApproveRequiredMixin, ListView)
         return queryset
 
 
+def _check_approved(user):
+    if not user.is_approved:
+        raise PermissionDenied
+
+
+class FileUnavailable(Exception):
+    pass
+
+
+def _open_attachment(attachment):
+    """(name, content type, pieces of the file, size or None) of an attachment."""
+    stored = find_stored_file(attachment.url)
+    try:
+        if stored:
+            answer = open_stored_file(stored)
+            return (
+                stored.name,
+                stored.content_type,
+                answer["Body"].iter_chunks(CHUNK_SIZE),
+                answer["ContentLength"],
+            )
+        url = attachment.url.split("?")[0]
+        response = requests.get(url, timeout=20)
+        response.raise_for_status()
+    except (FileNotFoundError, requests.RequestException) as error:
+        raise FileUnavailable from error
+    except (BotoCoreError, ClientError) as error:
+        logger.exception("Storage error while reading attachment %s", attachment.pk)
+        raise FileUnavailable from error
+    name = posixpath.basename(urlsplit(url).path)
+    content_type = response.headers.get("content-type")
+    return name, content_type, [response.content], len(response.content)
+
+
+@login_required
+@xframe_options_sameorigin  # the PDF files are shown in a frame of the task page
+def attachment_file(request, pk, name):
+    """Show the file of an attachment, read from the storage by this server."""
+    _check_approved(request.user)
+    attachment = get_object_or_404(Attachment, pk=pk)
+    if find_stored_file(attachment.url) is None:
+        raise Http404
+    try:
+        name, content_type, chunks, size = _open_attachment(attachment)
+    except FileUnavailable as error:
+        raise Http404 from error
+    response = StreamingHttpResponse(
+        chunks, content_type=content_type or "application/octet-stream"
+    )
+    response["Content-Length"] = size
+    response["Content-Disposition"] = _disposition(name, inline=bool(content_type))
+    response["Cache-Control"] = "private, max-age=86400"
+    return response
+
+
+def _disposition(name, inline=False):
+    kind = "inline" if inline else "attachment"
+    return f"{kind}; filename*=UTF-8''{quote(name)}"
+
+
 @login_required
 def attachment_download_by_id(request, pk: int):
-    attachment = Attachment.objects.get(pk=pk)
-    url = attachment.url.split("?")[0]
-    response = requests.get(url)
-    if response.status_code != 200:
+    _check_approved(request.user)
+    attachment = get_object_or_404(Attachment, pk=pk)
+    try:
+        name, content_type, chunks, size = _open_attachment(attachment)
+    except FileUnavailable:
         return HttpResponse("Failed to download the file.", status=502)
-
-    filename = url.split("/")[-1]
-    content_disposition = response.headers.get("content-disposition")
-    if content_disposition is not None:
-        try:
-            fname = re.findall('filename="(.+)"', content_disposition)
-            if len(fname) != 0:
-                filename = fname[0]
-        except:
-            pass
-
-    out = HttpResponse(
-        response.content, content_type=response.headers.get("content-type")
+    response = StreamingHttpResponse(
+        chunks, content_type=content_type or "application/octet-stream"
     )
-    out["Content-Disposition"] = f'attachment; filename="{filename}"'
-    return out
+    response["Content-Length"] = size
+    response["Content-Disposition"] = _disposition(name)
+    return response
 
 
 @login_required
 def attachment_download_zip(self, adm_id: int):
     # `self` is the request. Bulk download: approved staff accounts only.
-    if not self.user.is_approved or is_partner(self.user):
+    _check_approved(self.user)
+    if is_partner(self.user):
         raise PermissionDenied
     ids = [i for i in (self.GET.get("ids") or "").split(",") if i.isdigit()]
 
     buffer = BytesIO()
-    zip_file = zipfile.ZipFile(buffer, "w")
-    for id in ids:
-        url = Attachment.objects.get(id=int(id)).url.split("?")[0]
-        response = requests.get(url)
-        if response.status_code == 200:
-            content_disposition = response.headers.get("content-disposition")
-            filename = url.split("/")[-1]
-            if content_disposition is not None:
-                try:
-                    fname = re.findall('filename="(.+)"', content_disposition)
-
-                    if len(fname) != 0:
-                        filename = fname[0]
-                except:
-                    pass
-        zip_file.writestr(filename, response.content)
-
-    zip_file.close()
+    names = set()
+    with zipfile.ZipFile(buffer, "w") as zip_file:
+        for attachment in Attachment.objects.filter(id__in=ids).order_by("id"):
+            try:
+                name, _type, chunks, _size = _open_attachment(attachment)
+            except FileUnavailable:
+                continue  # the other files are still useful
+            if name in names:
+                name = f"{attachment.pk}-{name}"
+            names.add(name)
+            zip_file.writestr(name, b"".join(chunks))
+    if ids and not names:
+        return HttpResponse("Failed to download the files.", status=502)
 
     response = HttpResponse(buffer.getvalue())
     response["Content-Type"] = "application/x-zip-compressed"

@@ -136,7 +136,7 @@
                                 <tr>
                                     <td class="border-0 p-0 pl-2 text-left font-weight-bold">{% translate "Village Development Plan" %}</td>
                                     <td class="border-0 p-0 pr-2 text-right">
-                                        <a href="{{ development_plan.url|imgAWSS3Filter }}">{% translate 'Download' %}</a>
+                                        <a href="{{ development_plan.file_url }}">{% translate 'Download' %}</a>
                                     </td>
                                 </tr>
                             {% endif %}
@@ -322,7 +322,7 @@
                     {% for image in images_data.images %}
                         <div class="carousel-item {% if forloop.first %}active{% endif %}">
                             <a href="{% url 'administrativelevels:attachments' %}?{{ context_object_name }}={{ object.id }}">
-                                <img class="d-block w-100" src="{{ image.url|imgAWSS3Filter }}" {% if forloop.counter > 2 %}loading="lazy"{% endif %}
+                                <img class="d-block w-100" src="{{ image.file_url }}" {% if forloop.counter > 2 %}loading="lazy"{% endif %}
                                 style="height: 500px !important;"
                                 alt="{% blocktranslate with name=object.name %}Photo of {{ name }}{% endblocktranslate %}{% if image.task %} — {{ image.task }}{% endif %}"
                                 onerror="this.onerror=null;this.src='{% static 'images/village-image.jpg' %}';this.alt='{% translate "Image unavailable" %}';">

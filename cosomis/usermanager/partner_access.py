@@ -49,6 +49,7 @@ PARTNER_ALLOWED_VIEWS = frozenset({
     # Gallery: browsing and single downloads (not the bulk ZIP)
     "administrativelevels:attachments", "administrativelevels:utils:attachment_filter",
     "administrativelevels:attachment_download_by_id",
+    "administrativelevels:attachment_file",
     # Dashboard
     "dashboard:dashboard_summary", "dashboard:statistics",
 })

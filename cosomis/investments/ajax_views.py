@@ -14,6 +14,7 @@ from administrativelevels.models import AdministrativeLevel, Sector, Project, Ge
 from . import filters as need_filters
 from .models import Investment, Attachment
 from .serializers import InvestmentSerializer
+from .stored_files import get_file_url
 from cosomis.constants import IMAGE_EXTENSIONS
 from usermanager.permissions import IsApprovedUser
 
@@ -410,14 +411,14 @@ class StatisticsView(View):
                 process_moment=Attachment.COMPLETED_INFRASTRUCTURE,
             )
             .filter(images_extensions_query)
-            .values_list('investment_id', 'url')
+            .values_list('investment_id', 'id', 'url')
         )
-        for investment_id, url in attachment_rows:
+        for investment_id, attachment_id, url in attachment_rows:
             if investment_id not in pin_ids:
                 continue
             urls = attachments_by_investment[investment_id]
             if len(urls) < 3:
-                urls.append(url)
+                urls.append(get_file_url(attachment_id, url))
 
         for subproject in filtered_subprojects:
             urls = attachments_by_investment.get(subproject['id'])

@@ -116,6 +116,20 @@ Valeurs **non secrètes** à connaître (les mots de passe et clés restent uniq
 
 ---
 
+## Prochaine version (écart avec `v1.4.0`, commit `e7d94304`)
+
+**Contenu** : les photos et documents sont lus dans MinIO et servis par le portail aux comptes connectés et approuvés. Aucune migration, aucune variable nouvelle.
+
+Les identifiants `S3_*` doivent permettre de lire les compartiments `cdd` et `ldp`. **À vérifier avant de redémarrer**, une fois le tag changé et l'image récupérée :
+
+```bash
+sudo docker compose run --rm django-app django check_stored_files
+```
+
+Chaque compartiment doit afficher `OK`. Sinon, garder la version en service.
+
+---
+
 ## 6. Version v1.4.0 (déployée le 29/11/2026)
 
 *Pour la prochaine version : repartir de ce modèle (écart avec `v1.4.0`, commit `e7d94304`).*

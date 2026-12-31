@@ -164,7 +164,7 @@ class TaskDetailAjaxView(generic.TemplateView):
                         "type": attachment.type,
                         "order": attachment.order,
                         "attachment": {
-                            "uri": attachment.url
+                            "uri": attachment.file_url
                         }
                     } for attachment in task.attachments.all()],  # This is now a properly formatted JSON string or a dict
                 },  # This is now a properly formatted JSON string or a dict
