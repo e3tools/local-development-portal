@@ -1,0 +1,36 @@
+{% load i18n tz %}
+{% if show %}
+{% timezone "Africa/Porto-Novo" %}
+<footer class="main-footer small" id="edcc-update" role="status">
+    {% if not last_success %}
+        <i class="fas fa-info-circle text-muted mr-1" aria-hidden="true"></i>
+        {% translate "The portal has never been updated from eDCC." %}
+    {% else %}
+        <i class="fas {% if failed or last_success.is_late %}fa-exclamation-triangle text-danger{% else %}fa-check-circle text-success{% endif %} mr-1" aria-hidden="true"></i>
+        {% blocktranslate with date=last_success.finished_at|date:"SHORT_DATETIME_FORMAT" trimmed %}
+            Last update from eDCC: <strong>{{ date }}</strong>
+        {% endblocktranslate %}
+        {% if last_success.data_date %}
+            <span class="text-muted">
+                ({% blocktranslate with date=last_success.data_date|date:"SHORT_DATETIME_FORMAT" trimmed %}
+                    data sent by the phones up to {{ date }}
+                {% endblocktranslate %})
+            </span>
+        {% endif %}
+        <span class="ml-2">
+            {% for text in changes %}{{ text }}{% if not forloop.last %} · {% endif %}{% empty %}{% translate "nothing new" %}{% endfor %}
+        </span>
+        {% if last_success.is_late and not failed %}
+            <span class="text-danger ml-2">{% translate "The nightly update no longer runs." %}</span>
+        {% endif %}
+    {% endif %}
+    {% if failed %}
+        <div class="text-danger">
+            {% blocktranslate with date=failed.finished_at|date:"SHORT_DATETIME_FORMAT" error=failed.error trimmed %}
+                The update of {{ date }} failed, nothing was changed: {{ error }}
+            {% endblocktranslate %}
+        </div>
+    {% endif %}
+</footer>
+{% endtimezone %}
+{% endif %}

@@ -243,6 +243,16 @@ DIAGNOSTIC_MAP_EN_BOUND = env('DIAGNOSTIC_MAP_EN_BOUND')
 DIAGNOSTIC_MAP_ISO_CODE = env('DIAGNOSTIC_MAP_ISO_CODE')
 
 
+# eDCC: the facilitators' work, read every night by `sync_edcc`. Without the key (the
+# same value as EXPORT_API_KEY of eDCC), the command stops with a message.
+EDCC_URL = env('EDCC_URL', default='').rstrip('/')
+
+EDCC_API_KEY = env('EDCC_API_KEY', default='')
+
+# Bucket of the storage where eDCC keeps the files of the tasks
+EDCC_FILES_BUCKET = env('EDCC_FILES_BUCKET', default='cdd')
+
+
 # CouchDB
 
 NO_SQL_USER = env('NO_SQL_USER')
