@@ -19,6 +19,7 @@ Utilisent `no_sql_client.py` et les variables `NO_SQL_*`.
 | `5_synctasks_bj` | Cycle de planification : phases, activités, tâches et statut |
 | `7_updatetaskresponses_bj` | Réponses aux formulaires des tâches |
 | `9_syncattachments_bj` | Pièces jointes (photos, documents) des tâches |
+| `fix_attachment_localities_bj` | Redonne à chaque pièce jointe la localité de sa tâche (`--dry-run` d'abord) |
 | `list_facilitator_with_specific_uncompleted_task_bj` | Export des animateurs n'ayant pas terminé la tâche EPB |
 
 ## 2. Pipeline des nouveaux besoins

@@ -3,9 +3,11 @@
 All notable user-visible and developer-facing changes are tracked here. The
 format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+Version **v1.4.1** (31/12/2026, image `cosobenin/ldp-app:v1.4.1`) = the `[v1.4.1]` entry below.
+
 Version **v1.4.0** (29/11/2026, image `cosobenin/ldp-app:v1.4.0`) = every `[v1.4.0]` entry below, since v1.3.0 (commit `e3289519`).
 
-## [Unreleased] — 2026-12-31 (files served by the portal)
+## [v1.4.1] — 2026-12-31 (files served by the portal)
 
 ### Fixed
 
@@ -25,6 +27,9 @@ Version **v1.4.0** (29/11/2026, image `cosobenin/ldp-app:v1.4.0`) = every `[v1.4
 ### Added
 
 - `check_stored_files`: checks that the server can read the files (read only).
+- `fix_attachment_localities_bj` (`--dry-run`): gives the attachments already
+  saved the locality of their task. The gallery filters by locality were wrong
+  for the facilitators who work in several villages.
 
 ## [v1.4.0] — 2026-11-29 (legacy code, N6)
 
