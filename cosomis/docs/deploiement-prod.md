@@ -119,9 +119,10 @@ Valeurs **non secrètes** à connaître (les mots de passe et clés restent uniq
 
 ## Prochaine version (écart avec `v1.4.1`)
 
-**Contenu** : mise à jour depuis l'API d'eDCC (`sync_edcc`), dernière mise à jour affichée à l'administrateur.
+**Contenu** : mise à jour depuis l'API d'eDCC (`sync_edcc`), dernière mise à jour affichée à l'administrateur, page
+« Nouveaux besoins » avec sa cloche.
 
-- **Migration** : `administrativelevels` 0039 (nouvelle table).
+- **Migrations** : `administrativelevels` 0039 et `investments` 0036 (nouvelles tables).
 - **eDCC d'abord** : sa version doit fournir `/api/export/v1/`.
 - **Variables à ajouter** dans `env_vars.env` : `EDCC_URL` (adresse du site eDCC, sans `/` final) et `EDCC_API_KEY` (la
   valeur de `EXPORT_API_KEY` d'eDCC). `EDCC_FILES_BUCKET` est facultative (`cdd` par défaut).
@@ -133,7 +134,8 @@ sudo docker compose exec django-app python manage.py sync_edcc --dry-run
 sudo docker compose exec django-app python manage.py sync_edcc
 ```
 
-Relancée ensuite avec `--dry-run`, la commande ne doit plus annoncer de tâche ni de pièce à changer. Une fois le résultat
+La ligne `new needs` donne le nombre de besoins à décider sur la page « Nouveaux besoins ». Relancée ensuite avec
+`--dry-run`, la commande ne doit plus annoncer de tâche ni de pièce à changer. Une fois le résultat
 vérifié sur le site, la programmer chaque nuit (`sudo crontab -e`, dossier et fichier de journal à adapter) :
 
 ```

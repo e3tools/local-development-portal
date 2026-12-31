@@ -1,0 +1,62 @@
+{% load i18n humanize %}
+<div id="review-results">
+    <div class="review-progress">
+        <div class="review-progress__label">
+            <span>
+                {% blocktranslate count counter=page_obj.paginator.count with count_display=page_obj.paginator.count|intcomma trimmed %}
+                    {{ count_display }} need
+                {% plural %}
+                    {{ count_display }} needs
+                {% endblocktranslate %}
+            </span>
+            <span>
+                {% blocktranslate with decided=progress.decided|intcomma total=progress.total|intcomma trimmed %}
+                    {{ decided }} / {{ total }} decided
+                {% endblocktranslate %}
+            </span>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="{{ progress.total }}" aria-valuenow="{{ progress.decided }}">
+            <div class="progress-bar" style="width: {% if progress.total %}{% widthratio progress.decided progress.total 100 %}{% else %}0{% endif %}%"></div>
+        </div>
+    </div>
+
+    {% if page_obj.object_list %}
+        <div class="need-list">
+            {% for need in page_obj.object_list %}
+                {% include "investments/new_needs/_card.html" %}
+            {% endfor %}
+        </div>
+        {% if page_obj.paginator.num_pages > 1 %}
+            <nav class="review-pagination" aria-label="{% translate 'Pagination' %}">
+                {% if page_obj.has_previous %}
+                    <a class="btn btn-outline-secondary" href="?{{ querystring }}&amp;page={{ page_obj.previous_page_number }}"
+                       hx-get="?{{ querystring }}&amp;page={{ page_obj.previous_page_number }}"
+                       hx-target="#review-results" hx-swap="outerHTML show:#review-results-wrap:top" hx-push-url="true" hx-indicator="#review-results-wrap">
+                        <i class="fas fa-chevron-left"></i> {% translate "Previous" %}
+                    </a>
+                {% else %}<span></span>{% endif %}
+                <span>
+                    {% blocktranslate with current=page_obj.number total=page_obj.paginator.num_pages trimmed %}
+                        Page {{ current }} of {{ total }}
+                    {% endblocktranslate %}
+                </span>
+                {% if page_obj.has_next %}
+                    <a class="btn btn-outline-secondary js-next" data-page="{{ page_obj.number }}" href="?{{ querystring }}&amp;page={{ page_obj.next_page_number }}"
+                       hx-get="?{{ querystring }}&amp;page={{ page_obj.next_page_number }}"
+                       hx-target="#review-results" hx-swap="outerHTML show:#review-results-wrap:top" hx-push-url="true" hx-indicator="#review-results-wrap">
+                        {% translate "Next" %} <i class="fas fa-chevron-right"></i>
+                    </a>
+                {% else %}<span></span>{% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="review-empty">
+            <i class="fas fa-check-circle d-block"></i>
+            {% if filters.state == "todo" and not filters.query and not filters.sub_component %}
+                {% translate "No new need is waiting for you." %}
+            {% else %}
+                {% translate "No need matches these filters." %}
+            {% endif %}
+        </div>
+    {% endif %}
+</div>

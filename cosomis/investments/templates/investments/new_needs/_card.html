@@ -1,0 +1,132 @@
+{% load i18n humanize %}
+<article class="review-card need-card{% if just_decided %} is-moved{% endif %}" id="new-need-{{ need.id }}">
+    <div class="review-card__head">
+        <span class="review-card__sector">{% translate "Sub-component" %} {{ need.sub_component }}<span class="sep">·</span>{% translate "rank" %} {{ need.ranking }}</span>
+        {% if need.status != "pending" %}
+            <span class="review-badge {% if need.status == 'created' %}review-badge--verified{% else %}review-badge--todo{% endif %}">{{ need.get_status_display }}</span>
+        {% endif %}
+    </div>
+    <h3 class="review-card__title">{{ need.title }}</h3>
+    <div class="review-card__meta">
+        {% with level=need.administrative_level %}
+        {% if level %}
+        <span title="{% translate 'Location' %}"><i class="fas fa-map-marker-alt"></i><a href="{% url 'administrativelevels:detail' level.id %}" target="_blank" rel="noopener">{{ level.name }}</a>{% if level.parent %}, {{ level.parent.name }}{% endif %}{% if level.parent.parent %}, {{ level.parent.parent.name }}{% endif %}</span>
+        {% endif %}
+        {% endwith %}
+        {% if need.group %}<span title="{% translate 'Raised by' %}"><i class="fas fa-users"></i>{{ need.group }}</span>{% endif %}
+        {% if need.climate_text %}<span title="{% translate 'Climate adaptation' %}"><i class="fas fa-leaf"></i>{{ need.climate_text|truncatechars:160 }}</span>{% endif %}
+        {% if need.status == 'pending' %}<span title="{% translate 'Found on' %}"><i class="far fa-calendar"></i>{{ need.found_at|date:"SHORT_DATE_FORMAT" }}</span>{% endif %}
+    </div>
+    {% if error %}<div class="review-card__notice review-card__notice--warning">{{ error }}</div>{% endif %}
+    <div class="review-card__notice review-card__notice--warning js-error" style="display: none;" role="alert"></div>
+
+    {% if need.status == "pending" %}
+    <div class="need-card__body">
+        <div>
+            <h4>
+                {% translate "Already in this locality" %}
+                <span class="review-badge {% if need.is_full %}review-badge--funding{% else %}review-badge--todo{% endif %}">
+                    {% blocktranslate with count=need.same_count sub=need.sub_component trimmed %}{{ count }} / {{ max_needs }} in {{ sub }}{% endblocktranslate %}
+                </span>
+            </h4>
+            <ul class="need-neighbours">
+                {% for row in need.neighbours %}
+                {% with inv=row.investment %}
+                <li{% if row.alike %} class="is-alike"{% endif %}>
+                    <div>
+                        {{ inv.title }}
+                        <div class="meta">
+                            {{ inv.sub_component|default:"—" }}{% if inv.ranking %} · {% translate "rank" %} {{ inv.ranking }}{% endif %} · {{ inv.sector.name }} · {{ inv.get_project_status_display }}{% if inv.funded_by %} ({{ inv.funded_by.name }}){% endif %} · {{ inv.estimated_cost|intcomma }} FCFA
+                            {% if row.alike %}· <strong>{% blocktranslate with score=row.score trimmed %}{{ score }} % alike{% endblocktranslate %}</strong>{% endif %}
+                        </div>
+                    </div>
+                    <form method="post" action="{% url 'investments:new_need_already' need.id %}"
+                          hx-post="{% url 'investments:new_need_already' need.id %}" hx-target="#new-need-{{ need.id }}" hx-swap="outerHTML">
+                        {% csrf_token %}
+                        <input type="hidden" name="investment" value="{{ inv.id }}">
+                        <button type="submit" class="btn btn-outline-primary btn-sm">{% translate "It is this one" %}</button>
+                    </form>
+                </li>
+                {% endwith %}
+                {% empty %}
+                <li class="meta">{% translate "Nothing in this sub-component, no funded sub-project." %}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div>
+            <form method="post" action="{% url 'investments:new_need_add' need.id %}"
+                  hx-post="{% url 'investments:new_need_add' need.id %}" hx-target="#new-need-{{ need.id }}" hx-swap="outerHTML">
+                {% csrf_token %}
+                <h4>{% translate "Add to the portal" %}</h4>
+                <div class="form-group">
+                    <label for="title-{{ need.id }}">{% translate "Title" %}</label>
+                    <textarea class="form-control" id="title-{{ need.id }}" name="title" rows="2" required>{{ need.title }}</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="sector-{{ need.id }}">{% translate "Sub-category" %}</label>
+                    <select class="form-control{% if swapped or request.htmx %} js-select2{% endif %}" id="sector-{{ need.id }}" name="sector" required style="width: 100%;">
+                        <option value="">{% translate "Choose a sub-category" %}</option>
+                        {% for category, sectors in sector_groups %}
+                            <optgroup label="{{ category.name }}">
+                                {% for sector, cost in sectors %}
+                                    <option value="{{ sector.id }}" data-cost="{{ cost|stringformat:'d' }}" {% if sector.id == need.suggested_sector_id %}selected{% endif %}>{{ sector.name }}</option>
+                                {% endfor %}
+                            </optgroup>
+                        {% endfor %}
+                    </select>
+                    <small class="form-text text-muted">
+                        {% if need.suggested_sector_id %}{% translate "Suggested from the title: check it." %}{% endif %}
+                        {% translate "Estimated cost" %} : <strong class="js-cost">—</strong>
+                    </small>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-sm-6">
+                        <label for="funding-{{ need.id }}">{% translate "Funding" %}</label>
+                        <select class="form-control{% if swapped or request.htmx %} js-select2{% endif %}" id="funding-{{ need.id }}" name="funding" style="width: 100%;">
+                            {% for value, label in funding_choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group col-sm-6 js-project">
+                        <label for="project-{{ need.id }}">{% translate "Funded by" %}</label>
+                        <select class="form-control{% if swapped or request.htmx %} js-select2{% endif %}" id="project-{{ need.id }}" name="project" style="width: 100%;">
+                            {% for project in projects %}<option value="{{ project.id }}" {% if project == default_project %}selected{% endif %}>{{ project.name }}</option>{% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-plus mr-1"></i>{% translate "Add to the portal" %}</button>
+            </form>
+            <form class="mt-3" method="post" action="{% url 'investments:new_need_already' need.id %}"
+                  hx-post="{% url 'investments:new_need_already' need.id %}" hx-target="#new-need-{{ need.id }}" hx-swap="outerHTML">
+                {% csrf_token %}
+                <div class="input-group">
+                    <input type="text" class="form-control" name="note" maxlength="255" aria-label="{% translate 'Reason (optional)' %}" placeholder="{% translate 'Reason (optional)' %}">
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-outline-secondary">{% translate "Already handled" %}</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <div class="review-card__notice">
+        {% if need.investment %}
+            {{ need.investment.title }}
+            <div class="text-muted small">{{ need.investment.sector.category.name }} › {{ need.investment.sector.name }} · {{ need.investment.get_project_status_display }}{% if need.investment.funded_by %} ({{ need.investment.funded_by.name }}){% endif %} · {{ need.investment.estimated_cost|intcomma }} FCFA</div>
+        {% endif %}
+        {% if need.note %}<div>{{ need.note }}</div>{% endif %}
+        <div class="text-muted small">
+            {{ need.decided_at|date:"SHORT_DATE_FORMAT" }} ·
+            {% if need.decided_by %}{{ need.decided_by.get_full_name|default:need.decided_by.email }}{% else %}{% translate "decided before this page existed" %}{% endif %}
+        </div>
+        {% if need.undoable %}
+        <form method="post" action="{% url 'investments:new_need_undo' need.id %}"
+              hx-post="{% url 'investments:new_need_undo' need.id %}" hx-target="#new-need-{{ need.id }}" hx-swap="outerHTML">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-link btn-sm p-0">{% if need.status == "created" %}{% translate "Undo: remove it from the portal and review it again" %}{% else %}{% translate "Undo: review it again" %}{% endif %}</button>
+        </form>
+        {% endif %}
+    </div>
+    {% endif %}
+</article>
+{% if swapped %}{% include 'layouts/bell_badge.html' %}{% include 'layouts/bell_needs.html' %}{% endif %}

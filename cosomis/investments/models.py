@@ -235,6 +235,48 @@ class InvestmentSectorChange(models.Model):
         return f"{self.investment_id}: {self.old_sector_id} -> {self.new_sector_id}"
 
 
+class NewNeed(models.Model):
+    """A need found in the answers of the facilitators, waiting for a decision.
+
+    Kept apart from Investment on purpose: until someone decides, it appears in no
+    list, total, dashboard or cart. A decision is never deleted, so that the same need
+    is not proposed again. See investments/new_needs.py.
+    """
+    PENDING = "pending"
+    CREATED = "created"
+    ALREADY_HANDLED = "already"
+    STATUS_CHOICES = (
+        (PENDING, _("To review")),
+        (CREATED, _("Added to the portal")),
+        (ALREADY_HANDLED, _("Already handled")),
+    )
+
+    # <task of eDCC>:<sub-component>:<rank>, also the `no_sql_id` of the investment
+    source_key = models.CharField(max_length=120, unique=True)
+    administrative_level = models.ForeignKey(
+        AdministrativeLevel, on_delete=models.CASCADE, null=True, related_name="new_needs"
+    )
+    sub_component = models.CharField(max_length=10, choices=Investment.SUB_COMPONENT_CHOICES)
+    ranking = models.PositiveIntegerField()
+    # as the facilitator wrote it
+    title = models.TextField()
+    group = models.CharField(max_length=255, blank=True)
+    climate_text = models.TextField(blank=True)
+    suggested_sector = models.ForeignKey(Sector, on_delete=models.SET_NULL, null=True, related_name="+")
+    found_at = models.DateTimeField(auto_now_add=True)
+
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default=PENDING, db_index=True)
+    # the one created, or the one which already answers this need
+    investment = models.ForeignKey(Investment, on_delete=models.SET_NULL, null=True, related_name="+")
+    note = models.CharField(max_length=255, blank=True)
+    decided_at = models.DateTimeField(null=True)
+    # None with a date: decided before this page existed
+    decided_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name="+")
+
+    def __str__(self):
+        return self.title
+
+
 class Package(BaseModel):  # investments module (orden de compra(cart de invesments(products)))
     PENDING_SUBMISSION = "PS"
     PENDING_APPROVAL = "P"

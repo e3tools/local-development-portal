@@ -12,6 +12,7 @@ def describe_changes(changes):
         return changes.get(name, 0)
 
     texts = (
+        (number("new_needs"), ngettext("%d new need to review", "%d new needs to review", number("new_needs"))),
         (number("tasks_completed"), ngettext("%d task completed", "%d tasks completed", number("tasks_completed"))),
         (number("tasks_reopened"), ngettext("%d task reopened", "%d tasks reopened", number("tasks_reopened"))),
         (number("tasks_created"), ngettext("%d new task", "%d new tasks", number("tasks_created"))),

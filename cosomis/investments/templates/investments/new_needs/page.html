@@ -1,0 +1,118 @@
+{% extends 'layouts/base.html' %}
+{% load static i18n %}
+
+{% block extracss %}
+    {{ block.super }}
+    {% include "investments/category_review/_styles.html" %}
+    <style>
+        .need-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+        .need-card__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 12px; }
+        @media (min-width: 992px) { .need-card__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+        .need-card h4 { font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+        .need-card label { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+        .need-neighbours { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+        .need-neighbours li { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; padding: 8px 0; border-top: 1px solid #f0f0f0; }
+        .need-neighbours li:first-child { border-top: 0; padding-top: 0; }
+        .need-neighbours li.is-alike { background: var(--brand-accent-soft); border-radius: 8px; padding: 8px; border-top-color: transparent; }
+        .need-neighbours .meta { color: var(--brand-muted); font-size: 12px; }
+        .need-neighbours .btn { white-space: nowrap; }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <p class="review-intro">
+        {% translate "Needs written by the facilitators and not yet in the portal. They appear nowhere else until you decide: add them, funded or not, or mark them as already handled. A decided need is never proposed again." %}
+    </p>
+
+    <div class="card review-filters">
+        <div class="card-body">
+            <form id="needs-filter-form" method="get" action="{% url 'investments:new_needs' %}"
+                  hx-get="{% url 'investments:new_needs' %}" hx-target="#review-results" hx-swap="outerHTML"
+                  hx-push-url="true" hx-indicator="#review-results-wrap">
+                <div class="row align-items-end">
+                    <div class="col-12 col-md-4">
+                        <div class="form-group">
+                            <label for="needs-q">{% translate "Search by title or locality" %}</label>
+                            <input type="search" class="form-control" id="needs-q" name="q" value="{{ filters.query }}">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <div class="form-group">
+                            <label for="needs-sub">{% translate "Sub-component" %}</label>
+                            <select class="form-control" id="needs-sub" name="sub-component" style="width: 100%;">
+                                <option value="">{% translate "All" context "sub-components" %}</option>
+                                {% for value, label in sub_components %}
+                                    <option value="{{ value }}" {% if value == filters.sub_component %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-group">
+                            <div class="btn-group btn-group-toggle d-flex review-verified" data-toggle="buttons">
+                                <label class="btn btn-outline-secondary flex-fill {% if filters.state == 'todo' %}active{% endif %}">
+                                    <input type="radio" name="state" value="todo" autocomplete="off" {% if filters.state == 'todo' %}checked{% endif %}> {% translate "To review" %}
+                                </label>
+                                <label class="btn btn-outline-secondary flex-fill {% if filters.state == 'done' %}active{% endif %}">
+                                    <input type="radio" name="state" value="done" autocomplete="off" {% if filters.state == 'done' %}checked{% endif %}> {% translate "History" %}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-block">{% translate "Apply" %}</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="review-results-wrap" class="review-results-wrap">
+        {% include "investments/new_needs/_results.html" %}
+    </div>
+</div>
+{% endblock %}
+
+{% block javascript %}
+{{ block.super }}
+<script type="text/javascript">
+(function () {
+    var form = document.getElementById('needs-filter-form');
+    $(form).on('change', 'input[name="state"], select', function () { form.requestSubmit(); });
+
+    // The cost follows the category; the project is asked only for a funded need.
+    function refresh(card) {
+        var $card = $(card);
+        var cost = $card.find('select[name="sector"] option:selected').data('cost');
+        $card.find('.js-cost').text(cost ? Number(cost).toLocaleString('{{ LANGUAGE_CODE }}') + ' FCFA' : '—');
+        var funded = $card.find('select[name="funding"]').val() !== 'N';
+        $card.find('.js-project').toggle(funded).find('select').prop('disabled', !funded);
+    }
+    function start(root) {
+        $(root).find('select.js-select2').each(function () {
+            $(this).select2({ width: '100%', language: '{{ LANGUAGE_CODE }}' });
+        });
+        $(root).find('.need-card').addBack('.need-card').each(function () { refresh(this); });
+    }
+    $(document).on('change', '.need-card select', function () { refresh($(this).closest('.need-card')); });
+    $(function () { start(document.getElementById('review-results-wrap')); });
+    document.body.addEventListener('htmx:load', function (evt) {
+        if (evt.detail.elt !== document.body) { start(evt.detail.elt); }
+    });
+    // Decided needs leave the list "To review": what follows is then on the same page number.
+    document.body.addEventListener('htmx:configRequest', function (evt) {
+        if (evt.detail.elt.classList.contains('js-next') && document.querySelector('.need-card.is-moved')
+                && form.querySelector('input[name="state"]:checked').value === 'todo') {
+            evt.detail.path = evt.detail.path.replace(/([?&]page=)\d+/, '$1' + evt.detail.elt.dataset.page);
+        }
+    });
+    document.body.addEventListener('htmx:responseError', function (evt) {
+        var $card = $(evt.detail.target).closest('.need-card');
+        if ($card.length) { $card.find('.js-error').text(evt.detail.xhr.status === 400 ? evt.detail.xhr.responseText : "{% translate 'An error occurred, reload the page.' %}").show(); }
+    });
+})();
+</script>
+{% endblock %}

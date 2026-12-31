@@ -41,22 +41,11 @@ from django.db import transaction
 
 from administrativelevels.models import AdministrativeLevel, Sector, Project
 from investments.models import Investment
+from investments.new_needs import GROUP_FIELD_MAP
 
 PENDING_DECISIONS = {"CHECK_DB_MATCH", "CHECK_EXCEL_MATCH"}
 LEDGER_PATH = Path(settings.BASE_DIR) / "config_data" / "resolved_needs_bj.json"
 
-
-GROUP_FIELD_MAP = {
-    "Jeunes":                   "endorsed_by_youth",
-    "Groupe des jeunes":        "endorsed_by_youth",
-    "Femmes":                   "endorsed_by_women",
-    "Groupe des femmes":        "endorsed_by_women",
-    "Éleveurs et Agriculteurs": "endorsed_by_agriculturist",
-    "Groupe des éleveurs et agriculteurs": "endorsed_by_agriculturist",
-    "Minorités ethniques":      "endorsed_by_pastoralist",
-    "Notables & Chefferie":     "endorsed_by_chiefs",
-    "Groupe des leaders/chefferie": "endorsed_by_chiefs",
-}
 
 ACTIONABLE_DECISIONS = {"CREATE_FUNDED", "CREATE_UNFUNDED"}
 
