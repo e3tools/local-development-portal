@@ -15,6 +15,8 @@ urlpatterns = [
     # Administrative levels path to search
     path('detail/<int:adm_id>/attachments/download-zip/', views.attachment_download_zip,
          name='attachment_download_zip'),
+    # `name` only gives the type of the file to the templates
+    path('attachments/<int:pk>/file/<str:name>', views.attachment_file, name='attachment_file'),
     path('attachments/<int:pk>/download/', views.attachment_download_by_id,
          name='attachment_download_by_id'),
 

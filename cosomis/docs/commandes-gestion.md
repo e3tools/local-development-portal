@@ -43,6 +43,7 @@ lecture seule sauf la dernière.
 |---|---|
 | `import_funded_investments` | Import initial des sous-projets financés (fichiers de rapprochement) |
 | `import_new_funded_investments` | Import des nouveaux sous-projets financés (non démarrés) |
+| `check_stored_files` | Vérifie que le serveur lit bien les fichiers des pièces jointes dans MinIO (lecture seule) |
 | `setup_ldp_bucket` | Crée le bucket MinIO des photos (une seule fois) |
 | `upload_realisation_images` | Envoie les photos de réalisation et crée les pièces jointes |
 

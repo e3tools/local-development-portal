@@ -582,7 +582,7 @@ def display_update_investment_button(investment):
 
 @register.filter(name="attachments_urls_list")
 def attachments_urls_list(investment):
-    return ",".join([attachment.url for attachment in investment.attachments.all()])
+    return ",".join([attachment.file_url for attachment in investment.attachments.all()])
 
 
 @register.filter

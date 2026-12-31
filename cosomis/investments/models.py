@@ -6,6 +6,7 @@ from cosomis.models_base import BaseModel
 from django.utils.translation import gettext_lazy as _
 
 from administrativelevels.models import AdministrativeLevel, Project, Task, Sector
+from investments.stored_files import get_file_url
 from usermanager.models import User
 
 
@@ -396,6 +397,11 @@ class Attachment(BaseModel):
     description = models.TextField(null=True, blank=True)
     
     source = models.CharField(max_length=30, null=True, blank=True)
+
+    @property
+    def file_url(self):
+        """Address of the file for the browser (`url` is only where it is stored)."""
+        return get_file_url(self.pk, self.url)
 
     @classmethod
     def investment_upload(cls, investment, image, object_name=None):
