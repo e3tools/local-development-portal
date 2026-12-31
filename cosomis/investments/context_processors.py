@@ -5,7 +5,7 @@ from django.db.models import Count
 from django.utils import timezone
 
 from administrativelevels.models import Project
-from investments.models import Package
+from investments.models import NewNeed, Package
 from usermanager.models import Organization, User
 from usermanager.roles import PARTNER_GROUP, can_moderate, is_partner
 
@@ -17,10 +17,12 @@ def _urgent_since():
 def notifications(request):
     """Bell badge: what the moderator has to review, or the answers a partner
     has not looked at yet."""
-    resp = {"pending_approvals": 0, "has_urgent_approvals": False}
+    resp = {"pending_approvals": 0, "has_urgent_approvals": False, "new_needs_waiting": 0}
     user = getattr(request, "user", None)
     if user is None or not user.is_authenticated:
         return resp
+    if user.is_staff:
+        resp["new_needs_waiting"] = NewNeed.objects.filter(status=NewNeed.PENDING).count()
     if can_moderate(user):
         urgent = _urgent_since()
         accounts = User.objects.filter(is_approved=None, groups__name=PARTNER_GROUP)

@@ -184,6 +184,12 @@ total, dashboard and partner cart ignores them without extra filtering.
   village profile (lists them as "Couvert par le sous-projet de …").
 - They are marked / reverted by `mark_covered_needs_bj` (`--revert`).
 
+### 9. New needs wait outside `Investment`
+
+`NewNeed` holds the needs found by `sync_edcc` until a staff member decides
+(`investments/new_needs.py`). Never count or list the pending ones anywhere but on their
+page, and never delete a decided one: it is what stops the need from coming back.
+
 ## How work usually ships
 
 - **Benin deployment: `benin-main` is the reference branch.** For every task,

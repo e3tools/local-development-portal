@@ -7,12 +7,14 @@ from django.utils import timezone
 from administrativelevels.edcc import EdccError, read_edcc
 from administrativelevels.edcc_sync import EdccSync
 from administrativelevels.models import SyncRun
+from investments.new_needs import collect_new_needs
 
 
 class Command(BaseCommand):
     help = (
         "Update the localities, the tasks, their answers and their files from eDCC. "
-        "All or nothing. Needs, sub-projects and profiles are never changed."
+        "All or nothing. Needs, sub-projects and profiles are never changed: the new needs "
+        "wait for a decision on their own page."
     )
 
     def add_arguments(self, parser):
@@ -53,6 +55,9 @@ class Command(BaseCommand):
         data = read_edcc()
         with transaction.atomic():
             changes = EdccSync(data).apply()
+            needs = collect_new_needs()
+            if needs:
+                changes["new_needs"] = needs
             transaction.set_rollback(dry_run)
         return changes, data["copied_at"]
 

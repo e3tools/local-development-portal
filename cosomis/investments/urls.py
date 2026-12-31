@@ -14,6 +14,7 @@ from .views_category_review import (
     CategoryReviewView, CategoryReviewSectorView, CategoryReviewUndoView,
     CategoryReviewHistoryView, CategoryReviewVerifyView,
 )
+from .views_new_needs import NewNeedsView, NewNeedAddView, NewNeedAlreadyView, NewNeedUndoView
 
 router = routers.DefaultRouter()
 router.register(r'datatable', InvestmentModelViewSet)
@@ -54,6 +55,13 @@ urlpatterns = [
         path('<int:pk>/history', CategoryReviewHistoryView.as_view(), name='category_review_history'),
         path('changes/<int:pk>/undo', CategoryReviewUndoView.as_view(), name='category_review_undo'),
         path('verify', CategoryReviewVerifyView.as_view(), name='category_review_verify'),
+    ])),
+
+    path('new-needs/', include([
+        path('', NewNeedsView.as_view(), name='new_needs'),
+        path('<int:pk>/add', NewNeedAddView.as_view(), name='new_need_add'),
+        path('<int:pk>/already', NewNeedAlreadyView.as_view(), name='new_need_already'),
+        path('<int:pk>/undo', NewNeedUndoView.as_view(), name='new_need_undo'),
     ])),
 
     path('export/', include('investments.export.urls')),

@@ -4,6 +4,26 @@ Ce document décrit le pipeline utilisé pour récupérer les nouveaux besoins
 exprimés par les agents de terrain (via `synctasks`/CouchDB) et les ajouter
 au portail (LDP) sans jamais écrire en base avant la toute dernière étape.
 
+## La page « Nouveaux besoins » (usage courant)
+
+`/investments/new-needs/`, comptes staff ; la cloche indique combien de besoins attendent.
+
+1. Chaque nuit, `sync_edcc` lit les réponses de la tâche EPB terminée. Un besoin est **nouveau** si sa place
+   `(localité, sous-composante, rang)` est inconnue du portail, s'il n'a jamais été décidé, et si le même texte n'a pas
+   déjà été vu dans la même localité et la même sous-composante.
+2. Il est gardé à part (`NewNeed`) : il ne compte dans aucune liste, aucun total, aucun tableau de bord, aucun panier.
+3. La carte montre ce qui existe déjà dans la localité : besoins de la même sous-composante (5 au plus dans le
+   formulaire), sous-projets financés des autres, et les titres qui se ressemblent.
+4. Décision :
+   - **Ajouter au portail** : titre, sous-catégorie, financement et projet. Le coût suit la sous-catégorie. Les pages et
+     les statistiques le comptent aussitôt ;
+   - **C'est celui-ci** ou **Déjà traité** : rien n'est créé.
+5. La décision reste dans l'historique avec son auteur et sa date ; le besoin n'est plus jamais proposé. Elle peut être
+   annulée, sauf si ce qui a été ajouté est déjà utilisé (panier, photo, catégorie corrigée).
+
+Les décisions prises avec les fichiers Excel (`config_data/resolved_needs_bj.json`) sont reprises automatiquement.
+Le pipeline ci-dessous reste utile pour un rapprochement en masse avec les fichiers Excel de suivi.
+
 ## Pourquoi ce pipeline existe
 
 - Les besoins sont collectés non catégorisés. Quand un besoin est

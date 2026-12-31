@@ -140,6 +140,11 @@ _NAV_SECTIONS = [
                   'usermanager:account_password_change_done'),
     },
     {
+        'label': gettext_lazy('New needs'),
+        'url': 'investments:new_needs',
+        'match': ('investments:new_needs',),
+    },
+    {
         'label': gettext_lazy('Category review'),
         'url': 'investments:category_review',
         'match': ('investments:category_review',),

@@ -67,15 +67,27 @@
 {#                {% translate 'Help / FAQ' %}#}
 {#            </a>#}
 {#        </li>#}
-        {% if user.can_moderate %}
-        <li class="nav-item">
-            <a href="{% url 'usermanager:partners' %}" class="nav-link" aria-label="{% translate 'Notifications' %}"
-               title="{% translate 'Requests to review' %}">
+        {% if user.is_staff or user.can_moderate %}
+        <li class="nav-item dropdown">
+            <a href="#" class="nav-link" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"
+               aria-label="{% translate 'Notifications' %}" title="{% translate 'Notifications' %}">
                 <i class="fa fa-bell" aria-hidden="true"></i>
-                {% if pending_approvals > 0 %}
-                    <span class="badge {% if has_urgent_approvals %}badge-danger{% else %}badge-warning{% endif %} navbar-badge">{{ pending_approvals }}</span>
-                {% endif %}
+                {% include 'layouts/bell_badge.html' %}
             </a>
+            <div class="dropdown-menu dropdown-menu-right">
+                {% if user.is_staff %}
+                <a href="{% url 'investments:new_needs' %}" class="dropdown-item d-flex justify-content-between">
+                    <span class="mr-4">{% translate "New needs to review" %}</span>
+                    {% include 'layouts/bell_needs.html' %}
+                </a>
+                {% endif %}
+                {% if user.can_moderate %}
+                <a href="{% url 'usermanager:partners' %}" class="dropdown-item d-flex justify-content-between">
+                    <span class="mr-4">{% translate "Partner requests to review" %}</span>
+                    <strong>{{ pending_approvals }}</strong>
+                </a>
+                {% endif %}
+            </div>
         </li>
         {% elif user.is_partner %}
         <li class="nav-item">

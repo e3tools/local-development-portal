@@ -15,6 +15,11 @@ Version **v1.4.0** (29/11/2026, image `cosobenin/ldp-app:v1.4.0`) = every `[v1.4
   and the files from the API of eDCC, in one transaction. Needs, sub-projects,
   population, coordinates, aliases and sub-project photos are never changed; rows that
   did not change keep their id. Settings `EDCC_URL`, `EDCC_API_KEY`.
+- New needs page (`/investments/new-needs/`, staff): the needs found every night in the
+  answers wait there, and appear nowhere else, until someone adds them (category,
+  funded or not) or marks them as already handled. Decisions are kept, can be undone,
+  and the need is never proposed again. The decisions of the Excel pipeline are taken over.
+- The bell groups the new needs and the partner requests.
 - The last update from eDCC, its changes and its failures at the bottom of the pages of
   superusers.
 

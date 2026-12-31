@@ -25,9 +25,13 @@ dernière mise à jour en bas des pages.
 - Une pièce qui n'a pas changé garde son identifiant : les liens et l'ordre des photos en dépendent.
 - Une tâche qui n'est plus dans eDCC (localité retirée à un animateur) est supprimée si rien n'a été fait, gardée sinon.
   Au-delà de 5 % de tâches à supprimer, la mise à jour s'arrête.
+- Les **nouveaux besoins** trouvés dans les réponses attendent une décision sur la page « Nouveaux besoins »
+  (`docs/protocole-synchro-nouveaux-besoins.md`). Ils n'apparaissent nulle part ailleurs avant.
 - Les réponses gardent la forme écrite par le téléphone, la seule que lit la page d'une tâche.
 
-## 2. Pipeline des nouveaux besoins
+## 2. Pipeline des nouveaux besoins (Excel)
+
+Remplacé par la page « Nouveaux besoins » pour l'usage courant.
 
 Procédure complète : `docs/protocole-synchro-nouveaux-besoins.md`. Toutes les étapes sont en
 lecture seule sauf la dernière.
