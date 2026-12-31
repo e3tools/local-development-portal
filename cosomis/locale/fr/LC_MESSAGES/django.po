@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 23:08+0000\n"
+"POT-Creation-Date: 2026-12-31 23:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1576,7 +1576,7 @@ msgstr[1] "<strong>%(count_fmt)s</strong> besoins dans %(villages)s village(s)"
 #: administrativelevels/templates/shared/locality_priorities.html:110
 #: administrativelevels/templates/shared/locality_priorities.html:148
 #: administrativelevels/templates/shared/priorities_table.html:11
-#: investments/templates/investments/new_needs/_card.html:80
+#: investments/templates/investments/new_needs/_card.html:87
 #: investments/templates/investments/partner/_needs_table.html:12
 #: investments/templates/investments/partner/cart.html:17
 #: investments/templates/investments/partner/cart.html:80
@@ -1752,7 +1752,7 @@ msgstr "Priorités des sous-projets"
 
 #: administrativelevels/templates/shared/priorities_table.html:12
 #: investments/export/xlsx.py:34
-#: investments/templates/investments/new_needs/_card.html:91
+#: investments/templates/investments/new_needs/_card.html:98
 msgid "Funded by"
 msgstr "Financé par"
 
@@ -2686,7 +2686,7 @@ msgstr "Rang dans le village"
 
 #: investments/export/xlsx.py:33
 #: investments/templates/investments/category_review/_card.html:21
-#: investments/templates/investments/new_needs/_card.html:16
+#: investments/templates/investments/new_needs/_card.html:19
 msgid "Raised by"
 msgstr "Remonté par"
 
@@ -2790,7 +2790,7 @@ msgid "Added to the portal"
 msgstr "Ajouté au portail"
 
 #: investments/models.py:251
-#: investments/templates/investments/new_needs/_card.html:105
+#: investments/templates/investments/new_needs/_card.html:112
 msgid "Already handled"
 msgstr "Déjà traité"
 
@@ -2887,7 +2887,7 @@ msgid "To verify"
 msgstr "À vérifier"
 
 #: investments/templates/investments/category_review/_card.html:23
-#: investments/templates/investments/new_needs/_card.html:13
+#: investments/templates/investments/new_needs/_card.html:16
 msgid "Location"
 msgstr "Localisation"
 
@@ -3005,7 +3005,7 @@ msgid "All categories"
 msgstr "Toutes les catégories"
 
 #: investments/templates/investments/category_review/page.html:43
-#: investments/templates/investments/new_needs/_card.html:67
+#: investments/templates/investments/new_needs/_card.html:74
 msgid "Sub-category"
 msgstr "Sous-catégorie"
 
@@ -3218,74 +3218,88 @@ msgid "Sub-component"
 msgstr "Sous-composante"
 
 #: investments/templates/investments/new_needs/_card.html:4
-#: investments/templates/investments/new_needs/_card.html:39
+#: investments/templates/investments/new_needs/_card.html:45
 msgid "rank"
 msgstr "rang"
 
-#: investments/templates/investments/new_needs/_card.html:17
+#: investments/templates/investments/new_needs/_card.html:6
+msgid "Changed by the facilitator"
+msgstr "Modifié par l'animateur"
+
+#: investments/templates/investments/new_needs/_card.html:20
 msgid "Climate adaptation"
 msgstr "Adaptation climatique"
 
-#: investments/templates/investments/new_needs/_card.html:18
+#: investments/templates/investments/new_needs/_card.html:21
 msgid "Found on"
 msgstr "Trouvé le"
 
-#: investments/templates/investments/new_needs/_card.html:27
+#: investments/templates/investments/new_needs/_card.html:28
+msgid ""
+"The portal has another need at the same rank (first of the list below). It "
+"is kept if you add this one."
+msgstr "Le portail a un autre besoin au même rang (le premier de la liste ci-dessous). Il est conservé si vous ajoutez celui-ci."
+
+#: investments/templates/investments/new_needs/_card.html:33
 msgid "Already in this locality"
 msgstr "Déjà dans cette localité"
 
-#: investments/templates/investments/new_needs/_card.html:29
+#: investments/templates/investments/new_needs/_card.html:35
 #, python-format
 msgid "%(count)s / %(max_needs)s in %(sub)s"
 msgstr "%(count)s / %(max_needs)s en %(sub)s"
 
-#: investments/templates/investments/new_needs/_card.html:40
+#: investments/templates/investments/new_needs/_card.html:46
+msgid "same rank"
+msgstr "même rang"
+
+#: investments/templates/investments/new_needs/_card.html:47
 #, python-format
 msgid "%(score)s %% alike"
 msgstr "ressemble à %(score)s %%"
 
-#: investments/templates/investments/new_needs/_card.html:47
+#: investments/templates/investments/new_needs/_card.html:54
 msgid "It is this one"
 msgstr "C'est celui-ci"
 
-#: investments/templates/investments/new_needs/_card.html:52
+#: investments/templates/investments/new_needs/_card.html:59
 msgid "Nothing in this sub-component, no funded sub-project."
 msgstr "Rien dans cette sous-composante, aucun sous-projet financé."
 
-#: investments/templates/investments/new_needs/_card.html:61
-#: investments/templates/investments/new_needs/_card.html:97
+#: investments/templates/investments/new_needs/_card.html:68
+#: investments/templates/investments/new_needs/_card.html:104
 msgid "Add to the portal"
 msgstr "Ajouter au portail"
 
-#: investments/templates/investments/new_needs/_card.html:63
+#: investments/templates/investments/new_needs/_card.html:70
 msgid "Title"
 msgstr "Intitulé"
 
-#: investments/templates/investments/new_needs/_card.html:69
+#: investments/templates/investments/new_needs/_card.html:76
 msgid "Choose a sub-category"
 msgstr "Choisir une sous-catégorie"
 
-#: investments/templates/investments/new_needs/_card.html:79
+#: investments/templates/investments/new_needs/_card.html:86
 msgid "Suggested from the title: check it."
 msgstr "Proposée d'après le titre : à vérifier."
 
-#: investments/templates/investments/new_needs/_card.html:85
+#: investments/templates/investments/new_needs/_card.html:92
 msgid "Funding"
 msgstr "Financement"
 
-#: investments/templates/investments/new_needs/_card.html:103
+#: investments/templates/investments/new_needs/_card.html:110
 msgid "Reason (optional)"
 msgstr "Raison (facultative)"
 
-#: investments/templates/investments/new_needs/_card.html:120
+#: investments/templates/investments/new_needs/_card.html:127
 msgid "decided before this page existed"
 msgstr "décidé avant la création de cette page"
 
-#: investments/templates/investments/new_needs/_card.html:126
+#: investments/templates/investments/new_needs/_card.html:133
 msgid "Undo: remove it from the portal and review it again"
 msgstr "Annuler : le retirer du portail et le traiter à nouveau"
 
-#: investments/templates/investments/new_needs/_card.html:126
+#: investments/templates/investments/new_needs/_card.html:133
 msgid "Undo: review it again"
 msgstr "Annuler : le traiter à nouveau"
 
@@ -3314,7 +3328,10 @@ msgid ""
 "Needs written by the facilitators and not yet in the portal. They appear "
 "nowhere else until you decide: add them, funded or not, or mark them as "
 "already handled. A decided need is never proposed again."
-msgstr "Besoins saisis par les animateurs et absents du portail. Ils n'apparaissent nulle part ailleurs avant votre décision : les ajouter, financés ou non, ou les marquer comme déjà traités. Un besoin traité n'est plus jamais proposé."
+msgstr ""
+"Besoins saisis par les animateurs et absents du portail. Ils n'apparaissent "
+"nulle part ailleurs avant votre décision : les ajouter, financés ou non, ou "
+"les marquer comme déjà traités. Un besoin traité n'est plus jamais proposé."
 
 #: investments/templates/investments/new_needs/page.html:36
 msgid "Search by title or locality"
@@ -3882,7 +3899,9 @@ msgstr "Choisissez le projet qui finance ce besoin."
 
 #: investments/views_new_needs.py:135
 msgid "This decision can no longer be undone: what was added is already used."
-msgstr "Cette décision ne peut plus être annulée : ce qui a été ajouté est déjà utilisé."
+msgstr ""
+"Cette décision ne peut plus être annulée : ce qui a été ajouté est déjà "
+"utilisé."
 
 #: investments/views_partner.py:31
 msgid "This page is for partner accounts."

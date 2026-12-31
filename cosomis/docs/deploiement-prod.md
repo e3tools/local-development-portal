@@ -117,13 +117,13 @@ Valeurs **non secrètes** à connaître (les mots de passe et clés restent uniq
 
 ---
 
-## Prochaine version (écart avec `v1.4.1`)
+## Version v1.5.0 (écart avec `v1.4.1`, commit `ec715803`)
 
 **Contenu** : mise à jour depuis l'API d'eDCC (`sync_edcc`), dernière mise à jour affichée à l'administrateur, page
 « Nouveaux besoins » avec sa cloche.
 
 - **Migrations** : `administrativelevels` 0039 et `investments` 0036 (nouvelles tables).
-- **eDCC d'abord** : sa version doit fournir `/api/export/v1/`.
+- **eDCC d'abord** : `v1.6.0` ou plus récent (`/api/export/v1/`).
 - **Variables à ajouter** dans `env_vars.env` : `EDCC_URL` (adresse du site eDCC, sans `/` final) et `EDCC_API_KEY` (la
   valeur de `EXPORT_API_KEY` d'eDCC). `EDCC_FILES_BUCKET` est facultative (`cdd` par défaut).
 
@@ -254,3 +254,4 @@ Remettre `cosobenin/ldp-app:v1.3.0` dans `docker-compose.yml` **et restaurer la 
 | v1.3.0 | 29/10/2026 | Page de catégorisation (staff), commit `e3289519` | — |
 | v1.4.0 | 29/11/2026 | Voir section 6 (commit `e7d94304`) | **Déployée le 29/11/2026.** Sauvegarde obligatoire, pas de retour arrière sans restauration. Tags antérieurs retirés de Docker Hub |
 | v1.4.1 | 31/12/2026 | Photos et documents servis par le portail, localité des pièces jointes | Aucune migration. `check_stored_files` avant le redémarrage, `fix_attachment_localities_bj` après |
+| v1.5.0 | 01/01/2027 | Mise à jour depuis l'API d'eDCC, page « Nouveaux besoins » | Deux tables ajoutées. eDCC `v1.6.0` avant ; variables `EDCC_URL` et `EDCC_API_KEY` |

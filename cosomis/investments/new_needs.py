@@ -2,8 +2,10 @@
 New needs: found every night in the answers of the facilitators, then decided by hand.
 
 A need is known by its place (locality, sub-component, rank): its title and its category
-are changed by the staff afterwards, so they cannot be compared. A decision is kept for
-ever and the need is never proposed again.
+are changed by the staff afterwards, so they cannot be compared. One exception: an
+unfunded need whose text looks like nothing in its sub-component has probably been
+replaced by the facilitator, and is proposed. A decision is kept for ever and the need is
+never proposed again.
 """
 
 import json
@@ -47,6 +49,8 @@ GROUP_FIELD_MAP = {
 MAX_BY_SUB_COMPONENT = 5
 # From this score, two titles probably speak of the same need.
 ALIKE = 0.6
+# Under this score with every need of the sub-component, the text is another need.
+DIFFERENT = 0.4
 DEFAULT_PROJECT = "COSO"
 FUNDING_CHOICES = (
     Investment.NOT_FUNDED, Investment.FUNDED_NOT_STARTED, Investment.IN_PROGRESS, Investment.COMPLETED,
@@ -141,6 +145,16 @@ def import_ledger():
     NewNeed.objects.bulk_create(rows, batch_size=500)
 
 
+def _is_in_portal(values, needs):
+    """`needs`: (rank, status, title) of its locality and sub-component."""
+    statuses = {status for ranking, status, _title in needs if ranking == values["ranking"]}
+    if not statuses:
+        return False
+    if statuses != {Investment.NOT_FUNDED}:
+        return True  # renamed when it was funded
+    return any(similarity(values["title"], title) >= DIFFERENT for *_rest, title in needs)
+
+
 @transaction.atomic
 def collect_new_needs():
     """Look for new needs in the answers; returns how many were found."""
@@ -149,13 +163,21 @@ def collect_new_needs():
     if not found:
         return 0
     guesser = SectorGuesser()
+    portal = {}
+    for level_id, sub_component, *need in Investment.all_objects.values_list(
+        "administrative_level_id", "sub_component", "ranking", "project_status", "title"
+    ):
+        portal.setdefault((level_id, sub_component), []).append(need)
+
     decided, same_text = set(), set()
     for need in NewNeed.objects.all():
         values = found.get(need.source_key)
         if need.status != NewNeed.PENDING:
             decided.add(need.source_key)
-        elif values is None:
-            need.delete()  # taken back by the facilitator before any decision
+        elif values is None or _is_in_portal(
+            values, portal.get((values["administrative_level_id"], values["sub_component"]), [])
+        ):
+            need.delete()  # taken back by the facilitator, or added in another way
             continue
         elif (need.title, need.group, need.climate_text) != (
             values["title"], values["group"], values["climate_text"]
@@ -168,17 +190,15 @@ def collect_new_needs():
         decided.add(need.source_key)
         same_text.add((need.administrative_level_id, need.sub_component, nk(need.title)))
 
-    places = set(
-        Investment.all_objects.exclude(ranking=None)
-        .values_list("administrative_level_id", "sub_component", "ranking")
-    )
     new = []
     for key, values in found.items():
         finished = values.pop("finished")
-        place = (values["administrative_level_id"], values["sub_component"], values["ranking"])
+        place = (values["administrative_level_id"], values["sub_component"])
         # two facilitators of one locality can write the same need
-        text = (*place[:2], nk(values["title"]))
-        if not finished or key in decided or place in places or text in same_text:
+        text = (*place, nk(values["title"]))
+        if not finished or key in decided or text in same_text:
+            continue
+        if _is_in_portal(values, portal.get(place, [])):
             continue
         same_text.add(text)
         new.append(NewNeed(source_key=key, suggested_sector=guesser.guess(values["title"]), **values))
@@ -242,7 +262,8 @@ def with_card_data(needs):
 def add_neighbours(needs):
     """Give each pending need what helps to decide: `neighbours`, the needs and
     sub-projects already in its locality (same sub-component, and the funded ones of the
-    others), the most alike first; `same_count`, those of its sub-component."""
+    others), the one of the same rank then the most alike first; `same_count`, those of its
+    sub-component; `is_changed`, the portal has another need at its rank."""
     pending = [need for need in needs if need.status == NewNeed.PENDING]
     by_level = {}
     investments = Investment.all_objects.filter(
@@ -251,17 +272,19 @@ def add_neighbours(needs):
     for investment in investments:
         by_level.setdefault(investment.administrative_level_id, []).append(investment)
     for need in pending:
-        need.neighbours, need.same_count = [], 0
+        need.neighbours, need.same_count, need.is_changed = [], 0, False
         for investment in by_level.get(need.administrative_level_id, []):
             same = investment.sub_component == need.sub_component
             need.same_count += same
+            same_place = same and investment.ranking == need.ranking
+            need.is_changed |= same_place
             if same or investment.project_status != Investment.NOT_FUNDED:
                 score = similarity(need.title, investment.title)
                 need.neighbours.append({
                     "investment": investment, "alike": score >= ALIKE,
-                    "score": round(score * 100), "same": same,
+                    "score": round(score * 100), "same": same, "same_place": same_place,
                 })
-        need.neighbours.sort(key=lambda row: (-row["alike"], -row["same"], -row["score"]))
+        need.neighbours.sort(key=lambda row: (-row["same_place"], -row["alike"], -row["same"], -row["score"]))
         need.is_full = need.same_count >= MAX_BY_SUB_COMPONENT
     return needs
 
